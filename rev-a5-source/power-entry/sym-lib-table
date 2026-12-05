@@ -1,0 +1,1 @@
+(sym_lib_table (version 7) (lib (name "Whoop_PowerEntry") (type "KiCad") (uri "${KIPRJMOD}/Whoop_PowerEntry.kicad_sym") (options "") (descr "Input passive subsection")))

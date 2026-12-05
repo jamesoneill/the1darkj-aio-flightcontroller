@@ -1,0 +1,18 @@
+area,status,evidence,release_requirement
+N6 VFBGA142 camera and quad-flash pin coexistence,REVIEWED,n6-pin-allocation.csv and DS14791 Rev11,Confirm configuration in complete firmware and schematic
+N6 octal memory with parallel camera,INCOMPATIBLE,Only camera D5 is PN9 also XSPIM_P2_IO5; no P1 bonded,Use quad flash or deliberately change package
+N6 boot protocol,PRIMARY_SOURCE_CONFIRMED,UM3234 Rev5 table14 and table27,Program valid FSBL and demonstrate cold/warm boot
+Camera pre-OSD tap and decoder native subsection,DRAFT_CONNECTED,native/vision-capture.kicad_sch and exported XML,Integrate OSD and validate levels and pilot video across AI power changes
+BOOT1 clock isolation,DRAFT_CONNECTED,Default-disabled SN74LVC1G125 and PA6 pulldown,Prove reset and brownout timing with running decoder
+TVP pin assignments and reference network,SOURCE_REVIEWED,TI SLES209E table2-1 and fig6-1,Complete physical layout and measure decoder rails/reference clock
+Decoder crystal,BLOCKED,14.31818MHz total error requirement known; ordering code/load caps open,Select qualified crystal and load values; measure margin and frequency
+Production quad NOR,BLOCKED,W25Q256JVEIQ exact electrical candidate now NRND on manufacturer site,Select approved production part and verify protocol/defaults/loader
+Optional PSRAM,DEFERRED,No part or footprint committed,Revisit only after model activation memory and bandwidth measurement
+N6 MAIN/AON/AUX power tree,BLOCKED,AN5967 Rev7 sequencing requirements recorded; complete circuit absent,Complete timing/discharge/undervoltage design and validate at package balls
+Auxiliary 1.8V buck,DRAFT_CONNECTED,TPS62823 reference subsection,Measure ripple transient thermal and shutdown with full distributed loads
+FC-N6 UART and debug isolation,BLOCKED,Signal mapping documented; physical interface absent,Implement Ioff-safe interface and validate all rail states
+N6 full native symbol and power circuit,NOT_COMPLETE,Signal and power-ball CSV only,Complete and independently verify full N6 circuit
+33x33mm mechanical/electrical fit,UNPROVEN,Verified package envelopes supplied to layout agent,Place route and review all AIO circuitry including bottom optics
+AI firmware and interlaced video capture,NOT_IMPLEMENTED,Pin allocation and interfaces only,Demonstrate PAL/NTSC field capture byte order memory path and model execution
+Full-AIO ERC/DRC,NOT_RUN,Two standalone subsections retain visible boundary errors; no PCB here,Unified complete schematic and routed PCB checks
+Main-board fabrication/flight test,NOT_PERFORMED,No fabrication deliverables from this subsection,Approve engineering release then build and test four prototypes

@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-05",
+  "revision": "A7",
+  "status": "IN DEVELOPMENT - FABRICATION BLOCKED",
+  "manufacturing_release": false,
+  "schematic_sheets": 11,
+  "symbol_pins_inspected": 1008,
+  "wire_segments_inspected": 940,
+  "static_wire_short_conflicts": 0,
+  "unexplained_unconnected_pins": 0,
+  "cross_sheet_static_contracts": 29,
+  "cross_sheet_static_matched": 22,
+  "cross_sheet_static_missing": 7,
+  "component_inventory": {
+    "component_instances": 349,
+    "fitted_components_per_board": 309,
+    "parts_four_boards": 1236,
+    "check_categories": {
+      "REQUIRES_NATIVE_KICAD_AND_MFG_CHECK": 307,
+      "NO_FOOTPRINT": 25,
+      "MISSING_LOCAL_LIBRARY_OR_UNVALIDATED": 11,
+      "DRAFT_FOOTPRINT": 6
+    },
+    "schematic_only": true,
+    "real_price_unknown": true,
+    "production_approved": false
+  },
+  "host_tests": "PASSED",
+  "kicad_cli_installed": false,
+  "native_ERC": "NOT RUN",
+  "native_DRC": "NOT RUN",
+  "gerbers": "NOT GENERATED",
+  "actual_units": 0,
+  "flights": 0,
+  "gates": [
+    {
+      "gate": "Integrated ELRS receiver and RF matching",
+      "pass": false,
+      "reason": "no SX1280+ESP8285 schematic, antenna or measured link"
+    },
+    {
+      "gate": "STM32N6 CPU + power/SMPS + boot memory interface",
+      "pass": false,
+      "reason": "no pin-level CPU breakout or sequenced power / power-off isolation"
+    },
+    {
+      "gate": "Native KiCad ERC",
+      "pass": false,
+      "reason": "KiCad CLI unavailable"
+    },
+    {
+      "gate": "Validated RF/high-current component footprints",
+      "pass": false,
+      "reason": "draft/missing/unchecked footprints in prototype inventory"
+    },
+    {
+      "gate": "Component placement and copper routing",
+      "pass": false,
+      "reason": "mechanical frame only; no routed net-bearing PCB"
+    },
+    {
+      "gate": "Native KiCad PCB DRC + Gerbers/drills/BOM/CPL",
+      "pass": false,
+      "reason": "no routed electrical PCB"
+    },
+    {
+      "gate": "Target firmware builds: Betaflight/ELRS/Bluejay/STM32N6",
+      "pass": false,
+      "reason": "host-tested utility code only"
+    },
+    {
+      "gate": "Four physical boards, power/thermal/RF/flight testing",
+      "pass": false,
+      "reason": "zero physical assemblies and zero flights"
+    }
+  ],
+  "checks": [
+    {
+      "name": "A5 regulated-power regen",
+      "passed": true,
+      "output": "able\": false,\n  \"schematic_symbol_count\": 34,\n  \"pin_connection_count\": 77,\n  \"unpopulated_options\": 4,\n  \"checks\": {\n    \"all_symbol_pins_assigned\": true,\n    \"regulator_pin_numbers_against_manufacturer\": true,\n    \"power_inductors_correctly_isolated\": true,\n    \"core_net_minimum_connectivity\": true,\n    \"nominal_feedback_ratio\": true,\n    \"battery_adc_range\": true,\n    \"sexpression_balanced\": true,\n    \"native_erc\": \"NOT RUN: KiCad CLI unavailable\",\n    \"whole_board_drc\": \"NOT RUN: no integrated routed board\"\n  },\n  \"computed\": {\n    \"fc_nominal_v\": 3.3077,\n    \"video_nominal_v\": 5.0412,\n    \"battery_adc_v_at_4p2\": 1.0421,\n    \"divider_current_uA_at_4p2\": 31.579,\n    \"video_boost_input_A_at_2p8_5V1A_85pct_efficiency_assumption\": 2.101\n  },\n  \"files_parsed\": {\n    \"the1darkj-whoop-aio-power-core-a5.kicad_sch\": 60407,\n    \"The1DarkJ_A5_Power.kicad_sym\": 7267,\n    \"sym-lib-table\": 184,\n    \"fp-lib-table\": 27\n  },\n  \"scope\": \"Static design audit only, not KiCad ERC or hardware proof\"\n}\n\n"
+    },
+    {
+      "name": "ESC4 regen",
+      "passed": true,
+      "output": "{\n  \"part_count\": 168,\n  \"fitted\": 152,\n  \"fets\": 24,\n  \"mcu\": 4,\n  \"each_esc_3_high_3_low\": true,\n  \"bridge_off_pullups_pulldowns\": true,\n  \"all_phase_nets_have_2_switches_1_pad\": true,\n  \"four_independent_dshot\": true,\n  \"no_duplicate_pin_map\": true,\n  \"balanced_parentheses\": true,\n  \"whole_board_ERC\": \"NOT RUN: KiCad executable unavailable; subsection interface model checks only\",\n  \"thermal_current_rating\": \"NOT APPROVED\"\n}\n\n"
+    },
+    {
+      "name": "battery shunt regen",
+      "passed": true,
+      "output": "Generated monitor {'components': 5, 'monitor_supply': '+3V3_FC', 'battery_pre_shunt_net': 'BAT_CELL', 'battery_after_shunt_net': 'VBAT', 'adc_net': 'CURR_ADC', 'pinout_ina180_A': {'1': 'MONITOR_OUT', '2': 'GND', '3': 'BAT_CELL', '4': 'VBAT', '5': '+3V3_FC'}, 'calc_20A': {'voltage_out_v': 2.0, 'shunt_loss_w': 0.4}, 'qualification': 'NOT VALIDATED', 'native_erc': 'NOT RUN'}\n\n"
+    },
+    {
+      "name": "base 8-sheet integration",
+      "passed": true,
+      "output": "{\n  \"sheets\": 8,\n  \"labels\": 867,\n  \"shared_nets\": 25,\n  \"dshot_crosswalk\": {\n    \"DSHOT1\": [\n      \"03-flight-imu\",\n      \"07-four-esc\"\n    ],\n    \"DSHOT2\": [\n      \"03-flight-imu\",\n      \"07-four-esc\"\n    ],\n    \"DSHOT3\": [\n      \"03-flight-imu\",\n      \"07-four-esc\"\n    ],\n    \"DSHOT4\": [\n      \"03-flight-imu\",\n      \"07-four-esc\"\n    ]\n  }\n}\n\n"
+    },
+    {
+      "name": "A7 11-sheet integration",
+      "passed": true,
+      "output": "{\n  \"revision\": \"A7\",\n  \"sheets\": 11,\n  \"explicit_NCs_added\": 20,\n  \"files\": [\n    \"01-battery-reservoir\",\n    \"02-regulated-power\",\n    \"03-flight-imu\",\n    \"04-flow-tof\",\n    \"05-camera-tap\",\n    \"06-vision-memory\",\n    \"07-four-esc\",\n    \"08-current-monitor\",\n    \"09-analogue-video\",\n    \"11-gnss\",\n    \"12-usb-swd\"\n  ]\n}\n\n"
+    },
+    {
+      "name": "footprint references",
+      "passed": true,
+      "output": "d 18 unresolved 11\n  HOLD DRAFT:VTX_4pads NO_LIBRARY_TABLE_ENTRY / CUSTOM FOOTPRINT MISSING\n  HOLD Inductor_SMD:L_0805_2012Metric NO_LIBRARY_TABLE_ENTRY / CUSTOM FOOTPRINT MISSING\n  HOLD Inductor_SMD:L_Coilcraft_XEL4030 NO_LIBRARY_TABLE_ENTRY / CUSTOM FOOTPRINT MISSING\n  HOLD Inductor_SMD:L_Coilcraft_XFL4015 NO_LIBRARY_TABLE_ENTRY / CUSTOM FOOTPRINT MISSING\n  HOLD Package_DFN_QFN:Texas_DLA0010A_3x2mm_P0.5mm NO_LIBRARY_TABLE_ENTRY / CUSTOM FOOTPRINT MISSING\n  HOLD Package_TO_SOT_SMD:SOT-23 REFERENCE_USES_SYSTEM_KICAD_LIB_OR_MISSING_FOOTPRINT\n  HOLD Package_TO_SOT_SMD:SOT-353_SC-70-5 REFERENCE_USES_SYSTEM_KICAD_LIB_OR_MISSING_FOOTPRINT\n  HOLD Package_TO_SOT_SMD:SOT-563 REFERENCE_USES_SYSTEM_KICAD_LIB_OR_MISSING_FOOTPRINT\n  HOLD Resistor_SMD:R_2512_6332Metric REFERENCE_USES_SYSTEM_KICAD_LIB_OR_MISSING_FOOTPRINT\n  HOLD The1DarkJ_ESC4:EFM8BB51_QFN20_EP NO_LIBRARY_TABLE_ENTRY / CUSTOM FOOTPRINT MISSING\n  HOLD WhoopAIO:Camera_3_Pads_DRAFT REFERENCE_USES_SYSTEM_KICAD_LIB_OR_MISSING_FOOTPRINT\n\n"
+    },
+    {
+      "name": "interface audit",
+      "passed": true,
+      "output": "cross sheet 22 / 29 missing 7\nBLOCKED ELRS UART\nBLOCKED AI enable\nBLOCKED AI reset and power-good\nBLOCKED Flight->AI UART\nBLOCKED AI->Flight UART\nBLOCKED AI flash bus\nBLOCKED AI camera parallel bus\n\n"
+    },
+    {
+      "name": "component inventory",
+      "passed": true,
+      "output": "{'component_instances': 349, 'fitted_components_per_board': 309, 'parts_four_boards': 1236, 'check_categories': {'REQUIRES_NATIVE_KICAD_AND_MFG_CHECK': 307, 'NO_FOOTPRINT': 25, 'MISSING_LOCAL_LIBRARY_OR_UNVALIDATED': 11, 'DRAFT_FOOTPRINT': 6}, 'schematic_only': True, 'real_price_unknown': True, 'production_approved': False}\n\n"
+    },
+    {
+      "name": "mechanical envelope",
+      "passed": true,
+      "output": "/mnt/data/aio-agent-work/the1darkj-whoop-aio-rev-a8/mechanical/the1darkj-rev-a7-40mm-frame.kicad_pcb /mnt/data/aio-agent-work/the1darkj-whoop-aio-rev-a8/mechanical/the1darkj-rev-a7-40mm-frame-preview.png\n\n"
+    },
+    {
+      "name": "11-sheet pin/wire geometry",
+      "passed": true,
+      "output": "1008 pins, 940 wire segments; zero detected mismatches"
+    },
+    {
+      "name": "AI-link UBSAN host tests compile",
+      "passed": true,
+      "output": "\n"
+    },
+    {
+      "name": "AI-link UBSAN host tests execute",
+      "passed": true,
+      "output": "ai_link: PASS CRC, frame roundtrip, corruption, truncated, stale, disarm, lost RC, failsafe, speed cap, rollover, future timestamp\n\n"
+    },
+    {
+      "name": "AI-link ASAN+UBSAN 100k fuzz tests compile",
+      "passed": true,
+      "output": "\n"
+    },
+    {
+      "name": "AI-link ASAN+UBSAN 100k fuzz tests execute",
+      "passed": true,
+      "output": "ai_link_fuzz: PASS 100000 frame mutations, roundtrip invariant and 7 safety flag rejections\n\n"
+    },
+    {
+      "name": "optical-flow velocity UBSAN synthetic tests compile",
+      "passed": true,
+      "output": "\n"
+    },
+    {
+      "name": "optical-flow velocity UBSAN synthetic tests execute",
+      "passed": true,
+      "output": "flow-velocity: 17 validity, compensation and bounds checks passed (synthetic only)\n\n"
+    }
+  ],
+  "important": "Custom Python checks do NOT constitute KiCad ERC/DRC or physical qualification."
+}

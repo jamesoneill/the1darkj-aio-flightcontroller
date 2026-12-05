@@ -1,0 +1,1154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/workspace/scratch/1a9db5884b8c/whoop-aio-rev-a4/sensors/whoop-aio-a4-sensors.kicad_sch</source>
+    <date>2026-12-04T11:05:35</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>WHOOP AIO — lean flow and range subsection</title>
+        <company/>
+        <rev>A4/P1</rev>
+        <date>2026-12-04</date>
+        <source>whoop-aio-a4-sensors.kicad_sch</source>
+        <comment number="1" value="CONNECTED SUBSECTION; NOT A COMPLETE AIO; NOT RELEASED FOR FABRICATION"/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C501">
+      <value>2.2uF / 10V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>546beafc-42f8-5a86-9b6d-232bb736e794</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C502">
+      <value>2.2uF / 10V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d6ad315f-4687-595e-9c50-8eb838a048f3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C503">
+      <value>2.2uF / 10V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bd163464-f712-5f55-bb3a-5cb60a9bf135</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C504">
+      <value>2.2uF / 10V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>240a242b-1ed2-5feb-b003-373a98ad3b9a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C505">
+      <value>22uF / 10V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3d26dea3-6e51-5a63-9e6e-12e2d5198270</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C506">
+      <value>22uF / 10V</value>
+      <footprint>Capacitor_SMD:C_0805_2012Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Capacitor_SMD:C_0805_2012Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f958b4a7-c84d-559c-8ba0-82888009e581</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C507">
+      <value>100nF / 10V</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a07f8ea6-90d6-5df9-85b4-738ed373990d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C508">
+      <value>10uF / 10V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c5fa3aff-31c1-5e13-8287-1343b4222123</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C509">
+      <value>100nF / 10V</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>567dc554-fc4a-59b1-a910-f53172ce506a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C510">
+      <value>4.7uF / 10V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>86f7fd5a-0c6b-5d80-940e-a79bfbf9b347</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C511">
+      <value>100nF / 10V</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0e0a0da3-69ab-5453-8a07-fcfac5b9b05c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C512">
+      <value>100nF / 10V</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fa33a07a-246a-5aac-8ef8-bc49d87a66fb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C513">
+      <value>4.7uF / 10V</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="C" description="Unpolarized capacitor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>15100375-9172-5ff8-bd40-f280b360f093</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="IF1">
+      <value>FC interface — not a fitted part</value>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="HOST_BOUNDARY" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="exclude_from_board"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d85c0ae4-4f06-57a9-9a73-dae601db77a1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="J501">
+      <value>Optional front head — no head in baseline</value>
+      <footprint>Whoop_Sensors:Front_ToF_6_Pads</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Whoop_Sensors:Front_ToF_6_Pads</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="FRONT_PADS" description=""/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>80a0ab14-ad94-56a9-9447-c055f4c6878c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R501">
+      <value>3R / 1%</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b7cc755e-5f10-5577-bf8a-003d3fa9571f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R502">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>16752aa0-34cf-5854-92c5-0c0e0f0eb4ff</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R503">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e91d535c-32ef-5332-a22d-93fbb63300be</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R504">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d1c6e1ea-6c9f-59f1-84bc-3e372878c8d8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R505">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ffb63112-c015-5056-a0a9-6985ca710928</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R506">
+      <value>3.6k / initial</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>30b5c46d-50ba-565e-81ca-17fc3133fa16</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R507">
+      <value>3.6k / initial</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>846fe791-949a-57fa-800f-f26c3659c740</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R508">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9f0742ff-5ef9-5793-ac95-21bf43d7884b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R509">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="MPN"/>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="R" description="Resistor"/>
+      <property name="MPN" value=""/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5bd0373c-8c76-5fb2-be92-6cfebc169819</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U501">
+      <value>TPS7A0220PDBVR</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-5</footprint>
+      <fields>
+        <field name="MPN">TPS7A0220PDBVR</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="TPS7A02_DBV" description=""/>
+      <property name="MPN" value="TPS7A0220PDBVR"/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>60e6747b-f596-5c8e-9cbf-4d02feea6633</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="5"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U502">
+      <value>TPS7A0228PDBVR</value>
+      <footprint>Package_TO_SOT_SMD:SOT-23-5</footprint>
+      <fields>
+        <field name="MPN">TPS7A0228PDBVR</field>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-23-5</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="TPS7A02_DBV" description=""/>
+      <property name="MPN" value="TPS7A0228PDBVR"/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c4597839-5d40-55bb-a64b-0035f2505253</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="2"/>
+            <pin num="5"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U503">
+      <value>PMW3901MB-TXQT + L214-ZSZ</value>
+      <footprint>Whoop_Sensors:PMW3901MB_LGA28_EP_6x6mm</footprint>
+      <fields>
+        <field name="MPN">PMW3901MB-TXQT</field>
+        <field name="Footprint">Whoop_Sensors:PMW3901MB_LGA28_EP_6x6mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="PMW3901MB_TXQT" description=""/>
+      <property name="MPN" value="PMW3901MB-TXQT"/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b2f6703f-9fa9-5490-970c-9bad8b2ccb89</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="1"/>
+            <pin num="21"/>
+            <pin num="29"/>
+            <pin num="7"/>
+            <pin num="19"/>
+            <pin num="17"/>
+            <pin num="16"/>
+            <pin num="18"/>
+            <pin num="15"/>
+            <pin num="20"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="22"/>
+            <pin num="23"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="26"/>
+            <pin num="27"/>
+            <pin num="28"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U504">
+      <value>VL53L1CXV0FY/1</value>
+      <footprint>Sensor_Distance:ST_VL53L1x</footprint>
+      <fields>
+        <field name="MPN">VL53L1CXV0FY/1</field>
+        <field name="Footprint">Sensor_Distance:ST_VL53L1x</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Whoop_Sensors" part="VL53L1CXV0FY1" description=""/>
+      <property name="MPN" value="VL53L1CXV0FY/1"/>
+      <property name="Sheetname" value="whoop-aio-a4-sensors"/>
+      <property name="Sheetfile" value="whoop-aio-a4-sensors.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7f0e9390-5904-5d77-b99b-97da37aa981e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="11"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="6"/>
+            <pin num="12"/>
+            <pin num="5"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Whoop_Sensors" part="C">
+      <description>Unpolarized capacitor</description>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Whoop_Sensors" part="FRONT_PADS">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">FRONT_PADS</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="2V8" type="passive"/>
+        <pin num="2" name="GND" type="passive"/>
+        <pin num="3" name="SCL" type="passive"/>
+        <pin num="4" name="SDA" type="passive"/>
+        <pin num="5" name="GPIO1_NC" type="passive"/>
+        <pin num="6" name="XSHUT" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Whoop_Sensors" part="HOST_BOUNDARY">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">HOST_BOUNDARY</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="+3V3_FC" type="power_out"/>
+        <pin num="2" name="GND" type="power_out"/>
+        <pin num="3" name="SPI2_SCK" type="output"/>
+        <pin num="4" name="SPI2_MOSI" type="output"/>
+        <pin num="5" name="SPI2_MISO" type="input"/>
+        <pin num="6" name="PMW_CS_N" type="output"/>
+        <pin num="7" name="PMW_RESET_N" type="output"/>
+        <pin num="8" name="PMW_MOTION_N" type="input"/>
+        <pin num="9" name="I2C2_SCL" type="open_collector"/>
+        <pin num="10" name="I2C2_SDA" type="bidirectional"/>
+        <pin num="11" name="TOF_DOWN_XSHUT" type="open_collector"/>
+        <pin num="12" name="TOF_FRONT_XSHUT" type="open_collector"/>
+      </pins>
+    </libpart>
+    <libpart lib="Whoop_Sensors" part="PMW3901MB_TXQT">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">PMW3901MB_TXQT</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="GND1" type="power_in"/>
+        <pin num="2" name="VDD" type="power_in"/>
+        <pin num="3" name="VDDIO" type="power_in"/>
+        <pin num="4" name="VREG" type="power_out"/>
+        <pin num="5" name="NC" type="no_connect"/>
+        <pin num="6" name="NC" type="no_connect"/>
+        <pin num="7" name="NRESET" type="input"/>
+        <pin num="8" name="NC" type="no_connect"/>
+        <pin num="9" name="NC" type="no_connect"/>
+        <pin num="10" name="NC" type="no_connect"/>
+        <pin num="11" name="NC" type="no_connect"/>
+        <pin num="12" name="NC" type="no_connect"/>
+        <pin num="13" name="NC" type="no_connect"/>
+        <pin num="14" name="NC" type="no_connect"/>
+        <pin num="15" name="MOTION_N" type="output"/>
+        <pin num="16" name="MOSI" type="input"/>
+        <pin num="17" name="SCLK" type="input"/>
+        <pin num="18" name="MISO" type="tri_state"/>
+        <pin num="19" name="NCS" type="input"/>
+        <pin num="20" name="LED_N" type="input"/>
+        <pin num="21" name="GND21" type="power_in"/>
+        <pin num="22" name="NC" type="no_connect"/>
+        <pin num="23" name="NC" type="no_connect"/>
+        <pin num="24" name="NC" type="no_connect"/>
+        <pin num="25" name="NC" type="no_connect"/>
+        <pin num="26" name="NC" type="no_connect"/>
+        <pin num="27" name="NC" type="no_connect"/>
+        <pin num="28" name="NC" type="no_connect"/>
+        <pin num="29" name="EP_GND" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="Whoop_Sensors" part="R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Whoop_Sensors" part="TPS7A02_DBV">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS7A02_DBV</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="IN" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="EN" type="input"/>
+        <pin num="4" name="NC" type="no_connect"/>
+        <pin num="5" name="OUT" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="Whoop_Sensors" part="VL53L1CXV0FY1">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">VL53L1CXV0FY1</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="AVDDVCSEL" type="power_in"/>
+        <pin num="2" name="AVSSVCSEL" type="power_in"/>
+        <pin num="3" name="GND" type="power_in"/>
+        <pin num="4" name="GND2" type="power_in"/>
+        <pin num="5" name="XSHUT" type="input"/>
+        <pin num="6" name="GND3" type="power_in"/>
+        <pin num="7" name="GPIO1" type="open_collector"/>
+        <pin num="8" name="DNC" type="no_connect"/>
+        <pin num="9" name="SDA" type="bidirectional"/>
+        <pin num="10" name="SCL" type="input"/>
+        <pin num="11" name="AVDD" type="power_in"/>
+        <pin num="12" name="GND4" type="power_in"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="Whoop_Sensors">
+      <uri>${KIPRJMOD}/Whoop_Sensors.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/+2V0_FLOW" class="Default">
+      <node ref="C502" pin="1" pintype="passive"/>
+      <node ref="R501" pin="1" pintype="passive"/>
+      <node ref="U501" pin="5" pinfunction="OUT_5" pintype="power_out"/>
+    </net>
+    <net code="2" name="/+2V8_TOF" class="Default">
+      <node ref="C504" pin="1" pintype="passive"/>
+      <node ref="C512" pin="1" pintype="passive"/>
+      <node ref="C513" pin="1" pintype="passive"/>
+      <node ref="J501" pin="1" pinfunction="2V8_1" pintype="passive"/>
+      <node ref="R506" pin="1" pintype="passive"/>
+      <node ref="R507" pin="1" pintype="passive"/>
+      <node ref="R508" pin="1" pintype="passive"/>
+      <node ref="R509" pin="1" pintype="passive"/>
+      <node ref="U502" pin="5" pinfunction="OUT_5" pintype="power_out"/>
+      <node ref="U504" pin="1" pinfunction="AVDDVCSEL_1" pintype="power_in"/>
+      <node ref="U504" pin="11" pinfunction="AVDD_11" pintype="power_in"/>
+    </net>
+    <net code="3" name="/+3V3_FC" class="Default">
+      <node ref="C501" pin="1" pintype="passive"/>
+      <node ref="C503" pin="1" pintype="passive"/>
+      <node ref="C508" pin="1" pintype="passive"/>
+      <node ref="C509" pin="1" pintype="passive"/>
+      <node ref="IF1" pin="1" pinfunction="+3V3_FC_1" pintype="power_out"/>
+      <node ref="R502" pin="1" pintype="passive"/>
+      <node ref="R503" pin="1" pintype="passive"/>
+      <node ref="R504" pin="1" pintype="passive"/>
+      <node ref="R505" pin="1" pintype="passive"/>
+      <node ref="U501" pin="1" pinfunction="IN_1" pintype="power_in"/>
+      <node ref="U501" pin="3" pinfunction="EN_3" pintype="input"/>
+      <node ref="U502" pin="1" pinfunction="IN_1" pintype="power_in"/>
+      <node ref="U502" pin="3" pinfunction="EN_3" pintype="input"/>
+      <node ref="U503" pin="3" pinfunction="VDDIO_3" pintype="power_in"/>
+    </net>
+    <net code="4" name="/GND" class="Default">
+      <node ref="C501" pin="2" pintype="passive"/>
+      <node ref="C502" pin="2" pintype="passive"/>
+      <node ref="C503" pin="2" pintype="passive"/>
+      <node ref="C504" pin="2" pintype="passive"/>
+      <node ref="C505" pin="2" pintype="passive"/>
+      <node ref="C506" pin="2" pintype="passive"/>
+      <node ref="C507" pin="2" pintype="passive"/>
+      <node ref="C508" pin="2" pintype="passive"/>
+      <node ref="C509" pin="2" pintype="passive"/>
+      <node ref="C510" pin="2" pintype="passive"/>
+      <node ref="C511" pin="2" pintype="passive"/>
+      <node ref="C512" pin="2" pintype="passive"/>
+      <node ref="C513" pin="2" pintype="passive"/>
+      <node ref="IF1" pin="2" pinfunction="GND_2" pintype="power_out"/>
+      <node ref="J501" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="U501" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U502" pin="2" pinfunction="GND_2" pintype="power_in"/>
+      <node ref="U503" pin="1" pinfunction="GND1_1" pintype="power_in"/>
+      <node ref="U503" pin="21" pinfunction="GND21_21" pintype="power_in"/>
+      <node ref="U503" pin="29" pinfunction="EP_GND_29" pintype="power_in"/>
+      <node ref="U504" pin="12" pinfunction="GND4_12" pintype="power_in"/>
+      <node ref="U504" pin="2" pinfunction="AVSSVCSEL_2" pintype="power_in"/>
+      <node ref="U504" pin="3" pinfunction="GND_3" pintype="power_in"/>
+      <node ref="U504" pin="4" pinfunction="GND2_4" pintype="power_in"/>
+      <node ref="U504" pin="6" pinfunction="GND3_6" pintype="power_in"/>
+    </net>
+    <net code="5" name="/I2C2_SCL" class="Default">
+      <node ref="IF1" pin="9" pinfunction="I2C2_SCL_9" pintype="open_collector"/>
+      <node ref="J501" pin="3" pinfunction="SCL_3" pintype="passive"/>
+      <node ref="R506" pin="2" pintype="passive"/>
+      <node ref="U504" pin="10" pinfunction="SCL_10" pintype="input"/>
+    </net>
+    <net code="6" name="/I2C2_SDA" class="Default">
+      <node ref="IF1" pin="10" pinfunction="I2C2_SDA_10" pintype="bidirectional"/>
+      <node ref="J501" pin="4" pinfunction="SDA_4" pintype="passive"/>
+      <node ref="R507" pin="2" pintype="passive"/>
+      <node ref="U504" pin="9" pinfunction="SDA_9" pintype="bidirectional"/>
+    </net>
+    <net code="7" name="/PMW_CORE" class="Default">
+      <node ref="C505" pin="1" pintype="passive"/>
+      <node ref="C506" pin="1" pintype="passive"/>
+      <node ref="C507" pin="1" pintype="passive"/>
+      <node ref="R501" pin="2" pintype="passive"/>
+      <node ref="U503" pin="2" pinfunction="VDD_2" pintype="power_in"/>
+    </net>
+    <net code="8" name="/PMW_CS_N" class="Default">
+      <node ref="IF1" pin="6" pinfunction="PMW_CS_N_6" pintype="output"/>
+      <node ref="R505" pin="2" pintype="passive"/>
+      <node ref="U503" pin="19" pinfunction="NCS_19" pintype="input"/>
+    </net>
+    <net code="9" name="/PMW_MOTION_N" class="Default">
+      <node ref="IF1" pin="8" pinfunction="PMW_MOTION_N_8" pintype="input"/>
+      <node ref="U503" pin="15" pinfunction="MOTION_N_15" pintype="output"/>
+    </net>
+    <net code="10" name="/PMW_RESET_N" class="Default">
+      <node ref="IF1" pin="7" pinfunction="PMW_RESET_N_7" pintype="output"/>
+      <node ref="R504" pin="2" pintype="passive"/>
+      <node ref="U503" pin="7" pinfunction="NRESET_7" pintype="input"/>
+    </net>
+    <net code="11" name="/PMW_VREG" class="Default">
+      <node ref="C510" pin="1" pintype="passive"/>
+      <node ref="C511" pin="1" pintype="passive"/>
+      <node ref="U503" pin="4" pinfunction="VREG_4" pintype="power_out"/>
+    </net>
+    <net code="12" name="/SPI2_MISO" class="Default">
+      <node ref="IF1" pin="5" pinfunction="SPI2_MISO_5" pintype="input"/>
+      <node ref="R503" pin="2" pintype="passive"/>
+      <node ref="U503" pin="18" pinfunction="MISO_18" pintype="tri_state"/>
+    </net>
+    <net code="13" name="/SPI2_MOSI" class="Default">
+      <node ref="IF1" pin="4" pinfunction="SPI2_MOSI_4" pintype="output"/>
+      <node ref="U503" pin="16" pinfunction="MOSI_16" pintype="input"/>
+    </net>
+    <net code="14" name="/SPI2_SCK" class="Default">
+      <node ref="IF1" pin="3" pinfunction="SPI2_SCK_3" pintype="output"/>
+      <node ref="R502" pin="2" pintype="passive"/>
+      <node ref="U503" pin="17" pinfunction="SCLK_17" pintype="input"/>
+    </net>
+    <net code="15" name="/TOF_DOWN_XSHUT" class="Default">
+      <node ref="IF1" pin="11" pinfunction="TOF_DOWN_XSHUT_11" pintype="open_collector"/>
+      <node ref="R508" pin="2" pintype="passive"/>
+      <node ref="U504" pin="5" pinfunction="XSHUT_5" pintype="input"/>
+    </net>
+    <net code="16" name="/TOF_FRONT_XSHUT" class="Default">
+      <node ref="IF1" pin="12" pinfunction="TOF_FRONT_XSHUT_12" pintype="open_collector"/>
+      <node ref="J501" pin="6" pinfunction="XSHUT_6" pintype="passive"/>
+      <node ref="R509" pin="2" pintype="passive"/>
+    </net>
+    <net code="17" name="unconnected-(J501-GPIO1_NC-Pad5)" class="Default">
+      <node ref="J501" pin="5" pinfunction="GPIO1_NC_5" pintype="passive+no_connect"/>
+    </net>
+    <net code="18" name="unconnected-(U501-NC-Pad4)" class="Default">
+      <node ref="U501" pin="4" pinfunction="NC_4" pintype="no_connect"/>
+    </net>
+    <net code="19" name="unconnected-(U502-NC-Pad4)" class="Default">
+      <node ref="U502" pin="4" pinfunction="NC_4" pintype="no_connect"/>
+    </net>
+    <net code="20" name="unconnected-(U503-LED_N-Pad20)" class="Default">
+      <node ref="U503" pin="20" pinfunction="LED_N_20" pintype="input+no_connect"/>
+    </net>
+    <net code="21" name="unconnected-(U503-NC-Pad5)" class="Default">
+      <node ref="U503" pin="5" pinfunction="NC_5" pintype="no_connect"/>
+    </net>
+    <net code="22" name="unconnected-(U503-NC-Pad6)" class="Default">
+      <node ref="U503" pin="6" pinfunction="NC_6" pintype="no_connect"/>
+    </net>
+    <net code="23" name="unconnected-(U503-NC-Pad8)" class="Default">
+      <node ref="U503" pin="8" pinfunction="NC_8" pintype="no_connect"/>
+    </net>
+    <net code="24" name="unconnected-(U503-NC-Pad9)" class="Default">
+      <node ref="U503" pin="9" pinfunction="NC_9" pintype="no_connect"/>
+    </net>
+    <net code="25" name="unconnected-(U503-NC-Pad10)" class="Default">
+      <node ref="U503" pin="10" pinfunction="NC_10" pintype="no_connect"/>
+    </net>
+    <net code="26" name="unconnected-(U503-NC-Pad11)" class="Default">
+      <node ref="U503" pin="11" pinfunction="NC_11" pintype="no_connect"/>
+    </net>
+    <net code="27" name="unconnected-(U503-NC-Pad12)" class="Default">
+      <node ref="U503" pin="12" pinfunction="NC_12" pintype="no_connect"/>
+    </net>
+    <net code="28" name="unconnected-(U503-NC-Pad13)" class="Default">
+      <node ref="U503" pin="13" pinfunction="NC_13" pintype="no_connect"/>
+    </net>
+    <net code="29" name="unconnected-(U503-NC-Pad14)" class="Default">
+      <node ref="U503" pin="14" pinfunction="NC_14" pintype="no_connect"/>
+    </net>
+    <net code="30" name="unconnected-(U503-NC-Pad22)" class="Default">
+      <node ref="U503" pin="22" pinfunction="NC_22" pintype="no_connect"/>
+    </net>
+    <net code="31" name="unconnected-(U503-NC-Pad23)" class="Default">
+      <node ref="U503" pin="23" pinfunction="NC_23" pintype="no_connect"/>
+    </net>
+    <net code="32" name="unconnected-(U503-NC-Pad24)" class="Default">
+      <node ref="U503" pin="24" pinfunction="NC_24" pintype="no_connect"/>
+    </net>
+    <net code="33" name="unconnected-(U503-NC-Pad25)" class="Default">
+      <node ref="U503" pin="25" pinfunction="NC_25" pintype="no_connect"/>
+    </net>
+    <net code="34" name="unconnected-(U503-NC-Pad26)" class="Default">
+      <node ref="U503" pin="26" pinfunction="NC_26" pintype="no_connect"/>
+    </net>
+    <net code="35" name="unconnected-(U503-NC-Pad27)" class="Default">
+      <node ref="U503" pin="27" pinfunction="NC_27" pintype="no_connect"/>
+    </net>
+    <net code="36" name="unconnected-(U503-NC-Pad28)" class="Default">
+      <node ref="U503" pin="28" pinfunction="NC_28" pintype="no_connect"/>
+    </net>
+    <net code="37" name="unconnected-(U504-DNC-Pad8)" class="Default">
+      <node ref="U504" pin="8" pinfunction="DNC_8" pintype="no_connect"/>
+    </net>
+    <net code="38" name="unconnected-(U504-GPIO1-Pad7)" class="Default">
+      <node ref="U504" pin="7" pinfunction="GPIO1_7" pintype="open_collector+no_connect"/>
+    </net>
+  </nets>
+</export>

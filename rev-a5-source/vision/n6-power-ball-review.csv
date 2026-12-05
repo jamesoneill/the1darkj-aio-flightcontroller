@@ -1,0 +1,46 @@
+ball,pin_name,proposed_net,sequence_group,decoupling,source,status,notes
+F12,VDD,3V3_AI_MAIN,MAIN,100nF at each ball,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,
+G12,VDD,3V3_AI_MAIN,MAIN,100nF at each ball,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,
+H12,VDD,3V3_AI_MAIN,MAIN,100nF at each ball,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,
+D1,VBAT,3V3_AI_MAIN,MAIN,100nF unless tied directly to VDD,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,No independent backup cell in baseline.
+E4,VDDA18AON,1V8_AI_AON,MAIN,100nF,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,Track VDD sequencing: <=250us threshold delay; must not exceed VDD+50mV above 0.6V.
+A1,PDR_ON,1V8_AI_AON,MAIN,direct tie,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,Not a GPIO. ST requires tie to VDDA18AON.
+K12,VDDIO3,3V3_AI_AUX,AUX,100nF at each ball,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,Port N includes FLASH and camera D5; must remain 3.3V for this unshifted decoder bus.
+L12,VDDIO3,3V3_AI_AUX,AUX,100nF at each ball,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,Port N includes FLASH and camera D5; must remain 3.3V for this unshifted decoder bus.
+D8,VDDIO4,3V3_AI_AUX,AUX,100nF,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,PC8/9 camera and PC10/11 I2C4.
+J1,VDDSMPS,1V8_AI_AUX,AUX,2x10uF + 2x1uF + 2x100nF,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,"Internal SMPS selected provisionally, input not directly connected to 1S."
+J2,VDDSMPS,1V8_AI_AUX,AUX,2x10uF + 2x1uF + 2x100nF,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,"Internal SMPS selected provisionally, input not directly connected to 1S."
+J3,VDDSMPS,1V8_AI_AUX,AUX,2x10uF + 2x1uF + 2x100nF,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,"Internal SMPS selected provisionally, input not directly connected to 1S."
+F1,VDDA18PMU,1V8_AI_QUIET,AUX,100nF,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,Filtering and noise qualification open.
+K4,VDDA18PLL,1V8_AI_QUIET,AUX,100nF,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,
+R3,VDDA18ADC,1V8_AI_QUIET,AUX,100nF,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,Unused-domain treatment must follow S2.
+D4,VDDA18USB,1V8_AI_QUIET,AUX,100nF,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,USB not used in baseline; final unused-domain review open.
+B6,VDD33USB,3V3_AI_AUX,AUX,1uF,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,USB not used in baseline; final unused-domain review open.
+R7,VDDA18CSI,1V8_AI_QUIET,AUX,100nF,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,CSI unused; connect per ST unused-domain rules.
+P8,VDDCSI,N6_VDDCORE,AUX,1uF,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,CSI unused; S2 usually connects to VDDCORE.
+M5,VDDCORE,N6_VDDCORE,AUX,1uF at each ball plus SMPS bulk,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,Internal SMPS output 0.81/0.89V controlled by MCU.
+M6,VDDCORE,N6_VDDCORE,AUX,1uF at each ball plus SMPS bulk,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,Internal SMPS output 0.81/0.89V controlled by MCU.
+M7,VDDCORE,N6_VDDCORE,AUX,1uF at each ball plus SMPS bulk,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,Internal SMPS output 0.81/0.89V controlled by MCU.
+M8,VDDCORE,N6_VDDCORE,AUX,1uF at each ball plus SMPS bulk,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,Internal SMPS output 0.81/0.89V controlled by MCU.
+M9,VDDCORE,N6_VDDCORE,AUX,1uF at each ball plus SMPS bulk,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,Internal SMPS output 0.81/0.89V controlled by MCU.
+H1,VLXSMPS,N6_SMPS_SW,AUX,1uH output inductor; 2ohm + 2.2nF snubber; 4x15uF core bulk,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,Power loop must follow S2 layout; not implemented in native subsection.
+H2,VLXSMPS,N6_SMPS_SW,AUX,1uH output inductor; 2ohm + 2.2nF snubber; 4x15uF core bulk,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,Power loop must follow S2 layout; not implemented in native subsection.
+H3,VLXSMPS,N6_SMPS_SW,AUX,1uH output inductor; 2ohm + 2.2nF snubber; 4x15uF core bulk,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,Power loop must follow S2 layout; not implemented in native subsection.
+F3,VFBSMPS,N6_VDDCORE,AUX,Kelvin feedback per ST,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,Do not tie to battery.
+E1,V08CAP,N6_V08CAP,INTERNAL,4.7uF,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,Internal regulator output; no external loads.
+P2,VREF+,1V8_AI_QUIET,AUX,1uF + 100nF,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,ADC unused; confirm final VREF policy.
+R2,VREF-,GND,GROUND,direct to plane,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,
+P3,VSSA,GND,GROUND,direct to plane,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,
+F4,VSSAON,GND,GROUND,direct to plane,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,
+F2,VSSAPMU,GND,GROUND,direct to plane,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,
+G1,VSSSMPS,GND,GROUND,direct to plane,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,
+G2,VSSSMPS,GND,GROUND,direct to plane,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,
+G3,VSSSMPS,GND,GROUND,direct to plane,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,
+A15,VSS,GND,GROUND,direct to plane,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,
+D9,VSS,GND,GROUND,direct to plane,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,
+J12,VSS,GND,GROUND,direct to plane,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,
+M4,VSS,GND,GROUND,direct to plane,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,
+M10,VSS,GND,GROUND,direct to plane,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,
+M12,VSS,GND,GROUND,direct to plane,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,
+R1,VSS,GND,GROUND,direct to plane,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,
+R15,VSS,GND,GROUND,direct to plane,S1 Table18; S2 sections3.5-3.9,PIN_VERIFIED; power tree integration OPEN,

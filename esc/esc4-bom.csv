@@ -1,0 +1,169 @@
+Reference,Value,MPN,Footprint,Fitted,Four-board instances,Design note
+C7101,100pF BEMF filter DNP,100pF BEMF filter DNP,Capacitor_SMD:C_0402_1005Metric,False,0,Optional filter only after latency/comparator validation; default DNP.
+C7111,100pF BEMF filter DNP,100pF BEMF filter DNP,Capacitor_SMD:C_0402_1005Metric,False,0,Optional filter only after latency/comparator validation; default DNP.
+C7121,100pF BEMF filter DNP,100pF BEMF filter DNP,Capacitor_SMD:C_0402_1005Metric,False,0,Optional filter only after latency/comparator validation; default DNP.
+C7160,4.7uF 10V X7R,4.7uF 10V X7R,Capacitor_SMD:C_0603_1608Metric,True,4,
+C7161,100nF 10V X7R,100nF 10V X7R,Capacitor_SMD:C_0402_1005Metric,True,4,
+C7190,100pF neutral DNP,100pF neutral DNP,Capacitor_SMD:C_0402_1005Metric,False,0,
+C7201,100pF BEMF filter DNP,100pF BEMF filter DNP,Capacitor_SMD:C_0402_1005Metric,False,0,Optional filter only after latency/comparator validation; default DNP.
+C7211,100pF BEMF filter DNP,100pF BEMF filter DNP,Capacitor_SMD:C_0402_1005Metric,False,0,Optional filter only after latency/comparator validation; default DNP.
+C7221,100pF BEMF filter DNP,100pF BEMF filter DNP,Capacitor_SMD:C_0402_1005Metric,False,0,Optional filter only after latency/comparator validation; default DNP.
+C7260,4.7uF 10V X7R,4.7uF 10V X7R,Capacitor_SMD:C_0603_1608Metric,True,4,
+C7261,100nF 10V X7R,100nF 10V X7R,Capacitor_SMD:C_0402_1005Metric,True,4,
+C7290,100pF neutral DNP,100pF neutral DNP,Capacitor_SMD:C_0402_1005Metric,False,0,
+C7301,100pF BEMF filter DNP,100pF BEMF filter DNP,Capacitor_SMD:C_0402_1005Metric,False,0,Optional filter only after latency/comparator validation; default DNP.
+C7311,100pF BEMF filter DNP,100pF BEMF filter DNP,Capacitor_SMD:C_0402_1005Metric,False,0,Optional filter only after latency/comparator validation; default DNP.
+C7321,100pF BEMF filter DNP,100pF BEMF filter DNP,Capacitor_SMD:C_0402_1005Metric,False,0,Optional filter only after latency/comparator validation; default DNP.
+C7360,4.7uF 10V X7R,4.7uF 10V X7R,Capacitor_SMD:C_0603_1608Metric,True,4,
+C7361,100nF 10V X7R,100nF 10V X7R,Capacitor_SMD:C_0402_1005Metric,True,4,
+C7390,100pF neutral DNP,100pF neutral DNP,Capacitor_SMD:C_0402_1005Metric,False,0,
+C7401,100pF BEMF filter DNP,100pF BEMF filter DNP,Capacitor_SMD:C_0402_1005Metric,False,0,Optional filter only after latency/comparator validation; default DNP.
+C7411,100pF BEMF filter DNP,100pF BEMF filter DNP,Capacitor_SMD:C_0402_1005Metric,False,0,Optional filter only after latency/comparator validation; default DNP.
+C7421,100pF BEMF filter DNP,100pF BEMF filter DNP,Capacitor_SMD:C_0402_1005Metric,False,0,Optional filter only after latency/comparator validation; default DNP.
+C7460,4.7uF 10V X7R,4.7uF 10V X7R,Capacitor_SMD:C_0603_1608Metric,True,4,
+C7461,100nF 10V X7R,100nF 10V X7R,Capacitor_SMD:C_0402_1005Metric,True,4,
+C7490,100pF neutral DNP,100pF neutral DNP,Capacitor_SMD:C_0402_1005Metric,False,0,
+Q101,AO3401A P-CH,AO3401A,Package_TO_SOT_SMD:SOT-23,True,4,"Full-production P-channel FET; 5A claim NOT approved. Source=pin 2, drain=pin 3."
+Q102,IRLML6244 N-CH,IRLML6244TRPBF,Package_TO_SOT_SMD:SOT-23,True,4,"Source=pin 2 GND, drain=pin 3 to phase; validate high-temperature loss."
+Q111,AO3401A P-CH,AO3401A,Package_TO_SOT_SMD:SOT-23,True,4,"Full-production P-channel FET; 5A claim NOT approved. Source=pin 2, drain=pin 3."
+Q112,IRLML6244 N-CH,IRLML6244TRPBF,Package_TO_SOT_SMD:SOT-23,True,4,"Source=pin 2 GND, drain=pin 3 to phase; validate high-temperature loss."
+Q121,AO3401A P-CH,AO3401A,Package_TO_SOT_SMD:SOT-23,True,4,"Full-production P-channel FET; 5A claim NOT approved. Source=pin 2, drain=pin 3."
+Q122,IRLML6244 N-CH,IRLML6244TRPBF,Package_TO_SOT_SMD:SOT-23,True,4,"Source=pin 2 GND, drain=pin 3 to phase; validate high-temperature loss."
+Q201,AO3401A P-CH,AO3401A,Package_TO_SOT_SMD:SOT-23,True,4,"Full-production P-channel FET; 5A claim NOT approved. Source=pin 2, drain=pin 3."
+Q202,IRLML6244 N-CH,IRLML6244TRPBF,Package_TO_SOT_SMD:SOT-23,True,4,"Source=pin 2 GND, drain=pin 3 to phase; validate high-temperature loss."
+Q211,AO3401A P-CH,AO3401A,Package_TO_SOT_SMD:SOT-23,True,4,"Full-production P-channel FET; 5A claim NOT approved. Source=pin 2, drain=pin 3."
+Q212,IRLML6244 N-CH,IRLML6244TRPBF,Package_TO_SOT_SMD:SOT-23,True,4,"Source=pin 2 GND, drain=pin 3 to phase; validate high-temperature loss."
+Q221,AO3401A P-CH,AO3401A,Package_TO_SOT_SMD:SOT-23,True,4,"Full-production P-channel FET; 5A claim NOT approved. Source=pin 2, drain=pin 3."
+Q222,IRLML6244 N-CH,IRLML6244TRPBF,Package_TO_SOT_SMD:SOT-23,True,4,"Source=pin 2 GND, drain=pin 3 to phase; validate high-temperature loss."
+Q301,AO3401A P-CH,AO3401A,Package_TO_SOT_SMD:SOT-23,True,4,"Full-production P-channel FET; 5A claim NOT approved. Source=pin 2, drain=pin 3."
+Q302,IRLML6244 N-CH,IRLML6244TRPBF,Package_TO_SOT_SMD:SOT-23,True,4,"Source=pin 2 GND, drain=pin 3 to phase; validate high-temperature loss."
+Q311,AO3401A P-CH,AO3401A,Package_TO_SOT_SMD:SOT-23,True,4,"Full-production P-channel FET; 5A claim NOT approved. Source=pin 2, drain=pin 3."
+Q312,IRLML6244 N-CH,IRLML6244TRPBF,Package_TO_SOT_SMD:SOT-23,True,4,"Source=pin 2 GND, drain=pin 3 to phase; validate high-temperature loss."
+Q321,AO3401A P-CH,AO3401A,Package_TO_SOT_SMD:SOT-23,True,4,"Full-production P-channel FET; 5A claim NOT approved. Source=pin 2, drain=pin 3."
+Q322,IRLML6244 N-CH,IRLML6244TRPBF,Package_TO_SOT_SMD:SOT-23,True,4,"Source=pin 2 GND, drain=pin 3 to phase; validate high-temperature loss."
+Q401,AO3401A P-CH,AO3401A,Package_TO_SOT_SMD:SOT-23,True,4,"Full-production P-channel FET; 5A claim NOT approved. Source=pin 2, drain=pin 3."
+Q402,IRLML6244 N-CH,IRLML6244TRPBF,Package_TO_SOT_SMD:SOT-23,True,4,"Source=pin 2 GND, drain=pin 3 to phase; validate high-temperature loss."
+Q411,AO3401A P-CH,AO3401A,Package_TO_SOT_SMD:SOT-23,True,4,"Full-production P-channel FET; 5A claim NOT approved. Source=pin 2, drain=pin 3."
+Q412,IRLML6244 N-CH,IRLML6244TRPBF,Package_TO_SOT_SMD:SOT-23,True,4,"Source=pin 2 GND, drain=pin 3 to phase; validate high-temperature loss."
+Q421,AO3401A P-CH,AO3401A,Package_TO_SOT_SMD:SOT-23,True,4,"Full-production P-channel FET; 5A claim NOT approved. Source=pin 2, drain=pin 3."
+Q422,IRLML6244 N-CH,IRLML6244TRPBF,Package_TO_SOT_SMD:SOT-23,True,4,"Source=pin 2 GND, drain=pin 3 to phase; validate high-temperature loss."
+R7101,22R high gate,22R high gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7102,22R low gate,22R low gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7103,100k PMOS gate pullup,100k PMOS gate pullup,Resistor_SMD:R_0402_1005Metric,True,4,
+R7104,100k NMOS gate pulldown,100k NMOS gate pulldown,Resistor_SMD:R_0402_1005Metric,True,4,
+R7105,33k BEMF series,33k BEMF series,Resistor_SMD:R_0402_1005Metric,True,4,
+R7106,10k BEMF return,10k BEMF return,Resistor_SMD:R_0402_1005Metric,True,4,
+R7111,22R high gate,22R high gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7112,22R low gate,22R low gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7113,100k PMOS gate pullup,100k PMOS gate pullup,Resistor_SMD:R_0402_1005Metric,True,4,
+R7114,100k NMOS gate pulldown,100k NMOS gate pulldown,Resistor_SMD:R_0402_1005Metric,True,4,
+R7115,33k BEMF series,33k BEMF series,Resistor_SMD:R_0402_1005Metric,True,4,
+R7116,10k BEMF return,10k BEMF return,Resistor_SMD:R_0402_1005Metric,True,4,
+R7121,22R high gate,22R high gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7122,22R low gate,22R low gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7123,100k PMOS gate pullup,100k PMOS gate pullup,Resistor_SMD:R_0402_1005Metric,True,4,
+R7124,100k NMOS gate pulldown,100k NMOS gate pulldown,Resistor_SMD:R_0402_1005Metric,True,4,
+R7125,33k BEMF series,33k BEMF series,Resistor_SMD:R_0402_1005Metric,True,4,
+R7126,10k BEMF return,10k BEMF return,Resistor_SMD:R_0402_1005Metric,True,4,
+R7160,0R VDD link,0R,Resistor_SMD:R_0402_1005Metric,True,4,Stuffable zero-ohm filter link; optionally replace with qualified ferrite after supply-noise tests.
+R7161,100R DShot,100R DShot,Resistor_SMD:R_0402_1005Metric,True,4,
+R7190,33k neutral top,33k neutral top,Resistor_SMD:R_0402_1005Metric,True,4,
+R7191,10k neutral bottom,10k neutral bottom,Resistor_SMD:R_0402_1005Metric,True,4,
+R7201,22R high gate,22R high gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7202,22R low gate,22R low gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7203,100k PMOS gate pullup,100k PMOS gate pullup,Resistor_SMD:R_0402_1005Metric,True,4,
+R7204,100k NMOS gate pulldown,100k NMOS gate pulldown,Resistor_SMD:R_0402_1005Metric,True,4,
+R7205,33k BEMF series,33k BEMF series,Resistor_SMD:R_0402_1005Metric,True,4,
+R7206,10k BEMF return,10k BEMF return,Resistor_SMD:R_0402_1005Metric,True,4,
+R7211,22R high gate,22R high gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7212,22R low gate,22R low gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7213,100k PMOS gate pullup,100k PMOS gate pullup,Resistor_SMD:R_0402_1005Metric,True,4,
+R7214,100k NMOS gate pulldown,100k NMOS gate pulldown,Resistor_SMD:R_0402_1005Metric,True,4,
+R7215,33k BEMF series,33k BEMF series,Resistor_SMD:R_0402_1005Metric,True,4,
+R7216,10k BEMF return,10k BEMF return,Resistor_SMD:R_0402_1005Metric,True,4,
+R7221,22R high gate,22R high gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7222,22R low gate,22R low gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7223,100k PMOS gate pullup,100k PMOS gate pullup,Resistor_SMD:R_0402_1005Metric,True,4,
+R7224,100k NMOS gate pulldown,100k NMOS gate pulldown,Resistor_SMD:R_0402_1005Metric,True,4,
+R7225,33k BEMF series,33k BEMF series,Resistor_SMD:R_0402_1005Metric,True,4,
+R7226,10k BEMF return,10k BEMF return,Resistor_SMD:R_0402_1005Metric,True,4,
+R7260,0R VDD link,0R,Resistor_SMD:R_0402_1005Metric,True,4,Stuffable zero-ohm filter link; optionally replace with qualified ferrite after supply-noise tests.
+R7261,100R DShot,100R DShot,Resistor_SMD:R_0402_1005Metric,True,4,
+R7290,33k neutral top,33k neutral top,Resistor_SMD:R_0402_1005Metric,True,4,
+R7291,10k neutral bottom,10k neutral bottom,Resistor_SMD:R_0402_1005Metric,True,4,
+R7301,22R high gate,22R high gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7302,22R low gate,22R low gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7303,100k PMOS gate pullup,100k PMOS gate pullup,Resistor_SMD:R_0402_1005Metric,True,4,
+R7304,100k NMOS gate pulldown,100k NMOS gate pulldown,Resistor_SMD:R_0402_1005Metric,True,4,
+R7305,33k BEMF series,33k BEMF series,Resistor_SMD:R_0402_1005Metric,True,4,
+R7306,10k BEMF return,10k BEMF return,Resistor_SMD:R_0402_1005Metric,True,4,
+R7311,22R high gate,22R high gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7312,22R low gate,22R low gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7313,100k PMOS gate pullup,100k PMOS gate pullup,Resistor_SMD:R_0402_1005Metric,True,4,
+R7314,100k NMOS gate pulldown,100k NMOS gate pulldown,Resistor_SMD:R_0402_1005Metric,True,4,
+R7315,33k BEMF series,33k BEMF series,Resistor_SMD:R_0402_1005Metric,True,4,
+R7316,10k BEMF return,10k BEMF return,Resistor_SMD:R_0402_1005Metric,True,4,
+R7321,22R high gate,22R high gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7322,22R low gate,22R low gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7323,100k PMOS gate pullup,100k PMOS gate pullup,Resistor_SMD:R_0402_1005Metric,True,4,
+R7324,100k NMOS gate pulldown,100k NMOS gate pulldown,Resistor_SMD:R_0402_1005Metric,True,4,
+R7325,33k BEMF series,33k BEMF series,Resistor_SMD:R_0402_1005Metric,True,4,
+R7326,10k BEMF return,10k BEMF return,Resistor_SMD:R_0402_1005Metric,True,4,
+R7360,0R VDD link,0R,Resistor_SMD:R_0402_1005Metric,True,4,Stuffable zero-ohm filter link; optionally replace with qualified ferrite after supply-noise tests.
+R7361,100R DShot,100R DShot,Resistor_SMD:R_0402_1005Metric,True,4,
+R7390,33k neutral top,33k neutral top,Resistor_SMD:R_0402_1005Metric,True,4,
+R7391,10k neutral bottom,10k neutral bottom,Resistor_SMD:R_0402_1005Metric,True,4,
+R7401,22R high gate,22R high gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7402,22R low gate,22R low gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7403,100k PMOS gate pullup,100k PMOS gate pullup,Resistor_SMD:R_0402_1005Metric,True,4,
+R7404,100k NMOS gate pulldown,100k NMOS gate pulldown,Resistor_SMD:R_0402_1005Metric,True,4,
+R7405,33k BEMF series,33k BEMF series,Resistor_SMD:R_0402_1005Metric,True,4,
+R7406,10k BEMF return,10k BEMF return,Resistor_SMD:R_0402_1005Metric,True,4,
+R7411,22R high gate,22R high gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7412,22R low gate,22R low gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7413,100k PMOS gate pullup,100k PMOS gate pullup,Resistor_SMD:R_0402_1005Metric,True,4,
+R7414,100k NMOS gate pulldown,100k NMOS gate pulldown,Resistor_SMD:R_0402_1005Metric,True,4,
+R7415,33k BEMF series,33k BEMF series,Resistor_SMD:R_0402_1005Metric,True,4,
+R7416,10k BEMF return,10k BEMF return,Resistor_SMD:R_0402_1005Metric,True,4,
+R7421,22R high gate,22R high gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7422,22R low gate,22R low gate,Resistor_SMD:R_0402_1005Metric,True,4,
+R7423,100k PMOS gate pullup,100k PMOS gate pullup,Resistor_SMD:R_0402_1005Metric,True,4,
+R7424,100k NMOS gate pulldown,100k NMOS gate pulldown,Resistor_SMD:R_0402_1005Metric,True,4,
+R7425,33k BEMF series,33k BEMF series,Resistor_SMD:R_0402_1005Metric,True,4,
+R7426,10k BEMF return,10k BEMF return,Resistor_SMD:R_0402_1005Metric,True,4,
+R7460,0R VDD link,0R,Resistor_SMD:R_0402_1005Metric,True,4,Stuffable zero-ohm filter link; optionally replace with qualified ferrite after supply-noise tests.
+R7461,100R DShot,100R DShot,Resistor_SMD:R_0402_1005Metric,True,4,
+R7490,33k neutral top,33k neutral top,Resistor_SMD:R_0402_1005Metric,True,4,
+R7491,10k neutral bottom,10k neutral bottom,Resistor_SMD:R_0402_1005Metric,True,4,
+TP100,M1 A phase pad,PCB solder pad,WhoopAIO:Motor_Phase_Pad,True,4,
+TP110,M1 B phase pad,PCB solder pad,WhoopAIO:Motor_Phase_Pad,True,4,
+TP120,M1 C phase pad,PCB solder pad,WhoopAIO:Motor_Phase_Pad,True,4,
+TP192,E1 C2CK test,PCB testpad,TestPoint:TestPoint_Pad_D1.0mm,True,4,
+TP193,E1 C2D test,PCB testpad,TestPoint:TestPoint_Pad_D1.0mm,True,4,
+TP194,E1 VDD test,PCB testpad,TestPoint:TestPoint_Pad_D1.0mm,True,4,
+TP195,E1 GND test,PCB testpad,TestPoint:TestPoint_Pad_D1.0mm,True,4,
+TP200,M2 A phase pad,PCB solder pad,WhoopAIO:Motor_Phase_Pad,True,4,
+TP210,M2 B phase pad,PCB solder pad,WhoopAIO:Motor_Phase_Pad,True,4,
+TP220,M2 C phase pad,PCB solder pad,WhoopAIO:Motor_Phase_Pad,True,4,
+TP292,E2 C2CK test,PCB testpad,TestPoint:TestPoint_Pad_D1.0mm,True,4,
+TP293,E2 C2D test,PCB testpad,TestPoint:TestPoint_Pad_D1.0mm,True,4,
+TP294,E2 VDD test,PCB testpad,TestPoint:TestPoint_Pad_D1.0mm,True,4,
+TP295,E2 GND test,PCB testpad,TestPoint:TestPoint_Pad_D1.0mm,True,4,
+TP300,M3 A phase pad,PCB solder pad,WhoopAIO:Motor_Phase_Pad,True,4,
+TP310,M3 B phase pad,PCB solder pad,WhoopAIO:Motor_Phase_Pad,True,4,
+TP320,M3 C phase pad,PCB solder pad,WhoopAIO:Motor_Phase_Pad,True,4,
+TP392,E3 C2CK test,PCB testpad,TestPoint:TestPoint_Pad_D1.0mm,True,4,
+TP393,E3 C2D test,PCB testpad,TestPoint:TestPoint_Pad_D1.0mm,True,4,
+TP394,E3 VDD test,PCB testpad,TestPoint:TestPoint_Pad_D1.0mm,True,4,
+TP395,E3 GND test,PCB testpad,TestPoint:TestPoint_Pad_D1.0mm,True,4,
+TP400,M4 A phase pad,PCB solder pad,WhoopAIO:Motor_Phase_Pad,True,4,
+TP410,M4 B phase pad,PCB solder pad,WhoopAIO:Motor_Phase_Pad,True,4,
+TP420,M4 C phase pad,PCB solder pad,WhoopAIO:Motor_Phase_Pad,True,4,
+TP492,E4 C2CK test,PCB testpad,TestPoint:TestPoint_Pad_D1.0mm,True,4,
+TP493,E4 C2D test,PCB testpad,TestPoint:TestPoint_Pad_D1.0mm,True,4,
+TP494,E4 VDD test,PCB testpad,TestPoint:TestPoint_Pad_D1.0mm,True,4,
+TP495,E4 GND test,PCB testpad,TestPoint:TestPoint_Pad_D1.0mm,True,4,
+U701,EFM8BB51F16G-C-QFN20,EFM8BB51F16G-C-QFN20,The1DarkJ_ESC4:EFM8BB51_QFN20_EP,True,4,BB51 Layout A; firmware build must match motor routing and commutation polarity.
+U702,EFM8BB51F16G-C-QFN20,EFM8BB51F16G-C-QFN20,The1DarkJ_ESC4:EFM8BB51_QFN20_EP,True,4,BB51 Layout A; firmware build must match motor routing and commutation polarity.
+U703,EFM8BB51F16G-C-QFN20,EFM8BB51F16G-C-QFN20,The1DarkJ_ESC4:EFM8BB51_QFN20_EP,True,4,BB51 Layout A; firmware build must match motor routing and commutation polarity.
+U704,EFM8BB51F16G-C-QFN20,EFM8BB51F16G-C-QFN20,The1DarkJ_ESC4:EFM8BB51_QFN20_EP,True,4,BB51 Layout A; firmware build must match motor routing and commutation polarity.

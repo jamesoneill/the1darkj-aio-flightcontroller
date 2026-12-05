@@ -1,0 +1,18 @@
+Area,Current state,Evidence,Remaining gate
+FRONT,Implemented in native template,Both side arrows/pad orientation checked,Populated visibility and firmware alignment
+MECHANICAL,Target only,33mm outline/25.5mm mount grid/STEP,Full electronic fit and custom frame
+FC_IMU,Connected subsection,111 pin-net checks;ERC0 errors29 warnings,Clock/passive/land/firmware and full integration
+SENSORS,Connected subsection,101 pin-net checks;ERC0 violations,LED_N/optical process/exact passives/driver/timing
+POWER_ENTRY,Connected passive subsection,8 pin-net checks;ERC0 violations,Transients/voltage margin/placement and main power
+CAPTURE,Connected subsection,126 vision checks across worksheets/tables,7 ERC power errors10 warnings;MCU/power interfaces unfinished
+VISION_POWER_MEMORY,Partial circuit,Auxiliary buck/prototype quad NOR,4 ERC errors4 warnings;N6 main/AON/sequencer absent
+ESC,Feasibility review only,BB51/Bluejay logical topology sourced,Complete bridge/interface/BEMF/current/thermal design
+ELRS,Feasibility review only,UART allocation and licensed reference reviewed,Exact radio/firmware/RF BOM and layout
+GPS,Requirement/candidate only,UART reserved,Receiver/RF/antenna circuit and placement
+OSD_VTX,Requirement/interface only,SPI/UART and pilot branch boundary,Exact OSD/video power/VTX interface
+MAIN_POWER_USB,Unfinished,Sensor rails and one AI auxiliary example only,Full 1S buck-boost/5V/IMU/GPS/sequencing/USB paths
+UNIFIED_SCHEMATIC,Absent,Standalone subsections only,Integrate and review every net
+MAIN_PCB_ROUTE,Absent,Mechanical template has no tracks/named nets,Placement/routing/whole-board DRC/parity/DFM
+FIRMWARE,Unbuilt proposal,Resource fragment and interface requirements,"Build/test BF sensor drivers,N6 capture/boot/models"
+HARDWARE,Not built or tested,Four-unit record template,Assemble/bring-up/measure each unit
+RELEASE,NOT APPROVED,No main fabrication files,Close preceding gates and review exact output revision

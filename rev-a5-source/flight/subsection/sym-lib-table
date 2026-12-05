@@ -1,0 +1,5 @@
+(sym_lib_table (version 7)
+(lib (name "AIO_FC") (type "KiCad") (uri "${KIPRJMOD}/vendor/AIO_FC.kicad_sym") (options "") (descr "Local auditable symbols; see README"))
+(lib (name "Device") (type "KiCad") (uri "${KIPRJMOD}/vendor/Device.kicad_sym") (options "") (descr "Local auditable symbols; see README"))
+(lib (name "Connector") (type "KiCad") (uri "${KIPRJMOD}/vendor/Connector.kicad_sym") (options "") (descr "Local auditable symbols; see README"))
+(lib (name "power") (type "KiCad") (uri "${KIPRJMOD}/vendor/power.kicad_sym") (options "") (descr "Local auditable symbols; see README")))

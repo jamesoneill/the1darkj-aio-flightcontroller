@@ -1,0 +1,91 @@
+{
+  "subsections": [
+    {
+      "filename": "09-analogue-video.kicad_sch",
+      "parts": 8,
+      "ball_pins": null,
+      "pins": 19,
+      "references": [
+        "C903",
+        "C904",
+        "FB903",
+        "J901",
+        "J902",
+        "R901",
+        "R905",
+        "R906"
+      ],
+      "fitted_count": 4,
+      "missing_footprints": [
+        "J902"
+      ],
+      "global_labels": [
+        "+3V3_FC",
+        "+5V_VIDEO",
+        "3V3_CAM_FILTERED",
+        "CAM_CVBS",
+        "CAM_PWR_SELECTED",
+        "GND",
+        "PILOT_TO_OSD",
+        "VTX_CTRL",
+        "VTX_CVBS"
+      ]
+    },
+    {
+      "filename": "11-gnss.kicad_sch",
+      "parts": 7,
+      "ball_pins": 53,
+      "pins": 66,
+      "references": [
+        "C1101",
+        "C1102",
+        "FB1101",
+        "J1101",
+        "R1101",
+        "R1102",
+        "U1101"
+      ],
+      "fitted_count": 7,
+      "missing_footprints": [
+        "U1101",
+        "J1101"
+      ],
+      "global_labels": [
+        "+3V3_FC",
+        "+3V3_GPS",
+        "FC_GPS_RX",
+        "FC_GPS_TX",
+        "GND",
+        "GPS_RESET_N",
+        "GPS_RF_COAX",
+        "GPS_RF_IN"
+      ]
+    },
+    {
+      "filename": "12-usb-swd.kicad_sch",
+      "parts": 2,
+      "ball_pins": null,
+      "pins": 9,
+      "references": [
+        "J1201",
+        "J1202"
+      ],
+      "fitted_count": 2,
+      "missing_footprints": [
+        "J1201",
+        "J1202"
+      ],
+      "global_labels": [
+        "+3V3_FC",
+        "FC_NRST",
+        "GND",
+        "SWCLK",
+        "SWDIO",
+        "USB_DM",
+        "USB_DP"
+      ]
+    }
+  ],
+  "date": "2026-12-05",
+  "scope": "connected schematic subsections, not electrical or RF signoff"
+}

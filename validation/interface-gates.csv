@@ -1,0 +1,28 @@
+Interface,Status,Required sections,Global nets,Missing sections
+Battery+ through current shunt,STATIC PASS,01-battery-reservoir; 08-current-monitor,BAT_CELL,
+High-side shunt output to consumers,STATIC PASS,02-regulated-power; 07-four-esc; 08-current-monitor,VBAT,
+Flight rail 3.3V,STATIC PASS,02-regulated-power; 03-flight-imu; 04-flow-tof,+3V3_FC,
+Battery ADC,STATIC PASS,02-regulated-power; 03-flight-imu,BAT_ADC,
+Current ADC,STATIC PASS,03-flight-imu; 08-current-monitor,CURR_ADC,
+DSHOT motor 1,STATIC PASS,03-flight-imu; 07-four-esc,DSHOT1,
+DSHOT motor 2,STATIC PASS,03-flight-imu; 07-four-esc,DSHOT2,
+DSHOT motor 3,STATIC PASS,03-flight-imu; 07-four-esc,DSHOT3,
+DSHOT motor 4,STATIC PASS,03-flight-imu; 07-four-esc,DSHOT4,
+Down optical flow SPI,STATIC PASS,03-flight-imu; 04-flow-tof,PMW_CS_N; SPI2_SCK; SPI2_MISO; SPI2_MOSI,
+Down range ToF bus,STATIC PASS,03-flight-imu; 04-flow-tof,I2C2_SCL; I2C2_SDA; TOF_DOWN_XSHUT,
+Video enable,STATIC PASS,02-regulated-power; 03-flight-imu,VIDEO_EN,
+Pilot CVBS to video OSD,BLOCKED,05-camera-tap; 09-analogue-osd,PILOT_TO_OSD,09-analogue-osd
+Analogue 5V to camera+VTX,BLOCKED,02-regulated-power; 09-analogue-osd,+5V_VIDEO,09-analogue-osd
+OSD SPI select,BLOCKED,03-flight-imu; 09-analogue-osd,OSD_CS_N,09-analogue-osd
+VTX SmartAudio control,BLOCKED,03-flight-imu; 09-analogue-osd,VTX_CTRL,09-analogue-osd
+ELRS CRSF flight UART TX,BLOCKED,03-flight-imu; 10-elrs-rf,FC_ELRS_TX,10-elrs-rf
+ELRS CRSF flight UART RX,BLOCKED,03-flight-imu; 10-elrs-rf,FC_ELRS_RX,10-elrs-rf
+GNSS flight UART TX,BLOCKED,03-flight-imu; 11-gnss,FC_GPS_TX,11-gnss
+GNSS flight UART RX,BLOCKED,03-flight-imu; 11-gnss,FC_GPS_RX,11-gnss
+USB data,BLOCKED,03-flight-imu; 12-usb-protection,USB_DM; USB_DP,12-usb-protection
+AI power request,BLOCKED,03-flight-imu; 13-ai-power-sequencer,AI_EN,13-ai-power-sequencer
+AI power and SWD isolation,BLOCKED,06-vision-memory; 13-ai-power-sequencer,AI_AUX_ENABLE_FROM_SEQUENCER,13-ai-power-sequencer
+FC -> AI control UART,BLOCKED,03-flight-imu; 14-ai-host-interface,FC_AI_TX,14-ai-host-interface
+AI -> FC control UART,BLOCKED,03-flight-imu; 14-ai-host-interface,FC_AI_RX,14-ai-host-interface
+N6 flash data,BLOCKED,06-vision-memory; 14-ai-host-interface,FLASH_IO0; FLASH_IO1; FLASH_IO2; FLASH_IO3; FLASH_CLK; FLASH_nCS,14-ai-host-interface
+N6 video sensor interface,BLOCKED,05-camera-tap; 14-ai-host-interface,CAM_D0; CAM_D1; CAM_D2; CAM_D3; CAM_D4; CAM_D5; CAM_D6; CAM_D7; CAM_PCLK,14-ai-host-interface

@@ -1,0 +1,20 @@
+{
+  "components": 5,
+  "monitor_supply": "+3V3_FC",
+  "battery_pre_shunt_net": "BAT_CELL",
+  "battery_after_shunt_net": "VBAT",
+  "adc_net": "CURR_ADC",
+  "pinout_ina180_A": {
+    "1": "MONITOR_OUT",
+    "2": "GND",
+    "3": "BAT_CELL",
+    "4": "VBAT",
+    "5": "+3V3_FC"
+  },
+  "calc_20A": {
+    "voltage_out_v": 2.0,
+    "shunt_loss_w": 0.4
+  },
+  "qualification": "NOT VALIDATED",
+  "native_erc": "NOT RUN"
+}

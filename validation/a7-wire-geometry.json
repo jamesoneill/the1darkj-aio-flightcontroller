@@ -1,0 +1,123 @@
+[
+  {
+    "file": "01-battery-reservoir.kicad_sch",
+    "wires": 14,
+    "labels": 10,
+    "junctions": 6,
+    "distinct_label_names": 3,
+    "copper_short_conflicts": {},
+    "labels_not_on_wires": 0,
+    "dangling_label_sample": [],
+    "parser": "geom-wire-v1 (not ERC)"
+  },
+  {
+    "file": "02-regulated-power.kicad_sch",
+    "wires": 77,
+    "labels": 77,
+    "junctions": 0,
+    "distinct_label_names": 16,
+    "copper_short_conflicts": {},
+    "labels_not_on_wires": 0,
+    "dangling_label_sample": [],
+    "parser": "geom-wire-v1 (not ERC)"
+  },
+  {
+    "file": "03-flight-imu.kicad_sch",
+    "wires": 114,
+    "labels": 114,
+    "junctions": 0,
+    "distinct_label_names": 45,
+    "copper_short_conflicts": {},
+    "labels_not_on_wires": 0,
+    "dangling_label_sample": [],
+    "parser": "geom-wire-v1 (not ERC)"
+  },
+  {
+    "file": "04-flow-tof.kicad_sch",
+    "wires": 92,
+    "labels": 92,
+    "junctions": 0,
+    "distinct_label_names": 16,
+    "copper_short_conflicts": {},
+    "labels_not_on_wires": 0,
+    "dangling_label_sample": [],
+    "parser": "geom-wire-v1 (not ERC)"
+  },
+  {
+    "file": "05-camera-tap.kicad_sch",
+    "wires": 126,
+    "labels": 126,
+    "junctions": 0,
+    "distinct_label_names": 42,
+    "copper_short_conflicts": {},
+    "labels_not_on_wires": 0,
+    "dangling_label_sample": [],
+    "parser": "geom-wire-v1 (not ERC)"
+  },
+  {
+    "file": "06-vision-memory.kicad_sch",
+    "wires": 43,
+    "labels": 43,
+    "junctions": 0,
+    "distinct_label_names": 15,
+    "copper_short_conflicts": {},
+    "labels_not_on_wires": 0,
+    "dangling_label_sample": [],
+    "parser": "geom-wire-v1 (not ERC)"
+  },
+  {
+    "file": "07-four-esc.kicad_sch",
+    "wires": 392,
+    "labels": 392,
+    "junctions": 0,
+    "distinct_label_names": 98,
+    "copper_short_conflicts": {},
+    "labels_not_on_wires": 0,
+    "dangling_label_sample": [],
+    "parser": "geom-wire-v1 (not ERC)"
+  },
+  {
+    "file": "08-current-monitor.kicad_sch",
+    "wires": 13,
+    "labels": 13,
+    "junctions": 0,
+    "distinct_label_names": 6,
+    "copper_short_conflicts": {},
+    "labels_not_on_wires": 0,
+    "dangling_label_sample": [],
+    "parser": "geom-wire-v1 (not ERC)"
+  },
+  {
+    "file": "09-analogue-video.kicad_sch",
+    "wires": 19,
+    "labels": 19,
+    "junctions": 0,
+    "distinct_label_names": 9,
+    "copper_short_conflicts": {},
+    "labels_not_on_wires": 0,
+    "dangling_label_sample": [],
+    "parser": "geom-wire-v1 (not ERC)"
+  },
+  {
+    "file": "11-gnss.kicad_sch",
+    "wires": 42,
+    "labels": 42,
+    "junctions": 0,
+    "distinct_label_names": 8,
+    "copper_short_conflicts": {},
+    "labels_not_on_wires": 0,
+    "dangling_label_sample": [],
+    "parser": "geom-wire-v1 (not ERC)"
+  },
+  {
+    "file": "12-usb-swd.kicad_sch",
+    "wires": 8,
+    "labels": 8,
+    "junctions": 0,
+    "distinct_label_names": 7,
+    "copper_short_conflicts": {},
+    "labels_not_on_wires": 0,
+    "dangling_label_sample": [],
+    "parser": "geom-wire-v1 (not ERC)"
+  }
+]

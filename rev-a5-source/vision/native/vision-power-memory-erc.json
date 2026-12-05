@@ -1,0 +1,157 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-04T11:09:01",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/29d3e35d-f318-52ca-9362-5ae358a70bd7",
+            "violations": [
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U320 Pin 7 [VIN, Power input, Line]",
+                            "pos": {
+                                "x": 82.55,
+                                "y": 60.96
+                            },
+                            "uuid": "76ab6377-1993-5406-8bd6-604edde36be0"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U320 Pin 3 [AGND, Power input, Line]",
+                            "pos": {
+                                "x": 82.55,
+                                "y": 66.04
+                            },
+                            "uuid": "fb593fd8-d207-56de-a314-1a04b5229231"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input pin not driven by any Output pins",
+                    "items": [
+                        {
+                            "description": "Symbol U321 Pin 6 [CLK, Input, Line]",
+                            "pos": {
+                                "x": 332.74,
+                                "y": 63.5
+                            },
+                            "uuid": "74682d58-767e-5a25-94b8-288079900a45"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U321 Pin 8 [VCC, Power input, Line]",
+                            "pos": {
+                                "x": 368.3,
+                                "y": 66.04
+                            },
+                            "uuid": "5ab3864d-f91c-501f-a37e-bef557337c92"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'FLASH_CLK'",
+                            "pos": {
+                                "x": 327.66,
+                                "y": 63.5
+                            },
+                            "uuid": "eaa76a73-e0c9-509c-8380-4c0b018d3d9e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'FLASH_IO0'",
+                            "pos": {
+                                "x": 327.66,
+                                "y": 66.04
+                            },
+                            "uuid": "4dd9d2c8-936f-53e6-a092-af9335d6699b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'FLASH_IO1'",
+                            "pos": {
+                                "x": 327.66,
+                                "y": 68.58
+                            },
+                            "uuid": "5e321d0f-362c-52ea-b504-af927e5b73e5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label '3V3_AI_MAIN'",
+                            "pos": {
+                                "x": 481.33,
+                                "y": 180.34
+                            },
+                            "uuid": "11653550-2837-51b8-b179-da556c7f09fd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                }
+            ]
+        }
+    ],
+    "source": "vision-power-memory.kicad_sch"
+}

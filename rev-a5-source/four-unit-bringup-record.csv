@@ -1,0 +1,5 @@
+Serial,PCB revision,State,Assembly lot,Firmware hash,Visual inspection,Shorts check,Rails at startup,Idle power AI off,Idle power AI on,Peak current,Motor order and direction,ESC temperature and rated current,ELRS link,GPS fix,Pilot video with AI off/reset/on,Sensor scale and orientation,Invalid sensor handling,AI boot/capture,Cell low-voltage behavior,Mass,Flight test,Rework notes
+P1-001,A4/P1 candidate,NOT BUILT / NOT TESTED,,,,,,,,,,,,,,,,,,,,
+P1-002,A4/P1 candidate,NOT BUILT / NOT TESTED,,,,,,,,,,,,,,,,,,,,
+P1-003,A4/P1 candidate,NOT BUILT / NOT TESTED,,,,,,,,,,,,,,,,,,,,
+P1-004,A4/P1 candidate,NOT BUILT / NOT TESTED,,,,,,,,,,,,,,,,,,,,

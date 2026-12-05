@@ -1,0 +1,13 @@
+(footprint "Front_Arrow_Silk_4x5"
+ (version 20260206) (generator "pcbnew")
+ (layer "F.Cu")
+ (descr "Orientation artwork only: arrow points local -Y; no copper")
+ (attr board_only exclude_from_pos_files exclude_from_bom)
+ (property "Reference" "G" (at 0 3.2) (layer "F.Fab")
+  (effects (font (size 0.7 0.7) (thickness 0.12)) (hide yes)))
+ (property "Value" "FRONT" (at 0 4.2) (layer "F.Fab")
+  (effects (font (size 0.7 0.7) (thickness 0.12)) (hide yes)))
+ (fp_poly (pts (xy 0 -2.5) (xy 2 -0.5) (xy 0.65 -0.5)
+  (xy 0.65 2.5) (xy -0.65 2.5) (xy -0.65 -0.5) (xy -2 -0.5))
+  (stroke (width 0) (type solid)) (fill solid) (layer "F.SilkS"))
+)

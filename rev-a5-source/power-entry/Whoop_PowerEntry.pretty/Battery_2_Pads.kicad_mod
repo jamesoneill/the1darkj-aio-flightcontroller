@@ -1,0 +1,6 @@
+(footprint "Battery_2_Pads" (version 20260206) (generator "pcbnew") (layer "F.Cu") (attr smd exclude_from_bom exclude_from_pos_files)
+(property "Reference" "J601" (at 0 -2.0) (layer "F.Fab") (effects (font (size .8 .8) (thickness .12))))
+(property "Value" "BATTERY" (at 0 2.0) (layer "F.Fab") (effects (font (size .8 .8) (thickness .12))))
+(pad "1" smd roundrect (at -2 0) (size 2.5 2.6) (layers "F.Cu" "F.Mask") (roundrect_rratio .2))
+(pad "2" smd roundrect (at 2 0) (size 2.5 2.6) (layers "F.Cu" "F.Mask") (roundrect_rratio .2))
+)

@@ -1,0 +1,50 @@
+Package pin,Pin name,Net,Allocated function,GPIO MUX,Notes,Evidence
+1,VBAT,+3V3_FC,Backup domain supply,,Do not connect to the 4.2 V cell,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+2,PC13,FC_LED_N,GPIO output,,Sinking LED only; backup-domain aggregate output limit 3 mA,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+3,PC14,TOF_DOWN_XSHUT,GPIO open-drain,,External 2.8 V pull-up on sensor sheet; no internal pull-up,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+4,PC15,TOF_FRONT_XSHUT,GPIO open-drain,,External 2.8 V pull-up; optional front head DNP baseline,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+5,PH0,HSE_IN,HEXT oscillator input,,8 MHz crystal candidate; load/ESR/start-up not qualified,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+6,PH1,HSE_OUT,HEXT oscillator output,,8 MHz crystal candidate,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+7,NRST,FC_NRST,Reset,,SWD test pad; 10 k pull-up and 100 nF,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+8,VSSA/VREF-,GND,Analog ground,,Continuous ground plane,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+9,VDDA/VREF+,+3V3_FC_A,ADC supply/reference,,Local decoupling; R101 0 ohm supply link,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+10,PA0,BAT_ADC,ADC1_IN0,analog,Scaled/filtered input from power sheet; never direct cell voltage,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+11,PA1,CURR_ADC,ADC1_IN1,analog,0..VDDA current-sense input from power sheet,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+12,PA2,FC_GPS_TX,USART2_TX,7,FC output -> GPS RX; no swap,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+13,PA3,DSHOT3,TMR2_CH4,1,Timer occurrence1; DMA option2; M3 rear-left default QUADX,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+14,PA4,GYRO_CS_N,GPIO output,,Dedicated IMU bus chip select,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+15,PA5,SPI1_SCK,SPI1_SCK,5,Dedicated IMU bus,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+16,PA6,SPI1_MISO,SPI1_MISO,5,Dedicated IMU bus,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+17,PA7,SPI1_MOSI,SPI1_MOSI,5,Dedicated IMU bus,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+18,PB0,FC_GPS_RX,USART2_RX,6,Verified unusual alternate receive pin; GPS TX -> FC,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+19,PB1,DSHOT4,TMR3_CH4,2,Timer occurrence2; DMA option3; M4 front-left default QUADX,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+20,PB2/BOOT1,AI_EN,GPIO output,,Default low; BOOT1 overlap benign only while BOOT0 stays low,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+21,PB10,FC_AI_TX,USART3_TX,7,FC output -> N6 RX; correct unswapped hardware direction,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+22,PB11,FC_AI_RX,USART3_RX,7,N6 TX -> FC; power-off isolation required in AI circuit,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+23,PH3,I2C2_SDA,I2C2_SDA,4,External 2.8 V pull-up; open-drain; no internal pull-up,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+24,VDD,+3V3_FC,Digital supply,,Local 100 nF,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+25,PB12,OSD_CS_N,GPIO output,,SPI2 shared with PMW3901 and optional flash,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+26,PB13,SPI2_SCK,SPI2_SCK,5,Bound transactions; select per-device speed/mode,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+27,PB14,SPI2_MISO,SPI2_MISO,5,All inactive devices must release MISO,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+28,PB15,SPI2_MOSI,SPI2_MOSI,5,PMW3901 maximum 2 MHz; custom driver required,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+29,PA8,PMW_CS_N,GPIO output,,Independent optical-flow CS,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+30,PA9,FC_ELRS_TX,USART1_TX,7,FC CRSF telemetry -> ELRS RX,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+31,PA10,FC_ELRS_RX,USART1_RX,7,ELRS TX -> FC CRSF control,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+32,PA11,USB_DM,OTGFS1_D-,USB peripheral,USB connector/ESD/isolation are external to this subsection,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+33,PA12,USB_DP,OTGFS1_D+,USB peripheral,USB full-speed device path; no USB VBUS sense pin allocated,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+34,PA13,SWDIO,SWDIO,0,Keep SWD; disable full JTAG for PA15/PB3/PB4 reuse,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+35,PH2,I2C2_SCL,I2C2_SCL,4,External 2.8 V pull-up; open-drain; no internal pull-up,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+36,VDD,+3V3_FC,Digital supply,,Local 100 nF,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+37,PA14,SWCLK,SWCLK,0,SWD test pad,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+38,PA15,GYRO_INT1,GPIO EXINT15,,Dedicated gyro data-ready interrupt,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+39,PB3,PMW_MOTION_N,GPIO EXINT3,,Optional interrupt acquisition; raw driver absent upstream,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+40,PB4,VTX_CTRL,UART7_TX,8,Optional half-duplex external analogue VTX control; no RX pair,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+41,PB5,FLASH_CS_N,GPIO output,,Optional FC blackbox flash; DNP until bus-budget review,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+42,PB6,DSHOT1,TMR4_CH1,2,Timer occurrence1; DMA option0; M1 rear-right default QUADX,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+43,PB7,DSHOT2,TMR4_CH2,2,Timer occurrence1; DMA option1; M2 front-right default QUADX,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+44,BOOT0,FC_BOOT0,Boot selection,,10 k pull-down; test pad to 3.3 V only when programming,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+45,PB8,VIDEO_EN,GPIO output,,Default-low power-enable contract to video regulator/load switch,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+46,PB9,PMW_RESET_N,GPIO output,,Optical-flow reset; sensor sheet supplies start-up pull-up,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+47,VSS,GND,Digital ground,,Continuous ground plane,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+48,VDD,+3V3_FC,Digital supply,,Local 100 nF,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md
+49,EPAD,GND,Exposed ground pad,,3.17 x 3.17 mm nominal package EP; NOT generic 4.2 mm EP,Artery V2.30 pp36-44; Betaflight 2026.12.1 platform files; see source-register.md

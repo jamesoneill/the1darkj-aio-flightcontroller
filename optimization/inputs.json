@@ -1,0 +1,38 @@
+{
+  "status": "ENGINEERING SCENARIOS ONLY. No measurements of actual assembled boards.",
+  "board": {
+    "length_mm": 40.0, "width_mm": 40.0, "thickness_mm": 0.8,
+    "hole_diameter_mm": 3.0, "hole_count": 4, "layers": 6,
+    "outer_copper_um": 35.0, "inner_copper_um": 18.0,
+    "outer_fill_fraction": 0.4, "inner_fill_fraction": 0.55,
+    "fr4_density_g_cm3_assumed": 1.85, "copper_density_g_cm3": 8.96,
+    "soldermask_finish_g_allowance": 0.10
+  },
+  "power_w": {
+    "flight_processor_assumed": 0.40,
+    "uart_elrs_receiver_assumed": 0.14,
+    "downward_flow_and_tof_assumed": 0.05,
+    "gps_tracking_vendor": 0.030,
+    "gps_psm_example_vendor": 0.019,
+    "camera_5v_c03_vendor": 0.500,
+    "camera_3v3_c03_vendor": 0.396,
+    "vtx_assumed": 0.65,
+    "ai_processor_and_storage_assumed": 0.65,
+    "video_decoder_vendor_typical": 0.115,
+    "regulator_3v3_efficiency_assumed": 0.88,
+    "regulator_5v_efficiency_assumed": 0.88,
+    "ai_regulator_total_efficiency_assumed": 0.82,
+    "motor_propulsion_hover_assumed": 12.0
+  },
+  "sources": {
+    "camera": "https://betafpv.com/products/c03-fpv-micro-camera",
+    "gps": "https://content.u-blox.com/sites/default/files/documents/MIA-M10_ProductSummary_UBX-21008851.pdf",
+    "decoder": "https://www.ti.com/product/TVP5150AM1",
+    "pcb_capabilities": "https://jlcpcb.com/capabilities/Capabilities",
+    "copper": "https://jlcpcb.com/help/article/jlcpcb-copper-weight",
+    "pmw3901": "https://documentation.espressif.com/projects/espressif-esp-drone/en/latest/drivers.html",
+    "buckboost": "https://www.ti.com/product/TPS63802",
+    "videoboost": "https://www.ti.com/product/TPS61023",
+    "ai_low_power": "https://www.st.com/content/st_com/en/technical-documents/an6000-how-to-build-the-discrete-power-supply-for-stm32n6-mcus-stmicroelectronics_asset/chunk-002-topic-an6000-powermanagement.html"
+  }
+}

@@ -1,0 +1,1245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/workspace/scratch/1a9db5884b8c/whoop-aio-rev-a4/flight/subsection/whoop-fc-imu-rev-a4.kicad_sch</source>
+    <date>2026-12-04T11:06:58</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Whoop AIO Rev A4 - FC / IMU connected subsection</title>
+        <company>Whoop AIO development</company>
+        <rev>A4 - ENGINEERING</rev>
+        <date>2026-12-04</date>
+        <source>whoop-fc-imu-rev-a4.kicad_sch</source>
+        <comment number="1" value="NOT A COMPLETE AIO / NOT FOR FABRICATION. Read open release gates."/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C101">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part Number">GRM155R71C104KA88D</field>
+        <field name="Engineering note">One per VDD pin24/36/48 and VBAT pin1 respectively</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer Part Number" value="GRM155R71C104KA88D"/>
+      <property name="Engineering note" value="One per VDD pin24/36/48 and VBAT pin1 respectively"/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5f4d31f2-0fea-5f27-b7ba-ba962dd8034e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C102">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part Number">GRM155R71C104KA88D</field>
+        <field name="Engineering note">One per VDD pin24/36/48 and VBAT pin1 respectively</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer Part Number" value="GRM155R71C104KA88D"/>
+      <property name="Engineering note" value="One per VDD pin24/36/48 and VBAT pin1 respectively"/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6d98e041-3307-545d-9613-a82417f8198d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C103">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part Number">GRM155R71C104KA88D</field>
+        <field name="Engineering note">One per VDD pin24/36/48 and VBAT pin1 respectively</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer Part Number" value="GRM155R71C104KA88D"/>
+      <property name="Engineering note" value="One per VDD pin24/36/48 and VBAT pin1 respectively"/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a08f1204-ec48-5276-a680-d9136ffeff08</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C104">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part Number">GRM155R71C104KA88D</field>
+        <field name="Engineering note">One per VDD pin24/36/48 and VBAT pin1 respectively</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer Part Number" value="GRM155R71C104KA88D"/>
+      <property name="Engineering note" value="One per VDD pin24/36/48 and VBAT pin1 respectively"/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1fce0c2b-493d-5c2b-a509-d8f06c30655f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C105">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part Number">GRM155R71C104KA88D</field>
+        <field name="Engineering note"/>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer Part Number" value="GRM155R71C104KA88D"/>
+      <property name="Engineering note" value=""/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a71f4ca1-390e-5110-8bad-a346bcb4112a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C106">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part Number"/>
+        <field name="Engineering note">MPN/DC-bias review open</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer Part Number" value=""/>
+      <property name="Engineering note" value="MPN/DC-bias review open"/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8e5858a5-e034-56bd-8d25-521f8a934ec5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C107">
+      <value>4.7uF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part Number"/>
+        <field name="Engineering note">MPN/DC-bias review open</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer Part Number" value=""/>
+      <property name="Engineering note" value="MPN/DC-bias review open"/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>93c61613-be8a-57c3-ac62-4316e6396347</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C108">
+      <value>27pF C0G TUNE</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part Number"/>
+        <field name="Engineering note">Initial CL estimate only; Cload ~= 13.5pF + stray</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer Part Number" value=""/>
+      <property name="Engineering note" value="Initial CL estimate only; Cload ~= 13.5pF + stray"/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8aa8cead-bf0f-57b9-a5b2-8c5ef463c9c2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C109">
+      <value>27pF C0G TUNE</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part Number"/>
+        <field name="Engineering note">Tune with actual crystal/PCB; 8MHz ABM8 default ESR up to400ohm needs review</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer Part Number" value=""/>
+      <property name="Engineering note" value="Tune with actual crystal/PCB; 8MHz ABM8 default ESR up to400ohm needs review"/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6fb7d26b-0a81-54a2-90b3-9b492617bf8b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C110">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part Number">GRM155R71C104KA88D</field>
+        <field name="Engineering note"/>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer Part Number" value="GRM155R71C104KA88D"/>
+      <property name="Engineering note" value=""/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1d8cb9d2-63a8-5890-bc1c-2011499bca23</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C201">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part Number">GRM155R71C104KA88D</field>
+        <field name="Engineering note"/>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer Part Number" value="GRM155R71C104KA88D"/>
+      <property name="Engineering note" value=""/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e638719a-4261-5402-81dd-e2ca2e1c52f7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C202">
+      <value>2.2uF X7R</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part Number"/>
+        <field name="Engineering note">MPN/DC-bias review open; TDK requires X7R</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer Part Number" value=""/>
+      <property name="Engineering note" value="MPN/DC-bias review open; TDK requires X7R"/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4c14a7dd-53fd-5b7b-8e3e-84f0fa9436d5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C203">
+      <value>10nF X7R</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part Number"/>
+        <field name="Engineering note">VDDIO local bypass; exact MPN open</field>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
+      <property name="Manufacturer Part Number" value=""/>
+      <property name="Engineering note" value="VDDIO local bypass; exact MPN open"/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>66410a75-624a-5b16-93a1-3f08d36fa4b2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R101">
+      <value>0R</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part Number">RC0402JR-070RL</field>
+        <field name="Engineering note"/>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer Part Number" value="RC0402JR-070RL"/>
+      <property name="Engineering note" value=""/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>31959c10-cc06-58af-b0ac-18343cde9c8e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R102">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part Number">RC0402FR-0710KL</field>
+        <field name="Engineering note"/>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer Part Number" value="RC0402FR-0710KL"/>
+      <property name="Engineering note" value=""/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>24bdc7ec-8691-53a2-a6c5-e813a0b9b630</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R103">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part Number">RC0402FR-0710KL</field>
+        <field name="Engineering note"/>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer Part Number" value="RC0402FR-0710KL"/>
+      <property name="Engineering note" value=""/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>eb6b7dd0-4b0a-5962-8b5f-5b7520e7602a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R104">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part Number">RC0402FR-07100KL</field>
+        <field name="Engineering note"/>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer Part Number" value="RC0402FR-07100KL"/>
+      <property name="Engineering note" value=""/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>013b5b54-06e3-5d12-8f06-27ba2ae07e37</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R105">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part Number">RC0402FR-07100KL</field>
+        <field name="Engineering note"/>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer Part Number" value="RC0402FR-07100KL"/>
+      <property name="Engineering note" value=""/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e59b4bb1-eb25-51b4-83fc-a51463b13beb</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R201">
+      <value>47k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Manufacturer Part Number">RC0402FR-0747KL</field>
+        <field name="Engineering note"/>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer Part Number" value="RC0402FR-0747KL"/>
+      <property name="Engineering note" value=""/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d8a6e059-7056-588c-9c7d-50ae7b12a60f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP101">
+      <value>SWDIO</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Manufacturer Part Number"/>
+        <field name="Engineering note">Bare test pad; no purchased component</field>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Manufacturer Part Number" value=""/>
+      <property name="Engineering note" value="Bare test pad; no purchased component"/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5c8aaea9-430f-5c2b-99cb-e44eadccf7d1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP102">
+      <value>SWCLK</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Manufacturer Part Number"/>
+        <field name="Engineering note">Bare test pad; no purchased component</field>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Manufacturer Part Number" value=""/>
+      <property name="Engineering note" value="Bare test pad; no purchased component"/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1ad61886-7d71-5b99-bd62-0764c86deba3</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP103">
+      <value>FC_NRST</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Manufacturer Part Number"/>
+        <field name="Engineering note">Bare test pad; no purchased component</field>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Manufacturer Part Number" value=""/>
+      <property name="Engineering note" value="Bare test pad; no purchased component"/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9491896c-0824-5540-a977-fa50fda20413</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP104">
+      <value>+3V3_FC</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Manufacturer Part Number"/>
+        <field name="Engineering note">Bare test pad; no purchased component</field>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Manufacturer Part Number" value=""/>
+      <property name="Engineering note" value="Bare test pad; no purchased component"/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>04f02c82-df3a-51d1-9c1c-e35d37795950</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP105">
+      <value>GND</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Manufacturer Part Number"/>
+        <field name="Engineering note">Bare test pad; no purchased component</field>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Manufacturer Part Number" value=""/>
+      <property name="Engineering note" value="Bare test pad; no purchased component"/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e4094f79-f478-5720-8d54-6f5e87561f03</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="TP106">
+      <value>FC_BOOT0</value>
+      <footprint>TestPoint:TestPoint_Pad_D1.0mm</footprint>
+      <fields>
+        <field name="Manufacturer Part Number"/>
+        <field name="Engineering note">Bare test pad; no purchased component</field>
+        <field name="Footprint">TestPoint:TestPoint_Pad_D1.0mm</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Connector" part="TestPoint" description="test point"/>
+      <property name="Manufacturer Part Number" value=""/>
+      <property name="Engineering note" value="Bare test pad; no purchased component"/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="exclude_from_bom"/>
+      <property name="ki_keywords" value="test point tp"/>
+      <property name="ki_fp_filters" value="Pin* Test*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>57ac1a47-8f70-5723-9fdc-c68867031be2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U101">
+      <value>AT32F435CGU7</value>
+      <footprint>AIO_FC:AT32F435CGU7_QFN48_6x6_P0.4_EP3.17</footprint>
+      <datasheet>https://www.arterychip.com/download/DS/DS_AT32F435_437_V2.30_EN.pdf</datasheet>
+      <fields>
+        <field name="Manufacturer Part Number">AT32F435CGU7</field>
+        <field name="Engineering note">QFN48 pinout verified; proposed land pattern requires independent review</field>
+        <field name="Footprint">AIO_FC:AT32F435CGU7_QFN48_6x6_P0.4_EP3.17</field>
+        <field name="Datasheet">https://www.arterychip.com/download/DS/DS_AT32F435_437_V2.30_EN.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="AIO_FC" part="AT32F435CGU7" description=""/>
+      <property name="Manufacturer Part Number" value="AT32F435CGU7"/>
+      <property name="Engineering note" value="QFN48 pinout verified; proposed land pattern requires independent review"/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ad134f21-cc49-5d82-b291-a732b9d22923</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+            <pin num="15"/>
+            <pin num="16"/>
+            <pin num="17"/>
+            <pin num="18"/>
+            <pin num="19"/>
+            <pin num="20"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="23"/>
+            <pin num="24"/>
+            <pin num="25"/>
+            <pin num="26"/>
+            <pin num="27"/>
+            <pin num="28"/>
+            <pin num="29"/>
+            <pin num="30"/>
+            <pin num="31"/>
+            <pin num="32"/>
+            <pin num="33"/>
+            <pin num="34"/>
+            <pin num="35"/>
+            <pin num="36"/>
+            <pin num="37"/>
+            <pin num="38"/>
+            <pin num="39"/>
+            <pin num="40"/>
+            <pin num="41"/>
+            <pin num="42"/>
+            <pin num="43"/>
+            <pin num="44"/>
+            <pin num="45"/>
+            <pin num="46"/>
+            <pin num="47"/>
+            <pin num="48"/>
+            <pin num="49"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U102">
+      <value>ICM-42688-P</value>
+      <footprint>Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y</footprint>
+      <datasheet>https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/ds-000347-icm-42688-p-v1.6.pdf</datasheet>
+      <fields>
+        <field name="Manufacturer Part Number">ICM-42688-P</field>
+        <field name="Engineering note">Reserved pins and unused FSYNC tied to ground per manufacturer; generic matching-body land pattern needs TDK assembly review</field>
+        <field name="Footprint">Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y</field>
+        <field name="Datasheet">https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/ds-000347-icm-42688-p-v1.6.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="AIO_FC" part="ICM-42688-P" description=""/>
+      <property name="Manufacturer Part Number" value="ICM-42688-P"/>
+      <property name="Engineering note" value="Reserved pins and unused FSYNC tied to ground per manufacturer; generic matching-body land pattern needs TDK assembly review"/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d77da623-d41f-5e21-b3a7-8656ef56dcf7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="11"/>
+            <pin num="12"/>
+            <pin num="13"/>
+            <pin num="14"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Y101">
+      <value>8MHz / CL18pF candidate</value>
+      <footprint>Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm</footprint>
+      <datasheet>https://abracon.com/Resonators/abm8.pdf</datasheet>
+      <fields>
+        <field name="Manufacturer Part Number"/>
+        <field name="Engineering note">Exact MPN and ESR/start-up margin unresolved; do not purchase as a generic crystal</field>
+        <field name="Footprint">Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm</field>
+        <field name="Datasheet">https://abracon.com/Resonators/abm8.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="Crystal_GND24" description="Four pin crystal, GND on pins 2 and 4"/>
+      <property name="Manufacturer Part Number" value=""/>
+      <property name="Engineering note" value="Exact MPN and ESR/start-up margin unresolved; do not purchase as a generic crystal"/>
+      <property name="Sheetname" value="whoop-fc-imu-rev-a4"/>
+      <property name="Sheetfile" value="whoop-fc-imu-rev-a4.kicad_sch"/>
+      <property name="ki_keywords" value="quartz ceramic resonator oscillator"/>
+      <property name="ki_fp_filters" value="Crystal*"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c2c6bb36-bfe3-5b5f-83cc-9fb9b3cb016f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="AIO_FC" part="AT32F435CGU7">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">AT32F435CGU7</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="VBAT" type="power_in"/>
+        <pin num="2" name="PC13" type="bidirectional"/>
+        <pin num="3" name="PC14" type="bidirectional"/>
+        <pin num="4" name="PC15" type="bidirectional"/>
+        <pin num="5" name="PH0" type="bidirectional"/>
+        <pin num="6" name="PH1" type="bidirectional"/>
+        <pin num="7" name="NRST" type="bidirectional"/>
+        <pin num="8" name="VSSA/VREF-" type="power_in"/>
+        <pin num="9" name="VDDA/VREF+" type="power_in"/>
+        <pin num="10" name="PA0" type="bidirectional"/>
+        <pin num="11" name="PA1" type="bidirectional"/>
+        <pin num="12" name="PA2" type="bidirectional"/>
+        <pin num="13" name="PA3" type="bidirectional"/>
+        <pin num="14" name="PA4" type="bidirectional"/>
+        <pin num="15" name="PA5" type="bidirectional"/>
+        <pin num="16" name="PA6" type="bidirectional"/>
+        <pin num="17" name="PA7" type="bidirectional"/>
+        <pin num="18" name="PB0" type="bidirectional"/>
+        <pin num="19" name="PB1" type="bidirectional"/>
+        <pin num="20" name="PB2/BOOT1" type="bidirectional"/>
+        <pin num="21" name="PB10" type="bidirectional"/>
+        <pin num="22" name="PB11" type="bidirectional"/>
+        <pin num="23" name="PH3" type="bidirectional"/>
+        <pin num="24" name="VDD" type="power_in"/>
+        <pin num="25" name="PB12" type="bidirectional"/>
+        <pin num="26" name="PB13" type="bidirectional"/>
+        <pin num="27" name="PB14" type="bidirectional"/>
+        <pin num="28" name="PB15" type="bidirectional"/>
+        <pin num="29" name="PA8" type="bidirectional"/>
+        <pin num="30" name="PA9" type="bidirectional"/>
+        <pin num="31" name="PA10" type="bidirectional"/>
+        <pin num="32" name="PA11" type="bidirectional"/>
+        <pin num="33" name="PA12" type="bidirectional"/>
+        <pin num="34" name="PA13" type="bidirectional"/>
+        <pin num="35" name="PH2" type="bidirectional"/>
+        <pin num="36" name="VDD" type="power_in"/>
+        <pin num="37" name="PA14" type="bidirectional"/>
+        <pin num="38" name="PA15" type="bidirectional"/>
+        <pin num="39" name="PB3" type="bidirectional"/>
+        <pin num="40" name="PB4" type="bidirectional"/>
+        <pin num="41" name="PB5" type="bidirectional"/>
+        <pin num="42" name="PB6" type="bidirectional"/>
+        <pin num="43" name="PB7" type="bidirectional"/>
+        <pin num="44" name="BOOT0" type="input"/>
+        <pin num="45" name="PB8" type="bidirectional"/>
+        <pin num="46" name="PB9" type="bidirectional"/>
+        <pin num="47" name="VSS" type="power_in"/>
+        <pin num="48" name="VDD" type="power_in"/>
+        <pin num="49" name="EPAD" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="AIO_FC" part="ICM-42688-P">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ICM-42688-P</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="AP_SDO" type="output"/>
+        <pin num="2" name="RESV_GND" type="passive"/>
+        <pin num="3" name="RESV_GND" type="passive"/>
+        <pin num="4" name="INT1" type="output"/>
+        <pin num="5" name="VDDIO" type="power_in"/>
+        <pin num="6" name="GND" type="power_in"/>
+        <pin num="7" name="RESV_GND" type="passive"/>
+        <pin num="8" name="VDD" type="power_in"/>
+        <pin num="9" name="INT2_FSYNC_CLKIN" type="bidirectional"/>
+        <pin num="10" name="RESV_GND" type="passive"/>
+        <pin num="11" name="RESV_GND" type="passive"/>
+        <pin num="12" name="AP_CS" type="input"/>
+        <pin num="13" name="AP_SCLK" type="input"/>
+        <pin num="14" name="AP_SDI" type="input"/>
+      </pins>
+    </libpart>
+    <libpart lib="Connector" part="TestPoint">
+      <description>test point</description>
+      <footprints>
+        <fp>Pin*</fp>
+        <fp>Test*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">TP</field>
+        <field name="Value">TestPoint</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">test point</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="C">
+      <description>Unpolarized capacitor</description>
+      <footprints>
+        <fp>C_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="Crystal_GND24">
+      <description>Four pin crystal, GND on pins 2 and 4</description>
+      <footprints>
+        <fp>Crystal*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">Y</field>
+        <field name="Value">Crystal_GND24</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Four pin crystal, GND on pins 2 and 4</field>
+        <field name="KLC_S3.3">The rectangle is not a symbol body but a graphical element</field>
+        <field name="KLC_S4.1">Some pins are on 50mil grid to make the symbol small</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="G" type="passive"/>
+        <pin num="3" name="3" type="passive"/>
+        <pin num="4" name="G" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <description>Resistor</description>
+      <footprints>
+        <fp>R_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="AIO_FC">
+      <uri>${KIPRJMOD}/vendor/AIO_FC.kicad_sym</uri>
+    </library>
+    <library logical="Connector">
+      <uri>${KIPRJMOD}/vendor/Connector.kicad_sym</uri>
+    </library>
+    <library logical="Device">
+      <uri>${KIPRJMOD}/vendor/Device.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/+3V3_FC" class="Default">
+      <node ref="C101" pin="1" pintype="passive"/>
+      <node ref="C102" pin="1" pintype="passive"/>
+      <node ref="C103" pin="1" pintype="passive"/>
+      <node ref="C104" pin="1" pintype="passive"/>
+      <node ref="C107" pin="1" pintype="passive"/>
+      <node ref="R101" pin="1" pintype="passive"/>
+      <node ref="R102" pin="1" pintype="passive"/>
+      <node ref="TP104" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U101" pin="1" pinfunction="VBAT_1" pintype="power_in"/>
+      <node ref="U101" pin="24" pinfunction="VDD_24" pintype="power_in"/>
+      <node ref="U101" pin="36" pinfunction="VDD_36" pintype="power_in"/>
+      <node ref="U101" pin="48" pinfunction="VDD_48" pintype="power_in"/>
+    </net>
+    <net code="2" name="/+3V3_FC_A" class="Default">
+      <node ref="C105" pin="1" pintype="passive"/>
+      <node ref="C106" pin="1" pintype="passive"/>
+      <node ref="R101" pin="2" pintype="passive"/>
+      <node ref="U101" pin="9" pinfunction="VDDA/VREF+_9" pintype="power_in"/>
+    </net>
+    <net code="3" name="/+3V3_IMU" class="Default">
+      <node ref="C201" pin="1" pintype="passive"/>
+      <node ref="C202" pin="1" pintype="passive"/>
+      <node ref="C203" pin="1" pintype="passive"/>
+      <node ref="R201" pin="1" pintype="passive"/>
+      <node ref="U102" pin="5" pinfunction="VDDIO_5" pintype="power_in"/>
+      <node ref="U102" pin="8" pinfunction="VDD_8" pintype="power_in"/>
+    </net>
+    <net code="4" name="/AI_EN" class="Default">
+      <node ref="R104" pin="1" pintype="passive"/>
+      <node ref="U101" pin="20" pinfunction="PB2/BOOT1_20" pintype="bidirectional"/>
+    </net>
+    <net code="5" name="/BAT_ADC" class="Default">
+      <node ref="U101" pin="10" pinfunction="PA0_10" pintype="bidirectional"/>
+    </net>
+    <net code="6" name="/CURR_ADC" class="Default">
+      <node ref="U101" pin="11" pinfunction="PA1_11" pintype="bidirectional"/>
+    </net>
+    <net code="7" name="/DSHOT1" class="Default">
+      <node ref="U101" pin="42" pinfunction="PB6_42" pintype="bidirectional"/>
+    </net>
+    <net code="8" name="/DSHOT2" class="Default">
+      <node ref="U101" pin="43" pinfunction="PB7_43" pintype="bidirectional"/>
+    </net>
+    <net code="9" name="/DSHOT3" class="Default">
+      <node ref="U101" pin="13" pinfunction="PA3_13" pintype="bidirectional"/>
+    </net>
+    <net code="10" name="/DSHOT4" class="Default">
+      <node ref="U101" pin="19" pinfunction="PB1_19" pintype="bidirectional"/>
+    </net>
+    <net code="11" name="/FC_AI_RX" class="Default">
+      <node ref="U101" pin="22" pinfunction="PB11_22" pintype="bidirectional"/>
+    </net>
+    <net code="12" name="/FC_AI_TX" class="Default">
+      <node ref="U101" pin="21" pinfunction="PB10_21" pintype="bidirectional"/>
+    </net>
+    <net code="13" name="/FC_BOOT0" class="Default">
+      <node ref="R103" pin="1" pintype="passive"/>
+      <node ref="TP106" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U101" pin="44" pinfunction="BOOT0_44" pintype="input"/>
+    </net>
+    <net code="14" name="/FC_ELRS_RX" class="Default">
+      <node ref="U101" pin="31" pinfunction="PA10_31" pintype="bidirectional"/>
+    </net>
+    <net code="15" name="/FC_ELRS_TX" class="Default">
+      <node ref="U101" pin="30" pinfunction="PA9_30" pintype="bidirectional"/>
+    </net>
+    <net code="16" name="/FC_GPS_RX" class="Default">
+      <node ref="U101" pin="18" pinfunction="PB0_18" pintype="bidirectional"/>
+    </net>
+    <net code="17" name="/FC_GPS_TX" class="Default">
+      <node ref="U101" pin="12" pinfunction="PA2_12" pintype="bidirectional"/>
+    </net>
+    <net code="18" name="/FC_LED_N" class="Default">
+      <node ref="U101" pin="2" pinfunction="PC13_2" pintype="bidirectional"/>
+    </net>
+    <net code="19" name="/FC_NRST" class="Default">
+      <node ref="C110" pin="1" pintype="passive"/>
+      <node ref="R102" pin="2" pintype="passive"/>
+      <node ref="TP103" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U101" pin="7" pinfunction="NRST_7" pintype="bidirectional"/>
+    </net>
+    <net code="20" name="/FLASH_CS_N" class="Default">
+      <node ref="U101" pin="41" pinfunction="PB5_41" pintype="bidirectional"/>
+    </net>
+    <net code="21" name="/GND" class="Default">
+      <node ref="C101" pin="2" pintype="passive"/>
+      <node ref="C102" pin="2" pintype="passive"/>
+      <node ref="C103" pin="2" pintype="passive"/>
+      <node ref="C104" pin="2" pintype="passive"/>
+      <node ref="C105" pin="2" pintype="passive"/>
+      <node ref="C106" pin="2" pintype="passive"/>
+      <node ref="C107" pin="2" pintype="passive"/>
+      <node ref="C108" pin="2" pintype="passive"/>
+      <node ref="C109" pin="2" pintype="passive"/>
+      <node ref="C110" pin="2" pintype="passive"/>
+      <node ref="C201" pin="2" pintype="passive"/>
+      <node ref="C202" pin="2" pintype="passive"/>
+      <node ref="C203" pin="2" pintype="passive"/>
+      <node ref="R103" pin="2" pintype="passive"/>
+      <node ref="R104" pin="2" pintype="passive"/>
+      <node ref="R105" pin="2" pintype="passive"/>
+      <node ref="TP105" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U101" pin="47" pinfunction="VSS_47" pintype="power_in"/>
+      <node ref="U101" pin="49" pinfunction="EPAD_49" pintype="power_in"/>
+      <node ref="U101" pin="8" pinfunction="VSSA/VREF-_8" pintype="power_in"/>
+      <node ref="U102" pin="10" pinfunction="RESV_GND_10" pintype="passive"/>
+      <node ref="U102" pin="11" pinfunction="RESV_GND_11" pintype="passive"/>
+      <node ref="U102" pin="2" pinfunction="RESV_GND_2" pintype="passive"/>
+      <node ref="U102" pin="3" pinfunction="RESV_GND_3" pintype="passive"/>
+      <node ref="U102" pin="6" pinfunction="GND_6" pintype="power_in"/>
+      <node ref="U102" pin="7" pinfunction="RESV_GND_7" pintype="passive"/>
+      <node ref="U102" pin="9" pinfunction="INT2_FSYNC_CLKIN_9" pintype="bidirectional"/>
+      <node ref="Y101" pin="2" pinfunction="G_2" pintype="passive"/>
+      <node ref="Y101" pin="4" pinfunction="G_4" pintype="passive"/>
+    </net>
+    <net code="22" name="/GYRO_CS_N" class="Default">
+      <node ref="R201" pin="2" pintype="passive"/>
+      <node ref="U101" pin="14" pinfunction="PA4_14" pintype="bidirectional"/>
+      <node ref="U102" pin="12" pinfunction="AP_CS_12" pintype="input"/>
+    </net>
+    <net code="23" name="/GYRO_INT1" class="Default">
+      <node ref="U101" pin="38" pinfunction="PA15_38" pintype="bidirectional"/>
+      <node ref="U102" pin="4" pinfunction="INT1_4" pintype="output"/>
+    </net>
+    <net code="24" name="/HSE_IN" class="Default">
+      <node ref="C108" pin="1" pintype="passive"/>
+      <node ref="U101" pin="5" pinfunction="PH0_5" pintype="bidirectional"/>
+      <node ref="Y101" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="25" name="/HSE_OUT" class="Default">
+      <node ref="C109" pin="1" pintype="passive"/>
+      <node ref="U101" pin="6" pinfunction="PH1_6" pintype="bidirectional"/>
+      <node ref="Y101" pin="3" pinfunction="3_3" pintype="passive"/>
+    </net>
+    <net code="26" name="/I2C2_SCL" class="Default">
+      <node ref="U101" pin="35" pinfunction="PH2_35" pintype="bidirectional"/>
+    </net>
+    <net code="27" name="/I2C2_SDA" class="Default">
+      <node ref="U101" pin="23" pinfunction="PH3_23" pintype="bidirectional"/>
+    </net>
+    <net code="28" name="/OSD_CS_N" class="Default">
+      <node ref="U101" pin="25" pinfunction="PB12_25" pintype="bidirectional"/>
+    </net>
+    <net code="29" name="/PMW_CS_N" class="Default">
+      <node ref="U101" pin="29" pinfunction="PA8_29" pintype="bidirectional"/>
+    </net>
+    <net code="30" name="/PMW_MOTION_N" class="Default">
+      <node ref="U101" pin="39" pinfunction="PB3_39" pintype="bidirectional"/>
+    </net>
+    <net code="31" name="/PMW_RESET_N" class="Default">
+      <node ref="U101" pin="46" pinfunction="PB9_46" pintype="bidirectional"/>
+    </net>
+    <net code="32" name="/SPI1_MISO" class="Default">
+      <node ref="U101" pin="16" pinfunction="PA6_16" pintype="bidirectional"/>
+      <node ref="U102" pin="1" pinfunction="AP_SDO_1" pintype="output"/>
+    </net>
+    <net code="33" name="/SPI1_MOSI" class="Default">
+      <node ref="U101" pin="17" pinfunction="PA7_17" pintype="bidirectional"/>
+      <node ref="U102" pin="14" pinfunction="AP_SDI_14" pintype="input"/>
+    </net>
+    <net code="34" name="/SPI1_SCK" class="Default">
+      <node ref="U101" pin="15" pinfunction="PA5_15" pintype="bidirectional"/>
+      <node ref="U102" pin="13" pinfunction="AP_SCLK_13" pintype="input"/>
+    </net>
+    <net code="35" name="/SPI2_MISO" class="Default">
+      <node ref="U101" pin="27" pinfunction="PB14_27" pintype="bidirectional"/>
+    </net>
+    <net code="36" name="/SPI2_MOSI" class="Default">
+      <node ref="U101" pin="28" pinfunction="PB15_28" pintype="bidirectional"/>
+    </net>
+    <net code="37" name="/SPI2_SCK" class="Default">
+      <node ref="U101" pin="26" pinfunction="PB13_26" pintype="bidirectional"/>
+    </net>
+    <net code="38" name="/SWCLK" class="Default">
+      <node ref="TP102" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U101" pin="37" pinfunction="PA14_37" pintype="bidirectional"/>
+    </net>
+    <net code="39" name="/SWDIO" class="Default">
+      <node ref="TP101" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U101" pin="34" pinfunction="PA13_34" pintype="bidirectional"/>
+    </net>
+    <net code="40" name="/TOF_DOWN_XSHUT" class="Default">
+      <node ref="U101" pin="3" pinfunction="PC14_3" pintype="bidirectional"/>
+    </net>
+    <net code="41" name="/TOF_FRONT_XSHUT" class="Default">
+      <node ref="U101" pin="4" pinfunction="PC15_4" pintype="bidirectional"/>
+    </net>
+    <net code="42" name="/USB_DM" class="Default">
+      <node ref="U101" pin="32" pinfunction="PA11_32" pintype="bidirectional"/>
+    </net>
+    <net code="43" name="/USB_DP" class="Default">
+      <node ref="U101" pin="33" pinfunction="PA12_33" pintype="bidirectional"/>
+    </net>
+    <net code="44" name="/VIDEO_EN" class="Default">
+      <node ref="R105" pin="1" pintype="passive"/>
+      <node ref="U101" pin="45" pinfunction="PB8_45" pintype="bidirectional"/>
+    </net>
+    <net code="45" name="/VTX_CTRL" class="Default">
+      <node ref="U101" pin="40" pinfunction="PB4_40" pintype="bidirectional"/>
+    </net>
+  </nets>
+</export>

@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-05",
+  "revision": "A5",
+  "checks": {
+    "battery_net_name_consistent": true,
+    "flight_supply_net_name_consistent": true,
+    "adc_net_name_consistent_after_fix": true,
+    "camera_buffer_net_name_consistent_after_fix": true,
+    "sensor_power_domains_ai_independent": true
+  },
+  "open_gates": [
+    {
+      "function": "ESC battery supply",
+      "net": "VBAT",
+      "next_action": "Four ESC controllers,FETs, BEMF/driver system not built"
+    },
+    {
+      "function": "Current sensor",
+      "net": "CURR_ADC",
+      "next_action": "No shunt/current amplifier or ADC condition circuit"
+    },
+    {
+      "function": "GNSS",
+      "net": "FC_GPS_TX/FC_GPS_RX",
+      "next_action": "GPS receiver & antenna matching and PCB integration absent"
+    },
+    {
+      "function": "UART ELRS",
+      "net": "FC_ELRS_TX/FC_ELRS_RX",
+      "next_action": "RF matching/antenna and full circuit absent"
+    },
+    {
+      "function": "OSD",
+      "net": "OSD_CS_N",
+      "next_action": "OSD circuitry and power rail need closure"
+    },
+    {
+      "function": "3V3 power good",
+      "net": "FC_PG_N",
+      "next_action": "FC pin map has no spare assigned input; test pad only"
+    },
+    {
+      "function": "AI enable",
+      "net": "AI_EN",
+      "next_action": "Proper multi-rail isolation/discharge required; no direct enable"
+    },
+    {
+      "function": "AI source",
+      "net": "VBAT_FILTERED",
+      "next_action": "Existing vision candidate uses VBAT_FILTERED; not yet implemented"
+    },
+    {
+      "function": "AI rails",
+      "net": "3V3_AI_MAIN,3V3_AI_AUX,1V8_AI_AUX",
+      "next_action": "Startup and shutdown domain constraints remain unimplemented"
+    }
+  ],
+  "net_counts": {
+    "flight": 44,
+    "vision": 53,
+    "sensor": 16,
+    "battery_entry": 2,
+    "power_core": 16
+  },
+  "limitations": "Net name matching between standalone sheets only: no physical integrated netlist, ERC, DRC, hardware or firmware validation"
+}

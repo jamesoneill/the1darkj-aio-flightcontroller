@@ -1,0 +1,30 @@
+Contract,Static continuity,Expected sheets,Nets,Missing
+Battery cell into current shunt,YES,01-battery-reservoir / 08-current-monitor,BAT_CELL,{}
+Shunt after to power stage,YES,08-current-monitor / 02-regulated-power,VBAT,{}
+Shunt after to motor bridges,YES,08-current-monitor / 07-four-esc,VBAT,{}
+Flight always-on 3V3,YES,02-regulated-power / 03-flight-imu,+3V3_FC,{}
+Flight sensors supply,YES,02-regulated-power / 04-flow-tof,+3V3_FC,{}
+Battery voltage ADC,YES,02-regulated-power / 03-flight-imu,BAT_ADC,{}
+Current ADC,YES,08-current-monitor / 03-flight-imu,CURR_ADC,{}
+Video power to camera,YES,02-regulated-power / 09-analogue-video,+5V_VIDEO,{}
+Video camera to video tap,YES,09-analogue-video / 05-camera-tap,CAM_CVBS,{}
+Video pilot output to VTX,YES,05-camera-tap / 09-analogue-video,PILOT_TO_OSD,{}
+VTX control UART,YES,03-flight-imu / 09-analogue-video,VTX_CTRL,{}
+Gyro power,YES,03-flight-imu / 04-flow-tof,+3V3_FC,{}
+Down optical flow SPI,YES,03-flight-imu / 04-flow-tof,PMW_CS_N; SPI2_SCK; SPI2_MOSI; SPI2_MISO,{}
+Down rangefinder I2C,YES,03-flight-imu / 04-flow-tof,I2C2_SCL; I2C2_SDA; TOF_DOWN_XSHUT,{}
+Flight USB D+/-,YES,03-flight-imu / 12-usb-swd,USB_DP; USB_DM,{}
+Flight SWD,YES,03-flight-imu / 12-usb-swd,SWCLK; SWDIO; FC_NRST,{}
+GPS UART,YES,03-flight-imu / 11-gnss,FC_GPS_TX; FC_GPS_RX,{}
+GPS regulated rail,YES,02-regulated-power / 11-gnss,+3V3_FC,{}
+ELRS UART,MISSING,03-flight-imu / 10-elrs-rf,FC_ELRS_RX; FC_ELRS_TX,"{'FC_ELRS_RX': ['10-elrs-rf'], 'FC_ELRS_TX': ['10-elrs-rf']}"
+AI enable,MISSING,03-flight-imu / 13-ai-supply,AI_EN,{'AI_EN': ['13-ai-supply']}
+AI reset and power-good,MISSING,13-ai-supply / 14-ai-n6-breakout,AI_EN; 3V3_AI_MAIN; 1V8_AI_AON,"{'AI_EN': ['13-ai-supply', '14-ai-n6-breakout'], '3V3_AI_MAIN': ['13-ai-supply', '14-ai-n6-breakout'], '1V8_AI_AON': ['13-ai-supply', '14-ai-n6-breakout']}"
+Flight->AI UART,MISSING,03-flight-imu / 14-ai-n6-breakout,FC_AI_TX,{'FC_AI_TX': ['14-ai-n6-breakout']}
+AI->Flight UART,MISSING,03-flight-imu / 14-ai-n6-breakout,FC_AI_RX,{'FC_AI_RX': ['14-ai-n6-breakout']}
+AI flash bus,MISSING,06-vision-memory / 14-ai-n6-breakout,FLASH_CLK; FLASH_nCS; FLASH_IO0; FLASH_IO1; FLASH_IO2; FLASH_IO3,"{'FLASH_CLK': ['14-ai-n6-breakout'], 'FLASH_nCS': ['14-ai-n6-breakout'], 'FLASH_IO0': ['14-ai-n6-breakout'], 'FLASH_IO1': ['14-ai-n6-breakout'], 'FLASH_IO2': ['14-ai-n6-breakout'], 'FLASH_IO3': ['14-ai-n6-breakout']}"
+AI camera parallel bus,MISSING,05-camera-tap / 14-ai-n6-breakout,CAM_PCLK; CAM_D0; CAM_D1; CAM_D2; CAM_D3; CAM_D4; CAM_D5; CAM_D6; CAM_D7,"{'CAM_PCLK': ['14-ai-n6-breakout'], 'CAM_D0': ['14-ai-n6-breakout'], 'CAM_D1': ['14-ai-n6-breakout'], 'CAM_D2': ['14-ai-n6-breakout'], 'CAM_D3': ['14-ai-n6-breakout'], 'CAM_D4': ['14-ai-n6-breakout'], 'CAM_D5': ['14-ai-n6-breakout'], 'CAM_D6': ['14-ai-n6-breakout'], 'CAM_D7': ['14-ai-n6-breakout']}"
+Motor 1 DShot,YES,03-flight-imu / 07-four-esc,DSHOT1,{}
+Motor 2 DShot,YES,03-flight-imu / 07-four-esc,DSHOT2,{}
+Motor 3 DShot,YES,03-flight-imu / 07-four-esc,DSHOT3,{}
+Motor 4 DShot,YES,03-flight-imu / 07-four-esc,DSHOT4,{}

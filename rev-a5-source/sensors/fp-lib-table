@@ -1,0 +1,6 @@
+(fp_lib_table (version 7) (lib (name "Whoop_Sensors") (type "KiCad") (uri "${KIPRJMOD}/Whoop_Sensors.pretty") (options "") (descr "Custom sensor land patterns"))
+(lib (name "Capacitor_SMD") (type "KiCad") (uri "${KIPRJMOD}/vendor/Capacitor_SMD.pretty") (options "") (descr "KiCad upstream footprint snapshot"))
+(lib (name "Package_TO_SOT_SMD") (type "KiCad") (uri "${KIPRJMOD}/vendor/Package_TO_SOT_SMD.pretty") (options "") (descr "KiCad upstream footprint snapshot"))
+(lib (name "Resistor_SMD") (type "KiCad") (uri "${KIPRJMOD}/vendor/Resistor_SMD.pretty") (options "") (descr "KiCad upstream footprint snapshot"))
+(lib (name "Sensor_Distance") (type "KiCad") (uri "${KIPRJMOD}/vendor/Sensor_Distance.pretty") (options "") (descr "KiCad upstream footprint snapshot"))
+)
