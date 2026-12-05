@@ -13,4 +13,5 @@
  (lib (name "Package_QFP") (type "KiCad") (uri "${KIPRJMOD}/../rev-a5-source/vision/native/vendor/Package_QFP.pretty") (options "") (descr "source snapshot / engineering draft"))
  (lib (name "Package_SON") (type "KiCad") (uri "${KIPRJMOD}/../rev-a5-source/vision/native/vendor/Package_SON.pretty") (options "") (descr "source snapshot / engineering draft"))
  (lib (name "WhoopAIO") (type "KiCad") (uri "${KIPRJMOD}/../esc/WhoopAIO.pretty") (options "") (descr "source snapshot / engineering draft"))
+ (lib (name "the1darkj-RevB0-AI") (type "KiCad") (uri "${KIPRJMOD}/the1darkj-RevB0-AI.pretty") (options "") (descr "Unapproved engineering-only BGA placement footprint"))
 )
