@@ -22,8 +22,9 @@ Q=lambda s:json.dumps(str(s),ensure_ascii=False)
 PASSIVES = []
 def part(ref,value,net1,net2,fp):
     PASSIVES.append((ref,value,net1,net2,fp))
-part('L1301','0.9uH / INPUT DRAFT: ST internal SMPS', 'AI_SMPS_SW','AI_CORE','DRAFT:SMPS_L_0.9uH')
-part('FB1301','EMI bead (PMU)', '1V8_AI_AUX','AI_1V8_SMPS_INPUT','DRAFT:RF_BEAD')
+# AN5967 Rev 7 Table 6: VDDA18PMU and VDDSMPS use the dedicated
+# sequenced 1.8 V input. FB1301 previously bridged it to the auxiliary rail.
+part('L1301','1uH / DFE201612P-1R0M candidate', 'AI_SMPS_SW','AI_CORE','DRAFT:SMPS_L_DFE201612P')
 part('FB1302','EMI bead (analogue 1V8)', '1V8_AI_AUX','AI_1V8_ANALOG','DRAFT:RF_BEAD')
 for idx in range(4):
     part(f'C{1301+idx}','15uF / AI_CORE / X5R', 'AI_CORE','GND','Capacitor_SMD:C_0805_2012Metric')
@@ -39,6 +40,15 @@ part('C1318','10uF / AI_MAIN','3V3_AI_MAIN','GND','Capacitor_SMD:C_0603_1608Metr
 part('C1319','10uF / 1V8_AI_AUX','1V8_AI_AUX','GND','Capacitor_SMD:C_0603_1608Metric')
 part('C1320','100nF / AI_VDDIO3','3V3_AI_AUX','GND','Capacitor_SMD:C_0402_1005Metric')
 part('C1321','100nF / filtered analogue','AI_1V8_ANALOG','GND','Capacitor_SMD:C_0402_1005Metric')
+# Local VDDSMPS bypass (distinct from regulator output capacitors),
+# PMU bypass, and one 1uF per VDDCORE ball (AN5967 Rev 7 Table 6).
+for idx in range(2):
+    part(f'C{1322+idx}','10uF / VDDSMPS / X5R >=4V', 'AI_1V8_SMPS_INPUT','GND','Capacitor_SMD:C_0603_1608Metric')
+    part(f'C{1324+idx}','1uF / VDDSMPS / X5R >=6.3V', 'AI_1V8_SMPS_INPUT','GND','Capacitor_SMD:C_0402_1005Metric')
+    part(f'C{1326+idx}','100nF / VDDSMPS / X5R >=10V', 'AI_1V8_SMPS_INPUT','GND','Capacitor_SMD:C_0402_1005Metric')
+part('C1328','100nF / VDDA18PMU / X5R >=10V','AI_1V8_SMPS_INPUT','GND','Capacitor_SMD:C_0402_1005Metric')
+for idx in range(5):
+    part(f'C{1329+idx}','1uF / VDDCORE / X5R >=6.3V','AI_CORE','GND','Capacitor_SMD:C_0402_1005Metric')
 assert len({p[0] for p in PASSIVES}) == len(PASSIVES)
 
 # Exact manufacturer ball numbering - local two-column KiCad symbol.
@@ -60,7 +70,9 @@ for i,ball in enumerate(keys):
     typ='power_in' if BALLS[ball] in FIXED and BALLS[ball] not in ('PWR_ON','NRST','PDR_ON','BOOT0','V08CAP','VLXSMPS') else 'bidirectional'
     if BALLS[ball]=='NC':typ='no_connect'
     if BALLS[ball].startswith('VSS') or BALLS[ball] in ('VSSA','VSSAON','VSSAPMU','VREF-'):typ='passive'
-    if BALLS[ball] in ('VDDCORE','V08CAP','VLXSMPS'):typ='power_out'
+    if BALLS[ball] in ('V08CAP','VLXSMPS'):typ='power_out'
+    if BALLS[ball]=='PDR_ON':typ='input'
+    if BALLS[ball]=='PWR_ON':typ='output'
     symbol.append(f'(pin {typ} line (at {px:.2f} {py:.2f} {180 if side else 0}) (length 2.54) (name {Q(BALLS[ball])} (effects (font (size 0.7 0.7)))) (number {Q(ball)} (effects (font (size 0.7 0.7)))))')
     PIN_LOC[ball]=(px,py,side)
 symbol.extend(['))'])
@@ -120,10 +132,10 @@ for i,(ref,value,n1,n2,fp) in enumerate(PASSIVES):
         lines.append(f'(global_label {Q(net)} (shape passive) (at {ex} {y} 0) (effects (font (size 0.65 0.65)) (justify {"right" if sgn<0 else "left"} bottom)) (uuid {U(ref+"/net"+str(pn))}))')
 
 for i,note in enumerate([
-    'EXTERNAL AI POWER SEQUENCER IS STILL REQUIRED. 1V8_AI_AON MUST START BEFORE MAIN POWER.',
+    'EXTERNAL AI POWER SEQUENCER IS STILL REQUIRED. COORDINATE VDD AND AON RAMPS PER AN5967 REV 7.',
     'FPGA BALL/ALT MUX: CAMERA PARALLEL D0..D7; XSPIM P2 QUAD NOR at 3V3_AI_AUX.',
     'PWM/DShot + ELRS remain solely on FC. AI must never commandeer motor outputs directly.',
-    'DRAFT: VDDCSI power, PDR_ON, BOOT0, SMPS passive ratings and memory boot compatibility.',
+    'DRAFT: VDDCSI, BOOT0, SMPS snubber and passive ratings, memory boot compatibility.',
     'ST AN5967/DS14791 must be validated in native KiCad ERC; no assembly authorisation.',
 ]):lines.append(f'(text {Q(note)} (at 20 {340+i*7} 0) (effects (font (size 1 1)) (justify left)) (uuid {U("note"+str(i))}))')
 lines.append('(embedded_fonts no))')
@@ -133,7 +145,7 @@ report={'source':'LibrePCB stm-db 6f8736f / STM32N657Z0HxQ.json; licensed MIT',
  'explicit_nc_pin_count':sum(v is None for v in NETS.values()),
  'selected_interfaces':[{'ball':b,'gpio':BALLS[b],'function':func,'net':net} for b,(func,net) in FUNC.items()],
  'passives':len(PASSIVES),'missing_native_check':True,
- 'open_gates':['power sequencing','VDDCSI power requirements','PDR_ON behaviour','BOOT configuration','power rail stability','inductor and bead ratings','footprint land pattern','native KiCad ERC/DRC','firmware build','physical validation']}
+ 'open_gates':['power sequencing','VDDCSI power requirements','PDR_ON AON rail validation','SMPS snubber topology and layout','BOOT configuration','power rail stability','inductor and bead ratings','footprint land pattern','native KiCad ERC/DRC','firmware build','physical validation']}
 (OUT/'13-ai-n657-bga-pin-audit.json').write_text(json.dumps(report,indent=2)+'\n')
 with (OUT/'13-ai-n657-pinmap.csv').open('w',newline='') as f:
     wr=csv.writer(f)
@@ -145,6 +157,6 @@ with (OUT/'13-ai-bom-addendum.csv').open('w',newline='') as f:
     wr.writerow(['ref','value','footprint','manufacturer_mpn','fitted_per_board','four_board_quantity','release_status'])
     wr.writerow(['U1301','STM32N657Z0H3Q','the1darkj-RevB0-AI:STM32N657Z0H3Q_VFBGA142_DRAFT','STM32N657Z0H3Q',1,4,'DRAFT LAND PATTERN'])
     for ref,val,_,_,fp in PASSIVES:
-        wr.writerow([ref,val,fp,'UNRESOLVED',1,4,'NOT SOURCED / REVIEW REQUIRED'])
+        wr.writerow([ref,val,fp,'DFE201612P-1R0M=P2' if ref=='L1301' else 'UNRESOLVED',1,4,'ST REFERENCE CANDIDATE / FOOTPRINT AND THERMAL REVIEW REQUIRED' if ref=='L1301' else 'NOT SOURCED / REVIEW REQUIRED'])
 
 print('Generated',SHEET+'.kicad_sch','ball count',len(BALLS),'NC',report['explicit_nc_pin_count'],'passives',len(PASSIVES))

@@ -131,12 +131,13 @@
       "net": "AI_SWDIO"
     }
   ],
-  "passives": 24,
+  "passives": 35,
   "missing_native_check": true,
   "open_gates": [
     "power sequencing",
     "VDDCSI power requirements",
-    "PDR_ON behaviour",
+    "PDR_ON AON rail validation",
+    "SMPS snubber topology and layout",
     "BOOT configuration",
     "power rail stability",
     "inductor and bead ratings",
