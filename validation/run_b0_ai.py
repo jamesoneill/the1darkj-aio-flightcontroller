@@ -6,9 +6,11 @@ import subprocess,sys,json,pathlib,time
 R=pathlib.Path(__file__).resolve().parent.parent
 commands=[
   [sys.executable,'integrated/generate_n657_breakout.py'],
+  [sys.executable,'integrated/generate_uart_isolation.py'],
   [sys.executable,'integrated/make_b0_hierarchy.py'],
   [sys.executable,'integrated/make_n657_draft_footprint.py'],
   [sys.executable,'-m','unittest','validation/test_n657_bga.py','-v'],
+  [sys.executable,'-m','unittest','validation/test_uart_isolation.py','-v'],
   [sys.executable,'scripts/release_gate.py','--phase','integration'],
 ]
 results=[]

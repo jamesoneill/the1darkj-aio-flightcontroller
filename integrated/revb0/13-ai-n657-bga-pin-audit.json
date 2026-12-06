@@ -110,13 +110,13 @@
       "ball": "B14",
       "gpio": "PE1",
       "function": "USART3_TX",
-      "net": "FC_AI_RX"
+      "net": "N657_UART_TX"
     },
     {
       "ball": "B9",
       "gpio": "PC11",
       "function": "USART3_RX",
-      "net": "FC_AI_TX"
+      "net": "N657_UART_RX"
     },
     {
       "ball": "R8",

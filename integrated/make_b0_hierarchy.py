@@ -27,6 +27,14 @@ src=src.replace('11 connected/reviewed subsections; no native KiCad ERC, DRC or 
 src=src.replace('"the1darkj-whoop-aio-a7"', '"the1darkj-whoop-aio-b0"')
 src=src.replace('(text "ELRS RF + AI CPU power/breakout are NOT PRESENT; no board layout or Gerbers exist"',
                 entry+'(text "AI ball breakout DRAFT; sequencer and integrated RF remain unfinished; no board routing exists"',1)
+entry14=f'''(sheet (at 206 230) (size 72 25) (fields_autoplaced)
+(stroke (width 0.1524) (type default)) (fill (color 0 0 0 0))
+(uuid {uuid.uuid5(uuid.NAMESPACE_URL,'the1darkj/RevB0/AI/sheet-14')})
+(property "Sheetname" "14-AI-UART / DRAFT" (at 207.27 228.73 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+(property "Sheetfile" "revb0/14-ai-uart-isolation.kicad_sch" (at 207.27 256.27 0) (effects (font (size 1.27 1.27)) (justify left top)))
+(instances (project "the1darkj-whoop-aio-b0" (path "/" (page "14")))))
+'''
+src=src.replace('(embedded_fonts no))',entry14+'(embedded_fonts no))')
 (P/'the1darkj-whoop-aio-b0.kicad_sch').write_text(src)
 shutil.copy2(P/'the1darkj-whoop-aio-a7.kicad_pro',P/'the1darkj-whoop-aio-b0.kicad_pro')
 print('Wrote B0 hierarchy')

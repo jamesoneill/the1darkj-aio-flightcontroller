@@ -48,8 +48,8 @@ FUNC = {
     'K15': ('XSPIM_P2_IO1', 'FLASH_IO1'),
     'E14': ('XSPIM_P2_IO2', 'FLASH_IO2'),
     'F15': ('XSPIM_P2_IO3', 'FLASH_IO3'),
-    'B14': ('USART3_TX', 'FC_AI_RX'),
-    'B9': ('USART3_RX', 'FC_AI_TX'),
+    'B14': ('USART3_TX', 'N657_UART_TX'),
+    'B9': ('USART3_RX', 'N657_UART_RX'),
     'R8': ('SWD_CLK', 'AI_SWCLK'),
     'R9': ('SWD_IO', 'AI_SWDIO'),
 }

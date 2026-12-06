@@ -64,7 +64,7 @@ class STM32N657PinProof(unittest.TestCase):
 
     def test_hierarchy_and_study_not_manufacturable(self):
         root=parse(HIER.read_text());sheet_files=[one(s,'property')[2] for s in children(root,'sheet')]
-        self.assertEqual(12,len(sheet_files))
+        self.assertEqual(13,len(sheet_files))
         self.assertIn('revb0/13-ai-n657-bga.kicad_sch',HIER.read_text())
         study=parse(STUDY.read_text());placed=children(study,'footprint');self.assertEqual(5,len(placed))
         self.assertEqual([],children(study,'segment'))
