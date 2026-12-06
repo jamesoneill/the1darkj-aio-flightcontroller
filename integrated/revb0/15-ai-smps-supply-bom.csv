@@ -1,0 +1,9 @@
+ref,kind,value,candidate_mpn,draft_footprint,qty_board,qty_four,status
+U1501,TPS6282618DMQ,TPS6282618DMQR,TPS6282618DMQR,the1darkj-B0-Power010:TI_DMQ0006A_DRAFT,1,4,DRAFT / land pattern and procurement not approved
+L1501,L,0.47uH,XFL4015-471MEB,,1,4,DRAFT / land pattern and procurement not approved
+C1501,C,4.7uF 6.3V X7R,JMK107BB7475MA,Capacitor_SMD:C_0603_1608Metric,1,4,DRAFT / land pattern and procurement not approved
+C1502,C,10uF 10V X7R,GRM188Z71A106MA73D,Capacitor_SMD:C_0603_1608Metric,1,4,DRAFT / land pattern and procurement not approved
+C1503,C,10uF 10V X7R,GRM188Z71A106MA73D,Capacitor_SMD:C_0603_1608Metric,1,4,DRAFT / land pattern and procurement not approved
+R1501,R,100k 1%,RC0402FR-07100KL,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT / land pattern and procurement not approved
+R1502,R,100k 1%,RC0402FR-07100KL,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT / land pattern and procurement not approved
+TP1501,TP,PG TEST ONLY,PCB_PAD,TestPoint:TestPoint_Pad_D1.0mm,1,4,DRAFT / land pattern and procurement not approved
