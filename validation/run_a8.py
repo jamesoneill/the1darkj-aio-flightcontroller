@@ -19,6 +19,11 @@ with tempfile.TemporaryDirectory() as tmp:
     run('A8 eco-power host compile', ['gcc','-std=c11','-O1','-Wall','-Wextra','-Werror','-pedantic','-fsanitize=undefined',
                                       'firmware/eco_power.c','firmware/test_eco_power.c','-o',exe])
     run('A8 eco-power 128-case truth-table', [exe])
+with tempfile.TemporaryDirectory() as tmp:
+    exe=str(Path(tmp)/'ai_supervisor_test')
+    run('AI supervisor host compile', ['gcc','-std=c11','-O1','-Wall','-Wextra','-Werror','-pedantic','-fsanitize=undefined',
+                                      'firmware/ai_supervisor.c','firmware/test_ai_supervisor.c','-o',exe])
+    run('AI supervisor timeout and isolation regressions',[exe])
 with (root/'manufacturing/a7-component-inventory.csv').open(newline='') as f:
     rows={r['reference']:r for r in csv.DictReader(f)}
 assert int(rows['R905']['fitted_per_board'])==1 and int(rows['R906']['fitted_per_board'])==0

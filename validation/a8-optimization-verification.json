@@ -30,6 +30,16 @@
       "detail": "A8 energy control: 128 truth-table cases + NULL fail-quiet case PASS\n\n"
     },
     {
+      "name": "AI supervisor host compile",
+      "passed": true,
+      "detail": "\n"
+    },
+    {
+      "name": "AI supervisor timeout and isolation regressions",
+      "passed": true,
+      "detail": "AI supervisor: startup/ready stability, brownout/overcurrent/heartbeat latch, timeout and wraparound PASS\n\n"
+    },
+    {
       "name": "camera voltage mutually-exclusive assembly option",
       "passed": true,
       "detail": "R905 fitted, R906/FB903/C903/C904 DNP for standard 5V build. Alternative requires rework instruction and 3V3 camera qualification."

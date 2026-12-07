@@ -1,0 +1,54 @@
+name: AIO prototype fabrication checks
+on:
+  pull_request:
+    branches: [integration]
+  workflow_dispatch:
+    inputs:
+      attempt_first_article_export:
+        description: "Attempt 4-board prototype export (never bypasses design/review gates)"
+        type: boolean
+        default: false
+        required: true
+jobs:
+  static-audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install KiCad CLI and Python
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y kicad python3
+          kicad-cli version
+      - name: Unit tests for fabrication interlock
+        run: python3 -m unittest discover -v -s validation/tests -p 'test_pre_fab_gate.py'
+      - name: Refresh current pre-fab report
+        run: python3 scripts/pre_fab_gate.py --report manufacturing/handoff/pre-fab-status.json
+      - name: Preserve review and blocker evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pre-fab-audit-not-fabrication-files
+          path: |
+            manufacturing/handoff/pre-fab-status.json
+            manufacturing/handoff/native-checks/
+          if-no-files-found: warn
+  request-fab:
+    # Not run on ordinary PRs. Never bypass failed native checks or independent review.
+    if: github.event_name == 'workflow_dispatch' && inputs.attempt_first_article_export
+    needs: static-audit
+    runs-on: ubuntu-24.04
+    environment: prototype-fab  # configure required reviewers in repo settings
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install KiCad
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y kicad python3
+      - name: Gate, verify and export only if ready
+        run: python3 scripts/pre_fab_gate.py --export --report manufacturing/handoff/pre-fab-status.json
+      - name: Upload prototype-only manufacturing files
+        uses: actions/upload-artifact@v4
+        with:
+          name: first-article-manufacturing-candidate
+          path: manufacturing/handoff/prototype-gerbers/
+          if-no-files-found: error

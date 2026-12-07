@@ -1,0 +1,51 @@
+# Extracted from AnyLeaf single radio PCB and embedded schematic pin names at 7302cdf9603394e0e5582ab852437479b31553e1. MIT.
+# ref\tvalue\tfootprint\tpad:pin_name:source_net (pipe separated); '-' = PCB pad without net.
+C1	1u	Capacitor_SMD:C_0402_1005Metric	1:~:GND|2:~:/PWR_IN
+C2	2.2u	Capacitor_SMD:C_0402_1005Metric	1:~:GND|2:~:+3V3
+C3	10n	Capacitor_SMD:C_0402_1005Metric	1:~:GND|2:~:Net-(C3-Pad2)
+C4	470n, 10V	Capacitor_SMD:C_0402_1005Metric	1:~:/V_DCC|2:~:GND
+C5	10n	Capacitor_SMD:C_0402_1005Metric	1:~:GND|2:~:/V_DCC
+C6	100n	Capacitor_SMD:C_0402_1005Metric	1:~:GND|2:~:+3V3
+C7	100n	Capacitor_SMD:C_0402_1005Metric	1:~:GND|2:~:+3V3
+C8	10p	Capacitor_SMD:C_0402_1005Metric	1:~:GND|2:~:Net-(C8-Pad2)
+C9	10p	Capacitor_SMD:C_0402_1005Metric	1:~:GND|2:~:Net-(C9-Pad2)
+C10	1u 25v	Capacitor_SMD:C_0402_1005Metric	1:~:Net-(C10-Pad1)|2:~:GND
+C11	100n	Capacitor_SMD:C_0402_1005Metric	1:~:GND|2:~:+3V3
+C12	10u	Capacitor_SMD:C_0402_1005Metric	1:~:GND|2:~:+3V3
+C13	1u 25v	Capacitor_SMD:C_0402_1005Metric	1:~:+3V3|2:~:GND
+C14	1.2p	Capacitor_SMD:C_0402_1005Metric	1:~:/ANT1|2:~:GND
+C15	1.2p	Capacitor_SMD:C_0402_1005Metric	1:~:/ANT2|2:~:GND
+C16	1.2p	Capacitor_SMD:C_0402_1005Metric	1:~:Net-(C16-Pad1)|2:~:GND
+C17	10p	Capacitor_SMD:C_0402_1005Metric	1:~:GND|2:~:+3V3
+C18	100n	Capacitor_SMD:C_0402_1005Metric	1:~:+3V3|2:~:GND
+C19	10p	Capacitor_SMD:C_0402_1005Metric	1:~:+3V3|2:~:GND
+C20	1.2p	Capacitor_SMD:C_0402_1005Metric	1:~:Net-(C20-Pad1)|2:~:GND
+D1	LED	LED_SMD:LED_0603_1608Metric	1:K:GND|2:A:Net-(D1-Pad2)
+J1	Conn_Coaxial	Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical	1:In:Net-(C16-Pad1)|2:Ext:GND
+J3	Conn_01x01_Female	TestPoint:TestPoint_Pad_2.5x2.5mm	1:Pin_1:GND
+J4	Conn_01x01_Female	TestPoint:TestPoint_Pad_2.5x2.5mm	1:Pin_1:/PWR_IN
+J5	Conn_01x01_Female	TestPoint:TestPoint_Pad_2.5x2.5mm	1:Pin_1:/TX
+J6	Conn_01x01_Female	TestPoint:TestPoint_Pad_2.5x2.5mm	1:Pin_1:/RX
+J7	Conn_01x04_Male	Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal	1:Pin_1:/RX|2:Pin_2:/TX|3:Pin_3:/PWR_IN|4:Pin_4:GND|MP:?:-
+J8	Conn_Coaxial	Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical	1:In:Net-(C20-Pad1)|2:Ext:GND
+J10	Conn_01x01_Female	TestPoint:TestPoint_Pad_1.0x1.0mm	1:Pin_1:/BOOT
+J11	Conn_01x01_Female	TestPoint:TestPoint_Pad_1.0x1.0mm	1:Pin_1:GND
+L1	15u	Inductor_SMD:L_0805_2012Metric	1:1:/V_DCC|2:2:/V_DCC2
+L2	3n	Inductor_SMD:L_0402_1005Metric	1:1:/ANT1|2:2:Net-(C16-Pad1)
+L3	3n	Inductor_SMD:L_0402_1005Metric	1:1:/ANT2|2:2:Net-(C20-Pad1)
+R1	100k	Resistor_SMD:R_0402_1005Metric	1:~:/PWR_TXEN|2:~:GND
+R2	10k	Resistor_SMD:R_0402_1005Metric	1:~:Net-(C10-Pad1)|2:~:+3V3
+R3	2.2k	Resistor_SMD:R_0402_1005Metric	1:~:Net-(R3-Pad1)|2:~:Net-(R3-Pad2)
+R4	1.2k	Resistor_SMD:R_0402_1005Metric	1:~:Net-(R4-Pad1)|2:~:Net-(R3-Pad2)
+R5	3.3k	Resistor_SMD:R_0402_1005Metric	1:~:Net-(D1-Pad2)|2:~:/ELRS_LED
+R6	12k	Resistor_SMD:R_0402_1005Metric	1:~:Net-(R6-Pad1)|2:~:GND
+R7	10k	Resistor_SMD:R_0402_1005Metric	1:~:/RST|2:~:+3V3
+R8	10k	Resistor_SMD:R_0402_1005Metric	1:~:/CS|2:~:GND
+R9	10k	Resistor_SMD:R_0402_1005Metric	1:~:+3V3|2:~:/BOOT
+U1	3V3. 500mA	Package_TO_SOT_SMD:TSOT-23-5	1:VIN:/PWR_IN|2:GND:GND|3:~{SHDN}:/PWR_IN|4:NC:unconnected-(U1-Pad4)|5:VOUT:+3V3
+U2	SX1281	Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm	1:VR_PA:Net-(C3-Pad2)|2:VDD_IN:/V_DCC|3:NRESET:/RST|4:XTA:Net-(U2-Pad4)|5:GND:GND|6:XTB:Net-(U2-Pad6)|7:BUSY:/BUSY|8:DIO1:/DIO|9:DIO2:unconnected-(U2-Pad9)|10:DIO3:unconnected-(U2-Pad10)|11:VBAT_IO:+3V3|12:DCC_FB:/V_DCC|13:GND:GND|14:DCC_SW:/V_DCC2|15:VBAT:+3V3|16:MISO_TX:/MISO|17:MOSI_RX:/MOSI|18:SCK_RTSN:/SCK|19:NSS_CTS:/CS|20:GND:GND|21:GND:GND|22:RFIO:/RADIO_OUT|23:GND:GND|24:GND:GND|25:EP_GND:GND
+U3	ESP8285	Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm	1:VDDA:+3V3|2:LNA:/ANT_TRACE|3:VDD3P3:+3V3|4:VDD3P3:+3V3|5:VDD_RTC:unconnected-(U3-Pad5)|6:TOUT:unconnected-(U3-Pad6)|7:CHIP_EN:Net-(C10-Pad1)|8:XPD_DCDC:/ELRS_LED|9:MTMS:/SCK|10:MTDI:/MISO|11:VDDPST:+3V3|12:MTCK:/MOSI|13:MTDO:/CS|14:GPIO2:/RST|15:GPIO0:/BOOT|16:GPIO4:/DIO|17:VDDPST:+3V3|18:SDIO_DATA_2:/ANT_SEL|19:SDIO_DATA_3:/PWR_TXEN|20:SDIO_CMD:unconnected-(U3-Pad20)|21:SDIO_CLK:unconnected-(U3-Pad21)|22:SDIO_DATA_0:unconnected-(U3-Pad22)|23:SDIO_DATA_1:unconnected-(U3-Pad23)|24:GPIO5:/BUSY|25:U0RXD:/RX|26:U0TXD:/TX|27:XTAL_OUT:Net-(C8-Pad2)|28:XTAL_IN:Net-(C9-Pad2)|29:VDDD:+3V3|30:VDDA:+3V3|31:RES12K:Net-(R6-Pad1)|32:~{EXT_RSTB}:+3V3|33:GND:GND
+U4	2450FM07D0034T	Anyleaf_Shared:2450FM07D0034	1:~:/RADIO_OUT|2:~:GND|3:~:/FRONTEND_IN|4:~:GND
+U6	SE2431L	Package_DFN_QFN:QFN-24-1EP_3x4mm_P0.4mm_EP1.65x2.65mm	1:B2:Net-(R3-Pad1)|2:B1:Net-(R4-Pad1)|3:?:-|4:?:-|5:?:-|6:TR:/FRONTEND_IN|7:?:-|8:?:-|9:GND:GND|10:GND:GND|11:GND:GND|12:GND:GND|13:ANT2:/ANT2|14:GND:GND|15:ANT1:/ANT1|16:ANT_SEL:/ANT_SEL|17:?:-|18:GND:GND|19:VCC2:+3V3|20:CSD:+3V3|21:CPS:+3V3|22:VCC1:+3V3|23:BOUT:Net-(R3-Pad2)|24:CTX:/PWR_TXEN|25:GND_EP:GND
+Y1	26M	Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm	1:1:Net-(C8-Pad2)|2:2:GND|3:3:Net-(C9-Pad2)|4:4:GND
+Y2	52Mhz, 8pF	Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm	1:1:Net-(U2-Pad4)|2:2:GND|3:3:Net-(U2-Pad6)|4:4:GND

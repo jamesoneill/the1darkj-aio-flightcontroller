@@ -1,0 +1,282 @@
+#!/usr/bin/env python3
+"""Prototype PCB fabrication readiness gate for the1darkj AIO.
+
+Not a substitute for electrical engineering review.  The source delivered in
+Rev A8 is a mechanical outline, not an electrically routed board.  This script
+rejects that source and will *never* emit misleading Gerbers for it.
+
+For a future completed board, requires native KiCad ERC/DRC and schematic parity,
+complete placement and routing, build artifacts, and a reviewed BOM.  A first-
+article prototype is distinct from mass-production / airworthiness approval.
+"""
+from __future__ import annotations
+import argparse
+import csv
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_SCHEMATIC = ROOT / 'integrated/the1darkj-whoop-aio-a7.kicad_sch'
+MECHANICAL_BOARD = ROOT / 'mechanical/the1darkj-rev-a8-40mm-frame.kicad_pcb'
+FINAL_BOARD = ROOT / 'pcb/the1darkj-whoop-aio.kicad_pcb'
+REPORT = ROOT / 'manufacturing/handoff/pre-fab-status.json'
+INVENTORY = ROOT / 'manufacturing/a7-component-inventory.csv'
+EXTRA_SCHEMATICS = (
+    'integrated/10-elrs-rf.kicad_sch',
+    'integrated/13-ai-power-sequencer.kicad_sch',
+    'integrated/14-ai-host-interface.kicad_sch',
+)
+# These are final target binaries, NOT host tests or firmware source code.
+FIRMWARE_ARTIFACTS = (
+    'firmware/build/betaflight-the1darkj.hex',
+    'firmware/build/elrs-rx.bin',
+    'firmware/build/bluejay-efm8bb51.hex',
+    'firmware/build/stm32n657-ai.bin',
+)
+
+
+def digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def read_inventory(path: Path) -> list[dict[str, str]]:
+    with path.open(encoding='utf-8-sig', newline='') as handle:
+        rows = list(csv.DictReader(handle))
+    required = {'reference', 'footprint', 'fitted_per_board', 'footprint_check'}
+    if not rows or not required.issubset(rows[0]):
+        raise ValueError('manufacturing BOM inventory is missing required columns or rows')
+    return [r for r in rows if r['fitted_per_board'].strip() == '1']
+
+
+def inspect_board(path: Path) -> dict:
+    if not path.is_file():
+        return {'exists': False, 'footprints': 0, 'signal_footprints': 0,
+                'tracks': 0, 'vias': 0, 'zones': 0, 'nets': 0, 'reference_ids': []}
+    source = path.read_text(encoding='utf-8')
+    footprint_blocks = re.findall(r'(?m)^\(footprint\s+"[^"\n]+"[\s\S]*?(?=^\(footprint\s+"|^\(gr_|^\(segment\s|^\(via\s|^\(zone\s|^\)\s*$)', source)
+    # All refs are on the model's footprint blocks. Exclude mechanical/test-only
+    # objects when comparing against schematic BoM components.
+    refs = []
+    for block in footprint_blocks:
+        m = re.search(r'\(property "Reference" "([^"\n]+)"', block)
+        if m:
+            refs.append(m.group(1))
+    signals = [x for x in refs if not re.fullmatch(r'H\d+', x)]
+    return {
+        'exists': True,
+        'footprints': len(footprint_blocks),
+        'signal_footprints': len(signals),
+        'tracks': len(re.findall(r'(?m)^\(segment\s', source)),
+        'vias': len(re.findall(r'(?m)^\(via\s', source)),
+        'zones': len(re.findall(r'(?m)^\(zone\s', source)),
+        'nets': len(re.findall(r'(?m)^\(net\s+(?!0(?:\s|\)))\d+', source)),
+        'reference_ids': sorted(refs),
+    }
+
+
+def _cli_check(cmd: list[str], path: Path) -> dict:
+    """Run a fresh native command; old JSON alone never counts as a pass."""
+    try:
+        result = subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True,
+                                timeout=180)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return {'passed': False, 'error': str(exc), 'command': cmd}
+    return {'passed': result.returncode == 0 and path.exists() and path.stat().st_size > 10,
+            'exit_code': result.returncode, 'stdout': result.stdout[-1200:],
+            'stderr': result.stderr[-1200:], 'command': cmd,
+            'artifact': str(path.relative_to(ROOT)) if path.exists() else None}
+
+
+def audit(root: Path = ROOT, *, run_native: bool = True) -> dict:
+    # Root override is for isolated tests; never write to the supplied source.
+    out = {'revision': 'A9 pre-fab audit', 'prototype_quantity': 4,
+           'date_utc': datetime.now(timezone.utc).isoformat(),
+           'safe_to_export_fab_files': False, 'physical_test_performed': False,
+           'checks': {}, 'blockers': []}
+    blocks = out['blockers']
+    final_board = root / FINAL_BOARD.relative_to(ROOT)
+    board_path = final_board if final_board.is_file() else root / MECHANICAL_BOARD.relative_to(ROOT)
+    if not final_board.is_file():
+        blocks.append('Missing authoritative electrical PCB: pcb/the1darkj-whoop-aio.kicad_pcb')
+    sch_path = root / DEFAULT_SCHEMATIC.relative_to(ROOT)
+    inv_path = root / INVENTORY.relative_to(ROOT)
+    missing = [p for p in EXTRA_SCHEMATICS if not (root / p).is_file()]
+    out['checks']['required_sheets'] = {'missing': missing, 'root_exists': sch_path.is_file()}
+    if missing or not sch_path.is_file():
+        blocks.append('Missing essential flight radio and/or AI processor/power schematic sections')
+    try:
+        items = read_inventory(inv_path)
+    except (ValueError, OSError) as exc:
+        items = []
+        blocks.append(f'Fitted inventory unavailable: {exc}')
+    footprint_empty = sorted(r['reference'] for r in items if not r['footprint'].strip())
+    footprint_draft = sorted(r['reference'] for r in items if 'DRAFT' in r['footprint'].upper())
+    footprint_unvalidated = sorted(r['reference'] for r in items if
+                                   'MISSING_' in r['footprint_check'] or
+                                   'DRAFT' in r['footprint_check'])
+    out['checks']['bom_footprints'] = {
+        'fitted_count': len(items),
+        'missing_count': len(footprint_empty), 'missing_refs': footprint_empty,
+        'draft_count': len(footprint_draft), 'draft_refs': footprint_draft,
+        'unvalidated_count': len(footprint_unvalidated),
+        'unvalidated_refs': footprint_unvalidated,
+    }
+    if not items:
+        blocks.append('No fitted components in BOM')
+    if footprint_empty or footprint_draft or footprint_unvalidated:
+        blocks.append('Fitted BOM has missing/draft/unvalidated footprints')
+    approved_bom = root / 'manufacturing/handoff/approved-bom.csv'
+    if not approved_bom.is_file():
+        blocks.append('Missing reviewed orderable BOM with manufacturer part numbers and supplier sourcing')
+    else:
+        try:
+            with approved_bom.open(encoding='utf-8-sig', newline='') as handle:
+                reviewed = list(csv.DictReader(handle))
+            if (not reviewed or {r.get('reference') for r in reviewed} != {r['reference'] for r in items}
+                    or any(not r.get('manufacturer_part_number') or not r.get('manufacturer') for r in reviewed)):
+                blocks.append('Approved BOM not complete or missing manufacturer part numbers')
+        except (OSError, ValueError):
+            blocks.append('Approved BOM cannot be read')
+    b = inspect_board(board_path)
+    inv_refs = {r['reference'] for r in items}
+    board_refs = set(b['reference_ids'])
+    not_placed = sorted(inv_refs - board_refs)
+    b['missing_fitted_reference_count'] = len(not_placed)
+    b['missing_fitted_reference_examples'] = not_placed[:30]
+    out['checks']['board'] = b
+    if not b['exists'] or b['signal_footprints'] < len(items) or not_placed:
+        blocks.append('PCB lacks placement matching the fitted BOM')
+    if not b['tracks'] or not b['nets']:
+        blocks.append('PCB is a mechanical drawing without routed electrical nets')
+    # Target firmware hashes are mandatory: a passing host test is not flashed firmware.
+    firmware = {}
+    if not (root / 'firmware/betaflight/configs/COMM/THE1DARKJ_AIO/config.h').is_file():
+        blocks.append('Missing pinned and compiled Betaflight target configuration for actual MCU resources')
+    for path in FIRMWARE_ARTIFACTS:
+        p = root / path
+        firmware[path] = {
+            'present': p.is_file() and p.stat().st_size > 0,
+            'sha256': digest(p) if p.is_file() and p.stat().st_size > 0 else None,
+        }
+    out['checks']['firmware'] = firmware
+    if not all(x['present'] for x in firmware.values()):
+        blocks.append('Native Betaflight, ELRS, ESC and AI firmware build evidence is incomplete')
+    build_manifest = root / 'firmware/build/build-manifest.json'
+    if not build_manifest.is_file():
+        blocks.append('Missing pinned native firmware provenance and artifact-hash manifest')
+    else:
+        try:
+            m = json.loads(build_manifest.read_text(encoding='utf-8'))
+            if not isinstance(m.get('artifacts'), dict) or any(
+                    m['artifacts'].get(k) != v['sha256'] for k, v in firmware.items()):
+                blocks.append('Firmware build-manifest hash mismatch or missing artifacts')
+        except (OSError, ValueError):
+            blocks.append('Invalid native firmware provenance manifest')
+    tool = shutil.which('kicad-cli') if run_native else None
+    out['checks']['native_kicad'] = {'available': bool(tool), 'cli_path': tool,
+                                    'erc': None, 'drc': None}
+    if not tool:
+        blocks.append('Native KiCad CLI not available or was not executed')
+    elif run_native and sch_path.exists() and board_path.exists():
+        # Create fresh checks. These are NOT production sign-off: independent review remains necessary.
+        report_dir = root / 'manufacturing/handoff/native-checks'
+        report_dir.mkdir(parents=True, exist_ok=True)
+        erc_report = report_dir / 'whole-board-erc.json'
+        drc_report = report_dir / 'whole-board-drc.json'
+        out['checks']['native_kicad']['version'] = subprocess.run(
+            [tool, 'version'], capture_output=True, text=True, timeout=10).stdout.strip()
+        erc = _cli_check([tool, 'sch', 'erc', '--format', 'json', '--exit-code-violations',
+                          '-o', str(erc_report), str(sch_path)], erc_report)
+        drc = _cli_check([tool, 'pcb', 'drc', '--schematic-parity', '--format', 'json',
+                          '--exit-code-violations', '-o', str(drc_report), str(board_path)], drc_report)
+        out['checks']['native_kicad'].update({'erc': erc, 'drc': drc})
+        if not erc['passed'] or not drc['passed']:
+            blocks.append('Fresh native KiCad ERC and/or PCB DRC failed')
+    # A sign-off on exact files/part numbers is required in addition to the CAD reports.
+    qa = root / 'manufacturing/handoff/independent_pre_fab_review.json'
+    if qa.is_file():
+        try:
+            details = json.loads(qa.read_text(encoding='utf-8'))
+            if (details.get('approved_for_prototype_fabrication') is True
+                    and details.get('reviewer') and details.get('schematic_sha256') == digest(sch_path)
+                    and details.get('pcb_sha256') == digest(board_path)):
+                out['checks']['independent_review'] = 'reviewed exact board/schematic SHA-256'
+            else:
+                out['checks']['independent_review'] = 'approval is missing or hashes differ'
+                blocks.append('No independent review approval for exact schematic and PCB')
+        except (ValueError, OSError):
+            blocks.append('Invalid independent review document')
+    else:
+        out['checks']['independent_review'] = 'not present'
+        blocks.append('No independent review approval for exact schematic and PCB')
+    out['safe_to_export_fab_files'] = len(blocks) == 0
+    return out
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--report', default=str(REPORT))
+    parser.add_argument('--export', action='store_true', help='export prototype gerbers only after all gates pass')
+    args = parser.parse_args()
+    result = audit()
+    report = Path(args.report)
+    report.parent.mkdir(parents=True, exist_ok=True)
+    report.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    print(f"Prototype fabrication: {'CANDIDATE' if result['safe_to_export_fab_files'] else 'BLOCKED'}")
+    print(f"Fitted BOM references: {result['checks']['bom_footprints']['fitted_count']}")
+    board = result['checks']['board']
+    print(f"Board placed/connected: {board['signal_footprints']} signal footprints, {board['tracks']} tracks, {board['nets']} nets")
+    for b in result['blockers']:
+        print('BLOCK:', b)
+    print('Report:', report)
+    if not args.export:
+        return 0  # Reporting succeeds even when fabrication must remain blocked.
+    if not result['safe_to_export_fab_files']:
+        print('REFUSED: no Gerbers, drills or placement files exported.', file=sys.stderr)
+        return 2
+    # This block deliberately remains a conservative hand-off. Physical QA and
+    # final prototype signoff must be separate from software approval.
+    tool = shutil.which('kicad-cli')
+    pcb = FINAL_BOARD
+    output = ROOT / 'manufacturing/handoff/prototype-gerbers'
+    if output.exists() and any(output.iterdir()):
+        print('REFUSED: fabrication directory already contains files; prevent stale-file mixing.', file=sys.stderr)
+        return 2
+    with tempfile.TemporaryDirectory(prefix='the1darkj-pcb-') as tmp:
+        stage = Path(tmp)
+        jobs = (
+            [tool, 'pcb', 'export', 'gerbers', '-l',
+             'F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,F.Paste,B.Paste,Edge.Cuts',
+             '-o', str(stage), str(pcb)],
+            [tool, 'pcb', 'export', 'drill', '-o', str(stage), str(pcb)],
+            [tool, 'pcb', 'export', 'pos', '--format', 'csv', '--side', 'both',
+             '--exclude-dnp', '-o', str(stage / 'placement.csv'), str(pcb)],
+        )
+        for cmd in jobs:
+            subprocess.run(cmd, cwd=ROOT, check=True, timeout=180)
+        files = [p for p in stage.iterdir() if p.is_file() and p.stat().st_size > 0]
+        if len(files) < 10 or not any(p.suffix == '.drl' for p in files):
+            print('REFUSED: fabrication output incomplete; discarded staging files.', file=sys.stderr)
+            return 2
+        output.mkdir(parents=True, exist_ok=True)
+        for p in files:
+            shutil.move(str(p), str(output / p.name))
+        manifest = {'status': 'PROTOTYPE CANDIDATE - NOT PRODUCTION APPROVED',
+                    'schematic_sha256': digest(DEFAULT_SCHEMATIC),
+                    'pcb_sha256': digest(FINAL_BOARD),
+                    'generated_files': {f.name: digest(f) for f in output.iterdir() if f.is_file()}}
+        (output / 'manifest-sha256.json').write_text(json.dumps(manifest, indent=2) + '\n')
+    print(f'Candidate first-article files exported to {output}; still subject to physical QA.')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
