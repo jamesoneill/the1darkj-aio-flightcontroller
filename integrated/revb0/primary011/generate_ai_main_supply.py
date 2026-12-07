@@ -13,8 +13,8 @@ PINS={'TPS63802DLA':[(10,'VIN','power_in'),(1,'EN','input'),(2,'MODE','input'),(
 PARTS=[
  ('U1601','TPS63802DLA','TPS63802DLAR',76.2,63.5,['VBAT','AI_MAIN_EN','VBAT','GND','AI_MAIN_FB','3V3_AI_MAIN','AI_MAIN_SW1','AI_MAIN_SW2','GND','AI_MAIN_PG_TEST'],'TPS63802DLAR','the1darkj-B0-Primary011:TI_DLA0010A_DRAFT'),
  ('L1601','L','0.47uH',172.72,38.1,['AI_MAIN_SW1','AI_MAIN_SW2'],'DFE201612E-R47M=P2','the1darkj-B0-Primary011:Murata_DFE201612E_DRAFT'),
- ('R1601','R','511k 1%',172.72,63.5,['3V3_AI_MAIN','AI_MAIN_FB'],'RC0402FR-07511KL','Resistor_SMD:R_0402_1005Metric'),
- ('R1602','R','91k 1%',172.72,83.82,['AI_MAIN_FB','GND'],'RC0402FR-0791KL','Resistor_SMD:R_0402_1005Metric'),
+ ('R1601','R','51.1k 0.1%',172.72,63.5,['3V3_AI_MAIN','AI_MAIN_FB'],'RT0402BRD0751K1L','Resistor_SMD:R_0402_1005Metric'),
+ ('R1602','R','9.1k 0.1%',172.72,83.82,['AI_MAIN_FB','GND'],'RT0402BRD079K1L','Resistor_SMD:R_0402_1005Metric'),
  ('R1603','R','100k 1%',172.72,104.14,['3V3_AI_MAIN','AI_MAIN_PG_TEST'],'RC0402FR-07100KL','Resistor_SMD:R_0402_1005Metric'),
  ('C1601','C','10uF 10V X5R',76.2,104.14,['VBAT','GND'],'GRM188R61A106ME69','Capacitor_SMD:C_0603_1608Metric'),
  ('C1602','C','22uF 10V X5R',76.2,124.46,['3V3_AI_MAIN','GND'],'GRM188R61A226ME15','Capacitor_SMD:C_0603_1608Metric'),
@@ -36,7 +36,7 @@ def sym(kind,prefix=''):
     return '\n'.join(s)+'))'
 
 def generate():
-    rid=U('root'); s=[f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {rid}) (paper "A4")','(title_block (title "Rev B0 - switched AI primary 3.3V candidate") (date "2026-12-06") (rev "011 DRAFT") (comment 1 "NOT FABRICATION READY - AON timing, hardware sequencer, hold-up and ERC pending"))','(lib_symbols',*(sym(k,LIB+':') for k in PINS),')']
+    rid=U('root'); s=[f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {rid}) (paper "A4")','(title_block (title "Rev B0 - switched AI primary 3.3V candidate") (date "2026-12-07") (rev "017 DRAFT") (comment 1 "NOT FABRICATION READY - AON timing, hardware sequencer, hold-up and ERC pending"))','(lib_symbols',*(sym(k,LIB+':') for k in PINS),')']
     rows=[]; bom=[]
     for ref,kind,value,x,y,nets,mpn,fp in PARTS:
         pins=list(pin_geometry(kind)); assert len(pins)==len(nets)

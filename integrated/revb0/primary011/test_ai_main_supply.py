@@ -47,11 +47,24 @@ class SupplyTest(unittest.TestCase):
         before={p:p.read_bytes() for p in files};subprocess.run([sys.executable,str(HERE/'generate_ai_main_supply.py')],check=True)
         self.assertEqual(before,{p:p.read_bytes() for p in files})
     def test_screening_not_guarantee(self):
-        # Nominal + independent PWM resistor/FB corners; abs bias bounded separately.
-        nom=.5*(1+511/91); low=.495*(1+511*.99/(91*1.01))-.0000001*511000*1.01; high=.505*(1+511*1.01/(91*.99))+.0000001*511000*1.01
-        self.assertAlmostEqual(nom,3.3076923,places=6);self.assertGreater(low,3.15);self.assertLess(high,3.46)
+        from primary_margin import evaluate
+        r=evaluate()
+        self.assertAlmostEqual(r['nominal_v'],3.3076923,places=6)
+        self.assertGreater(r['margin_v'],.05)
+        self.assertLess(r['old_margin_v'],0)
+        self.assertLess(r['high_v'],3.37)
         # TI table: 7uF effective output minimum; assumed 20% tolerance and 50% DC derate only (not a vendor curve).
         self.assertGreater(44*.8*.5,7)
+    def test_feedback_parts_match_cad_and_bom(self):
+        _,d=read_graph()
+        props={p['Reference']:p for sym in children(d,'symbol') for p in [{v[1]:v[2] for v in children(sym,'property')}]}
+        with (HERE/'16-ai-main-supply-bom.csv').open() as f: bom={r['ref']:r for r in csv.DictReader(f)}
+        for ref,value,mpn in [('R1601','51.1k 0.1%','RT0402BRD0751K1L'),('R1602','9.1k 0.1%','RT0402BRD079K1L')]:
+            self.assertEqual(props[ref]['Value'],value)
+            self.assertEqual(props[ref]['MPN'],mpn)
+            self.assertEqual(bom[ref]['value'],value)
+            self.assertEqual(bom[ref]['candidate_mpn'],mpn)
+            self.assertEqual(bom[ref]['draft_footprint'],'Resistor_SMD:R_0402_1005Metric')
     def test_default_off_and_independent(self):
         graph,d=read_graph()
         self.assertEqual(graph['R1604'],{'1':'AI_MAIN_EN','2':'GND'})
