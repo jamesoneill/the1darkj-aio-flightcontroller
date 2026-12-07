@@ -91,17 +91,35 @@
       "symbol_instances": 6,
       "pins": 18,
       "geometry_conflicts": {}
+    },
+    {
+      "sheet": "16-ai-main-supply.kicad_sch",
+      "symbol_instances": 10,
+      "pins": 27,
+      "geometry_conflicts": {}
+    },
+    {
+      "sheet": "20-ai-holdup-input.kicad_sch",
+      "symbol_instances": 7,
+      "pins": 22,
+      "geometry_conflicts": {}
+    },
+    {
+      "sheet": "21-ai-battery-monitor.kicad_sch",
+      "symbol_instances": 6,
+      "pins": 16,
+      "geometry_conflicts": {}
     }
   ],
-  "symbol_instances": 442,
-  "unique_references": 442,
-  "on_board": 434,
-  "fitted_bom": 402,
+  "symbol_instances": 465,
+  "unique_references": 465,
+  "on_board": 457,
+  "fitted_bom": 425,
   "footprint_status": {
-    "BUNDLED_GEOMETRY_UNAPPROVED": 347,
+    "BUNDLED_GEOMETRY_UNAPPROVED": 365,
     "MISSING_FOOTPRINT": 18,
     "MISSING_BUNDLED_GEOMETRY": 59,
-    "DRAFT_LAND_PATTERN": 10
+    "DRAFT_LAND_PATTERN": 15
   },
   "cross_sheet_global_labels": {
     "+3V3_ELRS": [
@@ -136,11 +154,17 @@
       "05-camera-tap.kicad_sch",
       "06-vision-memory.kicad_sch",
       "13-ai-n657-bga.kicad_sch",
-      "14-ai-uart-isolation.kicad_sch"
+      "14-ai-uart-isolation.kicad_sch",
+      "16-ai-main-supply.kicad_sch"
     ],
     "3V3_VIDEO": [
       "02-regulated-power.kicad_sch",
       "05-camera-tap.kicad_sch"
+    ],
+    "AI_PRIMARY_VIN": [
+      "16-ai-main-supply.kicad_sch",
+      "20-ai-holdup-input.kicad_sch",
+      "21-ai-battery-monitor.kicad_sch"
     ],
     "BAT_ADC": [
       "02-regulated-power.kicad_sch",
@@ -285,7 +309,10 @@
       "11-gnss.kicad_sch",
       "12-usb-swd.kicad_sch",
       "13-ai-n657-bga.kicad_sch",
-      "14-ai-uart-isolation.kicad_sch"
+      "14-ai-uart-isolation.kicad_sch",
+      "16-ai-main-supply.kicad_sch",
+      "20-ai-holdup-input.kicad_sch",
+      "21-ai-battery-monitor.kicad_sch"
     ],
     "I2C2_SCL": [
       "03-flight-imu.kicad_sch",
@@ -360,7 +387,9 @@
       "02-regulated-power.kicad_sch",
       "02b-elrs-supply.kicad_sch",
       "07-four-esc.kicad_sch",
-      "08-current-monitor.kicad_sch"
+      "08-current-monitor.kicad_sch",
+      "20-ai-holdup-input.kicad_sch",
+      "21-ai-battery-monitor.kicad_sch"
     ],
     "VIDEO_EN": [
       "02-regulated-power.kicad_sch",
@@ -388,6 +417,7 @@
     "AI_1V8_PMU_FILTERED": "13-ai-n657-bga.kicad_sch",
     "AI_1V8_SW": "06-vision-memory.kicad_sch",
     "AI_AUX_ENABLE_FROM_SEQUENCER": "06-vision-memory.kicad_sch",
+    "AI_BATTERY_OK_RAW": "21-ai-battery-monitor.kicad_sch",
     "AI_BOOT0": "13-ai-n657-bga.kicad_sch",
     "AI_BUFFER_OUT": "05-camera-tap.kicad_sch",
     "AI_BUFFER_SOURCE": "05-camera-tap.kicad_sch",
@@ -396,6 +426,7 @@
     "AI_CVBS_CONNECTED": "05-camera-tap.kicad_sch",
     "AI_CVBS_DIV": "05-camera-tap.kicad_sch",
     "AI_EN": "03-flight-imu.kicad_sch",
+    "AI_MAIN_EN": "16-ai-main-supply.kicad_sch",
     "AI_NRST": "13-ai-n657-bga.kicad_sch",
     "AI_PDR_ON": "13-ai-n657-bga.kicad_sch",
     "AI_PWR_ON_OUT": "13-ai-n657-bga.kicad_sch",

@@ -30,13 +30,21 @@ def write_table(name,entries):
  (O/name).write_text('('+('sym_lib_table' if name=='sym-lib-table' else 'fp_lib_table')+' (version 7)\n'+'\n'.join(rows)+'\n)\n')
 base=parse((I/'the1darkj-whoop-aio-a7.kicad_sch').read_text())
 files=[prop(x)['Sheetfile'] for x in children(base,'sheet')]+['revb0/02b-elrs-supply.kicad_sch','revb0/10-elrs-rf.kicad_sch','revb0/13-ai-n657-bga.kicad_sch','revb0/14-ai-uart-isolation.kicad_sch']
+files += ['revb0/primary011/16-ai-main-supply.kicad_sch','revb0/holdup018/20-ai-holdup-input.kicad_sch','revb0/brownout019/21-ai-battery-monitor.kicad_sch']
 files.sort(key=lambda f:Path(f).name)
-assert len(files)==15 and len(set(files))==15
+assert len(files)==18 and len(set(files))==18
 # Preserve all original source sheets. Rebind each generated child to its actual parent sheet UUID.
-root=[f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {ROOT_ID}) (paper "A2")','(title_block (title "the1darkj WHOOP AIO Rev B0 - consolidated electrical draft") (rev "B0 / NOT FOR FABRICATION") (comment 1 "15 recovered circuit sheets; power sequencer and routing unfinished"))','(lib_symbols)']
+root=[f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {ROOT_ID}) (paper "A2")','(title_block (title "the1darkj WHOOP AIO Rev B0 - consolidated electrical draft") (rev "B0 / NOT FOR FABRICATION") (comment 1 "18 recovered circuit sheets; power sequencer and routing unfinished"))','(lib_symbols)']
 refs={}; labels=collections.defaultdict(set); missinglibs=collections.defaultdict(dict); reports=[]
 sym_paths=libtable(I/'sym-lib-table'); fp_paths=libtable(I/'fp-lib-table')
 fp_paths['the1darkj-RevB0-AI']='the1darkj-RevB0-AI.pretty'
+for sub in ('primary011','holdup018','brownout019'):
+ for k,v in libtable(I/'revb0'/sub/'fp-lib-table').items():
+  assert k not in fp_paths
+  fp_paths[k]='revb0/'+sub+'/'+v
+ for k,v in libtable(I/'revb0'/sub/'sym-lib-table').items():
+  assert k not in sym_paths
+  sym_paths[k]='revb0/'+sub+'/'+v
 # Register real bundled geometry where original library table omitted it; no guessed land patterns.
 for k,v in {'Inductor_SMD':'../rev-a5-source/power-core-a5/Inductor_SMD.pretty'}.items():
  if (I/v).is_dir():fp_paths[k]=v
@@ -80,7 +88,7 @@ rows=[]
 for ref,(name,p,inst,path) in sorted(refs.items()):
  on_board=one(inst,'on_board')!=['on_board','no']; in_bom=one(inst,'in_bom')!=['in_bom','no']; dnp=one(inst,'dnp')==['dnp','yes']; fp=p.get('Footprint',''); prefix,_,short=fp.partition(':'); footprint_file=(I/fp_paths[prefix]/(short+'.kicad_mod')) if prefix in fp_paths and short else None
  status='NOT_APPLICABLE' if not on_board else 'MISSING_FOOTPRINT' if not fp else 'DRAFT_LAND_PATTERN' if 'DRAFT' in fp.upper() else 'BUNDLED_GEOMETRY_UNAPPROVED' if footprint_file and footprint_file.is_file() else 'MISSING_BUNDLED_GEOMETRY'
- rows.append({'sheet':name,'reference':ref,'value':p['Value'],'footprint':fp,'on_board':int(on_board),'fitted_per_board':int(on_board and in_bom and not dnp),'quantity_four_boards':4*int(on_board and in_bom and not dnp),'dnp':int(dnp),'footprint_check':status,'footprint_path':str(footprint_file.relative_to(R)) if footprint_file and footprint_file.is_file() and footprint_file.is_relative_to(R) else (os.path.relpath(footprint_file,R) if footprint_file and footprint_file.is_file() else ''),'production_approved':'NO'})
+ rows.append({'sheet':name,'reference':ref,'value':p['Value'],'footprint':fp,'on_board':int(on_board),'fitted_per_board':int(on_board and in_bom and not dnp),'quantity_four_boards':4*int(on_board and in_bom and not dnp),'dnp':int(dnp),'footprint_check':status,'footprint_path':str(footprint_file.relative_to(R)) if footprint_file and footprint_file.is_file() and footprint_file.is_relative_to(R) else (os.path.relpath(footprint_file,R) if footprint_file and footprint_file.is_file() else ''),'candidate_mpn':p.get('MPN',''),'production_approved':'NO'})
 with (R/'manufacturing/b0-component-inventory-DRAFT.csv').open('w',newline='') as f:
  w=csv.DictWriter(f,fieldnames=rows[0].keys());w.writeheader();w.writerows(rows)
 report={'status':'ENGINEERING ONLY; native ERC not run','root':str((O/(PROJECT+'.kicad_sch')).relative_to(R)),'sheets':reports,'symbol_instances':len(refs),'unique_references':len(refs),'on_board':sum(r['on_board'] for r in rows),'fitted_bom':sum(r['fitted_per_board'] for r in rows),'footprint_status':dict(collections.Counter(r['footprint_check'] for r in rows if r['on_board'])),'cross_sheet_global_labels':{k:sorted(v) for k,v in sorted(labels.items()) if len(v)>1},'single_sheet_labels':{k:next(iter(v)) for k,v in sorted(labels.items()) if len(v)==1},'missing_physical_power_sequencer':True}

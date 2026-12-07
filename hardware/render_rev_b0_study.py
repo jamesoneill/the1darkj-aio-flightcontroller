@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """2D CAD-derived footprint/pad view. Not a populated 3D model or fabrication output."""
 from pathlib import Path
-import sys,math
+import sys,math,json
 from PIL import Image,ImageDraw,ImageFont
 R=Path(__file__).resolve().parents[1];sys.path.insert(0,str(R/'integrated'));from sexpr_audit import parse,children,one
 board=parse((R/'hardware/rev-b0/DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb').read_text());F=children(board,'footprint')
 scale=20; out=Image.new('RGB',(1800,1040),'#10151b'); draw=ImageDraw.Draw(out)
 fontdir=Path('/usr/share/fonts/truetype/dejavu');font=lambda size,bold=False:ImageFont.truetype(str(fontdir/('DejaVuSans-Bold.ttf' if bold else 'DejaVuSans.ttf')),size)
 large=font(37,True); body=font(20); small=font(13); tiny=font(10,True)
-draw.text((40,25),'the1darkj  /  Rev B0',font=large,fill='#f5f6f6');draw.text((40,77),'CAD-derived PARTIAL placement study — 51 electrical footprints, 122 named nets, zero routed tracks',font=body,fill='#ffc26f')
+stats=json.loads((R/'validation/b0-placement-study.json').read_text())
+draw.text((40,25),'the1darkj  /  Rev B0',font=large,fill='#f5f6f6');draw.text((40,77),f"CAD-derived PARTIAL placement study — {stats['placed_electrical_footprints']} electrical footprints, {stats['named_nets']} named nets, zero routed tracks",font=body,fill='#ffc26f')
 for side,left in [('F',55),('B',945)]:
  top=170
  def xy(x,y):return (left+(x-100 if side=='F' else 140-x)*scale,top+(y-100)*scale)

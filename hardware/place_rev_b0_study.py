@@ -78,6 +78,25 @@ for ref in caprefs:
   if inside(a) and all(disjoint(a,b) for b in occupied['F']):
    occupied['F'].append(a);loc[ref]=(x,y,'F');break
  else:raise ValueError('No conservative study position for '+ref)
+# Add only the 021 recovered AI input-chain components with bundled land geometry.
+# Group each circuit around the AI region; this is courtyard packing, not qualified power-loop placement.
+# Keep switch/inductor/input/output capacitor candidates close by using each IC as anchor.
+# Distances are placement screens only; loop inductance and layer allocation remain unknown.
+clusters=[(('U1601','L1601','C1601','C1602','C1603','R1601','R1602','R1603','R1604','TP1601'),(126,126)),
+          (('U2201','C2201','R2201','U2001','C2001','C2002','C2003'),(121,105)),
+          (('U2101','C2102','R2101','R2102','C2101','R2103'),(128,110))]
+for refs,anchor in clusters:
+ for ref in refs:
+  assert rows[ref]['footprint_path'], ref
+  if ref=='U2001': anchor=loc['U2201'][:2]
+  if ref in ('C2001','C2002','C2003'): anchor=loc['U2001'][:2]
+  candidates=sorted(((x/4,y/4) for x in range(404,553) for y in range(404,553)),key=lambda p:((p[0]-anchor[0])**2+(p[1]-anchor[1])**2,p))
+  for x,y in candidates:
+   a=rect(ref,x,y,'F')
+   if inside(a) and all(disjoint(a,b) for b in occupied['F']):
+    occupied['F'].append(a);loc[ref]=(x,y,'F');break
+  else:raise ValueError('No conservative study position for '+ref)
+  if ref in ('U1601','U2201','U2101'): anchor=loc[ref][:2]
 # The full circuit inventory remains authoritative; no other parts are silently deemed placed.
 def sheet_info(name):
  d=parse((O/'sheets'/name).read_text()); lib={s[1]:s for s in children(one(d,'lib_symbols'),'symbol')}; uf=UF()
@@ -143,6 +162,10 @@ for ref,r,x,y,side,raw,ns,instance in selected:
   if tag in ('version','generator','generator_version','layer','at','tstamp','uuid','path','model'):continue
   if tag=='property' and d[1] in ('Reference','Value'):
    value=ref if d[1]=='Reference' else r['value'];b=re.sub(r'^(\(property\s+"[^"]+"\s+)"(?:\\.|[^"\\])*"',lambda m:m[1]+Q(value),b,count=1)
+  if tag=='fp_text' and d[1] in ('reference','value'):
+   # Legacy library text must become an actual board instance reference/value.
+   label='Reference' if d[1]=='reference' else 'Value'; value=ref if label=='Reference' else r['value']
+   b=re.sub(r'^\(fp_text\s+(?:reference|value)\s+"(?:\\.|[^"\\])*"',lambda m:'(property '+Q(label)+' '+Q(value),b,count=1)
   if tag=='pad':
    assert not one(d,'net')
    net=ns.get(d[1]);
