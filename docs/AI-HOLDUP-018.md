@@ -17,3 +17,5 @@ Ideal capacitor energy screen t=C*(Vstart²-Vend²)/(2*P), excluding leakage/ESR
 
 ## Verification
 `python3 integrated/revb0/holdup018/generate_holdup.py`; `python3 integrated/revb0/holdup018/test_holdup.py`; `python3 integrated/revb0/holdup018/hold_up_screen.py`; `python3 validation/run_a8.py`; `python3 scripts/release_gate.py --phase integration`; `python3 scripts/release_gate.py --phase production` (must remain blocked). Static graph/geometry tests are not native ERC or physical tests. KiCad CLI unavailable in current runtime. No parts ordered, no fabrication package, no independent review. Next scoped feature: coordinated hardware power-loss detection/charge limiting after quantified shutdown load and energy margin; do not wire up these unqualified drafts.
+
+**020 branch update:** this historical 018 document describes the original circuit. The current-limited revision replaces that sheet in place; see [020 design note](AI-CURRENT-LIMIT-020.md).

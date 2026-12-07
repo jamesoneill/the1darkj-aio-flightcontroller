@@ -35,7 +35,8 @@ class Validity(unittest.TestCase):
     def test_holdup_interface(self):
         with (P.parent/'holdup018/20-ai-holdup-input-pinmap.csv').open() as f: rows=list(csv.DictReader(f))
         pins={r['pin']:r['net'] for r in rows if r['ref']=='U2001'}
-        self.assertEqual(pins['1'],'VBAT');self.assertEqual(pins['6'],'AI_PRIMARY_VIN')
+        self.assertEqual(pins['1'],'AI_CHARGE_LOCAL');self.assertEqual(pins['6'],'AI_PRIMARY_VIN')
+        self.assertEqual({r['pin']:r['net'] for r in rows if r['ref']=='U2201'}['1'],'VBAT')
         self.assertNotIn('AI_BATTERY_OK_RAW',{r['net'] for r in rows})
     def test_local_sense_and_nc(self):
         d=parse(S.read_text());self.assertEqual(1,len(children(d,'no_connect')))
