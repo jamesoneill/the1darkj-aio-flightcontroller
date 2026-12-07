@@ -1,6 +1,6 @@
 sheet,reference,value,footprint,fitted_per_board,quantity_four_boards,footprint_check,production_approved
 01-battery-reservoir,J601,1S battery pads,Whoop_PowerEntry:Battery_2_Pads,0,0,REQUIRES_NATIVE_KICAD_AND_MFG_CHECK,NO
-01-battery-reservoir,C601,220uF / 6.3V â 6SVPC220MV,Whoop_PowerEntry:Panasonic_SVPC_C6,1,4,REQUIRES_NATIVE_KICAD_AND_MFG_CHECK,NO
+01-battery-reservoir,C601,220uF / 6.3V — 6SVPC220MV,Whoop_PowerEntry:Panasonic_SVPC_C6,1,4,REQUIRES_NATIVE_KICAD_AND_MFG_CHECK,NO
 01-battery-reservoir,C602,22uF / 10V X5R candidate,Capacitor_SMD:C_0805_2012Metric,1,4,REQUIRES_NATIVE_KICAD_AND_MFG_CHECK,NO
 01-battery-reservoir,C603,100nF / 10V X7R candidate,Capacitor_SMD:C_0402_1005Metric,1,4,REQUIRES_NATIVE_KICAD_AND_MFG_CHECK,NO
 01-battery-reservoir,#FLG601,PWR_FLAG,,0,0,NO_FOOTPRINT,NO
@@ -71,12 +71,12 @@ sheet,reference,value,footprint,fitted_per_board,quantity_four_boards,footprint_
 03-flight-imu,#FLG02,PWR_FLAG,,0,0,NO_FOOTPRINT,NO
 03-flight-imu,#FLG03,PWR_FLAG,,0,0,NO_FOOTPRINT,NO
 03-flight-imu,#FLG04,PWR_FLAG,,0,0,NO_FOOTPRINT,NO
-04-flow-tof,IF1,FC interface â not a fitted part,,0,0,NO_FOOTPRINT,NO
+04-flow-tof,IF1,FC interface — not a fitted part,,0,0,NO_FOOTPRINT,NO
 04-flow-tof,U501,TPS7A0220PDBVR,Package_TO_SOT_SMD:SOT-23-5,1,4,REQUIRES_NATIVE_KICAD_AND_MFG_CHECK,NO
 04-flow-tof,U502,TPS7A0228PDBVR,Package_TO_SOT_SMD:SOT-23-5,1,4,REQUIRES_NATIVE_KICAD_AND_MFG_CHECK,NO
 04-flow-tof,U503,PMW3901MB-TXQT + L214-ZSZ,Whoop_Sensors:PMW3901MB_LGA28_EP_6x6mm,1,4,REQUIRES_NATIVE_KICAD_AND_MFG_CHECK,NO
 04-flow-tof,U504,VL53L1CXV0FY/1,Sensor_Distance:ST_VL53L1x,1,4,REQUIRES_NATIVE_KICAD_AND_MFG_CHECK,NO
-04-flow-tof,J501,Optional front head â no head in baseline,Whoop_Sensors:Front_ToF_6_Pads,0,0,REQUIRES_NATIVE_KICAD_AND_MFG_CHECK,NO
+04-flow-tof,J501,Optional front head — no head in baseline,Whoop_Sensors:Front_ToF_6_Pads,0,0,REQUIRES_NATIVE_KICAD_AND_MFG_CHECK,NO
 04-flow-tof,C501,2.2uF / 10V,Capacitor_SMD:C_0603_1608Metric,1,4,REQUIRES_NATIVE_KICAD_AND_MFG_CHECK,NO
 04-flow-tof,C502,2.2uF / 10V,Capacitor_SMD:C_0603_1608Metric,1,4,REQUIRES_NATIVE_KICAD_AND_MFG_CHECK,NO
 04-flow-tof,C503,2.2uF / 10V,Capacitor_SMD:C_0603_1608Metric,1,4,REQUIRES_NATIVE_KICAD_AND_MFG_CHECK,NO

@@ -1,0 +1,578 @@
+{
+  "status": "ENGINEERING ONLY; native ERC not run",
+  "root": "hardware/rev-b0/the1darkj-whoop-aio.kicad_sch",
+  "sheets": [
+    {
+      "sheet": "01-battery-reservoir.kicad_sch",
+      "symbol_instances": 6,
+      "pins": 10,
+      "geometry_conflicts": {}
+    },
+    {
+      "sheet": "02-regulated-power.kicad_sch",
+      "symbol_instances": 34,
+      "pins": 77,
+      "geometry_conflicts": {}
+    },
+    {
+      "sheet": "02b-elrs-supply.kicad_sch",
+      "symbol_instances": 9,
+      "pins": 25,
+      "geometry_conflicts": {}
+    },
+    {
+      "sheet": "03-flight-imu.kicad_sch",
+      "symbol_instances": 32,
+      "pins": 115,
+      "geometry_conflicts": {}
+    },
+    {
+      "sheet": "04-flow-tof.kicad_sch",
+      "symbol_instances": 29,
+      "pins": 114,
+      "geometry_conflicts": {}
+    },
+    {
+      "sheet": "05-camera-tap.kicad_sch",
+      "symbol_instances": 42,
+      "pins": 133,
+      "geometry_conflicts": {}
+    },
+    {
+      "sheet": "06-vision-memory.kicad_sch",
+      "symbol_instances": 16,
+      "pins": 44,
+      "geometry_conflicts": {}
+    },
+    {
+      "sheet": "07-four-esc.kicad_sch",
+      "symbol_instances": 168,
+      "pins": 408,
+      "geometry_conflicts": {}
+    },
+    {
+      "sheet": "08-current-monitor.kicad_sch",
+      "symbol_instances": 5,
+      "pins": 13,
+      "geometry_conflicts": {}
+    },
+    {
+      "sheet": "09-analogue-video.kicad_sch",
+      "symbol_instances": 8,
+      "pins": 19,
+      "geometry_conflicts": {}
+    },
+    {
+      "sheet": "10-elrs-rf.kicad_sch",
+      "symbol_instances": 46,
+      "pins": 169,
+      "geometry_conflicts": {}
+    },
+    {
+      "sheet": "11-gnss.kicad_sch",
+      "symbol_instances": 7,
+      "pins": 66,
+      "geometry_conflicts": {}
+    },
+    {
+      "sheet": "12-usb-swd.kicad_sch",
+      "symbol_instances": 2,
+      "pins": 9,
+      "geometry_conflicts": {}
+    },
+    {
+      "sheet": "13-ai-n657-bga.kicad_sch",
+      "symbol_instances": 32,
+      "pins": 204,
+      "geometry_conflicts": {}
+    },
+    {
+      "sheet": "14-ai-uart-isolation.kicad_sch",
+      "symbol_instances": 6,
+      "pins": 18,
+      "geometry_conflicts": {}
+    }
+  ],
+  "symbol_instances": 442,
+  "unique_references": 442,
+  "on_board": 434,
+  "fitted_bom": 402,
+  "footprint_status": {
+    "BUNDLED_GEOMETRY_UNAPPROVED": 347,
+    "MISSING_FOOTPRINT": 18,
+    "MISSING_BUNDLED_GEOMETRY": 59,
+    "DRAFT_LAND_PATTERN": 10
+  },
+  "cross_sheet_global_labels": {
+    "+3V3_ELRS": [
+      "02b-elrs-supply.kicad_sch",
+      "10-elrs-rf.kicad_sch"
+    ],
+    "+3V3_FC": [
+      "02-regulated-power.kicad_sch",
+      "03-flight-imu.kicad_sch",
+      "04-flow-tof.kicad_sch",
+      "08-current-monitor.kicad_sch",
+      "09-analogue-video.kicad_sch",
+      "11-gnss.kicad_sch",
+      "12-usb-swd.kicad_sch",
+      "14-ai-uart-isolation.kicad_sch"
+    ],
+    "+5V_VIDEO": [
+      "02-regulated-power.kicad_sch",
+      "09-analogue-video.kicad_sch"
+    ],
+    "1V8_AI_AUX": [
+      "05-camera-tap.kicad_sch",
+      "06-vision-memory.kicad_sch",
+      "13-ai-n657-bga.kicad_sch"
+    ],
+    "3V3_AI_AUX": [
+      "05-camera-tap.kicad_sch",
+      "06-vision-memory.kicad_sch",
+      "13-ai-n657-bga.kicad_sch"
+    ],
+    "3V3_AI_MAIN": [
+      "05-camera-tap.kicad_sch",
+      "06-vision-memory.kicad_sch",
+      "13-ai-n657-bga.kicad_sch",
+      "14-ai-uart-isolation.kicad_sch"
+    ],
+    "3V3_VIDEO": [
+      "02-regulated-power.kicad_sch",
+      "05-camera-tap.kicad_sch"
+    ],
+    "BAT_ADC": [
+      "02-regulated-power.kicad_sch",
+      "03-flight-imu.kicad_sch"
+    ],
+    "BAT_CELL": [
+      "01-battery-reservoir.kicad_sch",
+      "08-current-monitor.kicad_sch"
+    ],
+    "CAM_CVBS": [
+      "05-camera-tap.kicad_sch",
+      "09-analogue-video.kicad_sch"
+    ],
+    "CAM_D0": [
+      "05-camera-tap.kicad_sch",
+      "13-ai-n657-bga.kicad_sch"
+    ],
+    "CAM_D1": [
+      "05-camera-tap.kicad_sch",
+      "13-ai-n657-bga.kicad_sch"
+    ],
+    "CAM_D2": [
+      "05-camera-tap.kicad_sch",
+      "13-ai-n657-bga.kicad_sch"
+    ],
+    "CAM_D3": [
+      "05-camera-tap.kicad_sch",
+      "13-ai-n657-bga.kicad_sch"
+    ],
+    "CAM_D4": [
+      "05-camera-tap.kicad_sch",
+      "13-ai-n657-bga.kicad_sch"
+    ],
+    "CAM_D5": [
+      "05-camera-tap.kicad_sch",
+      "13-ai-n657-bga.kicad_sch"
+    ],
+    "CAM_D6": [
+      "05-camera-tap.kicad_sch",
+      "13-ai-n657-bga.kicad_sch"
+    ],
+    "CAM_D7": [
+      "05-camera-tap.kicad_sch",
+      "13-ai-n657-bga.kicad_sch"
+    ],
+    "CAM_HSYNC": [
+      "05-camera-tap.kicad_sch",
+      "13-ai-n657-bga.kicad_sch"
+    ],
+    "CAM_PCLK": [
+      "05-camera-tap.kicad_sch",
+      "13-ai-n657-bga.kicad_sch"
+    ],
+    "CAM_VSYNC": [
+      "05-camera-tap.kicad_sch",
+      "13-ai-n657-bga.kicad_sch"
+    ],
+    "CURR_ADC": [
+      "03-flight-imu.kicad_sch",
+      "08-current-monitor.kicad_sch"
+    ],
+    "DSHOT1": [
+      "03-flight-imu.kicad_sch",
+      "07-four-esc.kicad_sch"
+    ],
+    "DSHOT2": [
+      "03-flight-imu.kicad_sch",
+      "07-four-esc.kicad_sch"
+    ],
+    "DSHOT3": [
+      "03-flight-imu.kicad_sch",
+      "07-four-esc.kicad_sch"
+    ],
+    "DSHOT4": [
+      "03-flight-imu.kicad_sch",
+      "07-four-esc.kicad_sch"
+    ],
+    "FC_AI_RX": [
+      "03-flight-imu.kicad_sch",
+      "14-ai-uart-isolation.kicad_sch"
+    ],
+    "FC_AI_TX": [
+      "03-flight-imu.kicad_sch",
+      "14-ai-uart-isolation.kicad_sch"
+    ],
+    "FC_ELRS_RX": [
+      "03-flight-imu.kicad_sch",
+      "10-elrs-rf.kicad_sch"
+    ],
+    "FC_ELRS_TX": [
+      "03-flight-imu.kicad_sch",
+      "10-elrs-rf.kicad_sch"
+    ],
+    "FC_GPS_RX": [
+      "03-flight-imu.kicad_sch",
+      "11-gnss.kicad_sch"
+    ],
+    "FC_GPS_TX": [
+      "03-flight-imu.kicad_sch",
+      "11-gnss.kicad_sch"
+    ],
+    "FC_NRST": [
+      "03-flight-imu.kicad_sch",
+      "12-usb-swd.kicad_sch"
+    ],
+    "FLASH_CLK": [
+      "06-vision-memory.kicad_sch",
+      "13-ai-n657-bga.kicad_sch"
+    ],
+    "FLASH_IO0": [
+      "06-vision-memory.kicad_sch",
+      "13-ai-n657-bga.kicad_sch"
+    ],
+    "FLASH_IO1": [
+      "06-vision-memory.kicad_sch",
+      "13-ai-n657-bga.kicad_sch"
+    ],
+    "FLASH_IO2": [
+      "06-vision-memory.kicad_sch",
+      "13-ai-n657-bga.kicad_sch"
+    ],
+    "FLASH_IO3": [
+      "06-vision-memory.kicad_sch",
+      "13-ai-n657-bga.kicad_sch"
+    ],
+    "FLASH_nCS": [
+      "06-vision-memory.kicad_sch",
+      "13-ai-n657-bga.kicad_sch"
+    ],
+    "GND": [
+      "01-battery-reservoir.kicad_sch",
+      "02-regulated-power.kicad_sch",
+      "02b-elrs-supply.kicad_sch",
+      "03-flight-imu.kicad_sch",
+      "04-flow-tof.kicad_sch",
+      "05-camera-tap.kicad_sch",
+      "06-vision-memory.kicad_sch",
+      "07-four-esc.kicad_sch",
+      "08-current-monitor.kicad_sch",
+      "09-analogue-video.kicad_sch",
+      "10-elrs-rf.kicad_sch",
+      "11-gnss.kicad_sch",
+      "12-usb-swd.kicad_sch",
+      "13-ai-n657-bga.kicad_sch",
+      "14-ai-uart-isolation.kicad_sch"
+    ],
+    "I2C2_SCL": [
+      "03-flight-imu.kicad_sch",
+      "04-flow-tof.kicad_sch"
+    ],
+    "I2C2_SDA": [
+      "03-flight-imu.kicad_sch",
+      "04-flow-tof.kicad_sch"
+    ],
+    "N657_UART_RX": [
+      "13-ai-n657-bga.kicad_sch",
+      "14-ai-uart-isolation.kicad_sch"
+    ],
+    "N657_UART_TX": [
+      "13-ai-n657-bga.kicad_sch",
+      "14-ai-uart-isolation.kicad_sch"
+    ],
+    "PILOT_TO_OSD": [
+      "05-camera-tap.kicad_sch",
+      "09-analogue-video.kicad_sch"
+    ],
+    "PMW_CS_N": [
+      "03-flight-imu.kicad_sch",
+      "04-flow-tof.kicad_sch"
+    ],
+    "PMW_MOTION_N": [
+      "03-flight-imu.kicad_sch",
+      "04-flow-tof.kicad_sch"
+    ],
+    "PMW_RESET_N": [
+      "03-flight-imu.kicad_sch",
+      "04-flow-tof.kicad_sch"
+    ],
+    "SPI2_MISO": [
+      "03-flight-imu.kicad_sch",
+      "04-flow-tof.kicad_sch"
+    ],
+    "SPI2_MOSI": [
+      "03-flight-imu.kicad_sch",
+      "04-flow-tof.kicad_sch"
+    ],
+    "SPI2_SCK": [
+      "03-flight-imu.kicad_sch",
+      "04-flow-tof.kicad_sch"
+    ],
+    "SWCLK": [
+      "03-flight-imu.kicad_sch",
+      "12-usb-swd.kicad_sch"
+    ],
+    "SWDIO": [
+      "03-flight-imu.kicad_sch",
+      "12-usb-swd.kicad_sch"
+    ],
+    "TOF_DOWN_XSHUT": [
+      "03-flight-imu.kicad_sch",
+      "04-flow-tof.kicad_sch"
+    ],
+    "TOF_FRONT_XSHUT": [
+      "03-flight-imu.kicad_sch",
+      "04-flow-tof.kicad_sch"
+    ],
+    "USB_DM": [
+      "03-flight-imu.kicad_sch",
+      "12-usb-swd.kicad_sch"
+    ],
+    "USB_DP": [
+      "03-flight-imu.kicad_sch",
+      "12-usb-swd.kicad_sch"
+    ],
+    "VBAT": [
+      "01-battery-reservoir.kicad_sch",
+      "02-regulated-power.kicad_sch",
+      "02b-elrs-supply.kicad_sch",
+      "07-four-esc.kicad_sch",
+      "08-current-monitor.kicad_sch"
+    ],
+    "VIDEO_EN": [
+      "02-regulated-power.kicad_sch",
+      "03-flight-imu.kicad_sch"
+    ],
+    "VTX_CTRL": [
+      "03-flight-imu.kicad_sch",
+      "09-analogue-video.kicad_sch"
+    ]
+  },
+  "single_sheet_labels": {
+    "+2V0_FLOW": "04-flow-tof.kicad_sch",
+    "+2V8_TOF": "04-flow-tof.kicad_sch",
+    "+3V3_FC_A": "03-flight-imu.kicad_sch",
+    "+3V3_GPS": "11-gnss.kicad_sch",
+    "+3V3_IMU": "03-flight-imu.kicad_sch",
+    "+5V_VIDEO_RAW": "02-regulated-power.kicad_sch",
+    "1V8_AI_AON": "13-ai-n657-bga.kicad_sch",
+    "1V8_DEC_ANA": "05-camera-tap.kicad_sch",
+    "1V8_DEC_PLL": "05-camera-tap.kicad_sch",
+    "3V3_CAM_FILTERED": "09-analogue-video.kicad_sch",
+    "AI_1V8_ANALOG": "13-ai-n657-bga.kicad_sch",
+    "AI_1V8_FB": "06-vision-memory.kicad_sch",
+    "AI_1V8_PG": "06-vision-memory.kicad_sch",
+    "AI_1V8_PMU_FILTERED": "13-ai-n657-bga.kicad_sch",
+    "AI_1V8_SW": "06-vision-memory.kicad_sch",
+    "AI_AUX_ENABLE_FROM_SEQUENCER": "06-vision-memory.kicad_sch",
+    "AI_BOOT0": "13-ai-n657-bga.kicad_sch",
+    "AI_BUFFER_OUT": "05-camera-tap.kicad_sch",
+    "AI_BUFFER_SOURCE": "05-camera-tap.kicad_sch",
+    "AI_CORE": "13-ai-n657-bga.kicad_sch",
+    "AI_CSI_SUPPLY_REVIEW": "13-ai-n657-bga.kicad_sch",
+    "AI_CVBS_CONNECTED": "05-camera-tap.kicad_sch",
+    "AI_CVBS_DIV": "05-camera-tap.kicad_sch",
+    "AI_EN": "03-flight-imu.kicad_sch",
+    "AI_NRST": "13-ai-n657-bga.kicad_sch",
+    "AI_PDR_ON": "13-ai-n657-bga.kicad_sch",
+    "AI_PWR_ON_OUT": "13-ai-n657-bga.kicad_sch",
+    "AI_SMPS_SW": "13-ai-n657-bga.kicad_sch",
+    "AI_SWCLK": "13-ai-n657-bga.kicad_sch",
+    "AI_SWDIO": "13-ai-n657-bga.kicad_sch",
+    "AI_TAP_DISABLE": "05-camera-tap.kicad_sch",
+    "AI_UART_ISO_EN": "14-ai-uart-isolation.kicad_sch",
+    "AI_V08CAP": "13-ai-n657-bga.kicad_sch",
+    "CAM_CLK_DISABLE": "05-camera-tap.kicad_sch",
+    "CAM_FID_OPTION": "05-camera-tap.kicad_sch",
+    "CAM_PWR_SELECTED": "09-analogue-video.kicad_sch",
+    "DEC_AIP1A": "05-camera-tap.kicad_sch",
+    "DEC_AIP1B": "05-camera-tap.kicad_sch",
+    "DEC_INT_DISABLED": "05-camera-tap.kicad_sch",
+    "DEC_PDN": "05-camera-tap.kicad_sch",
+    "DEC_REFM": "05-camera-tap.kicad_sch",
+    "DEC_REFP": "05-camera-tap.kicad_sch",
+    "DEC_RESET_N": "05-camera-tap.kicad_sch",
+    "DEC_SCL": "05-camera-tap.kicad_sch",
+    "DEC_SCLK": "05-camera-tap.kicad_sch",
+    "DEC_SDA": "05-camera-tap.kicad_sch",
+    "DEC_XTAL1": "05-camera-tap.kicad_sch",
+    "DEC_XTAL2": "05-camera-tap.kicad_sch",
+    "E1_A_COM": "07-four-esc.kicad_sch",
+    "E1_A_PWM": "07-four-esc.kicad_sch",
+    "E1_BEMF_A": "07-four-esc.kicad_sch",
+    "E1_BEMF_B": "07-four-esc.kicad_sch",
+    "E1_BEMF_C": "07-four-esc.kicad_sch",
+    "E1_B_COM": "07-four-esc.kicad_sch",
+    "E1_B_PWM": "07-four-esc.kicad_sch",
+    "E1_C2CK": "07-four-esc.kicad_sch",
+    "E1_C2D": "07-four-esc.kicad_sch",
+    "E1_C_COM": "07-four-esc.kicad_sch",
+    "E1_C_PWM": "07-four-esc.kicad_sch",
+    "E1_GATE_A_H": "07-four-esc.kicad_sch",
+    "E1_GATE_A_L": "07-four-esc.kicad_sch",
+    "E1_GATE_B_H": "07-four-esc.kicad_sch",
+    "E1_GATE_B_L": "07-four-esc.kicad_sch",
+    "E1_GATE_C_H": "07-four-esc.kicad_sch",
+    "E1_GATE_C_L": "07-four-esc.kicad_sch",
+    "E1_PHASE_A": "07-four-esc.kicad_sch",
+    "E1_PHASE_B": "07-four-esc.kicad_sch",
+    "E1_PHASE_C": "07-four-esc.kicad_sch",
+    "E1_RX": "07-four-esc.kicad_sch",
+    "E1_VDD": "07-four-esc.kicad_sch",
+    "E1_VNEUT": "07-four-esc.kicad_sch",
+    "E2_A_COM": "07-four-esc.kicad_sch",
+    "E2_A_PWM": "07-four-esc.kicad_sch",
+    "E2_BEMF_A": "07-four-esc.kicad_sch",
+    "E2_BEMF_B": "07-four-esc.kicad_sch",
+    "E2_BEMF_C": "07-four-esc.kicad_sch",
+    "E2_B_COM": "07-four-esc.kicad_sch",
+    "E2_B_PWM": "07-four-esc.kicad_sch",
+    "E2_C2CK": "07-four-esc.kicad_sch",
+    "E2_C2D": "07-four-esc.kicad_sch",
+    "E2_C_COM": "07-four-esc.kicad_sch",
+    "E2_C_PWM": "07-four-esc.kicad_sch",
+    "E2_GATE_A_H": "07-four-esc.kicad_sch",
+    "E2_GATE_A_L": "07-four-esc.kicad_sch",
+    "E2_GATE_B_H": "07-four-esc.kicad_sch",
+    "E2_GATE_B_L": "07-four-esc.kicad_sch",
+    "E2_GATE_C_H": "07-four-esc.kicad_sch",
+    "E2_GATE_C_L": "07-four-esc.kicad_sch",
+    "E2_PHASE_A": "07-four-esc.kicad_sch",
+    "E2_PHASE_B": "07-four-esc.kicad_sch",
+    "E2_PHASE_C": "07-four-esc.kicad_sch",
+    "E2_RX": "07-four-esc.kicad_sch",
+    "E2_VDD": "07-four-esc.kicad_sch",
+    "E2_VNEUT": "07-four-esc.kicad_sch",
+    "E3_A_COM": "07-four-esc.kicad_sch",
+    "E3_A_PWM": "07-four-esc.kicad_sch",
+    "E3_BEMF_A": "07-four-esc.kicad_sch",
+    "E3_BEMF_B": "07-four-esc.kicad_sch",
+    "E3_BEMF_C": "07-four-esc.kicad_sch",
+    "E3_B_COM": "07-four-esc.kicad_sch",
+    "E3_B_PWM": "07-four-esc.kicad_sch",
+    "E3_C2CK": "07-four-esc.kicad_sch",
+    "E3_C2D": "07-four-esc.kicad_sch",
+    "E3_C_COM": "07-four-esc.kicad_sch",
+    "E3_C_PWM": "07-four-esc.kicad_sch",
+    "E3_GATE_A_H": "07-four-esc.kicad_sch",
+    "E3_GATE_A_L": "07-four-esc.kicad_sch",
+    "E3_GATE_B_H": "07-four-esc.kicad_sch",
+    "E3_GATE_B_L": "07-four-esc.kicad_sch",
+    "E3_GATE_C_H": "07-four-esc.kicad_sch",
+    "E3_GATE_C_L": "07-four-esc.kicad_sch",
+    "E3_PHASE_A": "07-four-esc.kicad_sch",
+    "E3_PHASE_B": "07-four-esc.kicad_sch",
+    "E3_PHASE_C": "07-four-esc.kicad_sch",
+    "E3_RX": "07-four-esc.kicad_sch",
+    "E3_VDD": "07-four-esc.kicad_sch",
+    "E3_VNEUT": "07-four-esc.kicad_sch",
+    "E4_A_COM": "07-four-esc.kicad_sch",
+    "E4_A_PWM": "07-four-esc.kicad_sch",
+    "E4_BEMF_A": "07-four-esc.kicad_sch",
+    "E4_BEMF_B": "07-four-esc.kicad_sch",
+    "E4_BEMF_C": "07-four-esc.kicad_sch",
+    "E4_B_COM": "07-four-esc.kicad_sch",
+    "E4_B_PWM": "07-four-esc.kicad_sch",
+    "E4_C2CK": "07-four-esc.kicad_sch",
+    "E4_C2D": "07-four-esc.kicad_sch",
+    "E4_C_COM": "07-four-esc.kicad_sch",
+    "E4_C_PWM": "07-four-esc.kicad_sch",
+    "E4_GATE_A_H": "07-four-esc.kicad_sch",
+    "E4_GATE_A_L": "07-four-esc.kicad_sch",
+    "E4_GATE_B_H": "07-four-esc.kicad_sch",
+    "E4_GATE_B_L": "07-four-esc.kicad_sch",
+    "E4_GATE_C_H": "07-four-esc.kicad_sch",
+    "E4_GATE_C_L": "07-four-esc.kicad_sch",
+    "E4_PHASE_A": "07-four-esc.kicad_sch",
+    "E4_PHASE_B": "07-four-esc.kicad_sch",
+    "E4_PHASE_C": "07-four-esc.kicad_sch",
+    "E4_RX": "07-four-esc.kicad_sch",
+    "E4_VDD": "07-four-esc.kicad_sch",
+    "E4_VNEUT": "07-four-esc.kicad_sch",
+    "ELRS_ANT1": "10-elrs-rf.kicad_sch",
+    "ELRS_ANT2": "10-elrs-rf.kicad_sch",
+    "ELRS_ANT_SEL": "10-elrs-rf.kicad_sch",
+    "ELRS_ANT_TRACE": "10-elrs-rf.kicad_sch",
+    "ELRS_BOOT": "10-elrs-rf.kicad_sch",
+    "ELRS_BUSY": "10-elrs-rf.kicad_sch",
+    "ELRS_CS": "10-elrs-rf.kicad_sch",
+    "ELRS_DIO": "10-elrs-rf.kicad_sch",
+    "ELRS_ELRS_LED": "10-elrs-rf.kicad_sch",
+    "ELRS_FRONTEND_IN": "10-elrs-rf.kicad_sch",
+    "ELRS_MISO": "10-elrs-rf.kicad_sch",
+    "ELRS_MOSI": "10-elrs-rf.kicad_sch",
+    "ELRS_NET_C10_PAD1": "10-elrs-rf.kicad_sch",
+    "ELRS_NET_C16_PAD1": "10-elrs-rf.kicad_sch",
+    "ELRS_NET_C20_PAD1": "10-elrs-rf.kicad_sch",
+    "ELRS_NET_C3_PAD2": "10-elrs-rf.kicad_sch",
+    "ELRS_NET_C8_PAD2": "10-elrs-rf.kicad_sch",
+    "ELRS_NET_C9_PAD2": "10-elrs-rf.kicad_sch",
+    "ELRS_NET_D1_PAD2": "10-elrs-rf.kicad_sch",
+    "ELRS_NET_R3_PAD1": "10-elrs-rf.kicad_sch",
+    "ELRS_NET_R3_PAD2": "10-elrs-rf.kicad_sch",
+    "ELRS_NET_R4_PAD1": "10-elrs-rf.kicad_sch",
+    "ELRS_NET_R6_PAD1": "10-elrs-rf.kicad_sch",
+    "ELRS_NET_U2_PAD4": "10-elrs-rf.kicad_sch",
+    "ELRS_NET_U2_PAD6": "10-elrs-rf.kicad_sch",
+    "ELRS_PWR_TXEN": "10-elrs-rf.kicad_sch",
+    "ELRS_RADIO_OUT": "10-elrs-rf.kicad_sch",
+    "ELRS_RST": "10-elrs-rf.kicad_sch",
+    "ELRS_SCK": "10-elrs-rf.kicad_sch",
+    "ELRS_V_DCC": "10-elrs-rf.kicad_sch",
+    "ELRS_V_DCC2": "10-elrs-rf.kicad_sch",
+    "FC_BOOT0": "03-flight-imu.kicad_sch",
+    "FC_FB": "02-regulated-power.kicad_sch",
+    "FC_LED_N": "03-flight-imu.kicad_sch",
+    "FC_PG_N": "02-regulated-power.kicad_sch",
+    "FC_SW_L": "02-regulated-power.kicad_sch",
+    "FC_SW_R": "02-regulated-power.kicad_sch",
+    "FC_VIDEO_DISABLE": "02-regulated-power.kicad_sch",
+    "FLASH_CS_N": "03-flight-imu.kicad_sch",
+    "GPS_RESET_N": "11-gnss.kicad_sch",
+    "GPS_RF_COAX": "11-gnss.kicad_sch",
+    "GPS_RF_IN": "11-gnss.kicad_sch",
+    "GYRO_CS_N": "03-flight-imu.kicad_sch",
+    "GYRO_INT1": "03-flight-imu.kicad_sch",
+    "HSE_IN": "03-flight-imu.kicad_sch",
+    "HSE_OUT": "03-flight-imu.kicad_sch",
+    "MONITOR_OUT": "08-current-monitor.kicad_sch",
+    "OSD_CS_N": "03-flight-imu.kicad_sch",
+    "PILOT_BUFFER_OUT": "05-camera-tap.kicad_sch",
+    "PMW_CORE": "04-flow-tof.kicad_sch",
+    "PMW_VREG": "04-flow-tof.kicad_sch",
+    "SPI1_MISO": "03-flight-imu.kicad_sch",
+    "SPI1_MOSI": "03-flight-imu.kicad_sch",
+    "SPI1_SCK": "03-flight-imu.kicad_sch",
+    "TAP_AI_IN": "05-camera-tap.kicad_sch",
+    "TAP_PILOT_IN": "05-camera-tap.kicad_sch",
+    "VBAT_FILTERED": "06-vision-memory.kicad_sch",
+    "VIDEO_FB": "02-regulated-power.kicad_sch",
+    "VIDEO_GATE": "02-regulated-power.kicad_sch",
+    "VIDEO_SW": "02-regulated-power.kicad_sch",
+    "VTX_CVBS": "09-analogue-video.kicad_sch"
+  },
+  "missing_physical_power_sequencer": true
+}

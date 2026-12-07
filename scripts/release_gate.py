@@ -12,6 +12,8 @@ import os
 from pathlib import Path
 import re
 import sys
+import subprocess
+import tempfile
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -96,25 +98,44 @@ def check_production_manifest(doc):
                 failures.append(f'{gate}: artifact hash mismatch')
         except (ValueError, OSError) as exc:
             failures.append(f'{gate}: {exc}')
-    owner = doc.get('owner_approval')
-    if not isinstance(owner, dict) or owner.get('approved') is not True:
-        failures.append('missing owner approval')
+    # Approval must live OUTSIDE the commit being approved, avoiding a circular hash.
+    # The trusted fingerprint/keyring must be provisioned independently of the PR.
+    approval_path = os.environ.get('AIO_OWNER_APPROVAL_FILE')
+    sig_path = os.environ.get('AIO_OWNER_APPROVAL_SIGNATURE')
+    fingerprint = os.environ.get('AIO_OWNER_FINGERPRINT', '').upper()
+    keyring = os.environ.get('AIO_OWNER_KEYRING')
+    if not all((approval_path, sig_path, keyring)) or not re.fullmatch(r'[0-9A-F]{40,64}', fingerprint):
+        failures.append('missing detached signed owner approval or independently provisioned trust root')
     else:
-        approval_url = owner.get('pull_request_url')
-        parsed = urlparse(approval_url) if isinstance(approval_url, str) else None
-        if not parsed or parsed.scheme != 'https' or parsed.hostname != 'github.com' or not re.fullmatch(r'/[^/]+/[^/]+/pull/\d+', parsed.path):
-            failures.append('owner approval must link a GitHub PR')
-        approved_commit = owner.get('commit_sha')
-        if not isinstance(approved_commit, str) or not COMMIT_RE.fullmatch(approved_commit):
-            failures.append('missing owner-approved commit SHA')
-        # These CI environment variables prove consistency, NOT owner identity.
-        if not os.environ.get('GITHUB_SHA') or not os.environ.get('GITHUB_REPOSITORY'):
-            failures.append('production check must run in a GitHub Actions context')
-        else:
-            if approved_commit != os.environ['GITHUB_SHA']:
-                failures.append('owner approval is not for the checked-out commit')
-            if parsed and parsed.path.split('/')[1:3] != os.environ['GITHUB_REPOSITORY'].split('/'):
-                failures.append('approval PR belongs to a different repository')
+        try:
+            # Verify and parse the same bytes; avoid swapping the file after verification.
+            approval_bytes = Path(approval_path).read_bytes()
+            with tempfile.TemporaryDirectory() as td:
+                data = Path(td) / 'approval.json'
+                data.write_bytes(approval_bytes)
+                result = subprocess.run(['gpgv', '--keyring', str(Path(keyring).resolve()),
+                                         '--status-fd', '1', str(Path(sig_path).resolve()), str(data)],
+                                        capture_output=True, text=True, timeout=30)
+            valid = [line.split() for line in result.stdout.splitlines()
+                     if line.startswith('[GNUPG:] VALIDSIG ')]
+            if result.returncode or not any(v[2] == fingerprint or v[-1] == fingerprint for v in valid):
+                raise ValueError('owner signature does not match provisioned fingerprint')
+            owner = json.loads(approval_bytes)
+            if not isinstance(owner, dict) or owner.get('approved') is not True:
+                raise ValueError('owner has not approved release')
+            commit = owner.get('commit_sha')
+            repo = os.environ.get('GITHUB_REPOSITORY', '')
+            head = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=ROOT, check=True,
+                                  capture_output=True, text=True, timeout=10).stdout.strip()
+            if not isinstance(commit, str) or not COMMIT_RE.fullmatch(commit) or commit != head or commit != os.environ.get('GITHUB_SHA'):
+                raise ValueError('approval does not match checked-out CI commit')
+            parsed = urlparse(owner.get('pull_request_url', ''))
+            if not repo or parsed.scheme != 'https' or parsed.hostname != 'github.com' or not re.fullmatch(r'/[^/]+/[^/]+/pull/\d+', parsed.path) or '/'.join(parsed.path.split('/')[1:3]) != repo:
+                raise ValueError('approval PR does not match repository')
+            if owner.get('evidence_manifest_sha256') != hashlib.sha256((ROOT / 'manufacturing/production-evidence.json').read_bytes()).hexdigest():
+                raise ValueError('approval does not match evidence manifest')
+        except (ValueError, OSError, subprocess.SubprocessError, TypeError) as exc:
+            failures.append(f'detached owner approval invalid: {exc}')
     return failures
 
 

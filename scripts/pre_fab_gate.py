@@ -24,15 +24,19 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_SCHEMATIC = ROOT / 'integrated/the1darkj-whoop-aio-a7.kicad_sch'
+sys.path.insert(0, str(ROOT / "integrated"))
+sys.path.insert(0, str(ROOT / "scripts"))
+from sexpr_audit import parse, children
+from design_manifest import manifest, manifest_hash
+DEFAULT_SCHEMATIC = ROOT / 'hardware/rev-b0/the1darkj-whoop-aio.kicad_sch'
 MECHANICAL_BOARD = ROOT / 'mechanical/the1darkj-rev-a8-40mm-frame.kicad_pcb'
-FINAL_BOARD = ROOT / 'pcb/the1darkj-whoop-aio.kicad_pcb'
+FINAL_BOARD = ROOT / 'hardware/rev-b0/the1darkj-whoop-aio.kicad_pcb'
 REPORT = ROOT / 'manufacturing/handoff/pre-fab-status.json'
-INVENTORY = ROOT / 'manufacturing/a7-component-inventory.csv'
+INVENTORY = ROOT / 'manufacturing/b0-component-inventory-DRAFT.csv'
 EXTRA_SCHEMATICS = (
-    'integrated/10-elrs-rf.kicad_sch',
-    'integrated/13-ai-power-sequencer.kicad_sch',
-    'integrated/14-ai-host-interface.kicad_sch',
+    'hardware/rev-b0/sheets/10-elrs-rf.kicad_sch',
+    'hardware/rev-b0/sheets/13-ai-power-sequencer.kicad_sch',
+    'hardware/rev-b0/sheets/14-ai-host-interface.kicad_sch',
 )
 # These are final target binaries, NOT host tests or firmware source code.
 FIRMWARE_ARTIFACTS = (
@@ -60,31 +64,27 @@ def inspect_board(path: Path) -> dict:
     if not path.is_file():
         return {'exists': False, 'footprints': 0, 'signal_footprints': 0,
                 'tracks': 0, 'vias': 0, 'zones': 0, 'nets': 0, 'reference_ids': []}
-    source = path.read_text(encoding='utf-8')
-    footprint_blocks = re.findall(r'(?m)^\(footprint\s+"[^"\n]+"[\s\S]*?(?=^\(footprint\s+"|^\(gr_|^\(segment\s|^\(via\s|^\(zone\s|^\)\s*$)', source)
-    # All refs are on the model's footprint blocks. Exclude mechanical/test-only
-    # objects when comparing against schematic BoM components.
-    refs = []
-    for block in footprint_blocks:
-        m = re.search(r'\(property "Reference" "([^"\n]+)"', block)
-        if m:
-            refs.append(m.group(1))
+    board = parse(path.read_text(encoding='utf-8'))
+    if not board or board[0] != 'kicad_pcb':
+        raise ValueError('not a KiCad PCB')
+    footprints = children(board, 'footprint')
+    refs = [p[2] for f in footprints for p in children(f, 'property')
+            if len(p) >= 3 and p[1] == 'Reference']
+    if len(refs) != len(footprints) or len(set(refs)) != len(refs):
+        raise ValueError('missing or duplicate PCB references')
     signals = [x for x in refs if not re.fullmatch(r'H\d+', x)]
-    return {
-        'exists': True,
-        'footprints': len(footprint_blocks),
-        'signal_footprints': len(signals),
-        'tracks': len(re.findall(r'(?m)^\(segment\s', source)),
-        'vias': len(re.findall(r'(?m)^\(via\s', source)),
-        'zones': len(re.findall(r'(?m)^\(zone\s', source)),
-        'nets': len(re.findall(r'(?m)^\(net\s+(?!0(?:\s|\)))\d+', source)),
-        'reference_ids': sorted(refs),
-    }
+    return {'exists': True, 'footprints': len(footprints),
+            'signal_footprints': len(signals),
+            'tracks': len(children(board, 'segment')) + len(children(board, 'arc')),
+            'vias': len(children(board, 'via')), 'zones': len(children(board, 'zone')),
+            'nets': sum(len(n) > 1 and n[1] != '0' for n in children(board, 'net')),
+            'reference_ids': sorted(refs)}
 
 
 def _cli_check(cmd: list[str], path: Path) -> dict:
     """Run a fresh native command; old JSON alone never counts as a pass."""
     try:
+        path.unlink(missing_ok=True)
         result = subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True,
                                 timeout=180)
     except (OSError, subprocess.TimeoutExpired) as exc:
@@ -97,7 +97,7 @@ def _cli_check(cmd: list[str], path: Path) -> dict:
 
 def audit(root: Path = ROOT, *, run_native: bool = True) -> dict:
     # Root override is for isolated tests; never write to the supplied source.
-    out = {'revision': 'A9 pre-fab audit', 'prototype_quantity': 4,
+    out = {'revision': 'B0 pre-fab audit', 'prototype_quantity': 4,
            'date_utc': datetime.now(timezone.utc).isoformat(),
            'safe_to_export_fab_files': False, 'physical_test_performed': False,
            'checks': {}, 'blockers': []}
@@ -105,10 +105,13 @@ def audit(root: Path = ROOT, *, run_native: bool = True) -> dict:
     final_board = root / FINAL_BOARD.relative_to(ROOT)
     board_path = final_board if final_board.is_file() else root / MECHANICAL_BOARD.relative_to(ROOT)
     if not final_board.is_file():
-        blocks.append('Missing authoritative electrical PCB: pcb/the1darkj-whoop-aio.kicad_pcb')
+        blocks.append('Missing authoritative electrical PCB: hardware/rev-b0/the1darkj-whoop-aio.kicad_pcb')
     sch_path = root / DEFAULT_SCHEMATIC.relative_to(ROOT)
     inv_path = root / INVENTORY.relative_to(ROOT)
     missing = [p for p in EXTRA_SCHEMATICS if not (root / p).is_file()]
+    if sch_path.is_file():
+        sheet_refs = {q[2] for sh in children(parse(sch_path.read_text()), 'sheet') for q in children(sh, 'property') if q[1] == 'Sheetfile'}
+        missing += [p+' (not linked in root)' for p in EXTRA_SCHEMATICS if (root / p).is_file() and (root / p).relative_to(sch_path.parent).as_posix() not in sheet_refs]
     out['checks']['required_sheets'] = {'missing': missing, 'root_exists': sch_path.is_file()}
     if missing or not sch_path.is_file():
         blocks.append('Missing essential flight radio and/or AI processor/power schematic sections')
@@ -121,7 +124,7 @@ def audit(root: Path = ROOT, *, run_native: bool = True) -> dict:
     footprint_draft = sorted(r['reference'] for r in items if 'DRAFT' in r['footprint'].upper())
     footprint_unvalidated = sorted(r['reference'] for r in items if
                                    'MISSING_' in r['footprint_check'] or
-                                   'DRAFT' in r['footprint_check'])
+                                   'DRAFT' in r['footprint_check'] or 'UNAPPROVED' in r['footprint_check'])
     out['checks']['bom_footprints'] = {
         'fitted_count': len(items),
         'missing_count': len(footprint_empty), 'missing_refs': footprint_empty,
@@ -145,8 +148,15 @@ def audit(root: Path = ROOT, *, run_native: bool = True) -> dict:
                 blocks.append('Approved BOM not complete or missing manufacturer part numbers')
         except (OSError, ValueError):
             blocks.append('Approved BOM cannot be read')
-    b = inspect_board(board_path)
+    try:
+        b = inspect_board(board_path)
+    except (ValueError, OSError) as exc:
+        blocks.append(f"Invalid electrical PCB: {exc}")
+        b = inspect_board(root / "__missing_invalid_board__")
     inv_refs = {r['reference'] for r in items}
+    if inv_path.is_file():
+        with inv_path.open(encoding='utf-8-sig', newline='') as handle:
+            inv_refs.update(r['reference'] for r in csv.DictReader(handle) if r.get('on_board') == '1')
     board_refs = set(b['reference_ids'])
     not_placed = sorted(inv_refs - board_refs)
     b['missing_fitted_reference_count'] = len(not_placed)
@@ -200,23 +210,26 @@ def audit(root: Path = ROOT, *, run_native: bool = True) -> dict:
         out['checks']['native_kicad'].update({'erc': erc, 'drc': drc})
         if not erc['passed'] or not drc['passed']:
             blocks.append('Fresh native KiCad ERC and/or PCB DRC failed')
+    if not out['checks']['native_kicad']['erc'] or not out['checks']['native_kicad']['drc']:
+        blocks.append('Native ERC/DRC results absent')
     # A sign-off on exact files/part numbers is required in addition to the CAD reports.
+    design = manifest(root)
+    out['checks']['design_manifest_sha256'] = manifest_hash(design)
     qa = root / 'manufacturing/handoff/independent_pre_fab_review.json'
     if qa.is_file():
         try:
             details = json.loads(qa.read_text(encoding='utf-8'))
             if (details.get('approved_for_prototype_fabrication') is True
-                    and details.get('reviewer') and details.get('schematic_sha256') == digest(sch_path)
-                    and details.get('pcb_sha256') == digest(board_path)):
-                out['checks']['independent_review'] = 'reviewed exact board/schematic SHA-256'
+                    and details.get('reviewer') and details.get('design_manifest_sha256') == manifest_hash(design)):
+                out['checks']['independent_review'] = 'reviewed complete design manifest SHA-256'
             else:
                 out['checks']['independent_review'] = 'approval is missing or hashes differ'
-                blocks.append('No independent review approval for exact schematic and PCB')
+                blocks.append('No independent review approval for complete design manifest')
         except (ValueError, OSError):
             blocks.append('Invalid independent review document')
     else:
         out['checks']['independent_review'] = 'not present'
-        blocks.append('No independent review approval for exact schematic and PCB')
+        blocks.append('No independent review approval for complete design manifest')
     out['safe_to_export_fab_files'] = len(blocks) == 0
     return out
 
@@ -270,6 +283,7 @@ def main() -> int:
         for p in files:
             shutil.move(str(p), str(output / p.name))
         manifest = {'status': 'PROTOTYPE CANDIDATE - NOT PRODUCTION APPROVED',
+                    'design_manifest_sha256': result['checks']['design_manifest_sha256'],
                     'schematic_sha256': digest(DEFAULT_SCHEMATIC),
                     'pcb_sha256': digest(FINAL_BOARD),
                     'generated_files': {f.name: digest(f) for f in output.iterdir() if f.is_file()}}

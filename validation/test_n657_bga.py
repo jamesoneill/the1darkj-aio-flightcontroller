@@ -35,6 +35,16 @@ class STM32N657PinProof(unittest.TestCase):
         self.assertEqual('AI_CSI_SUPPLY_REVIEW',NETS['P8']) # IMPORTANT block
         self.assertEqual('AI_PDR_ON',NETS['A1'])
 
+    def test_smps_high_current_and_filtered_pmu_are_distinct(self):
+        self.assertEqual('AI_1V8_PMU_FILTERED', NETS['F1'])
+        for ball in ('J1','J2','J3'):
+            self.assertEqual('1V8_AI_AUX', NETS[ball])
+        import csv
+        with (AI.parent/'13-ai-bom-addendum.csv').open() as f:
+            rows={r['ref']:r for r in csv.DictReader(f)}
+        self.assertIn('1uH', rows['L1301']['value'])
+        self.assertTrue(all(f'C{i}' in rows for i in range(1322,1329)))
+
     def test_generated_schematic_symbol_pins_match_ball_map(self):
         d=parse(AI.read_text());lib=one(d,'lib_symbols')
         chip=[s for s in children(lib,'symbol') if s[1]=='the1darkj-RevB0-AI:STM32N657Z0H3Q']
@@ -49,7 +59,7 @@ class STM32N657PinProof(unittest.TestCase):
         geo=geom_audit(AI);pins=pin_audit(AI)
         self.assertEqual({},geo['copper_short_conflicts']);self.assertEqual(0,geo['labels_not_on_wires'])
         self.assertEqual(0,pins['unconnected_pin_count']);self.assertEqual([],pins['unknown_symbols'])
-        self.assertEqual(190,pins['pin_total'])
+        self.assertEqual(204,pins['pin_total'])
 
     def test_footprint_142_pads_and_unique_positions(self):
         d=parse(FP.read_text())

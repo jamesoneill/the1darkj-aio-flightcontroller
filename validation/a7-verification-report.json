@@ -118,7 +118,7 @@
     {
       "name": "mechanical envelope",
       "passed": true,
-      "output": "/mnt/data/aio-agent-work/the1darkj-whoop-aio-rev-a8/mechanical/the1darkj-rev-a7-40mm-frame.kicad_pcb /mnt/data/aio-agent-work/the1darkj-whoop-aio-rev-a8/mechanical/the1darkj-rev-a7-40mm-frame-preview.png\n\n"
+      "output": "/mnt/data/b0-one-shot/repo/mechanical/the1darkj-rev-a7-40mm-frame.kicad_pcb /mnt/data/b0-one-shot/repo/mechanical/the1darkj-rev-a7-40mm-frame-preview.png\n\n"
     },
     {
       "name": "11-sheet pin/wire geometry",

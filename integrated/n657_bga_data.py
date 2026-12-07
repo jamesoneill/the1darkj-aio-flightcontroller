@@ -56,18 +56,18 @@ FUNC = {
 
 # All fixed-supply balls allocated. Unused GPIO = intentionally NC.
 # VDDCSI unqualified because the MIPI-CSI PHY is not used; review mandatory.
-# VDDA18AON MUST be available before AI_MAIN, not derived from a late rail.
+# VDDA18AON and main rail sequencing must be validated together; not derived from a late rail.
 FIXED = {
     'PDR_ON':'AI_PDR_ON', 'BOOT0':'AI_BOOT0', 'NRST':'AI_NRST',
     'PWR_ON':'AI_PWR_ON_OUT', 'VBAT':'3V3_AI_MAIN', 'V08CAP':'AI_V08CAP',
     'VDD33USB':'3V3_AI_MAIN', 'VDDIO4':'3V3_AI_MAIN',
     'VDDIO3':'3V3_AI_AUX',  # Quad NOR W25Q256JV shares 3.3V I/O bank
     'VDDA18USB':'1V8_AI_AUX','VDDA18AON':'1V8_AI_AON',
-    'VDDA18PMU':'AI_1V8_SMPS_INPUT', 'VSSAPMU':'GND',
+    'VDDA18PMU':'AI_1V8_PMU_FILTERED', 'VSSAPMU':'GND',
     'VFBSMPS':'AI_CORE', 'VSSAON':'GND',
     'VDDA18PLL':'AI_1V8_ANALOG', 'VDD':'3V3_AI_MAIN',
     'VSSSMPS':'GND', 'VLXSMPS':'AI_SMPS_SW',
-    'VDDSMPS':'AI_1V8_SMPS_INPUT', 'VSS':'GND',
+    'VDDSMPS':'1V8_AI_AUX', 'VSS':'GND',
     'VDDCORE':'AI_CORE', 'VSSA':'GND',
     'VREF+':'AI_1V8_ANALOG','VREF-':'GND',
     'VDDA18ADC':'AI_1V8_ANALOG','VDDA18CSI':'AI_1V8_ANALOG',

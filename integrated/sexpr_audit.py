@@ -19,7 +19,9 @@ def parse(s):
             root=stack.pop()
         else:
             if not stack: raise ValueError('Atom outside')
-            if t.startswith('"'): t=bytes(t[1:-1],'utf8').decode('unicode_escape')
+            if t.startswith('"'):
+                try: t=json.loads(t)
+                except ValueError: t=t[1:-1]
             stack[-1].append(t)
     if stack: raise ValueError('Extra open')
     return root

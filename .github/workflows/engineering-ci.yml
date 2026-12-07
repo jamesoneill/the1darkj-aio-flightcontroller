@@ -19,10 +19,8 @@ jobs:
         run: |
           python3 --version
           gcc --version | head -1
-      - name: Run existing regression suite
-        run: python3 validation/run_a8.py
-      - name: Validate STM32N657 physical pin map and schematic geometry
-        run: python3 validation/run_b0_ai.py
+      - name: Run combined B0 offline draft regression
+        run: python3 validation/run_b0_combined.py
       - name: Verify integration guardrails
         run: python3 scripts/release_gate.py --phase integration
       - name: Test production evidence integrity (synthetic fixtures)
@@ -35,6 +33,8 @@ jobs:
           path: |
             validation/a8-optimization-verification.json
             validation/a7-verification-report.json
+            validation/b0-assembly-static.json
+            validation/b0-placement-study.json
             validation/check-output.log
   production-release-hold:
     if: github.base_ref == 'main' || github.ref == 'refs/heads/main'

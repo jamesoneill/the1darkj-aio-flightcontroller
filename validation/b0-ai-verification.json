@@ -10,7 +10,12 @@
     {
       "command": "/opt/pyvenv/bin/python integrated/generate_n657_breakout.py",
       "returncode": 0,
-      "output_tail": "Generated 13-ai-n657-bga.kicad_sch ball count 142 NC 73 passives 24\n"
+      "output_tail": "Generated 13-ai-n657-bga.kicad_sch ball count 142 NC 73 passives 31\n"
+    },
+    {
+      "command": "/opt/pyvenv/bin/python integrated/generate_uart_isolation.py",
+      "returncode": 0,
+      "output_tail": ""
     },
     {
       "command": "/opt/pyvenv/bin/python integrated/make_b0_hierarchy.py",
@@ -25,12 +30,17 @@
     {
       "command": "/opt/pyvenv/bin/python -m unittest validation/test_n657_bga.py -v",
       "returncode": 0,
-      "output_tail": "test_142_unique_balls (validation.test_n657_bga.STM32N657PinProof.test_142_unique_balls) ... ok\ntest_camera_one_to_one_and_separate_from_quad_flash (validation.test_n657_bga.STM32N657PinProof.test_camera_one_to_one_and_separate_from_quad_flash) ... ok\ntest_critical_power_nets_are_explicit (validation.test_n657_bga.STM32N657PinProof.test_critical_power_nets_are_explicit) ... ok\ntest_footprint_142_pads_and_unique_positions (validation.test_n657_bga.STM32N657PinProof.test_footprint_142_pads_and_unique_positions) ... ok\ntest_generated_schematic_symbol_pins_match_ball_map (validation.test_n657_bga.STM32N657PinProof.test_generated_schematic_symbol_pins_match_ball_map) ... ok\ntest_geometry_no_shared_wire_collisions_or_open_pins (validation.test_n657_bga.STM32N657PinProof.test_geometry_no_shared_wire_collisions_or_open_pins) ... ok\ntest_hierarchy_and_study_not_manufacturable (validation.test_n657_bga.STM32N657PinProof.test_hierarchy_and_study_not_manufacturable) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.024s\n\nOK\n"
+      "output_tail": "test_142_unique_balls (validation.test_n657_bga.STM32N657PinProof.test_142_unique_balls) ... ok\ntest_camera_one_to_one_and_separate_from_quad_flash (validation.test_n657_bga.STM32N657PinProof.test_camera_one_to_one_and_separate_from_quad_flash) ... ok\ntest_critical_power_nets_are_explicit (validation.test_n657_bga.STM32N657PinProof.test_critical_power_nets_are_explicit) ... ok\ntest_footprint_142_pads_and_unique_positions (validation.test_n657_bga.STM32N657PinProof.test_footprint_142_pads_and_unique_positions) ... ok\ntest_generated_schematic_symbol_pins_match_ball_map (validation.test_n657_bga.STM32N657PinProof.test_generated_schematic_symbol_pins_match_ball_map) ... ok\ntest_geometry_no_shared_wire_collisions_or_open_pins (validation.test_n657_bga.STM32N657PinProof.test_geometry_no_shared_wire_collisions_or_open_pins) ... ok\ntest_hierarchy_and_study_not_manufacturable (validation.test_n657_bga.STM32N657PinProof.test_hierarchy_and_study_not_manufacturable) ... ok\ntest_smps_high_current_and_filtered_pmu_are_distinct (validation.test_n657_bga.STM32N657PinProof.test_smps_high_current_and_filtered_pmu_are_distinct) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.074s\n\nOK\n"
+    },
+    {
+      "command": "/opt/pyvenv/bin/python -m unittest validation/test_uart_isolation.py -v",
+      "returncode": 0,
+      "output_tail": "test_geometry (validation.test_uart_isolation.UART.test_geometry) ... ok\ntest_hierarchy (validation.test_uart_isolation.UART.test_hierarchy) ... ok\ntest_no_direct_bga_uart_bypass (validation.test_uart_isolation.UART.test_no_direct_bga_uart_bypass) ... ok\ntest_pin_net_mapping (validation.test_uart_isolation.UART.test_pin_net_mapping) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.005s\n\nOK\n"
     },
     {
       "command": "/opt/pyvenv/bin/python scripts/release_gate.py --phase integration",
       "returncode": 0,
-      "output_tail": "PASS: AGENTS policy\nPASS: agent scopes\nPASS: rev A8 source status\nPASS: 4 unit hold\n"
+      "output_tail": "PASS: agent policy\nPASS: agent scopes\nPASS: source not production-released\nPASS: 4-unit purchasing hold\n"
     }
   ]
 }

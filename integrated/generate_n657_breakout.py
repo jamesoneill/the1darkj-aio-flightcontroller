@@ -22,8 +22,8 @@ Q=lambda s:json.dumps(str(s),ensure_ascii=False)
 PASSIVES = []
 def part(ref,value,net1,net2,fp):
     PASSIVES.append((ref,value,net1,net2,fp))
-part('L1301','0.9uH / INPUT DRAFT: ST internal SMPS', 'AI_SMPS_SW','AI_CORE','DRAFT:SMPS_L_0.9uH')
-part('FB1301','EMI bead (PMU)', '1V8_AI_AUX','AI_1V8_SMPS_INPUT','DRAFT:RF_BEAD')
+part('L1301','1uH / DRAFT: ST internal SMPS', 'AI_SMPS_SW','AI_CORE','DRAFT:SMPS_L_1uH')
+part('FB1301','EMI bead (PMU)', '1V8_AI_AUX','AI_1V8_PMU_FILTERED','DRAFT:RF_BEAD')
 part('FB1302','EMI bead (analogue 1V8)', '1V8_AI_AUX','AI_1V8_ANALOG','DRAFT:RF_BEAD')
 for idx in range(4):
     part(f'C{1301+idx}','15uF / AI_CORE / X5R', 'AI_CORE','GND','Capacitor_SMD:C_0805_2012Metric')
@@ -39,6 +39,13 @@ part('C1318','10uF / AI_MAIN','3V3_AI_MAIN','GND','Capacitor_SMD:C_0603_1608Metr
 part('C1319','10uF / 1V8_AI_AUX','1V8_AI_AUX','GND','Capacitor_SMD:C_0603_1608Metric')
 part('C1320','100nF / AI_VDDIO3','3V3_AI_AUX','GND','Capacitor_SMD:C_0402_1005Metric')
 part('C1321','100nF / filtered analogue','AI_1V8_ANALOG','GND','Capacitor_SMD:C_0402_1005Metric')
+# AN5967 Rev 4 Table 4: local SMPS input caps plus filtered PMU decoupling.
+# Footprint/value candidates only; DC-bias, ESR, layout and regulator capacity unqualified.
+for idx in range(2):
+    part(f'C{1322+idx}','10uF / VDDSMPS / X5R','1V8_AI_AUX','GND','Capacitor_SMD:C_0603_1608Metric')
+    part(f'C{1324+idx}','1uF / VDDSMPS / X5R','1V8_AI_AUX','GND','Capacitor_SMD:C_0402_1005Metric')
+    part(f'C{1326+idx}','100nF / VDDSMPS / X5R','1V8_AI_AUX','GND','Capacitor_SMD:C_0402_1005Metric')
+part('C1328','100nF / VDDA18PMU','AI_1V8_PMU_FILTERED','GND','Capacitor_SMD:C_0402_1005Metric')
 assert len({p[0] for p in PASSIVES}) == len(PASSIVES)
 
 # Exact manufacturer ball numbering - local two-column KiCad symbol.
@@ -60,7 +67,10 @@ for i,ball in enumerate(keys):
     typ='power_in' if BALLS[ball] in FIXED and BALLS[ball] not in ('PWR_ON','NRST','PDR_ON','BOOT0','V08CAP','VLXSMPS') else 'bidirectional'
     if BALLS[ball]=='NC':typ='no_connect'
     if BALLS[ball].startswith('VSS') or BALLS[ball] in ('VSSA','VSSAON','VSSAPMU','VREF-'):typ='passive'
-    if BALLS[ball] in ('VDDCORE','V08CAP','VLXSMPS'):typ='power_out'
+    if BALLS[ball] in ('V08CAP','VLXSMPS'):typ='power_out'
+    if BALLS[ball]=='VDDCORE':typ='power_in'
+    if BALLS[ball]=='PWR_ON':typ='output'
+    if BALLS[ball] in ('PDR_ON','BOOT0','VFBSMPS'):typ='input'
     symbol.append(f'(pin {typ} line (at {px:.2f} {py:.2f} {180 if side else 0}) (length 2.54) (name {Q(BALLS[ball])} (effects (font (size 0.7 0.7)))) (number {Q(ball)} (effects (font (size 0.7 0.7)))))')
     PIN_LOC[ball]=(px,py,side)
 symbol.extend(['))'])

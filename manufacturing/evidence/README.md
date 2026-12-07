@@ -43,3 +43,17 @@ The actual release process needs verified native KiCad whole-board ERC/DRC,
 RF/supply/video/motor bench checks, firmware compiled for the finished target,
 first-article approval, and final owner authorization. Passing this script
 should only mean the submitted evidence is *structurally consistent*.
+
+## Detached owner approval (candidate gate hardening)
+
+The historical embedded `owner_approval` example above is no longer accepted.
+After the exact candidate commit and evidence manifest are finalized, the owner
+must sign a separate JSON document containing `approved: true`, `commit_sha`,
+`pull_request_url`, and `evidence_manifest_sha256`. The trusted release runner
+must provision `AIO_OWNER_APPROVAL_FILE`, `AIO_OWNER_APPROVAL_SIGNATURE`,
+`AIO_OWNER_KEYRING` and `AIO_OWNER_FINGERPRINT` outside the untrusted checkout.
+The detached signature is verified with gpgv. Do not provision these settings
+from PR-controlled files or allow a PR to alter the trusted release verifier.
+The existing GitHub workflow has not been provisioned with this trust root and
+therefore must continue to fail closed. Independent review is required before
+adopting this candidate implementation. No signature or approval has been issued.

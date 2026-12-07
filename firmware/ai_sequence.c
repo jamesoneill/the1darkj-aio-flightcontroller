@@ -5,10 +5,15 @@ ai_command ai_sequence_step(ai_sequence *s, ai_sample i) {
     bool want = i.request && i.battery_ok && i.receiver_ok;
     bool primary = i.main_good && i.aon_good;
     bool secondary = i.aux_good && i.core_good;
+    /* An asserted good signal contradicts a discharge indication.  Never
+     * start from unknown discharge state or release retained primary power
+     * based on inconsistent feedback. Timing/freshness still require hardware. */
+    bool drained = i.aux_core_discharged && !i.aux_good && !i.core_good;
+    bool primary_drained = i.main_aon_discharged && !i.main_good && !i.aon_good;
     switch(s->phase) {
     case AI_OFF:
-        if (!i.aux_core_discharged) { s->fault=true; s->phase=AI_LOCK; }
-        else if(want && i.main_aon_discharged) s->phase=AI_MAIN;
+        if (!drained || !primary_drained) { s->fault=true; s->phase=AI_LOCK; }
+        else if(want && !s->fault && primary_drained) s->phase=AI_MAIN;
         break;
     case AI_MAIN:
         if(i.timeout) s->fault=true;
@@ -27,14 +32,15 @@ ai_command ai_sequence_step(ai_sequence *s, ai_sample i) {
     case AI_DRAIN:
         if(i.timeout) s->fault=true;
         /* Never use timeout as permission to remove the primary rails. */
-        if(i.aux_core_discharged) s->phase=s->fault?AI_LOCK:AI_OFF;
+        if(i.aux_core_discharged && !drained) s->fault=true;
+        if(drained) s->phase=s->fault?AI_LOCK:AI_OFF;
         break;
     case AI_LOCK:
-        if(i.clear_fault && !i.request && i.aux_core_discharged && i.main_aon_discharged) {s->fault=false;s->phase=AI_OFF;}
+        if(i.clear_fault && !i.request && drained && primary_drained) {s->fault=false;s->phase=AI_OFF;}
         break;
-    default: s->fault=true;s->phase=AI_DRAIN;break;
+    default: s->fault=true;s->phase=AI_LOCK;break;
     }
-    o.main_enable = s->phase==AI_MAIN || s->phase==AI_AUX || s->phase==AI_RUN || s->phase==AI_DRAIN || (s->phase==AI_LOCK && !i.aux_core_discharged);
+    o.main_enable = s->phase==AI_MAIN || s->phase==AI_AUX || s->phase==AI_RUN || s->phase==AI_DRAIN;
     o.aux_enable = (s->phase==AI_AUX || s->phase==AI_RUN) && primary && i.pwr_on && want;
     /* NRST is not a PWR_ON prerequisite: this abstract output is an external
        application reset/inhibit, not a direct STM32 NRST connection. */

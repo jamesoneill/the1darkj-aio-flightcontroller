@@ -1,0 +1,161 @@
+#!/usr/bin/env python3
+"""Partial, net-bearing CAD placement study, NOT the release PCB.
+Only use bundled footprint geometry and uniquely resolved schematic pin labels.
+Never invent missing geometry, copper routes, electrical tests or native DRC.
+"""
+import csv, json, math, re, sys, uuid
+from collections import defaultdict
+from functools import lru_cache
+from pathlib import Path
+R=Path(__file__).resolve().parents[1]; O=R/'hardware/rev-b0'; I=R/'integrated'; sys.path.insert(0,str(I))
+from sexpr_audit import parse,children,one,pt,UF
+from pin_connect_audit import pincoord,on
+Q=lambda x:json.dumps(str(x),ensure_ascii=False)
+U=lambda x:str(uuid.uuid5(uuid.NAMESPACE_URL,'the1darkj/b0/placement-study/'+x))
+TOK=re.compile(r'"(?:\\.|[^"\\])*"|\(|\)|[^()\s]+')
+def blocks(s):
+ depth=0; begin=None
+ for t in TOK.finditer(s):
+  if t.group()=='(':
+   depth+=1
+   if depth==2:begin=t.start()
+  elif t.group()==')':
+   if depth==2:yield s[begin:t.end()]
+   depth-=1
+ assert depth==0
+
+def props(x):return {p[1]:p[2] for p in children(x,'property')}
+rows={r['reference']:r for r in csv.DictReader((R/'manufacturing/b0-component-inventory-DRAFT.csv').open())}
+# Fixed placement anchors; actual footprint geometry, not assumed body boxes.
+# Motor and RF sections deliberately left free for native routing.
+loc={'U1301':(113.25,118,'F'),'U101':(126.75,118,'F'),'U102':(121.0,115,'F'),
+     'Y101':(125.0,123.8,'F'),'U503':(120,125.2,'B'),'U504':(120,131.3,'B'),
+     'U301':(123,107.8,'F'),'U303':(114.7,107.8,'F'), 'U320':(119.5,121.8,'F'),
+     'J601':(120,136.5,'F'),'C601':(120,130.5,'F')}
+# Preserve the original mechanical motor numbering: M4 left front, M2 right front, M3 left rear, M1 right rear.
+for motor,x,start_y in ((4,102.5,112),(2,137.5,112),(3,102.5,122),(1,137.5,122)):
+ for phase in range(3):loc[f'TP{motor*100+phase*10}']=(x,start_y+phase*2.5,'F')
+# Place AI local capacitors near the processor as an initial, unrouted placement.
+# Their final location must follow each pin group, power loop and BGA escape analysis.
+for i in range(1301,1329):
+ r='C'+str(i)
+ if r in rows:
+  k=i-1301;loc[r]=(108.5+(k%7)*1.5,124.5+(k//7)*1.9,'F')
+# Conservative rectangular envelope using the actual bundled courtyard, or pad extents.
+@lru_cache(maxsize=None)
+def bbox(ref):
+ d=parse((R/rows[ref]['footprint_path']).read_text()); pts=[]
+ for kind in ('fp_line','fp_rect'):
+  for e in children(d,kind):
+   if one(e,'layer')[1]!='F.CrtYd':continue
+   for tag in ('start','end'):
+    v=one(e,tag);pts.append(tuple(map(float,v[1:3])))
+ if not pts:
+  for pad in children(d,'pad'):
+   a=one(pad,'at');z=one(pad,'size');x,y=map(float,a[1:3]);w,h=map(float,z[1:3]);pts.extend([(x-w/2,y-h/2),(x+w/2,y+h/2)])
+ assert pts,ref
+ return min(x for x,y in pts),min(y for x,y in pts),max(x for x,y in pts),max(y for x,y in pts)
+def rect(ref,x,y,side):
+ a,b,c,d=bbox(ref)
+ if side=='B':a,c=-c,-a
+ return x+a,y+b,x+c,y+d
+# Conservative 3 mm square half-width keepout around mechanical mounting holes.
+mounts=[(x-3,y-3,x+3,y+3) for x in (107.25,132.75) for y in (107.25,132.75)]
+def disjoint(a,b,gap=.15):return a[2]+gap<=b[0] or b[2]+gap<=a[0] or a[3]+gap<=b[1] or b[3]+gap<=a[1]
+def inside(a):
+ return a[0]>=101 and a[1]>=101 and a[2]<=139 and a[3]<=139 and a[0]+a[1]>=202.5 and a[2]+a[3]<=277.5 and a[2]-a[1]<=37.5 and a[3]-a[0]<=37.5
+occupied={'F':list(mounts),'B':list(mounts)}
+for ref,(x,y,side) in loc.items():
+ if ref.startswith('C13'):continue
+ a=rect(ref,x,y,side);assert inside(a) and all(disjoint(a,b) for b in occupied[side]),('fixed anchor conflict',ref,a);occupied[side].append(a)
+# Pack the known AI capacitor courtyards around the BGA, largest first. This is a fit study, not power-integrity placement.
+caprefs=[r for r in loc if r.startswith('C13')]
+caprefs.sort(key=lambda r: -((bbox(r)[2]-bbox(r)[0])*(bbox(r)[3]-bbox(r)[1])))
+candidates=sorted(((x/4,y/4) for x in range(410,489) for y in range(446,523)),key=lambda p:(p[0]-113.25)**2+(p[1]-118)**2)
+for ref in caprefs:
+ for x,y in candidates:
+  a=rect(ref,x,y,'F')
+  if inside(a) and all(disjoint(a,b) for b in occupied['F']):
+   occupied['F'].append(a);loc[ref]=(x,y,'F');break
+ else:raise ValueError('No conservative study position for '+ref)
+# The full circuit inventory remains authoritative; no other parts are silently deemed placed.
+def sheet_info(name):
+ d=parse((O/'sheets'/name).read_text()); lib={s[1]:s for s in children(one(d,'lib_symbols'),'symbol')}; uf=UF()
+ edges=[tuple(pt(x) for x in children(one(w,'pts'),'xy')) for w in children(d,'wire')]; labels=[]
+ for a,b in edges:uf.u(a,b)
+ for typ in ('global_label','label','hierarchical_label'):
+  for l in children(d,typ):
+   q=pt(one(l,'at'));n=l[1] if typ=='global_label' else '/'+name[:-10]+'/'+l[1];labels.append((q,n))
+ for q in {q for q,n in labels}|{pt(one(j,'at')) for j in children(d,'junction')}|{q for e in edges for q in e}:
+  for a,b in edges:
+   if on(q,a,b):uf.u(q,a)
+ names=defaultdict(set)
+ for q,n in labels:names[uf.find(q)].add(n)
+ ncs={pt(one(x,'at')) for x in children(d,'no_connect')}
+ out={}
+ for s in children(d,'symbol'):
+  p=props(s); ref=p['Reference']; coords=tuple(map(float,one(s,'at')[1:])); unit=int(one(s,'unit')[1]); sd=lib[one(s,'lib_id')[1]]; ns={}; errors=[]
+  if one(s,'mirror'):continue
+  for sub in children(sd,'symbol'):
+   # KiCad common (0) and current-unit pin definitions only.
+   try: u=int(sub[1].rsplit('_',2)[1])
+   except (ValueError,IndexError):continue
+   if u not in (0,unit):continue
+   for pin in children(sub,'pin'):
+    pn=one(pin,'number')[1];q=pincoord(pin,coords)
+    if q in ncs:ns[pn]=None;continue
+    for a,b in edges:
+     if on(q,a,b):uf.u(q,a)
+    matches=names.get(uf.find(q),set())
+    if len(matches)==1:ns[pn]=next(iter(matches))
+    else:errors.append({'pin':pn,'labels':sorted(matches)})
+  inst=one(s,'instances'); proj=one(inst,'project'); path=one(proj,'path')[1]+'/'+one(s,'uuid')[1]
+  out[ref]=(ns,errors,path)
+ return out
+infos={s:sheet_info(s) for s in {rows[r]['sheet'] for r in loc}}
+selected=[];skipped=[]
+for ref,(x,y,side) in loc.items():
+ r=rows[ref]; path=r['footprint_path']; maps=infos[r['sheet']].get(ref)
+ if not path or not maps:skipped.append([ref,'no bundled geometry or mapped symbol']);continue
+ raw=(R/path).read_text(); d=parse(raw); pads={p[1] for p in children(d,'pad') if p[1]}; ns,errors,instance=maps
+ if errors or set(ns)!=pads:skipped.append([ref,'pin mapping incomplete or pad set differs',errors,sorted(set(ns)^pads)]);continue
+ selected.append((ref,r,x,y,side,raw,ns,instance))
+netids={n:i+1 for i,n in enumerate(sorted({n for *_,ns,instance in selected for n in ns.values() if n}))}
+# Use original board outline and mounting holes. The board name and silk deliberately say DRAFT.
+base=(R/'mechanical/the1darkj-rev-a8-40mm-frame.kicad_pcb').read_text();base=base.rstrip()[:-1]
+base=base.replace('(47 "Dwgs.User" user) (48 "Cmts.User" user)','(40 "Dwgs.User" user) (41 "Cmts.User" user) (46 "B.CrtYd" user) (47 "F.CrtYd" user) (48 "B.Fab" user) (49 "F.Fab" user)')
+base=base.replace('40mm mechanical only','40mm partial placement study').replace('A8 / FRAME','B0 / DRAFT').replace('NO ELECTRICAL NETS OR ROUTED COPPER; NOT FOR FABRICATION','PARTIAL PLACEMENT / NO ROUTED COPPER / NOT FOR FABRICATION').replace('WHOOP AIO / A8','WHOOP AIO / B0 DRAFT').replace('(at 120 116 0)','(at 120 102 0)').replace('(at 120 120 0)','(at 120 138.7 0)')
+# Keep mechanical drawing guides, but relocate prototype labelling off copper where it overlaps a study part.
+base=re.sub(r'(\(gr_text "(?:BAT -   \+|SN P1-____)"[^\n]*?)\(layer "F.SilkS"\)',r'\1(layer "Dwgs.User")',base)
+base=base.replace('(net 0 "")','(net 0 "")\n'+'\n'.join(f'(net {n} {Q(k)})' for k,n in netids.items()))
+def flip(b):
+ b=re.sub(r'"F\.(Cu|Paste|Mask|SilkS|Fab|CrtYd|Adhes)"',r'"B.\1"',b)
+ # Mirror local X coordinates, including polygon, pad, arc, and text anchor positions.
+ def coord(m):
+  tag,x,y,a=m.groups();return '('+tag+' '+str(-float(x))+' '+y+(' '+str(-float(a)) if a is not None else '')+')'
+ b=re.sub(r'\((at|start|end|center|mid|xy)\s+(-?[\d.]+)\s+(-?[\d.]+)(?:\s+(-?[\d.]+))?\)',coord,b)
+ return b
+embedded=[];summary=[]
+for ref,r,x,y,side,raw,ns,instance in selected:
+ parts=[]
+ for b in blocks(raw):
+  d=parse(b); tag=d[0]
+  if tag in ('version','generator','generator_version','layer','at','tstamp','uuid','path','model'):continue
+  if tag=='property' and d[1] in ('Reference','Value'):
+   value=ref if d[1]=='Reference' else r['value'];b=re.sub(r'^(\(property\s+"[^"]+"\s+)"(?:\\.|[^"\\])*"',lambda m:m[1]+Q(value),b,count=1)
+  if tag=='pad':
+   assert not one(d,'net')
+   net=ns.get(d[1]);
+   if net:b=b[:-1]+f' (net {netids[net]} {Q(net)}))'
+  # Unique UUIDs in each embedded copy, retaining exact geometry.
+  b=re.sub(r'\((?:uuid|tstamp)\s+[^)]+\)',lambda m:'(uuid '+U(ref+'/'+m[0])+')',b)
+  if side=='B':
+   b=flip(b)
+  parts.append(b)
+ embedded.append(f'(footprint {Q(r["footprint"])} (layer "{side}.Cu") (at {x} {y}) (uuid {U(ref)}) (path {Q(instance)})\n'+'\n'.join(parts)+'\n)')
+ summary.append({'reference':ref,'value':r['value'],'side':side,'x_mm':x,'y_mm':y,'pin_count':len(ns),'connected_named_pads':sum(v is not None for v in ns.values()),'source_footprint':r['footprint_path']})
+board=base+'\n'+'\n'.join(embedded)+'\n(gr_text "PARTIAL / UNROUTED - NOT FOR FAB" (at 120 135 0) (layer "Dwgs.User") (effects (font (size 0.7 0.7) (thickness 0.1))))\n)\n'
+board_path=O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb';board_path.write_text(board)
+d=parse(board);assert len(children(d,'footprint'))==4+len(selected);assert len(children(d,'segment'))==0
+report={'status':'PARTIAL / UNROUTED / NOT FOR FABRICATION','placed_electrical_footprints':len(selected),'named_nets':len(netids),'tracks':0,'vias':0,'all_on_board_symbols':sum(r['on_board']=='1' for r in rows.values()),'placed':summary,'skipped':skipped,'native_eda_validation':'NOT RUN','static_rectangular_fit':'PASS for selected courtyard/pad envelopes only; 0.15 mm gap; mounting square keepouts; not DRC','note':'Coordinates are an initial mechanical study; no courtyard, optical clearance, BGA escape, electrical rule, DRC or manufacturing approval.'}
+(R/'validation/b0-placement-study.json').write_text(json.dumps(report,indent=2)+'\n');print('Partial study:',len(selected),'footprints;',len(netids),'named nets;',len(skipped),'rejected placements;',0,'tracks')

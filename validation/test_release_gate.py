@@ -20,10 +20,15 @@ class ReleaseGateTest(unittest.TestCase):
         self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
 
     def test_production_missing_evidence_stays_blocked(self):
-        p = subprocess.run([sys.executable, str(SCRIPT), '--phase', 'production'],
-                           cwd=ROOT, text=True, capture_output=True)
-        self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
-        self.assertIn('BLOCK', p.stdout)
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            for name in ('scripts', 'validation', 'manufacturing'):
+                (root / name).mkdir()
+            (root / 'scripts/release_gate.py').write_bytes(SCRIPT.read_bytes())
+            (root / 'validation/a8-optimization-verification.json').write_text(json.dumps({'fabrication_release': False}))
+            p = subprocess.run([sys.executable, str(root/'scripts/release_gate.py'), '--phase', 'production'], cwd=root, text=True, capture_output=True)
+            self.assertEqual(p.returncode, 2, p.stdout + p.stderr)
+            self.assertIn('BLOCK', p.stdout)
 
     def test_malicious_or_placeholder_production_manifests_are_rejected(self):
         # Build a separate fixture repo to avoid touching actual manufacturing status.
