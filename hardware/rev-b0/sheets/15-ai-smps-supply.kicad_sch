@@ -1,5 +1,5 @@
 (kicad_sch (version 20250114) (generator "eeschema") (uuid 0ae07c93-742d-5610-99f3-f4f7ec6cdb68) (paper "A4")
-(title_block (title "Rev B0 - switched AI 1.8V SMPS supply candidate") (date "2026-12-06") (rev "024 DRAFT") (comment 1 "NOT FABRICATION READY - enable driver, hold-up, EMI, thermal and ERC pending"))
+(title_block (title "Rev B0 - switched AI 1.8V SMPS supply candidate") (date "2026-12-06") (rev "025 DRAFT") (comment 1 "NOT FABRICATION READY - enable driver, hold-up, EMI, thermal and ERC pending"))
 (lib_symbols
 (symbol "The1DarkJ_B0_SMPS_Power:TPS6282618DMQ" (pin_names (offset 0.508)) (in_bom yes) (on_board yes)
 (property "Reference" "U" (at 0 10.16 0) (effects (font (size 1.27 1.27))))
@@ -67,7 +67,7 @@
 (symbol (lib_id "The1DarkJ_B0_SMPS_Power:L") (at 185.42 45.72 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 429b85af-816b-54da-b740-da8f026aed39)
 (property "Reference" "L1501" (at 185.42 38.1 0) (effects (font (size 1 1)) ))
 (property "Value" "0.47uH" (at 185.42 40.64 0) (effects (font (size 1 1)) ))
-(property "Footprint" "" (at 185.42 45.72 0) (effects (font (size 1 1)) (hide yes)))
+(property "Footprint" "the1darkj-B0-Power010:Coilcraft_XFL4015_DRAFT" (at 185.42 45.72 0) (effects (font (size 1 1)) (hide yes)))
 (property "MPN" "XFL4015-471MEB" (at 185.42 45.72 0) (effects (font (size 1 1)) (hide yes)))
 (pin "1" (uuid 3c15dbda-7e42-53e9-a043-cc6ea8e36559))
 (pin "2" (uuid 062b8eb8-1326-51a5-8fa3-51390e6d0ed0))
@@ -148,5 +148,5 @@
 (text "EN default low; no driver yet. Only validated PWR_ON + sequence permission may enable." (at 20.32 157.48 0) (effects (font (size 1 1)) (justify left)) (uuid c261e1d9-b8db-548b-bd8a-0db38c6cc048))
 (text "PG pulled to output; diagnostic only. Not rail-safe or discharge confirmation." (at 20.32 162.56 0) (effects (font (size 1 1)) (justify left)) (uuid 846b882e-3ca6-506b-87d9-5d56e375a07d))
 (text "Fixed 1.8V FB direct; 2x10uF nominal local output; verify total effective C." (at 20.32 167.64 0) (effects (font (size 1 1)) (justify left)) (uuid fb4c35a8-608b-52f9-8253-c108a986b49c))
-(text "Active discharge requires VIN. Battery-loss order, PMU filtering and inductor footprint OPEN." (at 20.32 172.72 0) (effects (font (size 1 1)) (justify left)) (uuid 810d77cd-e3c3-520d-bfb0-fb9ce4a5f37f))
+(text "Active discharge requires VIN. Battery-loss order, PMU filtering and inductor placement review OPEN." (at 20.32 172.72 0) (effects (font (size 1 1)) (justify left)) (uuid 810d77cd-e3c3-520d-bfb0-fb9ce4a5f37f))
 (embedded_fonts no))

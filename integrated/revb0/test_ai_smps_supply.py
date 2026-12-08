@@ -41,7 +41,7 @@ class SupplyTest(unittest.TestCase):
         self.assertEqual(actual,{(r,p):n for r,pins in EXPECTED.items() for p,n in pins.items()})
         with (HERE/'15-ai-smps-supply-bom.csv').open() as f: bom=list(csv.DictReader(f))
         self.assertEqual({r['ref'] for r in bom},set(EXPECTED));self.assertTrue(all(r['qty_four']=='4' and 'DRAFT' in r['status'] for r in bom))
-        self.assertEqual(next(r for r in bom if r['ref']=='L1501')['draft_footprint'],'')
+        self.assertEqual(next(r for r in bom if r['ref']=='L1501')['draft_footprint'],'the1darkj-B0-Power010:Coilcraft_XFL4015_DRAFT')
     def test_regeneration(self):
         files=[S,*HERE.glob('15-ai-smps-supply-*.csv'),HERE/'The1DarkJ_B0_SMPS_Power.kicad_sym',HERE/'15-ai-smps-supply.kicad_pro']
         before={p:p.read_bytes() for p in files};subprocess.run([sys.executable,str(HERE/'generate_ai_smps_supply.py')],check=True)
@@ -54,6 +54,21 @@ class SupplyTest(unittest.TestCase):
         self.assertEqual(actual,expected)
         self.assertAlmostEqual(.65+.45-(.6+1)/2,.3)
         self.assertEqual(len(children(fp,'pad')),6)
+    def test_inductor_land_pattern(self):
+        # Coilcraft Doc 769-2, 2026-03-10. Pin 1 is the start lead; drawing rotated 180 deg.
+        fp=parse((HERE/'the1darkj-B0-Power010.pretty/Coilcraft_XFL4015_DRAFT.kicad_mod').read_text())
+        pads={p[1]:p for p in children(fp,'pad')}
+        self.assertEqual(set(pads),{'1','2'})
+        for pin,x in [('1',-1.185),('2',1.185)]:
+            self.assertEqual(tuple(map(float,one(pads[pin],'at')[1:])),(x,0))
+            self.assertEqual(tuple(map(float,one(pads[pin],'size')[1:])),(.98,3.4))
+            self.assertEqual(set(one(pads[pin],'layers')[1:]),{'F.Cu','F.Paste','F.Mask'})
+        self.assertAlmostEqual(2.37-.98,1.39)
+        courtyard=[r for r in children(fp,'fp_rect') if one(r,'layer')[1]=='F.CrtYd']
+        self.assertEqual(len(courtyard),1)
+        self.assertEqual(tuple(map(float,one(courtyard[0],'start')[1:])),(-2.4,-2.4))
+        self.assertEqual(tuple(map(float,one(courtyard[0],'end')[1:])),(2.4,2.4))
+        self.assertEqual(read_graph()[0]['L1501']['1'],'AI_1V8_BUCK_SW')
     def test_screening_not_guarantee(self):
         # Datasheet PWM DC accuracy, not ripple / PSM / transient.
         self.assertGreaterEqual(1.78,1.62);self.assertLessEqual(1.82,1.89)

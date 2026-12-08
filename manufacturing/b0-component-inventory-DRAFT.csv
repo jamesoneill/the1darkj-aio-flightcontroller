@@ -201,7 +201,7 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 10-elrs-rf.kicad_sch,L1002,3n,Inductor_SMD:L_0402_1005Metric,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
 10-elrs-rf.kicad_sch,L1003,3n,Inductor_SMD:L_0402_1005Metric,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
 13-ai-n657-bga.kicad_sch,L1301,1uH / DRAFT: ST internal SMPS,DRAFT:SMPS_L_1uH,1,1,4,0,DRAFT_LAND_PATTERN,,,NO
-15-ai-smps-supply.kicad_sch,L1501,0.47uH,,1,1,4,0,MISSING_FOOTPRINT,,XFL4015-471MEB,NO
+15-ai-smps-supply.kicad_sch,L1501,0.47uH,the1darkj-B0-Power010:Coilcraft_XFL4015_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/the1darkj-B0-Power010.pretty/Coilcraft_XFL4015_DRAFT.kicad_mod,XFL4015-471MEB,NO
 16-ai-main-supply.kicad_sch,L1601,0.47uH,the1darkj-B0-Primary011:Murata_DFE201612E_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/primary011/the1darkj-B0-Primary011.pretty/Murata_DFE201612E_DRAFT.kicad_mod,DFE201612E-R47M=P2,NO
 06-vision-memory.kicad_sch,L320,470nH TFM201610ALM-R47MTAA,,1,1,4,0,MISSING_FOOTPRINT,,,NO
 02-regulated-power.kicad_sch,L610,0.47uH; Isat>=5.4A; 4x4x2mm,Inductor_SMD:L_Coilcraft_XFL4015,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,XFL4015-471ME,NO

@@ -12,7 +12,7 @@ PINS={'TPS6282618DMQ':[(6,'VIN','power_in'),(1,'EN','input'),(2,'PG','open_colle
 OUTNET='AI_1V8_SMPS_INPUT'
 PARTS=[
  ('U1501','TPS6282618DMQ','TPS6282618DMQR',76.2,45.72,['AI_PRIMARY_VIN','AI_SMPS_EN','AI_SMPS_PG_TEST','AI_1V8_BUCK_SW',OUTNET,'GND'],'TPS6282618DMQR','the1darkj-B0-Power010:TI_DMQ0006A_DRAFT'),
- ('L1501','L','0.47uH',185.42,45.72,['AI_1V8_BUCK_SW',OUTNET],'XFL4015-471MEB',''),
+ ('L1501','L','0.47uH',185.42,45.72,['AI_1V8_BUCK_SW',OUTNET],'XFL4015-471MEB','the1darkj-B0-Power010:Coilcraft_XFL4015_DRAFT'),
  ('C1501','C','4.7uF 6.3V X7R',76.2,81.28,['AI_PRIMARY_VIN','GND'],'JMK107BB7475MA','Capacitor_SMD:C_0603_1608Metric'),
  ('C1502','C','10uF 10V X7R',185.42,81.28,[OUTNET,'GND'],'GRM188Z71A106MA73D','Capacitor_SMD:C_0603_1608Metric'),
  ('C1503','C','10uF 10V X7R',185.42,101.6,[OUTNET,'GND'],'GRM188Z71A106MA73D','Capacitor_SMD:C_0603_1608Metric'),
@@ -34,7 +34,7 @@ def sym(kind,prefix=''):
     return '\n'.join(s)+'))'
 
 def generate():
-    rid=U('root'); s=[f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {rid}) (paper "A4")','(title_block (title "Rev B0 - switched AI 1.8V SMPS supply candidate") (date "2026-12-06") (rev "024 DRAFT") (comment 1 "NOT FABRICATION READY - enable driver, hold-up, EMI, thermal and ERC pending"))','(lib_symbols',*(sym(k,LIB+':') for k in PINS),')']
+    rid=U('root'); s=[f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {rid}) (paper "A4")','(title_block (title "Rev B0 - switched AI 1.8V SMPS supply candidate") (date "2026-12-06") (rev "025 DRAFT") (comment 1 "NOT FABRICATION READY - enable driver, hold-up, EMI, thermal and ERC pending"))','(lib_symbols',*(sym(k,LIB+':') for k in PINS),')']
     rows=[]; bom=[]
     for ref,kind,value,x,y,nets,mpn,fp in PARTS:
         pins=list(pin_geometry(kind)); assert len(pins)==len(nets)
@@ -52,7 +52,7 @@ def generate():
             s.append(f'({scope} {Q(net)} {shape} (at {ex} {sy} {0 if a==0 else 180}) (effects (font (size 0.88 0.88)) (justify {"right bottom" if a==0 else "left bottom"})) (uuid {U(ref+str(n)+"label")}))')
             rows.append([ref,n,name,net,scope])
         bom.append([ref,kind,value,mpn,fp,1,4,'DRAFT / land pattern and procurement not approved'])
-    for i,t in enumerate(['EN default low; no driver yet. Only validated PWR_ON + sequence permission may enable.','PG pulled to output; diagnostic only. Not rail-safe or discharge confirmation.','Fixed 1.8V FB direct; 2x10uF nominal local output; verify total effective C.','Active discharge requires VIN. Battery-loss order, PMU filtering and inductor footprint OPEN.']):
+    for i,t in enumerate(['EN default low; no driver yet. Only validated PWR_ON + sequence permission may enable.','PG pulled to output; diagnostic only. Not rail-safe or discharge confirmation.','Fixed 1.8V FB direct; 2x10uF nominal local output; verify total effective C.','Active discharge requires VIN. Battery-loss order, PMU filtering and inductor placement review OPEN.']):
         s.append(f'(text {Q(t)} (at 20.32 {157.48+i*5.08} 0) (effects (font (size 1 1)) (justify left)) (uuid {U("note"+str(i))}))')
     s.append('(embedded_fonts no))')
     (OUT/(BASE+'.kicad_sch')).write_text('\n'.join(s)+'\n')

@@ -32,6 +32,14 @@ loc={'U1301':(113.25,118,'F'),'U101':(126.75,118,'F'),'U102':(121.0,115,'F'),
      'Y101':(125.0,123.8,'F'),'U503':(120,125.2,'B'),'U504':(120,131.3,'B'),
      'U301':(123,107.8,'F'),'U303':(114.7,107.8,'F'), 'U320':(119.5,121.8,'F'),
      'J601':(120,136.5,'F'),'C601':(120,130.5,'F')}
+# Reserve a local bottom-side SMPS cluster before packing other passives.
+# With the existing mirrored geometry, pad 1 is to the right of L1501 and
+# faces U1501 SW on its left. Keep the top-side BGA bypass cluster untouched.
+# Bottom clearance, native orientation, vias and EMI still require review.
+loc.update({'L1501':(109,116,'B'),'U1501':(113,116,'B'),
+            'C1501':(113.25,114,'B'),'C1502':(104.75,116,'B'),
+            'C1503':(104.75,118,'B'),'R1501':(113,118,'B'),
+            'R1502':(109,119.5,'B'),'TP1501':(106.5,119.5,'B')})
 # Preserve the original mechanical motor numbering: M4 left front, M2 right front, M3 left rear, M1 right rear.
 for motor,x,start_y in ((4,102.5,112),(2,137.5,112),(3,102.5,122),(1,137.5,122)):
  for phase in range(3):loc[f'TP{motor*100+phase*10}']=(x,start_y+phase*2.5,'F')
@@ -67,7 +75,7 @@ def inside(a):
 occupied={'F':list(mounts),'B':list(mounts)}
 for ref,(x,y,side) in loc.items():
  if ref.startswith('C13'):continue
- a=rect(ref,x,y,side);assert inside(a) and all(disjoint(a,b) for b in occupied[side]),('fixed anchor conflict',ref,a);occupied[side].append(a)
+ a=rect(ref,x,y,side);assert inside(a) and all(disjoint(a,b) for b in occupied[side]),('fixed anchor conflict',ref,a,[b for b in occupied[side] if not disjoint(a,b)]);occupied[side].append(a)
 # Pack the known AI capacitor courtyards around the BGA, largest first. This is a fit study, not power-integrity placement.
 caprefs=[r for r in loc if r.startswith('C13')]
 caprefs.sort(key=lambda r: -((bbox(r)[2]-bbox(r)[0])*(bbox(r)[3]-bbox(r)[1])))
@@ -85,8 +93,7 @@ for ref in caprefs:
 clusters=[(('U1601','L1601','C1601','C1602','C1603','R1601','R1602','R1603','R1604','TP1601'),(126,126)),
           (('U2201','C2201','R2201','R2202','U2001','C2001','C2002','C2003'),(121,105)),
           (('U2101','C2102','R2101','R2102','C2101','R2103'),(128,110)),
-          (('U1701','C1701','C1702','R1701'),(109,113)),
-          (('U1501','C1501','C1502','C1503','R1501','R1502','TP1501'),(110,125))]
+          (('U1701','C1701','C1702','R1701'),(109,113))]
 for refs,anchor in clusters:
  for ref in refs:
   assert rows[ref]['footprint_path'], ref

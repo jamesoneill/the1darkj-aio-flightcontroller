@@ -19,12 +19,25 @@ class SMPSIntegration(unittest.TestCase):
   d=parse((O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb').read_text()); parts={props(f).get('Reference'):f for f in children(d,'footprint')}
   g=graph(O/'sheets/15-ai-smps-supply.kicad_sch'); b=graph(O/'sheets/13-ai-n657-bga.kicad_sch')
   for ref in list(g)+[f'C{i}' for i in range(1322,1334)]+['U1301']:
-   if ref=='L1501': self.assertNotIn(ref,parts); continue
    expected=(g if ref in g else b)[ref]; pads={p[1]:one(p,'net')[2] if one(p,'net') else None for p in children(parts[ref],'pad') if p[1]}; self.assertEqual(pads,expected,ref)
   with (R/'manufacturing/b0-component-inventory-DRAFT.csv').open() as f: rows={r['reference']:r for r in csv.DictReader(f)}
-  self.assertEqual(rows['L1501']['footprint_check'],'MISSING_FOOTPRINT')
+  self.assertEqual(rows['L1501']['footprint_check'],'DRAFT_LAND_PATTERN')
   for i in range(1329,1334): self.assertEqual(rows[f'C{i}']['candidate_mpn'],'CL05A105MQ5NNNC')
   self.assertFalse(children(d,'segment'));self.assertFalse(children(d,'via'))
+ def test_inductor_start_lead_and_local_placement(self):
+  d=parse((O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb').read_text()); parts={props(f).get('Reference'):f for f in children(d,'footprint')}
+  # Verify the generated bottom-side geometry and net identities, not native KiCad's view or real copper.
+  for ref in ('L1501','U1501','C1501','C1502','C1503','R1501','R1502','TP1501'):
+   self.assertEqual(one(parts[ref],'layer')[1],'B.Cu')
+  l,u=parts['L1501'],parts['U1501']
+  lp={p[1]:p for p in children(l,'pad')}; up={p[1]:p for p in children(u,'pad')}
+  self.assertEqual(tuple(map(float,one(lp['1'],'at')[1:])),(1.185,0))
+  self.assertEqual(tuple(map(float,one(lp['2'],'at')[1:])),(-1.185,0))
+  self.assertEqual(one(lp['1'],'net'),one(up['5'],'net'))
+  self.assertEqual(one(lp['2'],'net'),one(up['3'],'net'))
+  sw=float(one(u,'at')[1])+float(one(up['5'],'at')[1]); start=float(one(l,'at')[1])+float(one(lp['1'],'at')[1])
+  self.assertAlmostEqual(sw-start,2.365)
+  self.assertEqual(one(l,'at')[2],one(u,'at')[2])
  def test_enable_undriven(self):
   owners=[f.name for f in (O/'sheets').glob('*.kicad_sch') if 'AI_SMPS_EN' in [l[1] for l in children(parse(f.read_text()),'global_label')]]
   self.assertEqual(owners,['15-ai-smps-supply.kicad_sch'])
