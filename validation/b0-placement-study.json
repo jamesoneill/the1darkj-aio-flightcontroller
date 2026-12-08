@@ -1,10 +1,10 @@
 {
   "status": "PARTIAL / UNROUTED / NOT FOR FABRICATION",
-  "placed_electrical_footprints": 75,
+  "placed_electrical_footprints": 79,
   "named_nets": 133,
   "tracks": 0,
   "vias": 0,
-  "all_on_board_symbols": 458,
+  "all_on_board_symbols": 462,
   "placed": [
     {
       "reference": "U1301",
@@ -752,6 +752,46 @@
       "side": "F",
       "x_mm": 132.25,
       "y_mm": 111.0,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "U1701",
+      "value": "LD39020ADTPU18R",
+      "side": "F",
+      "x_mm": 106.25,
+      "y_mm": 111.25,
+      "pin_count": 5,
+      "connected_named_pads": 5,
+      "source_footprint": "integrated/revb0/aon013/the1darkj-B0-AON.pretty/ST_DFN4_1x1_LD39020_DRAFT.kicad_mod"
+    },
+    {
+      "reference": "C1701",
+      "value": "1uF 10V X7R",
+      "side": "F",
+      "x_mm": 102.5,
+      "y_mm": 110.0,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod"
+    },
+    {
+      "reference": "C1702",
+      "value": "1uF 10V X7R",
+      "side": "F",
+      "x_mm": 102.5,
+      "y_mm": 108.25,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod"
+    },
+    {
+      "reference": "R1701",
+      "value": "100k 1%",
+      "side": "F",
+      "x_mm": 108.25,
+      "y_mm": 111.25,
       "pin_count": 2,
       "connected_named_pads": 2,
       "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"

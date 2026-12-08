@@ -84,7 +84,8 @@ for ref in caprefs:
 # Distances are placement screens only; loop inductance and layer allocation remain unknown.
 clusters=[(('U1601','L1601','C1601','C1602','C1603','R1601','R1602','R1603','R1604','TP1601'),(126,126)),
           (('U2201','C2201','R2201','R2202','U2001','C2001','C2002','C2003'),(121,105)),
-          (('U2101','C2102','R2101','R2102','C2101','R2103'),(128,110))]
+          (('U2101','C2102','R2101','R2102','C2101','R2103'),(128,110)),
+          (('U1701','C1701','C1702','R1701'),(109,113))]
 for refs,anchor in clusters:
  for ref in refs:
   assert rows[ref]['footprint_path'], ref
@@ -96,7 +97,7 @@ for refs,anchor in clusters:
    if inside(a) and all(disjoint(a,b) for b in occupied['F']):
     occupied['F'].append(a);loc[ref]=(x,y,'F');break
   else:raise ValueError('No conservative study position for '+ref)
-  if ref in ('U1601','U2201','U2101'): anchor=loc[ref][:2]
+  if ref in ('U1601','U2201','U2101','U1701'): anchor=loc[ref][:2]
 # The full circuit inventory remains authoritative; no other parts are silently deemed placed.
 def sheet_info(name):
  d=parse((O/'sheets'/name).read_text()); lib={s[1]:s for s in children(one(d,'lib_symbols'),'symbol')}; uf=UF()

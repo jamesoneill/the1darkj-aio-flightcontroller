@@ -33,7 +33,7 @@ class STM32N657PinProof(unittest.TestCase):
         self.assertEqual('AI_CORE',NETS['M5'])
         self.assertEqual('AI_SMPS_SW',NETS['H1'])
         self.assertEqual('AI_CSI_SUPPLY_REVIEW',NETS['P8']) # IMPORTANT block
-        self.assertEqual('AI_PDR_ON',NETS['A1'])
+        self.assertEqual('1V8_AI_AON',NETS['A1'])
 
     def test_smps_high_current_and_filtered_pmu_are_distinct(self):
         self.assertEqual('AI_1V8_PMU_FILTERED', NETS['F1'])

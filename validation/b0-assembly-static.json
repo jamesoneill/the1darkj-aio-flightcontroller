@@ -99,6 +99,12 @@
       "geometry_conflicts": {}
     },
     {
+      "sheet": "17-ai-aon-supply.kicad_sch",
+      "symbol_instances": 4,
+      "pins": 11,
+      "geometry_conflicts": {}
+    },
+    {
       "sheet": "20-ai-holdup-input.kicad_sch",
       "symbol_instances": 8,
       "pins": 24,
@@ -111,15 +117,15 @@
       "geometry_conflicts": {}
     }
   ],
-  "symbol_instances": 466,
-  "unique_references": 466,
-  "on_board": 458,
-  "fitted_bom": 426,
+  "symbol_instances": 470,
+  "unique_references": 470,
+  "on_board": 462,
+  "fitted_bom": 430,
   "footprint_status": {
-    "BUNDLED_GEOMETRY_UNAPPROVED": 366,
+    "BUNDLED_GEOMETRY_UNAPPROVED": 369,
     "MISSING_FOOTPRINT": 18,
     "MISSING_BUNDLED_GEOMETRY": 59,
-    "DRAFT_LAND_PATTERN": 15
+    "DRAFT_LAND_PATTERN": 16
   },
   "cross_sheet_global_labels": {
     "+3V3_ELRS": [
@@ -139,6 +145,10 @@
     "+5V_VIDEO": [
       "02-regulated-power.kicad_sch",
       "09-analogue-video.kicad_sch"
+    ],
+    "1V8_AI_AON": [
+      "13-ai-n657-bga.kicad_sch",
+      "17-ai-aon-supply.kicad_sch"
     ],
     "1V8_AI_AUX": [
       "05-camera-tap.kicad_sch",
@@ -163,6 +173,7 @@
     ],
     "AI_PRIMARY_VIN": [
       "16-ai-main-supply.kicad_sch",
+      "17-ai-aon-supply.kicad_sch",
       "20-ai-holdup-input.kicad_sch",
       "21-ai-battery-monitor.kicad_sch"
     ],
@@ -311,6 +322,7 @@
       "13-ai-n657-bga.kicad_sch",
       "14-ai-uart-isolation.kicad_sch",
       "16-ai-main-supply.kicad_sch",
+      "17-ai-aon-supply.kicad_sch",
       "20-ai-holdup-input.kicad_sch",
       "21-ai-battery-monitor.kicad_sch"
     ],
@@ -407,7 +419,6 @@
     "+3V3_GPS": "11-gnss.kicad_sch",
     "+3V3_IMU": "03-flight-imu.kicad_sch",
     "+5V_VIDEO_RAW": "02-regulated-power.kicad_sch",
-    "1V8_AI_AON": "13-ai-n657-bga.kicad_sch",
     "1V8_DEC_ANA": "05-camera-tap.kicad_sch",
     "1V8_DEC_PLL": "05-camera-tap.kicad_sch",
     "3V3_CAM_FILTERED": "09-analogue-video.kicad_sch",
@@ -416,6 +427,7 @@
     "AI_1V8_PG": "06-vision-memory.kicad_sch",
     "AI_1V8_PMU_FILTERED": "13-ai-n657-bga.kicad_sch",
     "AI_1V8_SW": "06-vision-memory.kicad_sch",
+    "AI_AON_EN": "17-ai-aon-supply.kicad_sch",
     "AI_AUX_ENABLE_FROM_SEQUENCER": "06-vision-memory.kicad_sch",
     "AI_BATTERY_OK_RAW": "21-ai-battery-monitor.kicad_sch",
     "AI_BOOT0": "13-ai-n657-bga.kicad_sch",
@@ -428,7 +440,6 @@
     "AI_EN": "03-flight-imu.kicad_sch",
     "AI_MAIN_EN": "16-ai-main-supply.kicad_sch",
     "AI_NRST": "13-ai-n657-bga.kicad_sch",
-    "AI_PDR_ON": "13-ai-n657-bga.kicad_sch",
     "AI_PWR_ON_OUT": "13-ai-n657-bga.kicad_sch",
     "AI_RESERVOIR_EN": "20-ai-holdup-input.kicad_sch",
     "AI_SMPS_SW": "13-ai-n657-bga.kicad_sch",

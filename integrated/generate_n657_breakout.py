@@ -130,7 +130,7 @@ for i,(ref,value,n1,n2,fp) in enumerate(PASSIVES):
         lines.append(f'(global_label {Q(net)} (shape passive) (at {ex} {y} 0) (effects (font (size 0.65 0.65)) (justify {"right" if sgn<0 else "left"} bottom)) (uuid {U(ref+"/net"+str(pn))}))')
 
 for i,note in enumerate([
-    'EXTERNAL AI POWER SEQUENCER IS STILL REQUIRED. 1V8_AI_AON MUST START BEFORE MAIN POWER.',
+    'EXTERNAL AI POWER SEQUENCER IS STILL REQUIRED. COORDINATE AON AND VDD RAMPS PER AN5967.',
     'FPGA BALL/ALT MUX: CAMERA PARALLEL D0..D7; XSPIM P2 QUAD NOR at 3V3_AI_AUX.',
     'PWM/DShot + ELRS remain solely on FC. AI must never commandeer motor outputs directly.',
     'DRAFT: VDDCSI power, PDR_ON, BOOT0, SMPS passive ratings and memory boot compatibility.',

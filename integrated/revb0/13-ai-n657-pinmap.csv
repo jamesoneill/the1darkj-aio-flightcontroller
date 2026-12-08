@@ -1,5 +1,5 @@
 ball,physical_pin_name,selected_alt_function,schematic_net,note
-A1,PDR_ON,,AI_PDR_ON,PIN_TO_NET_DRAFT
+A1,PDR_ON,,1V8_AI_AON,PIN_TO_NET_DRAFT
 A2,OTG2_ID,,,EXPLICIT_NC
 A3,OTG2_HSDM,,,EXPLICIT_NC
 A4,NC,,,EXPLICIT_NC

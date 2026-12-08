@@ -4,7 +4,7 @@ from pathlib import Path
 R=Path(__file__).resolve().parents[1]; I=R/'integrated'; O=R/'hardware/rev-b0'
 sys.path.insert(0,str(I)); from sexpr_audit import parse,children,one,pt
 from pin_connect_audit import pincoord
-SHEETS=['primary011/16-ai-main-supply','holdup018/20-ai-holdup-input','brownout019/21-ai-battery-monitor']
+SHEETS=['primary011/16-ai-main-supply','holdup018/20-ai-holdup-input','brownout019/21-ai-battery-monitor','aon013/17-ai-aon-supply']
 def props(n): return {p[1]:p[2] for p in children(n,'property')}
 def graph(sheet):
  d=parse(sheet.read_text()); out={}; defs={s[1]:s for s in children(one(d,'lib_symbols'),'symbol')}
@@ -46,7 +46,7 @@ class InputComposition(unittest.TestCase):
   owners=[f.name for f in (O/'sheets').glob('*.kicad_sch') if 'AI_RESERVOIR_EN' in [l[1] for l in children(parse(f.read_text()),'global_label')]]
   self.assertEqual(owners,['20-ai-holdup-input.kicad_sch'])
  def test_root_child_instances(self):
-  d=parse((O/'the1darkj-whoop-aio.kicad_sch').read_text());root=one(d,'uuid')[1]; sheets=children(d,'sheet'); self.assertEqual(len(sheets),18)
+  d=parse((O/'the1darkj-whoop-aio.kicad_sch').read_text());root=one(d,'uuid')[1]; sheets=children(d,'sheet'); self.assertEqual(len(sheets),19)
   for s in sheets:
    f=props(s)['Sheetfile']; uid=one(s,'uuid')[1];d2=parse((O/f).read_text())
    for inst in children(d2,'symbol'):
@@ -54,11 +54,11 @@ class InputComposition(unittest.TestCase):
  def test_bom_and_pad_nets(self):
   d=parse((O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb').read_text()); footprints={props(x)['Reference']:x for x in children(d,'footprint') if 'Reference' in props(x)}
   with (R/'manufacturing/b0-component-inventory-DRAFT.csv').open() as f: rows={r['reference']:r for r in csv.DictReader(f)}
-  self.assertEqual(len(self.g),24)
+  self.assertEqual(len(self.g),28)
   for r,pins in self.g.items():
    self.assertTrue(r in footprints,r);self.assertEqual(rows[r]['production_approved'],'NO');self.assertTrue(rows[r]['candidate_mpn']);self.assertTrue(rows[r]['footprint_path'])
    pads={p[1]:one(p,'net')[2] if one(p,'net') else None for p in children(footprints[r],'pad') if p[1]};self.assertEqual(pins,pads,(r,pins,pads))
-  self.assertEqual(sum(len(x) for x in self.g.values()),67)
+  self.assertEqual(sum(len(x) for x in self.g.values()),78)
   self.assertEqual(len(children(d,'segment')),0);self.assertEqual(len(children(d,'via')),0)
  def test_limit_mismatch(self):
   # Same hypothetical load and efficiency as milestone 017; not measured.
@@ -66,5 +66,5 @@ class InputComposition(unittest.TestCase):
   self.assertGreater(demand,.565);self.assertAlmostEqual(demand,.695,places=3)
   self.assertAlmostEqual(.475*2.8*.85/3.3076923077,.3418,places=3)
  def test_partial_placement(self):
-  d=json.loads((R/'validation/b0-placement-study.json').read_text());self.assertEqual(d['placed_electrical_footprints'],75); self.assertEqual(d['all_on_board_symbols'],458); self.assertEqual(d['native_eda_validation'],'NOT RUN');self.assertEqual(d['skipped'],[])
+  d=json.loads((R/'validation/b0-placement-study.json').read_text());self.assertEqual(d['placed_electrical_footprints'],79); self.assertEqual(d['all_on_board_symbols'],462); self.assertEqual(d['native_eda_validation'],'NOT RUN');self.assertEqual(d['skipped'],[])
 if __name__=='__main__':unittest.main(verbosity=2)

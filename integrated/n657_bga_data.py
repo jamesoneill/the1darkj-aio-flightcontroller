@@ -58,7 +58,7 @@ FUNC = {
 # VDDCSI unqualified because the MIPI-CSI PHY is not used; review mandatory.
 # VDDA18AON and main rail sequencing must be validated together; not derived from a late rail.
 FIXED = {
-    'PDR_ON':'AI_PDR_ON', 'BOOT0':'AI_BOOT0', 'NRST':'AI_NRST',
+    'PDR_ON':'1V8_AI_AON', 'BOOT0':'AI_BOOT0', 'NRST':'AI_NRST',
     'PWR_ON':'AI_PWR_ON_OUT', 'VBAT':'3V3_AI_MAIN', 'V08CAP':'AI_V08CAP',
     'VDD33USB':'3V3_AI_MAIN', 'VDDIO4':'3V3_AI_MAIN',
     'VDDIO3':'3V3_AI_AUX',  # Quad NOR W25Q256JV shares 3.3V I/O bank
