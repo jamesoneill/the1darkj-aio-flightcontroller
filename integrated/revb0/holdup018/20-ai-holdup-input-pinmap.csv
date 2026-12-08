@@ -1,7 +1,7 @@
 ref,pin,name,net,scope
 U2201,1,IN,VBAT,global_label
 U2201,2,GND,GND,global_label
-U2201,3,EN,VBAT,global_label
+U2201,3,EN,AI_RESERVOIR_EN,global_label
 U2201,6,OUT,AI_CHARGE_LOCAL,label
 U2201,5,ILIM,AI_ILIM_LOCAL,label
 U2201,4,FAULT_N,NC,no_connect
@@ -19,5 +19,7 @@ C2002,1,1,AI_PRIMARY_VIN,global_label
 C2002,2,2,GND,global_label
 C2003,1,1,AI_PRIMARY_VIN,global_label
 C2003,2,2,GND,global_label
+R2202,1,1,AI_RESERVOIR_EN,global_label
+R2202,2,2,GND,global_label
 R2201,1,1,AI_ILIM_LOCAL,label
 R2201,2,2,GND,global_label

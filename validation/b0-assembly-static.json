@@ -100,8 +100,8 @@
     },
     {
       "sheet": "20-ai-holdup-input.kicad_sch",
-      "symbol_instances": 7,
-      "pins": 22,
+      "symbol_instances": 8,
+      "pins": 24,
       "geometry_conflicts": {}
     },
     {
@@ -111,12 +111,12 @@
       "geometry_conflicts": {}
     }
   ],
-  "symbol_instances": 465,
-  "unique_references": 465,
-  "on_board": 457,
-  "fitted_bom": 425,
+  "symbol_instances": 466,
+  "unique_references": 466,
+  "on_board": 458,
+  "fitted_bom": 426,
   "footprint_status": {
-    "BUNDLED_GEOMETRY_UNAPPROVED": 365,
+    "BUNDLED_GEOMETRY_UNAPPROVED": 366,
     "MISSING_FOOTPRINT": 18,
     "MISSING_BUNDLED_GEOMETRY": 59,
     "DRAFT_LAND_PATTERN": 15
@@ -430,6 +430,7 @@
     "AI_NRST": "13-ai-n657-bga.kicad_sch",
     "AI_PDR_ON": "13-ai-n657-bga.kicad_sch",
     "AI_PWR_ON_OUT": "13-ai-n657-bga.kicad_sch",
+    "AI_RESERVOIR_EN": "20-ai-holdup-input.kicad_sch",
     "AI_SMPS_SW": "13-ai-n657-bga.kicad_sch",
     "AI_SWCLK": "13-ai-n657-bga.kicad_sch",
     "AI_SWDIO": "13-ai-n657-bga.kicad_sch",

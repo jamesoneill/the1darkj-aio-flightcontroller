@@ -1,10 +1,10 @@
 {
   "status": "PARTIAL / UNROUTED / NOT FOR FABRICATION",
-  "placed_electrical_footprints": 74,
-  "named_nets": 132,
+  "placed_electrical_footprints": 75,
+  "named_nets": 133,
   "tracks": 0,
   "vias": 0,
-  "all_on_board_symbols": 457,
+  "all_on_board_symbols": 458,
   "placed": [
     {
       "reference": "U1301",
@@ -642,6 +642,16 @@
       "side": "F",
       "x_mm": 124.5,
       "y_mm": 103.0,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "R2202",
+      "value": "10k 1% EN pull-down",
+      "side": "F",
+      "x_mm": 118.0,
+      "y_mm": 101.75,
       "pin_count": 2,
       "connected_named_pads": 2,
       "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"

@@ -83,7 +83,7 @@ for ref in caprefs:
 # Keep switch/inductor/input/output capacitor candidates close by using each IC as anchor.
 # Distances are placement screens only; loop inductance and layer allocation remain unknown.
 clusters=[(('U1601','L1601','C1601','C1602','C1603','R1601','R1602','R1603','R1604','TP1601'),(126,126)),
-          (('U2201','C2201','R2201','U2001','C2001','C2002','C2003'),(121,105)),
+          (('U2201','C2201','R2201','R2202','U2001','C2001','C2002','C2003'),(121,105)),
           (('U2101','C2102','R2101','R2102','C2101','R2103'),(128,110))]
 for refs,anchor in clusters:
  for ref in refs:

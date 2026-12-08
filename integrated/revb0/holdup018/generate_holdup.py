@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""B0 isolated AI reservoir review sheet, revised with a series current limiter in 020. No fabrication approval."""
+"""B0 isolated AI reservoir review sheet, revised with default-off charger enable in 022. No fabrication approval."""
 from pathlib import Path
 import csv, json, uuid
 OUT=Path(__file__).resolve().parent
@@ -10,12 +10,13 @@ Q=json.dumps
 # TI SLVSEZ8A section 5 and figure 13. ST unused, tied to GND per datasheet.
 PINS={'LM66100DCK':[(1,'VIN','power_in'),(2,'GND','power_in'),(3,'CE_N','input'),(6,'VOUT','power_out'),(5,'ST','open_collector'),(4,'NC','passive')], 'TPS2553DBV':[(1,'IN','power_in'),(2,'GND','power_in'),(3,'EN','input'),(6,'OUT','power_out'),(5,'ILIM','output'),(4,'FAULT_N','open_collector')], 'C':[(1,'1','passive'),(2,'2','passive')], 'R':[(1,'1','passive'),(2,'2','passive')]}
 PARTS=[
- ('U2201','TPS2553DBV','TPS2553DBVR',63.5,63.5,['VBAT','GND','VBAT','AI_CHARGE_LOCAL','AI_ILIM_LOCAL','NC'],'TPS2553DBVR','the1darkj-B0-Holdup018:TI_DBV0006A_DRAFT'),
+ ('U2201','TPS2553DBV','TPS2553DBVR',63.5,63.5,['VBAT','GND','AI_RESERVOIR_EN','AI_CHARGE_LOCAL','AI_ILIM_LOCAL','NC'],'TPS2553DBVR','the1darkj-B0-Holdup018:TI_DBV0006A_DRAFT'),
  ('U2001','LM66100DCK','LM66100DCKR',193.04,63.5,['AI_CHARGE_LOCAL','GND','AI_PRIMARY_VIN','AI_PRIMARY_VIN','GND','GND'],'LM66100DCKR','the1darkj-B0-Holdup018:TI_DCK0006A_DRAFT'),
  ('C2201','C','1uF 10V X5R',35.56,101.6,['VBAT','GND'],'GRM155R61A105KE15','Capacitor_SMD:C_0402_1005Metric'),
  ('C2001','C','1uF 10V X5R',99.06,101.6,['AI_CHARGE_LOCAL','GND'],'GRM155R61A105KE15','Capacitor_SMD:C_0402_1005Metric'),
  ('C2002','C','22uF 10V X5R',165.1,101.6,['AI_PRIMARY_VIN','GND'],'GRM188R61A226ME15','Capacitor_SMD:C_0603_1608Metric'),
  ('C2003','C','22uF 10V X5R',231.14,101.6,['AI_PRIMARY_VIN','GND'],'GRM188R61A226ME15','Capacitor_SMD:C_0603_1608Metric'),
+ ('R2202','R','10k 1% EN pull-down',35.56,134.62,['AI_RESERVOIR_EN','GND'],'RC0402FR-0710KL','Resistor_SMD:R_0402_1005Metric'),
  ('R2201','R','49.9k 1%',99.06,134.62,['AI_ILIM_LOCAL','GND'],'RC0402FR-0749K9L','Resistor_SMD:R_0402_1005Metric'),
 ]
 def pin_geometry(kind):
@@ -32,7 +33,7 @@ def sym(kind,prefix=''):
     return '\n'.join(s)+'))'
 
 def generate():
-    rid=U('root'); s=[f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {rid}) (paper "A4")','(title_block (title "Rev B0 - current-limited isolated AI input candidate") (date "2026-12-07") (rev "020 DRAFT") (comment 1 "NOT FABRICATION READY - Current and hold-up not qualified; isolated review only"))','(lib_symbols',*(sym(k,LIB+':') for k in PINS),')']
+    rid=U('root'); s=[f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {rid}) (paper "A4")','(title_block (title "Rev B0 - current-limited isolated AI input candidate") (date "2026-12-08") (rev "022 DRAFT") (comment 1 "NOT FABRICATION READY - Current and hold-up not qualified; isolated review only"))','(lib_symbols',*(sym(k,LIB+':') for k in PINS),')']
     rows=[]; bom=[]
     for ref,kind,value,x,y,nets,mpn,fp in PARTS:
         pins=list(pin_geometry(kind)); assert len(pins)==len(nets)
@@ -49,12 +50,12 @@ def generate():
             ex=round(sx+(-5.08 if a==0 else 5.08),4)
             s.append(f'(wire (pts (xy {sx} {sy}) (xy {ex} {sy})) (stroke (width 0) (type default)) (uuid {U(ref+str(n)+"wire")}))')
             # Only inter-sheet interfaces are global; local feedback, switching and PG stay local.
-            scope='global_label' if net in ('VBAT','GND','AI_PRIMARY_VIN') else 'label'
+            scope='global_label' if net in ('VBAT','GND','AI_PRIMARY_VIN','AI_RESERVOIR_EN') else 'label'
             shape='(shape passive)' if scope=='global_label' else ''
             s.append(f'({scope} {Q(net)} {shape} (at {ex} {sy} {0 if a==0 else 180}) (effects (font (size 0.88 0.88)) (justify {"right bottom" if a==0 else "left bottom"})) (uuid {U(ref+str(n)+"label")}))')
             rows.append([ref,n,name,net,scope])
         bom.append([ref,kind,value,mpn,fp,1,4,'DRAFT / land pattern and procurement not approved'])
-    for i,t in enumerate(['TPS2553 upstream limits charging and running current; FAULT unused.','LM66100 retained: TPS2553 reverse turn-off is too slow for hold-up.','44uF nominal only; supply sag, load and shutdown time unqualified.','AI_PRIMARY_VIN review interface only. NOT FOR FABRICATION.']):
+    for i,t in enumerate(['TPS2553 EN defaults low via R2202; no sequencer driver yet.','LM66100 retained: TPS2553 reverse turn-off is too slow for hold-up.','44uF nominal only; supply sag, load and shutdown time unqualified.','AI_PRIMARY_VIN review interface only. NOT FOR FABRICATION.']):
         s.append(f'(text {Q(t)} (at 20.32 {157.48+i*5.08} 0) (effects (font (size 1 1)) (justify left)) (uuid {U("note"+str(i))}))')
     s.append('(embedded_fonts no))')
     (OUT/(BASE+'.kicad_sch')).write_text('\n'.join(s)+'\n')
