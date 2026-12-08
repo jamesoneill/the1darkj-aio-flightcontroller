@@ -7,6 +7,7 @@ import csv, json, re, sys, uuid, os, collections
 R=Path(__file__).resolve().parents[1]; I=R/'integrated'; O=R/'hardware/rev-b0'; O.mkdir(exist_ok=True); (O/'sheets').mkdir(exist_ok=True); (O/'libraries').mkdir(exist_ok=True)
 sys.path.insert(0,str(I)); from sexpr_audit import parse,children,one,audit
 from pin_connect_audit import audit as pins
+from revb0.aux_rail_overlay import apply as aux_overlay
 Q=lambda s:json.dumps(str(s),ensure_ascii=False)
 uid=lambda s:str(uuid.uuid5(uuid.NAMESPACE_URL,'the1darkj/rev-b0/assembly/'+s))
 PROJECT='the1darkj-whoop-aio'; ROOT_ID=uid('root')
@@ -50,7 +51,9 @@ for sub in ('primary011','holdup018','brownout019','aon013'):
 for k,v in {'Inductor_SMD':'../rev-a5-source/power-core-a5/Inductor_SMD.pretty'}.items():
  if (I/v).is_dir():fp_paths[k]=v
 for idx,f in enumerate(files):
- source=I/f; raw=source.read_text(); d=parse(raw); name=source.name; sid=uid('sheet/'+f); path=f'/{ROOT_ID}/{sid}'
+ source=I/f; raw=source.read_text(); name=source.name
+ if name=='06-vision-memory.kicad_sch':raw=aux_overlay(raw)
+ d=parse(raw); sid=uid('sheet/'+f); path=f'/{ROOT_ID}/{sid}'
  # Existing sheets use global labels rather than hierarchy ports; no new connections invented.
  raw,n=re.subn(r'\(project\s+"[^"\n]+"\s+\(path\s+"[^"\n]+"\s+\(reference\s+',f'(project "{PROJECT}" (path "{path}" (reference ',raw)
  assert n==len(children(d,'symbol')),(name,n,len(children(d,'symbol')))

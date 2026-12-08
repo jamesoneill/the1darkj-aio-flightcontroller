@@ -108,10 +108,10 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 05-camera-tap.kicad_sch,C317,1uF,Capacitor_SMD:C_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod,,NO
 05-camera-tap.kicad_sch,C318,LOAD_C1 TBD,Capacitor_SMD:C_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod,,NO
 05-camera-tap.kicad_sch,C319,LOAD_C2 TBD,Capacitor_SMD:C_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod,,NO
-06-vision-memory.kicad_sch,C320,4.7uF 6.3V X7R,,1,1,4,0,MISSING_FOOTPRINT,,,NO
-06-vision-memory.kicad_sch,C321,10uF 10V X7R,,1,1,4,0,MISSING_FOOTPRINT,,,NO
-06-vision-memory.kicad_sch,C322,10uF 10V X7R,,1,1,4,0,MISSING_FOOTPRINT,,,NO
-06-vision-memory.kicad_sch,C323,120pF C0G,,1,1,4,0,MISSING_FOOTPRINT,,,NO
+06-vision-memory.kicad_sch,C320,4.7uF 6.3V X7R,Capacitor_SMD:C_0603_1608Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod,JMK107BB7475MA-T,NO
+06-vision-memory.kicad_sch,C321,10uF 10V X7R,Capacitor_SMD:C_0603_1608Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod,GRM188Z71A106MA73D,NO
+06-vision-memory.kicad_sch,C322,10uF 10V X7R,Capacitor_SMD:C_0603_1608Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod,GRM188Z71A106MA73D,NO
+06-vision-memory.kicad_sch,C323,120pF C0G,Capacitor_SMD:C_0603_1608Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod,GRM1885C1H121JA01D,NO
 06-vision-memory.kicad_sch,C324,100nF,,1,1,4,0,MISSING_FOOTPRINT,,,NO
 06-vision-memory.kicad_sch,C325,1uF,,1,1,4,0,MISSING_FOOTPRINT,,,NO
 04-flow-tof.kicad_sch,C501,2.2uF / 10V,Capacitor_SMD:C_0603_1608Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod,,NO
@@ -203,7 +203,7 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 13-ai-n657-bga.kicad_sch,L1301,1uH / DRAFT: ST internal SMPS,DRAFT:SMPS_L_1uH,1,1,4,0,DRAFT_LAND_PATTERN,,,NO
 15-ai-smps-supply.kicad_sch,L1501,0.47uH,the1darkj-B0-Power010:Coilcraft_XFL4015_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/the1darkj-B0-Power010.pretty/Coilcraft_XFL4015_DRAFT.kicad_mod,XFL4015-471MEB,NO
 16-ai-main-supply.kicad_sch,L1601,0.47uH,the1darkj-B0-Primary011:Murata_DFE201612E_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/primary011/the1darkj-B0-Primary011.pretty/Murata_DFE201612E_DRAFT.kicad_mod,DFE201612E-R47M=P2,NO
-06-vision-memory.kicad_sch,L320,470nH TFM201610ALM-R47MTAA,,1,1,4,0,MISSING_FOOTPRINT,,,NO
+06-vision-memory.kicad_sch,L320,470nH TFM201610ALM-R47MTAA,the1darkj-B0-Power010:TDK_TFM201610ALM_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/the1darkj-B0-Power010.pretty/TDK_TFM201610ALM_DRAFT.kicad_mod,TFM201610ALM-R47MTAA,NO
 02-regulated-power.kicad_sch,L610,0.47uH; Isat>=5.4A; 4x4x2mm,Inductor_SMD:L_Coilcraft_XFL4015,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,XFL4015-471ME,NO
 02-regulated-power.kicad_sch,L620,1uH Isat>=7A,Inductor_SMD:L_Coilcraft_XEL4030,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,XEL4030-102ME,NO
 02b-elrs-supply.kicad_sch,L670,0.47uH,,1,1,4,0,MISSING_FOOTPRINT,,DFE201612E-R47M=P2,NO
@@ -282,10 +282,10 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 05-camera-tap.kicad_sch,R316,0R / filter option,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,,NO
 05-camera-tap.kicad_sch,R317,0R / filter option,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,,NO
 05-camera-tap.kicad_sch,R318,100k,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,,NO
-06-vision-memory.kicad_sch,R320,200k 0.1%,,1,1,4,0,MISSING_FOOTPRINT,,,NO
-06-vision-memory.kicad_sch,R321,100k 0.1%,,1,1,4,0,MISSING_FOOTPRINT,,,NO
-06-vision-memory.kicad_sch,R322,100k,,1,1,4,0,MISSING_FOOTPRINT,,,NO
-06-vision-memory.kicad_sch,R323,470k,,1,1,4,0,MISSING_FOOTPRINT,,,NO
+06-vision-memory.kicad_sch,R320,200k 0.1%,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,RT0402BRD07200KL,NO
+06-vision-memory.kicad_sch,R321,100k 0.1%,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,RT0402BRD07100KL,NO
+06-vision-memory.kicad_sch,R322,100k,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,RC0402FR-07100KL,NO
+06-vision-memory.kicad_sch,R323,470k,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,RC0402FR-07470KL,NO
 06-vision-memory.kicad_sch,R324,10k,,1,1,4,0,MISSING_FOOTPRINT,,,NO
 06-vision-memory.kicad_sch,R325,10k,,1,1,4,0,MISSING_FOOTPRINT,,,NO
 06-vision-memory.kicad_sch,R326,10k,,1,1,4,0,MISSING_FOOTPRINT,,,NO
@@ -464,7 +464,7 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 05-camera-tap.kicad_sch,U302,TMUX1072RUTR,,1,1,4,0,MISSING_FOOTPRINT,,,NO
 05-camera-tap.kicad_sch,U303,TVP5150AM1IPBS,Package_QFP:TQFP-32_5x5mm_P0.5mm,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/vision/native/vendor/Package_QFP.pretty/TQFP-32_5x5mm_P0.5mm.kicad_mod,,NO
 05-camera-tap.kicad_sch,U304,SN74LVC1G125DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
-06-vision-memory.kicad_sch,U320,TPS62823DLCR,Package_SON:Texas_VSON-HR-8_1.5x2mm_P0.5mm,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/vision/native/vendor/Package_SON.pretty/Texas_VSON-HR-8_1.5x2mm_P0.5mm.kicad_mod,,NO
+06-vision-memory.kicad_sch,U320,TPS62823DLCR,Package_SON:Texas_VSON-HR-8_1.5x2mm_P0.5mm,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/vision/native/vendor/Package_SON.pretty/Texas_VSON-HR-8_1.5x2mm_P0.5mm.kicad_mod,TPS62823DLCR,NO
 06-vision-memory.kicad_sch,U321,W25Q256JVEIQ PROTOTYPE ONLY,,1,1,4,0,MISSING_FOOTPRINT,,,NO
 04-flow-tof.kicad_sch,U501,TPS7A0220PDBVR,Package_TO_SOT_SMD:SOT-23-5,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod,TPS7A0220PDBVR,NO
 04-flow-tof.kicad_sch,U502,TPS7A0228PDBVR,Package_TO_SOT_SMD:SOT-23-5,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod,TPS7A0228PDBVR,NO

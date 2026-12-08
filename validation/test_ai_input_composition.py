@@ -66,5 +66,5 @@ class InputComposition(unittest.TestCase):
   self.assertGreater(demand,.565);self.assertAlmostEqual(demand,.695,places=3)
   self.assertAlmostEqual(.475*2.8*.85/3.3076923077,.3418,places=3)
  def test_partial_placement(self):
-  d=json.loads((R/'validation/b0-placement-study.json').read_text());self.assertEqual(d['placed_electrical_footprints'],92); self.assertEqual(d['all_on_board_symbols'],475); self.assertEqual(d['native_eda_validation'],'NOT RUN');self.assertEqual(d['skipped'],[])
+  d=json.loads((R/'validation/b0-placement-study.json').read_text());self.assertEqual(d['placed_electrical_footprints'],101); self.assertEqual(d['all_on_board_symbols'],475); self.assertEqual(d['native_eda_validation'],'NOT RUN');self.assertEqual(d['skipped'],[])
 if __name__=='__main__':unittest.main(verbosity=2)

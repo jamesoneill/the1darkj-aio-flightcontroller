@@ -106,6 +106,21 @@ for refs,anchor in clusters:
     occupied['F'].append(a);loc[ref]=(x,y,'F');break
   else:raise ValueError('No conservative study position for '+ref)
   if ref in ('U1601','U2201','U2101','U1701','U1501'): anchor=loc[ref][:2]
+# 026: bottom-side auxiliary buck cluster. The original U320 top anchor
+# was reserved during earlier packing to preserve every unrelated coordinate.
+# Move only this regulator; align mirrored L320 pad 1 towards mirrored SW.
+loc['U320']=(120,116,'B')
+for ref,(x,y) in [('U320',(120,116)),('L320',(116.75,116.25)),('C320',(119,113.25))]:
+ a=rect(ref,x,y,'B');assert inside(a) and all(disjoint(a,b) for b in occupied['B']),('aux fixed conflict',ref,a,[b for b in occupied['B'] if not disjoint(a,b)])
+ occupied['B'].append(a);loc[ref]=(x,y,'B')
+for ref in ('C321','C322','R320','R321','C323','R322','R323'):
+ anchor=loc['U320'][:2] if ref not in ('C321','C322') else loc['L320'][:2]
+ candidates=sorted(((x/4,y/4) for x in range(404,553) for y in range(404,553)),key=lambda p:((p[0]-anchor[0])**2+(p[1]-anchor[1])**2,p))
+ for x,y in candidates:
+  a=rect(ref,x,y,'B')
+  if inside(a) and all(disjoint(a,b) for b in occupied['B']):
+   occupied['B'].append(a);loc[ref]=(x,y,'B');break
+ else:raise ValueError('No conservative study position for '+ref)
 # The full circuit inventory remains authoritative; no other parts are silently deemed placed.
 def sheet_info(name):
  d=parse((O/'sheets'/name).read_text()); lib={s[1]:s for s in children(one(d,'lib_symbols'),'symbol')}; uf=UF()

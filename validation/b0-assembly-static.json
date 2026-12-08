@@ -128,10 +128,10 @@
   "on_board": 475,
   "fitted_bom": 443,
   "footprint_status": {
-    "BUNDLED_GEOMETRY_UNAPPROVED": 380,
-    "MISSING_FOOTPRINT": 18,
+    "BUNDLED_GEOMETRY_UNAPPROVED": 388,
+    "MISSING_FOOTPRINT": 9,
     "MISSING_BUNDLED_GEOMETRY": 59,
-    "DRAFT_LAND_PATTERN": 18
+    "DRAFT_LAND_PATTERN": 19
   },
   "cross_sheet_global_labels": {
     "+3V3_ELRS": [
@@ -182,6 +182,7 @@
       "15-ai-smps-supply.kicad_sch"
     ],
     "AI_PRIMARY_VIN": [
+      "06-vision-memory.kicad_sch",
       "15-ai-smps-supply.kicad_sch",
       "16-ai-main-supply.kicad_sch",
       "17-ai-aon-supply.kicad_sch",
@@ -624,7 +625,6 @@
     "SPI1_SCK": "03-flight-imu.kicad_sch",
     "TAP_AI_IN": "05-camera-tap.kicad_sch",
     "TAP_PILOT_IN": "05-camera-tap.kicad_sch",
-    "VBAT_FILTERED": "06-vision-memory.kicad_sch",
     "VIDEO_FB": "02-regulated-power.kicad_sch",
     "VIDEO_GATE": "02-regulated-power.kicad_sch",
     "VIDEO_SW": "02-regulated-power.kicad_sch",
