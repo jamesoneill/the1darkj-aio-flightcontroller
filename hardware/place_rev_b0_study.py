@@ -37,7 +37,7 @@ for motor,x,start_y in ((4,102.5,112),(2,137.5,112),(3,102.5,122),(1,137.5,122))
  for phase in range(3):loc[f'TP{motor*100+phase*10}']=(x,start_y+phase*2.5,'F')
 # Place AI local capacitors near the processor as an initial, unrouted placement.
 # Their final location must follow each pin group, power loop and BGA escape analysis.
-for i in range(1301,1329):
+for i in range(1301,1334):
  r='C'+str(i)
  if r in rows:
   k=i-1301;loc[r]=(108.5+(k%7)*1.5,124.5+(k//7)*1.9,'F')
@@ -85,7 +85,8 @@ for ref in caprefs:
 clusters=[(('U1601','L1601','C1601','C1602','C1603','R1601','R1602','R1603','R1604','TP1601'),(126,126)),
           (('U2201','C2201','R2201','R2202','U2001','C2001','C2002','C2003'),(121,105)),
           (('U2101','C2102','R2101','R2102','C2101','R2103'),(128,110)),
-          (('U1701','C1701','C1702','R1701'),(109,113))]
+          (('U1701','C1701','C1702','R1701'),(109,113)),
+          (('U1501','C1501','C1502','C1503','R1501','R1502','TP1501'),(110,125))]
 for refs,anchor in clusters:
  for ref in refs:
   assert rows[ref]['footprint_path'], ref
@@ -97,7 +98,7 @@ for refs,anchor in clusters:
    if inside(a) and all(disjoint(a,b) for b in occupied['F']):
     occupied['F'].append(a);loc[ref]=(x,y,'F');break
   else:raise ValueError('No conservative study position for '+ref)
-  if ref in ('U1601','U2201','U2101','U1701'): anchor=loc[ref][:2]
+  if ref in ('U1601','U2201','U2101','U1701','U1501'): anchor=loc[ref][:2]
 # The full circuit inventory remains authoritative; no other parts are silently deemed placed.
 def sheet_info(name):
  d=parse((O/'sheets'/name).read_text()); lib={s[1]:s for s in children(one(d,'lib_symbols'),'symbol')}; uf=UF()

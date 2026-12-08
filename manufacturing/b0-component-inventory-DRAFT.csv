@@ -65,8 +65,16 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 13-ai-n657-bga.kicad_sch,C1326,100nF / VDDSMPS / X5R,Capacitor_SMD:C_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod,,NO
 13-ai-n657-bga.kicad_sch,C1327,100nF / VDDSMPS / X5R,Capacitor_SMD:C_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod,,NO
 13-ai-n657-bga.kicad_sch,C1328,100nF / VDDA18PMU,Capacitor_SMD:C_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod,,NO
+13-ai-n657-bga.kicad_sch,C1329,1uF / VDDCORE / X5R 6.3V,Capacitor_SMD:C_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod,CL05A105MQ5NNNC,NO
+13-ai-n657-bga.kicad_sch,C1330,1uF / VDDCORE / X5R 6.3V,Capacitor_SMD:C_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod,CL05A105MQ5NNNC,NO
+13-ai-n657-bga.kicad_sch,C1331,1uF / VDDCORE / X5R 6.3V,Capacitor_SMD:C_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod,CL05A105MQ5NNNC,NO
+13-ai-n657-bga.kicad_sch,C1332,1uF / VDDCORE / X5R 6.3V,Capacitor_SMD:C_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod,CL05A105MQ5NNNC,NO
+13-ai-n657-bga.kicad_sch,C1333,1uF / VDDCORE / X5R 6.3V,Capacitor_SMD:C_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod,CL05A105MQ5NNNC,NO
 14-ai-uart-isolation.kicad_sch,C1401,100nF,Capacitor_SMD:C_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod,,NO
 14-ai-uart-isolation.kicad_sch,C1402,100nF,Capacitor_SMD:C_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod,,NO
+15-ai-smps-supply.kicad_sch,C1501,4.7uF 6.3V X7R,Capacitor_SMD:C_0603_1608Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod,JMK107BB7475MA,NO
+15-ai-smps-supply.kicad_sch,C1502,10uF 10V X7R,Capacitor_SMD:C_0603_1608Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod,GRM188Z71A106MA73D,NO
+15-ai-smps-supply.kicad_sch,C1503,10uF 10V X7R,Capacitor_SMD:C_0603_1608Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod,GRM188Z71A106MA73D,NO
 16-ai-main-supply.kicad_sch,C1601,10uF 10V X5R,Capacitor_SMD:C_0603_1608Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod,GRM188R61A106ME69,NO
 16-ai-main-supply.kicad_sch,C1602,22uF 10V X5R,Capacitor_SMD:C_0603_1608Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod,GRM188R61A226ME15,NO
 16-ai-main-supply.kicad_sch,C1603,22uF 10V X5R,Capacitor_SMD:C_0603_1608Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod,GRM188R61A226ME15,NO
@@ -193,6 +201,7 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 10-elrs-rf.kicad_sch,L1002,3n,Inductor_SMD:L_0402_1005Metric,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
 10-elrs-rf.kicad_sch,L1003,3n,Inductor_SMD:L_0402_1005Metric,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
 13-ai-n657-bga.kicad_sch,L1301,1uH / DRAFT: ST internal SMPS,DRAFT:SMPS_L_1uH,1,1,4,0,DRAFT_LAND_PATTERN,,,NO
+15-ai-smps-supply.kicad_sch,L1501,0.47uH,,1,1,4,0,MISSING_FOOTPRINT,,XFL4015-471MEB,NO
 16-ai-main-supply.kicad_sch,L1601,0.47uH,the1darkj-B0-Primary011:Murata_DFE201612E_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/primary011/the1darkj-B0-Primary011.pretty/Murata_DFE201612E_DRAFT.kicad_mod,DFE201612E-R47M=P2,NO
 06-vision-memory.kicad_sch,L320,470nH TFM201610ALM-R47MTAA,,1,1,4,0,MISSING_FOOTPRINT,,,NO
 02-regulated-power.kicad_sch,L610,0.47uH; Isat>=5.4A; 4x4x2mm,Inductor_SMD:L_Coilcraft_XFL4015,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,XFL4015-471ME,NO
@@ -242,6 +251,8 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 14-ai-uart-isolation.kicad_sch,R1401,47k,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,,NO
 14-ai-uart-isolation.kicad_sch,R1402,47k,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,,NO
 14-ai-uart-isolation.kicad_sch,R1403,47k,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,,NO
+15-ai-smps-supply.kicad_sch,R1501,100k 1%,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,RC0402FR-07100KL,NO
+15-ai-smps-supply.kicad_sch,R1502,100k 1%,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,RC0402FR-07100KL,NO
 16-ai-main-supply.kicad_sch,R1601,51.1k 0.1%,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,RT0402BRD0751K1L,NO
 16-ai-main-supply.kicad_sch,R1602,9.1k 0.1%,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,RT0402BRD079K1L,NO
 16-ai-main-supply.kicad_sch,R1603,100k 1%,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,RC0402FR-07100KL,NO
@@ -402,6 +413,7 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 03-flight-imu.kicad_sch,TP106,FC_BOOT0,TestPoint:TestPoint_Pad_D1.0mm,1,0,0,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/TestPoint.pretty/TestPoint_Pad_D1.0mm.kicad_mod,,NO
 07-four-esc.kicad_sch,TP110,M1 B phase pad,WhoopAIO:Motor_Phase_Pad,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../esc/WhoopAIO.pretty/Motor_Phase_Pad.kicad_mod,PCB solder pad,NO
 07-four-esc.kicad_sch,TP120,M1 C phase pad,WhoopAIO:Motor_Phase_Pad,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../esc/WhoopAIO.pretty/Motor_Phase_Pad.kicad_mod,PCB solder pad,NO
+15-ai-smps-supply.kicad_sch,TP1501,PG TEST ONLY,TestPoint:TestPoint_Pad_D1.0mm,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/TestPoint.pretty/TestPoint_Pad_D1.0mm.kicad_mod,PCB_PAD,NO
 16-ai-main-supply.kicad_sch,TP1601,AI_MAIN_PG_TEST,TestPoint:TestPoint_Pad_D1.0mm,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/TestPoint.pretty/TestPoint_Pad_D1.0mm.kicad_mod,PCB_PAD,NO
 07-four-esc.kicad_sch,TP192,E1 C2CK test,TestPoint:TestPoint_Pad_D1.0mm,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/TestPoint.pretty/TestPoint_Pad_D1.0mm.kicad_mod,PCB testpad,NO
 07-four-esc.kicad_sch,TP193,E1 C2D test,TestPoint:TestPoint_Pad_D1.0mm,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/TestPoint.pretty/TestPoint_Pad_D1.0mm.kicad_mod,PCB testpad,NO
@@ -442,6 +454,7 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 11-gnss.kicad_sch,U1101,MIA-M10Q,DRAFT:UBLOX_MIA-M10Q_LGA,1,1,4,0,DRAFT_LAND_PATTERN,,,NO
 13-ai-n657-bga.kicad_sch,U1301,STM32N657Z0H3Q,the1darkj-RevB0-AI:STM32N657Z0H3Q_VFBGA142_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/the1darkj-RevB0-AI.pretty/STM32N657Z0H3Q_VFBGA142_DRAFT.kicad_mod,,NO
 14-ai-uart-isolation.kicad_sch,U1401,TXU0202DCUR,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
+15-ai-smps-supply.kicad_sch,U1501,TPS6282618DMQR,the1darkj-B0-Power010:TI_DMQ0006A_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/the1darkj-B0-Power010.pretty/TI_DMQ0006A_DRAFT.kicad_mod,TPS6282618DMQR,NO
 16-ai-main-supply.kicad_sch,U1601,TPS63802DLAR,the1darkj-B0-Primary011:TI_DLA0010A_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/primary011/the1darkj-B0-Primary011.pretty/TI_DLA0010A_DRAFT.kicad_mod,TPS63802DLAR,NO
 17-ai-aon-supply.kicad_sch,U1701,LD39020ADTPU18R,the1darkj-B0-AON:ST_DFN4_1x1_LD39020_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/aon013/the1darkj-B0-AON.pretty/ST_DFN4_1x1_LD39020_DRAFT.kicad_mod,LD39020ADTPU18R,NO
 20-ai-holdup-input.kicad_sch,U2001,LM66100DCKR,the1darkj-B0-Holdup018:TI_DCK0006A_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/holdup018/the1darkj-B0-Holdup018.pretty/TI_DCK0006A_DRAFT.kicad_mod,LM66100DCKR,NO

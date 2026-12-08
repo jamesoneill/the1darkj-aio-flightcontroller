@@ -82,14 +82,20 @@
     },
     {
       "sheet": "13-ai-n657-bga.kicad_sch",
-      "symbol_instances": 32,
-      "pins": 204,
+      "symbol_instances": 37,
+      "pins": 214,
       "geometry_conflicts": {}
     },
     {
       "sheet": "14-ai-uart-isolation.kicad_sch",
       "symbol_instances": 6,
       "pins": 18,
+      "geometry_conflicts": {}
+    },
+    {
+      "sheet": "15-ai-smps-supply.kicad_sch",
+      "symbol_instances": 8,
+      "pins": 19,
       "geometry_conflicts": {}
     },
     {
@@ -117,15 +123,15 @@
       "geometry_conflicts": {}
     }
   ],
-  "symbol_instances": 470,
-  "unique_references": 470,
-  "on_board": 462,
-  "fitted_bom": 430,
+  "symbol_instances": 483,
+  "unique_references": 483,
+  "on_board": 475,
+  "fitted_bom": 443,
   "footprint_status": {
-    "BUNDLED_GEOMETRY_UNAPPROVED": 369,
-    "MISSING_FOOTPRINT": 18,
+    "BUNDLED_GEOMETRY_UNAPPROVED": 380,
+    "MISSING_FOOTPRINT": 19,
     "MISSING_BUNDLED_GEOMETRY": 59,
-    "DRAFT_LAND_PATTERN": 16
+    "DRAFT_LAND_PATTERN": 17
   },
   "cross_sheet_global_labels": {
     "+3V3_ELRS": [
@@ -171,7 +177,12 @@
       "02-regulated-power.kicad_sch",
       "05-camera-tap.kicad_sch"
     ],
+    "AI_1V8_SMPS_INPUT": [
+      "13-ai-n657-bga.kicad_sch",
+      "15-ai-smps-supply.kicad_sch"
+    ],
     "AI_PRIMARY_VIN": [
+      "15-ai-smps-supply.kicad_sch",
       "16-ai-main-supply.kicad_sch",
       "17-ai-aon-supply.kicad_sch",
       "20-ai-holdup-input.kicad_sch",
@@ -321,6 +332,7 @@
       "12-usb-swd.kicad_sch",
       "13-ai-n657-bga.kicad_sch",
       "14-ai-uart-isolation.kicad_sch",
+      "15-ai-smps-supply.kicad_sch",
       "16-ai-main-supply.kicad_sch",
       "17-ai-aon-supply.kicad_sch",
       "20-ai-holdup-input.kicad_sch",
@@ -442,6 +454,7 @@
     "AI_NRST": "13-ai-n657-bga.kicad_sch",
     "AI_PWR_ON_OUT": "13-ai-n657-bga.kicad_sch",
     "AI_RESERVOIR_EN": "20-ai-holdup-input.kicad_sch",
+    "AI_SMPS_EN": "15-ai-smps-supply.kicad_sch",
     "AI_SMPS_SW": "13-ai-n657-bga.kicad_sch",
     "AI_SWCLK": "13-ai-n657-bga.kicad_sch",
     "AI_SWDIO": "13-ai-n657-bga.kicad_sch",

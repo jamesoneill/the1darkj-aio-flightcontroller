@@ -46,7 +46,7 @@ class InputComposition(unittest.TestCase):
   owners=[f.name for f in (O/'sheets').glob('*.kicad_sch') if 'AI_RESERVOIR_EN' in [l[1] for l in children(parse(f.read_text()),'global_label')]]
   self.assertEqual(owners,['20-ai-holdup-input.kicad_sch'])
  def test_root_child_instances(self):
-  d=parse((O/'the1darkj-whoop-aio.kicad_sch').read_text());root=one(d,'uuid')[1]; sheets=children(d,'sheet'); self.assertEqual(len(sheets),19)
+  d=parse((O/'the1darkj-whoop-aio.kicad_sch').read_text());root=one(d,'uuid')[1]; sheets=children(d,'sheet'); self.assertEqual(len(sheets),20)
   for s in sheets:
    f=props(s)['Sheetfile']; uid=one(s,'uuid')[1];d2=parse((O/f).read_text())
    for inst in children(d2,'symbol'):
@@ -66,5 +66,5 @@ class InputComposition(unittest.TestCase):
   self.assertGreater(demand,.565);self.assertAlmostEqual(demand,.695,places=3)
   self.assertAlmostEqual(.475*2.8*.85/3.3076923077,.3418,places=3)
  def test_partial_placement(self):
-  d=json.loads((R/'validation/b0-placement-study.json').read_text());self.assertEqual(d['placed_electrical_footprints'],79); self.assertEqual(d['all_on_board_symbols'],462); self.assertEqual(d['native_eda_validation'],'NOT RUN');self.assertEqual(d['skipped'],[])
+  d=json.loads((R/'validation/b0-placement-study.json').read_text());self.assertEqual(d['placed_electrical_footprints'],91); self.assertEqual(d['all_on_board_symbols'],475); self.assertEqual(d['native_eda_validation'],'NOT RUN');self.assertEqual(d['skipped'],[])
 if __name__=='__main__':unittest.main(verbosity=2)

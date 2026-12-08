@@ -131,7 +131,7 @@
       "net": "AI_SWDIO"
     }
   ],
-  "passives": 31,
+  "passives": 36,
   "missing_native_check": true,
   "open_gates": [
     "power sequencing",

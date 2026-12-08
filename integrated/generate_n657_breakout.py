@@ -42,10 +42,14 @@ part('C1321','100nF / filtered analogue','AI_1V8_ANALOG','GND','Capacitor_SMD:C_
 # AN5967 Rev 4 Table 4: local SMPS input caps plus filtered PMU decoupling.
 # Footprint/value candidates only; DC-bias, ESR, layout and regulator capacity unqualified.
 for idx in range(2):
-    part(f'C{1322+idx}','10uF / VDDSMPS / X5R','1V8_AI_AUX','GND','Capacitor_SMD:C_0603_1608Metric')
-    part(f'C{1324+idx}','1uF / VDDSMPS / X5R','1V8_AI_AUX','GND','Capacitor_SMD:C_0402_1005Metric')
-    part(f'C{1326+idx}','100nF / VDDSMPS / X5R','1V8_AI_AUX','GND','Capacitor_SMD:C_0402_1005Metric')
+    part(f'C{1322+idx}','10uF / VDDSMPS / X5R','AI_1V8_SMPS_INPUT','GND','Capacitor_SMD:C_0603_1608Metric')
+    part(f'C{1324+idx}','1uF / VDDSMPS / X5R','AI_1V8_SMPS_INPUT','GND','Capacitor_SMD:C_0402_1005Metric')
+    part(f'C{1326+idx}','100nF / VDDSMPS / X5R','AI_1V8_SMPS_INPUT','GND','Capacitor_SMD:C_0402_1005Metric')
 part('C1328','100nF / VDDA18PMU','AI_1V8_PMU_FILTERED','GND','Capacitor_SMD:C_0402_1005Metric')
+# AN5967 Table 6: one local 1uF per VDDCORE ball, distinct from 4x15uF bulk.
+for idx in range(5):
+    part(f'C{1329+idx}','1uF / VDDCORE / X5R 6.3V', 'AI_CORE','GND','Capacitor_SMD:C_0402_1005Metric')
+MPNS={f'C{i}':'CL05A105MQ5NNNC' for i in range(1329,1334)}
 assert len({p[0] for p in PASSIVES}) == len(PASSIVES)
 
 # Exact manufacturer ball numbering - local two-column KiCad symbol.
@@ -122,6 +126,7 @@ for i,(ref,value,n1,n2,fp) in enumerate(PASSIVES):
     f'(property "Reference" {Q(ref)} (at {x} {y-5} 0) (effects (font (size 1 1))))',
     f'(property "Value" {Q(value)} (at {x} {y-2.6} 0) (effects (font (size 0.75 0.75))))',
     f'(property "Footprint" {Q(fp)} (at {x} {y} 0) (effects (font (size 1 1)) (hide yes)))',
+    f'(property "MPN" {Q(MPNS.get(ref,""))} (at {x} {y} 0) (effects (font (size 1 1)) (hide yes)))',
     f'(pin "1" (uuid {U(ref+"/pin1")}))',f'(pin "2" (uuid {U(ref+"/pin2")}))',
     f'(instances (project "the1darkj-whoop-aio-b0" (path "/{ROOT_ID}" (reference {Q(ref)}) (unit 1)))))']
     for pn,net,sgn in ((1,n1,-1),(2,n2,1)):
@@ -155,6 +160,6 @@ with (OUT/'13-ai-bom-addendum.csv').open('w',newline='') as f:
     wr.writerow(['ref','value','footprint','manufacturer_mpn','fitted_per_board','four_board_quantity','release_status'])
     wr.writerow(['U1301','STM32N657Z0H3Q','the1darkj-RevB0-AI:STM32N657Z0H3Q_VFBGA142_DRAFT','STM32N657Z0H3Q',1,4,'DRAFT LAND PATTERN'])
     for ref,val,_,_,fp in PASSIVES:
-        wr.writerow([ref,val,fp,'UNRESOLVED',1,4,'NOT SOURCED / REVIEW REQUIRED'])
+        wr.writerow([ref,val,fp,MPNS.get(ref,'UNRESOLVED'),1,4,'NOT SOURCED / REVIEW REQUIRED'])
 
 print('Generated',SHEET+'.kicad_sch','ball count',len(BALLS),'NC',report['explicit_nc_pin_count'],'passives',len(PASSIVES))

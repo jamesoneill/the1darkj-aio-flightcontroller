@@ -16,6 +16,7 @@
  (lib (name "Whoop_Sensors") (type "KiCad") (uri "${KIPRJMOD}/../../rev-a5-source/sensors/Whoop_Sensors.pretty") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "the1darkj-B0-AON") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/revb0/aon013/the1darkj-B0-AON.pretty") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "the1darkj-B0-Holdup018") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/revb0/holdup018/the1darkj-B0-Holdup018.pretty") (options "") (descr "Rev B0 engineering candidate"))
+ (lib (name "the1darkj-B0-Power010") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/revb0/the1darkj-B0-Power010.pretty") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "the1darkj-B0-Primary011") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/revb0/primary011/the1darkj-B0-Primary011.pretty") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "the1darkj-RevB0-AI") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/the1darkj-RevB0-AI.pretty") (options "") (descr "Rev B0 engineering candidate"))
 )
