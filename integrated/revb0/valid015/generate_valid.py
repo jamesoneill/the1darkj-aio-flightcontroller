@@ -8,14 +8,17 @@ Q=json.dumps
 U=lambda s:str(uuid.uuid5(uuid.NAMESPACE_URL,'the1darkj/b0/015/'+s))
 # TI SBVS050N fig 5-1 and table 5-1, DBV (not DRV).
 PINS={'TPS3808G33DBVR':[(1,'RESET_N','open_collector',15.24,2.54,180),(2,'GND','power_in',-15.24,-5.08,0),(3,'MR_N','input',-15.24,0,0),(4,'CT','input',15.24,-2.54,180),(5,'SENSE','input',-15.24,2.54,0),(6,'VDD','power_in',-15.24,5.08,0)],**{k:[(1,'1','passive',-5.08,0,0),(2,'2','passive',5.08,0,180)] for k in ['C','R']}}
-PARTS=[('U1901','TPS3808G33DBVR','TPS3808G33DBVR',129.54,66.04,['AI_MAIN_VALID_RAW','GND','3V3_AI_MAIN',None,'3V3_AI_MAIN','3V3_AI_MAIN'],'TPS3808G33DBVR',LIB+':'+FP),('R1901','R','100k 1%',218.44,48.26,['3V3_AI_MAIN','AI_MAIN_VALID_RAW'],'RC0402FR-07100KL','Resistor_SMD:R_0402_1005Metric'),('C1901','C','100nF 10V X7R',44.45,83.82,['3V3_AI_MAIN','GND'],'GRM155R71A104KA01D','Capacitor_SMD:C_0402_1005Metric')]
+PARTS=[('U1901','TPS3808G33DBVR','TPS3808G33DBVR',129.54,66.04,['AI_MAIN_VALID_RAW','GND','AI_PRIMARY_VIN',None,'3V3_AI_MAIN','AI_PRIMARY_VIN'],'TPS3808G33DBVR',LIB+':'+FP),('R1901','R','100k 1%',218.44,48.26,['AI_PRIMARY_VIN','AI_MAIN_VALID_RAW'],'RC0402FR-07100KL','Resistor_SMD:R_0402_1005Metric'),('C1901','C','100nF 10V X7R',44.45,83.82,['AI_PRIMARY_VIN','GND'],'GRM155R71A104KA01D','Capacitor_SMD:C_0402_1005Metric'),
+ ('U1902','TPS3808G33DBVR','TPS3808G33DBVR',129.54,121.92,['AI_RESERVOIR_VALID_RAW','GND','AI_PRIMARY_VIN',None,'AI_PRIMARY_VIN','AI_PRIMARY_VIN'],'TPS3808G33DBVR',LIB+':'+FP),
+ ('R1902','R','100k 1%',218.44,104.14,['AI_PRIMARY_VIN','AI_RESERVOIR_VALID_RAW'],'RC0402FR-07100KL','Resistor_SMD:R_0402_1005Metric'),
+ ('C1902','C','100nF 10V X7R',44.45,139.70,['AI_PRIMARY_VIN','GND'],'GRM155R71A104KA01D','Capacitor_SMD:C_0402_1005Metric')]
 def sym(kind,prefix=''):
     ic=kind.startswith('TPS'); w,h=(12.7,8.89) if ic else (2.54,2.54)
     s=[f'(symbol {Q(prefix+kind)} (pin_names (offset 0.508)) (in_bom yes) (on_board yes)',f'(property "Reference" {Q("U" if ic else kind)} (at 0 {h+3.81} 0) (effects (font (size 1 1))))',f'(property "Value" {Q(kind)} (at 0 {h+1.27} 0) (effects (font (size 1 1))))',f'(symbol "{kind}_0_1" (rectangle (start {-w} {h}) (end {w} {-h}) (stroke (width 0.254) (type default)) (fill (type background))))',f'(symbol "{kind}_1_1"']
     for n,name,t,x,y,a in PINS[kind]:s.append(f'(pin {t} line (at {x} {y} {a}) (length 2.54) (name {Q(name)} (effects (font (size 0.8 0.8)))) (number "{n}" (effects (font (size 0.8 0.8)))))')
     return '\n'.join(s)+'))'
 def generate():
-    rid=U('root');s=[f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {rid}) (paper "A4")','(title_block (title "Rev B0 independent primary voltage monitor") (rev "015 DRAFT / NOT FOR FABRICATION"))','(lib_symbols',*(sym(k,LIB+':') for k in PINS),')'];rows=[];bom=[]
+    rid=U('root');s=[f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {rid}) (paper "A4")','(title_block (title "Rev B0 primary and reservoir voltage monitors") (rev "029 DRAFT / NOT FOR FABRICATION"))','(lib_symbols',*(sym(k,LIB+':') for k in PINS),')'];rows=[];bom=[]
     for ref,k,v,x,y,nets,mpn,fp in PARTS:
         assert len(nets)==len(PINS[k]);s.append(f'(symbol (lib_id "{LIB}:{k}") (at {x} {y} 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid {U(ref)})')
         for prop,val,dy,hide in [('Reference',ref,-13 if k.startswith('TPS') else -7.62,''),('Value',v,-10 if k.startswith('TPS') else -5.08,''),('Footprint',fp,0,'(hide yes)'),('MPN',mpn,0,'(hide yes)')]:s.append(f'(property {Q(prop)} {Q(val)} (at {x} {y+dy} 0) (effects (font (size 1 1)) {hide}))')
@@ -30,7 +33,7 @@ def generate():
             s.append(f'(global_label {Q(net)} (shape passive) (at {ex} {sy} {a}) (effects (font (size 0.8 0.8)) (justify {"right" if a==0 else "left"} bottom)) (uuid {U(ref+str(n)+"l")}))')
             rows.append([ref,n,name,net])
         bom.append([ref,v,mpn,fp,1,4,'DRAFT - independent review pending'])
-    for i,note in enumerate(['Independent voltage observation of 3V3_AI_MAIN; not an independent held-up supply.','CT deliberately open: reset release delay 12 to 28 ms under specified conditions.','Output is active-high valid only within specified supply and timing conditions.','No connection to FC, receiver, pilot video or regulator enables.','Do not use as sole shutdown authorization; below POR output behavior is undefined.']):s.append(f'(text {Q(note)} (at 20 {140+i*6} 0) (effects (font (size 1 1)) (justify left)) (uuid {U("note"+str(i))}))')
+    for i,note in enumerate(['U1901 observes 3V3_AI_MAIN; U1902 observes AI_PRIMARY_VIN (3.07V nominal trip).','CT deliberately open: reset release delay 12 to 28 ms under specified conditions.','Both use reservoir supply and pullups; outputs can reach 4.2V. Level qualification required.','No connection to FC, receiver, pilot video or regulator enables.','Do not use as sole shutdown authorization; low supply and startup states are not valid.']):s.append(f'(text {Q(note)} (at 20 {158+i*6} 0) (effects (font (size 1 1)) (justify left)) (uuid {U("note"+str(i))}))')
     s.append('(embedded_fonts no))');(P/(BASE+'.kicad_sch')).write_text('\n'.join(s)+'\n')
     (P/(LIB+'.kicad_sym')).write_text('(kicad_symbol_lib (version 20250114) (generator "kicad_symbol_editor")\n'+'\n'.join(sym(k) for k in PINS)+'\n)\n')
     (P/(BASE+'.kicad_pro')).write_text(json.dumps({'meta':{'filename':BASE+'.kicad_pro','version':1}},indent=2)+'\n')

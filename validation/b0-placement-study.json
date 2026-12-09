@@ -1,10 +1,10 @@
 {
   "status": "PARTIAL / UNROUTED / NOT FOR FABRICATION",
-  "placed_electrical_footprints": 114,
-  "named_nets": 143,
+  "placed_electrical_footprints": 117,
+  "named_nets": 144,
   "tracks": 0,
   "vias": 0,
-  "all_on_board_symbols": 488,
+  "all_on_board_symbols": 491,
   "placed": [
     {
       "reference": "U1301",
@@ -1142,6 +1142,36 @@
       "side": "B",
       "x_mm": 126.0,
       "y_mm": 128.5,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "U1902",
+      "value": "TPS3808G33DBVR",
+      "side": "B",
+      "x_mm": 129.0,
+      "y_mm": 112.25,
+      "pin_count": 6,
+      "connected_named_pads": 5,
+      "source_footprint": "integrated/revb0/valid015/The1DarkJ_B0_Valid.pretty/TI_DBV0006A_DRAFT.kicad_mod"
+    },
+    {
+      "reference": "R1902",
+      "value": "100k 1%",
+      "side": "B",
+      "x_mm": 129.0,
+      "y_mm": 114.75,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "C1902",
+      "value": "100nF 10V X7R",
+      "side": "B",
+      "x_mm": 128.5,
+      "y_mm": 109.75,
       "pin_count": 2,
       "connected_named_pads": 2,
       "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod"

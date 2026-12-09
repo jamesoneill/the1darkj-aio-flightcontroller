@@ -29,21 +29,22 @@ def netmap():
 
 class Validity(unittest.TestCase):
     def test_pin_graph(self):
-        a=pin_audit(S);self.assertEqual(10,a['pin_total']);self.assertEqual(0,a['unconnected_pin_count']);self.assertEqual([],a['unknown_symbols']);self.assertEqual({},audit(S)['copper_short_conflicts']);self.assertEqual(0,audit(S)['labels_not_on_wires'])
+        a=pin_audit(S);self.assertEqual(20,a['pin_total']);self.assertEqual(0,a['unconnected_pin_count']);self.assertEqual([],a['unknown_symbols']);self.assertEqual({},audit(S)['copper_short_conflicts']);self.assertEqual(0,audit(S)['labels_not_on_wires'])
     def test_pinout_and_ct_open(self):
-        self.assertEqual({1:'AI_MAIN_VALID_RAW',2:'GND',3:'3V3_AI_MAIN',4:'NC',5:'3V3_AI_MAIN',6:'3V3_AI_MAIN'},netmap()['U1901'])
-        self.assertEqual(1,len(children(parse(S.read_text()),'no_connect')))
+        self.assertEqual({1:'AI_MAIN_VALID_RAW',2:'GND',3:'AI_PRIMARY_VIN',4:'NC',5:'3V3_AI_MAIN',6:'AI_PRIMARY_VIN'},netmap()['U1901'])
+        self.assertEqual(2,len(children(parse(S.read_text()),'no_connect')))
+        self.assertEqual({1:'AI_RESERVOIR_VALID_RAW',2:'GND',3:'AI_PRIMARY_VIN',4:'NC',5:'AI_PRIMARY_VIN',6:'AI_PRIMARY_VIN'},netmap()['U1902'])
     def test_local_pullup_no_pilot_supply(self):
-        m=netmap();self.assertEqual({1:'3V3_AI_MAIN',2:'AI_MAIN_VALID_RAW'},m['R1901']);self.assertEqual({1:'3V3_AI_MAIN',2:'GND'},m['C1901']);self.assertEqual({'3V3_AI_MAIN','GND','AI_MAIN_VALID_RAW','NC'},set(n for p in m.values() for n in p.values()))
+        m=netmap();self.assertEqual({1:'AI_PRIMARY_VIN',2:'AI_MAIN_VALID_RAW'},m['R1901']);self.assertEqual({1:'AI_PRIMARY_VIN',2:'GND'},m['C1901']);self.assertEqual({'3V3_AI_MAIN','AI_PRIMARY_VIN','GND','AI_MAIN_VALID_RAW','AI_RESERVOIR_VALID_RAW','NC'},set(n for p in m.values() for n in p.values()))
     def test_discharge_monitor_interface(self):
         with (P.parent/'discharge014/18-ai-discharge-monitor-pinmap.csv').open() as f:rows=list(csv.DictReader(f))
-        self.assertEqual('3V3_AI_MAIN',next(r['net'] for r in rows if r['ref']=='U1801' and r['pin']=='5'))
+        self.assertEqual('AI_PRIMARY_VIN',next(r['net'] for r in rows if r['ref']=='U1801' and r['pin']=='5'))
         self.assertNotIn('AI_MAIN_VALID_RAW',{r['net'] for r in rows}) # not directly wired to raw comparator outputs
     def test_bom_pinmap_consistency(self):
         with (P/'19-ai-primary-monitor-pinmap.csv').open() as f:rows=list(csv.DictReader(f))
         self.assertEqual({(r,p,n) for r,pins in netmap().items() for p,n in pins.items()},{(r['ref'],int(r['pin']),r['net']) for r in rows})
         with (P/'19-ai-primary-monitor-bom.csv').open() as f:bom=list(csv.DictReader(f))
-        self.assertEqual(set(netmap()),{r['ref'] for r in bom});self.assertEqual(12,sum(int(r['qty_four']) for r in bom))
+        self.assertEqual(set(netmap()),{r['ref'] for r in bom});self.assertEqual(24,sum(int(r['qty_four']) for r in bom))
     def test_static_voltage_corner_exposes_nonrelease(self):
         # TI SBVS050N 6.5. Accuracy ±1.5%, max hysteresis 2.5% of VIT.
         lo=3.07*(1-.015);hi=3.07*(1+.015);rise=hi*1.025

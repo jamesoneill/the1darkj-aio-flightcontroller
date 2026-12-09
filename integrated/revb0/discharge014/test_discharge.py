@@ -18,9 +18,9 @@ class Monitor(unittest.TestCase):
  def test_pin_graph(self):
   self.assertEqual(16,pin_audit(S)['pin_total']);self.assertEqual(0,pin_audit(S)['unconnected_pin_count']);self.assertEqual({},audit(S)['copper_short_conflicts']);self.assertEqual(0,audit(S)['labels_not_on_wires'])
  def test_ddc_pinout(self):
-  self.assertEqual({1:'AI_CORE_ABOVE_RAW',2:'GND',3:'AI_CORE_SENSE',4:'AI_SMPS_SENSE',5:'3V3_AI_MAIN',6:'AI_SMPS_BELOW_RAW'},netmap()['U1801'])
+  self.assertEqual({1:'AI_CORE_ABOVE_RAW',2:'GND',3:'AI_CORE_SENSE',4:'AI_SMPS_SENSE',5:'AI_PRIMARY_VIN',6:'AI_SMPS_BELOW_RAW'},netmap()['U1801'])
  def test_no_direct_supply_or_enable_connection(self):
-  m=netmap();self.assertEqual({1:'AI_CORE',2:'AI_CORE_SENSE'},m['R1801']);self.assertEqual({1:'AI_1V8_SMPS_INPUT',2:'AI_SMPS_SENSE'},m['R1802']);self.assertEqual({1:'3V3_AI_MAIN',2:'AI_CORE_ABOVE_RAW'},m['R1803']);self.assertEqual({1:'3V3_AI_MAIN',2:'AI_SMPS_BELOW_RAW'},m['R1804']);self.assertEqual({1:'3V3_AI_MAIN',2:'GND'},m['C1801']);self.assertEqual({'AI_CORE','AI_CORE_SENSE','AI_1V8_SMPS_INPUT','AI_SMPS_SENSE','3V3_AI_MAIN','AI_CORE_ABOVE_RAW','AI_SMPS_BELOW_RAW','GND'},set(n for p in m.values() for n in p.values()))
+  m=netmap();self.assertEqual({1:'AI_CORE',2:'AI_CORE_SENSE'},m['R1801']);self.assertEqual({1:'AI_1V8_SMPS_INPUT',2:'AI_SMPS_SENSE'},m['R1802']);self.assertEqual({1:'AI_PRIMARY_VIN',2:'AI_CORE_ABOVE_RAW'},m['R1803']);self.assertEqual({1:'AI_PRIMARY_VIN',2:'AI_SMPS_BELOW_RAW'},m['R1804']);self.assertEqual({1:'AI_PRIMARY_VIN',2:'GND'},m['C1801']);self.assertEqual({'AI_CORE','AI_CORE_SENSE','AI_1V8_SMPS_INPUT','AI_SMPS_SENSE','AI_PRIMARY_VIN','AI_CORE_ABOVE_RAW','AI_SMPS_BELOW_RAW','GND'},set(n for p in m.values() for n in p.values()))
  def test_bga_interfaces(self):
   self.assertEqual('AI_CORE',NETS['M5']);self.assertEqual('AI_1V8_PMU_FILTERED',NETS['F1']);self.assertEqual('AI_1V8_SMPS_INPUT',NETS['J1'])
  def test_bom_pinmap_consistency(self):
