@@ -6,7 +6,7 @@ from sexpr_audit import audit as wire_audit
 from revb0.primary011.primary_margin import evaluate
 S=O/'sheets'
 NAMES=('18-ai-discharge-monitor','19-ai-primary-monitor')
-STARTUP={'U2401','R2401','R2402','R2403','R2404','C2401','C2402'}
+STARTUP={'U2401','R2401','R2402','R2403','R2404','C2401','C2402','U2402','U2403','C2403','C2404'}
 NEW={'U1801','R1801','R1802','R1803','R1804','C1801','U1901','R1901','C1901','U1902','R1902','C1902'}
 class Feedback(unittest.TestCase):
  def test_graph(self):

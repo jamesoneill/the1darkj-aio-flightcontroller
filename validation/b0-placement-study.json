@@ -1,10 +1,10 @@
 {
   "status": "PARTIAL / UNROUTED / NOT FOR FABRICATION",
-  "placed_electrical_footprints": 124,
-  "named_nets": 146,
+  "placed_electrical_footprints": 128,
+  "named_nets": 148,
   "tracks": 0,
   "vias": 0,
-  "all_on_board_symbols": 498,
+  "all_on_board_symbols": 502,
   "placed": [
     {
       "reference": "U1301",
@@ -1245,6 +1245,46 @@
       "pin_count": 2,
       "connected_named_pads": 2,
       "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "U2402",
+      "value": "74LVC1G74DC",
+      "side": "B",
+      "x_mm": 121.25,
+      "y_mm": 107.75,
+      "pin_count": 8,
+      "connected_named_pads": 7,
+      "source_footprint": "integrated/revb0/startup030/The1DarkJ_B0_Startup.pretty/Nexperia_SOT765-1_DRAFT.kicad_mod"
+    },
+    {
+      "reference": "C2403",
+      "value": "100nF 10V X7R",
+      "side": "B",
+      "x_mm": 121.25,
+      "y_mm": 110.0,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "U2403",
+      "value": "74LVC1G08GW",
+      "side": "B",
+      "x_mm": 117.75,
+      "y_mm": 107.75,
+      "pin_count": 5,
+      "connected_named_pads": 5,
+      "source_footprint": "integrated/revb0/startup030/The1DarkJ_B0_Startup.pretty/Nexperia_SOT353-1_DRAFT.kicad_mod"
+    },
+    {
+      "reference": "C2404",
+      "value": "100nF 10V X7R",
+      "side": "B",
+      "x_mm": 117.75,
+      "y_mm": 109.75,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod"
     }
   ],
   "skipped": [],

@@ -157,7 +157,7 @@
 (label "AI_ILIM_LOCAL"  (at 88.9 134.62 0) (effects (font (size 0.88 0.88)) (justify right bottom)) (uuid d39fcaed-6e02-537b-b549-123d429d8afa))
 (wire (pts (xy 104.14 134.62) (xy 109.22 134.62)) (stroke (width 0) (type default)) (uuid 4811bc47-480b-55d4-9aac-c2bd3246ddc2))
 (global_label "GND" (shape passive) (at 109.22 134.62 180) (effects (font (size 0.88 0.88)) (justify left bottom)) (uuid 2465e903-04df-54ec-adac-c25b4942d0e6))
-(text "TPS2553 EN uses R2202 and 030 upstream startup guard; no request driver." (at 20.32 157.48 0) (effects (font (size 1 1)) (justify left)) (uuid 8afb54da-d369-5d50-9fb6-817e69fa8d1c))
+(text "TPS2553 EN uses R2202 and 031 upstream restart latch; no request driver." (at 20.32 157.48 0) (effects (font (size 1 1)) (justify left)) (uuid 8afb54da-d369-5d50-9fb6-817e69fa8d1c))
 (text "LM66100 retained: TPS2553 reverse turn-off is too slow for hold-up." (at 20.32 162.56 0) (effects (font (size 1 1)) (justify left)) (uuid af851289-c519-52bf-8ac4-e3e4cbf2a62b))
 (text "44uF nominal only; supply sag, load and shutdown time unqualified." (at 20.32 167.64 0) (effects (font (size 1 1)) (justify left)) (uuid 88339812-215f-516b-80a9-a823f4e5fcdc))
 (text "AI_PRIMARY_VIN review interface only. NOT FOR FABRICATION." (at 20.32 172.72 0) (effects (font (size 1 1)) (justify left)) (uuid dcdf8e6a-c9de-5741-8915-7b6bb55ee34a))

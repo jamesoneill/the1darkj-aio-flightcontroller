@@ -142,20 +142,20 @@
     },
     {
       "sheet": "23-ai-startup-permission.kicad_sch",
-      "symbol_instances": 7,
-      "pins": 18,
+      "symbol_instances": 11,
+      "pins": 35,
       "geometry_conflicts": {}
     }
   ],
-  "symbol_instances": 506,
-  "unique_references": 506,
-  "on_board": 498,
-  "fitted_bom": 466,
+  "symbol_instances": 510,
+  "unique_references": 510,
+  "on_board": 502,
+  "fitted_bom": 470,
   "footprint_status": {
-    "BUNDLED_GEOMETRY_UNAPPROVED": 406,
+    "BUNDLED_GEOMETRY_UNAPPROVED": 408,
     "MISSING_FOOTPRINT": 9,
     "MISSING_BUNDLED_GEOMETRY": 59,
-    "DRAFT_LAND_PATTERN": 24
+    "DRAFT_LAND_PATTERN": 26
   },
   "cross_sheet_global_labels": {
     "+3V3_ELRS": [

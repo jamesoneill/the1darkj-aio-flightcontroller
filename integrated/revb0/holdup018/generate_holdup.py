@@ -55,7 +55,7 @@ def generate():
             s.append(f'({scope} {Q(net)} {shape} (at {ex} {sy} {0 if a==0 else 180}) (effects (font (size 0.88 0.88)) (justify {"right bottom" if a==0 else "left bottom"})) (uuid {U(ref+str(n)+"label")}))')
             rows.append([ref,n,name,net,scope])
         bom.append([ref,kind,value,mpn,fp,1,4,'DRAFT / land pattern and procurement not approved'])
-    for i,t in enumerate(['TPS2553 EN uses R2202 and 030 upstream startup guard; no request driver.','LM66100 retained: TPS2553 reverse turn-off is too slow for hold-up.','44uF nominal only; supply sag, load and shutdown time unqualified.','AI_PRIMARY_VIN review interface only. NOT FOR FABRICATION.']):
+    for i,t in enumerate(['TPS2553 EN uses R2202 and 031 upstream restart latch; no request driver.','LM66100 retained: TPS2553 reverse turn-off is too slow for hold-up.','44uF nominal only; supply sag, load and shutdown time unqualified.','AI_PRIMARY_VIN review interface only. NOT FOR FABRICATION.']):
         s.append(f'(text {Q(t)} (at 20.32 {157.48+i*5.08} 0) (effects (font (size 1 1)) (justify left)) (uuid {U("note"+str(i))}))')
     s.append('(embedded_fonts no))')
     (OUT/(BASE+'.kicad_sch')).write_text('\n'.join(s)+'\n')

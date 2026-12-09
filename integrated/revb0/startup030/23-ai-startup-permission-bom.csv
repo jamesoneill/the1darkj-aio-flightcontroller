@@ -6,3 +6,7 @@ R2403,10k 1%,RC0402FR-0710KL,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT - independ
 C2401,1nF 50V C0G,GRM1555C1H102JA01D,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT - independent review pending
 C2402,100nF 10V X7R,GRM155R71A104KA01D,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT - independent review pending
 R2404,10k 1% request pull-down,RC0402FR-0710KL,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT - independent review pending
+U2402,74LVC1G74DC,"74LVC1G74DC,125",The1DarkJ_B0_Startup:Nexperia_SOT765-1_DRAFT,1,4,DRAFT - independent review pending
+U2403,74LVC1G08GW,"74LVC1G08GW,125",The1DarkJ_B0_Startup:Nexperia_SOT353-1_DRAFT,1,4,DRAFT - independent review pending
+C2403,100nF 10V X7R,GRM155R71A104KA01D,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT - independent review pending
+C2404,100nF 10V X7R,GRM155R71A104KA01D,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT - independent review pending
