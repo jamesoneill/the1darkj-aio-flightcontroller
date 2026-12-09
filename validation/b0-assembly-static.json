@@ -111,6 +111,18 @@
       "geometry_conflicts": {}
     },
     {
+      "sheet": "18-ai-discharge-monitor.kicad_sch",
+      "symbol_instances": 6,
+      "pins": 16,
+      "geometry_conflicts": {}
+    },
+    {
+      "sheet": "19-ai-primary-monitor.kicad_sch",
+      "symbol_instances": 3,
+      "pins": 10,
+      "geometry_conflicts": {}
+    },
+    {
       "sheet": "20-ai-holdup-input.kicad_sch",
       "symbol_instances": 8,
       "pins": 24,
@@ -129,15 +141,15 @@
       "geometry_conflicts": {}
     }
   ],
-  "symbol_instances": 487,
-  "unique_references": 487,
-  "on_board": 479,
-  "fitted_bom": 447,
+  "symbol_instances": 496,
+  "unique_references": 496,
+  "on_board": 488,
+  "fitted_bom": 456,
   "footprint_status": {
-    "BUNDLED_GEOMETRY_UNAPPROVED": 391,
+    "BUNDLED_GEOMETRY_UNAPPROVED": 398,
     "MISSING_FOOTPRINT": 9,
     "MISSING_BUNDLED_GEOMETRY": 59,
-    "DRAFT_LAND_PATTERN": 20
+    "DRAFT_LAND_PATTERN": 22
   },
   "cross_sheet_global_labels": {
     "+3V3_ELRS": [
@@ -179,6 +191,8 @@
       "13-ai-n657-bga.kicad_sch",
       "14-ai-uart-isolation.kicad_sch",
       "16-ai-main-supply.kicad_sch",
+      "18-ai-discharge-monitor.kicad_sch",
+      "19-ai-primary-monitor.kicad_sch",
       "22-ai-aux33-supply.kicad_sch"
     ],
     "3V3_VIDEO": [
@@ -187,7 +201,12 @@
     ],
     "AI_1V8_SMPS_INPUT": [
       "13-ai-n657-bga.kicad_sch",
-      "15-ai-smps-supply.kicad_sch"
+      "15-ai-smps-supply.kicad_sch",
+      "18-ai-discharge-monitor.kicad_sch"
+    ],
+    "AI_CORE": [
+      "13-ai-n657-bga.kicad_sch",
+      "18-ai-discharge-monitor.kicad_sch"
     ],
     "AI_PRIMARY_VIN": [
       "06-vision-memory.kicad_sch",
@@ -344,6 +363,8 @@
       "15-ai-smps-supply.kicad_sch",
       "16-ai-main-supply.kicad_sch",
       "17-ai-aon-supply.kicad_sch",
+      "18-ai-discharge-monitor.kicad_sch",
+      "19-ai-primary-monitor.kicad_sch",
       "20-ai-holdup-input.kicad_sch",
       "21-ai-battery-monitor.kicad_sch",
       "22-ai-aux33-supply.kicad_sch"
@@ -457,16 +478,20 @@
     "AI_BOOT0": "13-ai-n657-bga.kicad_sch",
     "AI_BUFFER_OUT": "05-camera-tap.kicad_sch",
     "AI_BUFFER_SOURCE": "05-camera-tap.kicad_sch",
-    "AI_CORE": "13-ai-n657-bga.kicad_sch",
+    "AI_CORE_ABOVE_RAW": "18-ai-discharge-monitor.kicad_sch",
+    "AI_CORE_SENSE": "18-ai-discharge-monitor.kicad_sch",
     "AI_CSI_SUPPLY_REVIEW": "13-ai-n657-bga.kicad_sch",
     "AI_CVBS_CONNECTED": "05-camera-tap.kicad_sch",
     "AI_CVBS_DIV": "05-camera-tap.kicad_sch",
     "AI_EN": "03-flight-imu.kicad_sch",
     "AI_MAIN_EN": "16-ai-main-supply.kicad_sch",
+    "AI_MAIN_VALID_RAW": "19-ai-primary-monitor.kicad_sch",
     "AI_NRST": "13-ai-n657-bga.kicad_sch",
     "AI_PWR_ON_OUT": "13-ai-n657-bga.kicad_sch",
     "AI_RESERVOIR_EN": "20-ai-holdup-input.kicad_sch",
+    "AI_SMPS_BELOW_RAW": "18-ai-discharge-monitor.kicad_sch",
     "AI_SMPS_EN": "15-ai-smps-supply.kicad_sch",
+    "AI_SMPS_SENSE": "18-ai-discharge-monitor.kicad_sch",
     "AI_SMPS_SW": "13-ai-n657-bga.kicad_sch",
     "AI_SWCLK": "13-ai-n657-bga.kicad_sch",
     "AI_SWDIO": "13-ai-n657-bga.kicad_sch",

@@ -1,10 +1,10 @@
 {
   "status": "PARTIAL / UNROUTED / NOT FOR FABRICATION",
-  "placed_electrical_footprints": 105,
-  "named_nets": 138,
+  "placed_electrical_footprints": 114,
+  "named_nets": 143,
   "tracks": 0,
   "vias": 0,
-  "all_on_board_symbols": 479,
+  "all_on_board_symbols": 488,
   "placed": [
     {
       "reference": "U1301",
@@ -1055,6 +1055,96 @@
       "pin_count": 2,
       "connected_named_pads": 2,
       "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "U1801",
+      "value": "TLV6700DDCR",
+      "side": "B",
+      "x_mm": 112.75,
+      "y_mm": 120.5,
+      "pin_count": 6,
+      "connected_named_pads": 6,
+      "source_footprint": "integrated/revb0/discharge014/The1DarkJ_B0_Discharge.pretty/TI_DDC0006A_DRAFT.kicad_mod"
+    },
+    {
+      "reference": "R1801",
+      "value": "1k 1%",
+      "side": "B",
+      "x_mm": 112.75,
+      "y_mm": 123.0,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "R1802",
+      "value": "1k 1%",
+      "side": "B",
+      "x_mm": 116.0,
+      "y_mm": 120.5,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "R1803",
+      "value": "10k 1%",
+      "side": "B",
+      "x_mm": 109.5,
+      "y_mm": 120.75,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "R1804",
+      "value": "10k 1%",
+      "side": "B",
+      "x_mm": 110.5,
+      "y_mm": 123.0,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "C1801",
+      "value": "100nF 10V X7R",
+      "side": "B",
+      "x_mm": 114.75,
+      "y_mm": 123.0,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "U1901",
+      "value": "TPS3808G33DBVR",
+      "side": "B",
+      "x_mm": 126.0,
+      "y_mm": 126.0,
+      "pin_count": 6,
+      "connected_named_pads": 5,
+      "source_footprint": "integrated/revb0/valid015/The1DarkJ_B0_Valid.pretty/TI_DBV0006A_DRAFT.kicad_mod"
+    },
+    {
+      "reference": "R1901",
+      "value": "100k 1%",
+      "side": "B",
+      "x_mm": 126.0,
+      "y_mm": 123.5,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "C1901",
+      "value": "100nF 10V X7R",
+      "side": "B",
+      "x_mm": 126.0,
+      "y_mm": 128.5,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod"
     }
   ],
   "skipped": [],

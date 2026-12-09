@@ -131,6 +131,16 @@ for ref in ('U2301','C2301','C2302','R2301'):
    occupied['B'].append(a);loc[ref]=(x,y,'B');break
  else:raise ValueError('No conservative study position for '+ref)
  if ref=='U2301':anchor=loc[ref][:2]
+# 028: recovered discharge observation and main-rail validity cluster; no control connections.
+for refs, anchor in [(('U1801','R1801','R1802','R1803','R1804','C1801'), (113,118)), (('U1901','R1901','C1901'), (126,126))]:
+ for ref in refs:
+  candidates=sorted(((x/4,y/4) for x in range(404,553) for y in range(404,553)),key=lambda p:((p[0]-anchor[0])**2+(p[1]-anchor[1])**2,p))
+  for x,y in candidates:
+   a=rect(ref,x,y,'B')
+   if inside(a) and all(disjoint(a,b) for b in occupied['B']):
+    occupied['B'].append(a);loc[ref]=(x,y,'B');break
+  else:raise ValueError('No conservative study position for '+ref)
+  if ref.startswith('U'):anchor=loc[ref][:2]
 # The full circuit inventory remains authoritative; no other parts are silently deemed placed.
 def sheet_info(name):
  d=parse((O/'sheets'/name).read_text()); lib={s[1]:s for s in children(one(d,'lib_symbols'),'symbol')}; uf=UF()

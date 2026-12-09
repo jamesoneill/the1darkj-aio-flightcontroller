@@ -33,15 +33,16 @@ base=parse((I/'the1darkj-whoop-aio-a7.kicad_sch').read_text())
 files=[prop(x)['Sheetfile'] for x in children(base,'sheet')]+['revb0/02b-elrs-supply.kicad_sch','revb0/10-elrs-rf.kicad_sch','revb0/13-ai-n657-bga.kicad_sch','revb0/14-ai-uart-isolation.kicad_sch']
 files += ['revb0/primary011/16-ai-main-supply.kicad_sch','revb0/holdup018/20-ai-holdup-input.kicad_sch','revb0/brownout019/21-ai-battery-monitor.kicad_sch','revb0/aon013/17-ai-aon-supply.kicad_sch','revb0/15-ai-smps-supply.kicad_sch']
 files += ['revb0/aux33027/22-ai-aux33-supply.kicad_sch']
+files += ['revb0/discharge014/18-ai-discharge-monitor.kicad_sch','revb0/valid015/19-ai-primary-monitor.kicad_sch']
 files.sort(key=lambda f:Path(f).name)
-assert len(files)==21 and len(set(files))==21
+assert len(files)==23 and len(set(files))==23
 # Preserve all original source sheets. Rebind each generated child to its actual parent sheet UUID.
-root=[f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {ROOT_ID}) (paper "A2")','(title_block (title "the1darkj WHOOP AIO Rev B0 - consolidated electrical draft") (rev "B0 / NOT FOR FABRICATION") (comment 1 "21 recovered circuit sheets; power sequencer and routing unfinished"))','(lib_symbols)']
+root=[f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {ROOT_ID}) (paper "A2")','(title_block (title "the1darkj WHOOP AIO Rev B0 - consolidated electrical draft") (rev "B0 / NOT FOR FABRICATION") (comment 1 "23 recovered circuit sheets; power sequencer and routing unfinished"))','(lib_symbols)']
 refs={}; labels=collections.defaultdict(set); missinglibs=collections.defaultdict(dict); reports=[]
 sym_paths=libtable(I/'sym-lib-table'); fp_paths=libtable(I/'fp-lib-table')
 fp_paths['the1darkj-B0-Power010']='revb0/the1darkj-B0-Power010.pretty'
 fp_paths['the1darkj-RevB0-AI']='the1darkj-RevB0-AI.pretty'
-for sub in ('primary011','holdup018','brownout019','aon013'):
+for sub in ('primary011','holdup018','brownout019','aon013','discharge014','valid015'):
  for k,v in libtable(I/'revb0'/sub/'fp-lib-table').items():
   assert k not in fp_paths
   fp_paths[k]='revb0/'+sub+'/'+v
