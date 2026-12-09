@@ -151,17 +151,23 @@
       "symbol_instances": 6,
       "pins": 16,
       "geometry_conflicts": {}
+    },
+    {
+      "sheet": "25-ai-control-reservoir.kicad_sch",
+      "symbol_instances": 6,
+      "pins": 16,
+      "geometry_conflicts": {}
     }
   ],
-  "symbol_instances": 516,
-  "unique_references": 516,
-  "on_board": 508,
-  "fitted_bom": 476,
+  "symbol_instances": 522,
+  "unique_references": 522,
+  "on_board": 514,
+  "fitted_bom": 482,
   "footprint_status": {
-    "BUNDLED_GEOMETRY_UNAPPROVED": 413,
+    "BUNDLED_GEOMETRY_UNAPPROVED": 418,
     "MISSING_FOOTPRINT": 9,
     "MISSING_BUNDLED_GEOMETRY": 59,
-    "DRAFT_LAND_PATTERN": 27
+    "DRAFT_LAND_PATTERN": 28
   },
   "cross_sheet_global_labels": {
     "+3V3_ELRS": [
@@ -217,6 +223,10 @@
       "15-ai-smps-supply.kicad_sch",
       "18-ai-discharge-monitor.kicad_sch"
     ],
+    "AI_CONTROL_VIN": [
+      "24-ai-aux-discharge-monitor.kicad_sch",
+      "25-ai-control-reservoir.kicad_sch"
+    ],
     "AI_CORE": [
       "13-ai-n657-bga.kicad_sch",
       "18-ai-discharge-monitor.kicad_sch"
@@ -229,8 +239,7 @@
       "18-ai-discharge-monitor.kicad_sch",
       "19-ai-primary-monitor.kicad_sch",
       "20-ai-holdup-input.kicad_sch",
-      "21-ai-battery-monitor.kicad_sch",
-      "24-ai-aux-discharge-monitor.kicad_sch"
+      "21-ai-battery-monitor.kicad_sch"
     ],
     "AI_RESERVOIR_EN": [
       "20-ai-holdup-input.kicad_sch",
@@ -389,7 +398,8 @@
       "21-ai-battery-monitor.kicad_sch",
       "22-ai-aux33-supply.kicad_sch",
       "23-ai-startup-permission.kicad_sch",
-      "24-ai-aux-discharge-monitor.kicad_sch"
+      "24-ai-aux-discharge-monitor.kicad_sch",
+      "25-ai-control-reservoir.kicad_sch"
     ],
     "I2C2_SCL": [
       "03-flight-imu.kicad_sch",
@@ -467,7 +477,8 @@
       "08-current-monitor.kicad_sch",
       "20-ai-holdup-input.kicad_sch",
       "21-ai-battery-monitor.kicad_sch",
-      "23-ai-startup-permission.kicad_sch"
+      "23-ai-startup-permission.kicad_sch",
+      "25-ai-control-reservoir.kicad_sch"
     ],
     "VIDEO_EN": [
       "02-regulated-power.kicad_sch",

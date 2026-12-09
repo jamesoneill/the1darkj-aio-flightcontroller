@@ -1,10 +1,10 @@
 {
   "status": "PARTIAL / UNROUTED / NOT FOR FABRICATION",
-  "placed_electrical_footprints": 134,
-  "named_nets": 152,
+  "placed_electrical_footprints": 140,
+  "named_nets": 155,
   "tracks": 0,
   "vias": 0,
-  "all_on_board_symbols": 508,
+  "all_on_board_symbols": 514,
   "placed": [
     {
       "reference": "U1301",
@@ -1345,6 +1345,66 @@
       "pin_count": 2,
       "connected_named_pads": 2,
       "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "U2601",
+      "value": "LM66100DCKR",
+      "side": "B",
+      "x_mm": 112.75,
+      "y_mm": 130.0,
+      "pin_count": 6,
+      "connected_named_pads": 6,
+      "source_footprint": "integrated/revb0/holdup018/the1darkj-B0-Holdup018.pretty/TI_DCK0006A_DRAFT.kicad_mod"
+    },
+    {
+      "reference": "R2601",
+      "value": "220R 1%",
+      "side": "B",
+      "x_mm": 112.75,
+      "y_mm": 132.0,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "R2602",
+      "value": "220R 1%",
+      "side": "B",
+      "x_mm": 115.75,
+      "y_mm": 130.0,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "C2601",
+      "value": "1uF 10V X5R",
+      "side": "B",
+      "x_mm": 114.75,
+      "y_mm": 132.0,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "C2602",
+      "value": "22uF 10V X5R",
+      "side": "B",
+      "x_mm": 112.75,
+      "y_mm": 133.5,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod"
+    },
+    {
+      "reference": "C2603",
+      "value": "22uF 10V X5R",
+      "side": "B",
+      "x_mm": 116.0,
+      "y_mm": 133.75,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod"
     }
   ],
   "skipped": [],
