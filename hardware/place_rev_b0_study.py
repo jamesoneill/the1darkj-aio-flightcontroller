@@ -151,6 +151,16 @@ for ref in ('U1902','R1902','C1902'):
    occupied['B'].append(a);loc[ref]=(x,y,'B');break
  else:raise ValueError('No conservative study position for '+ref)
  if ref=='U1902':anchor=loc[ref][:2]
+# 030: upstream startup permission; bottom-side draft near charger.
+anchor=loc['U2201'][:2]
+for ref in ('U2401','C2402','R2401','R2402','C2401','R2403','R2404'):
+ candidates=sorted(((x/4,y/4) for x in range(404,553) for y in range(404,553)),key=lambda p:((p[0]-anchor[0])**2+(p[1]-anchor[1])**2,p))
+ for x,y in candidates:
+  a=rect(ref,x,y,'B')
+  if inside(a) and all(disjoint(a,b) for b in occupied['B']):
+   occupied['B'].append(a);loc[ref]=(x,y,'B');break
+ else:raise ValueError('No conservative study position for '+ref)
+ if ref=='U2401':anchor=loc[ref][:2]
 # The full circuit inventory remains authoritative; no other parts are silently deemed placed.
 def sheet_info(name):
  d=parse((O/'sheets'/name).read_text()); lib={s[1]:s for s in children(one(d,'lib_symbols'),'symbol')}; uf=UF()

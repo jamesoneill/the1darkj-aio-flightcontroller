@@ -6,6 +6,7 @@ from sexpr_audit import audit as wire_audit
 from revb0.primary011.primary_margin import evaluate
 S=O/'sheets'
 NAMES=('18-ai-discharge-monitor','19-ai-primary-monitor')
+STARTUP={'U2401','R2401','R2402','R2403','R2404','C2401','C2402'}
 NEW={'U1801','R1801','R1802','R1803','R1804','C1801','U1901','R1901','C1901','U1902','R1902','C1902'}
 class Feedback(unittest.TestCase):
  def test_graph(self):
@@ -36,7 +37,7 @@ class Feedback(unittest.TestCase):
    self.assertEqual(pins,{p[1]:one(p,'net')[2] if one(p,'net') else None for p in children(parts[r],'pad')});self.assertEqual(one(parts[r],'layer')[1],'B.Cu');self.assertTrue(rows[r]['candidate_mpn']);self.assertEqual(rows[r]['production_approved'],'NO')
   self.assertFalse(children(b,'segment'));self.assertFalse(children(b,'via'))
  def test_preserved_existing_placement(self):
-  p='validation/b0-placement-study.json';old=json.loads(subprocess.check_output(['git','show','43bb5c4:'+p],cwd=R));new=json.loads((R/p).read_text());a={x['reference']:x for x in old['placed']};b={x['reference']:x for x in new['placed']};self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(set(b)-set(a),NEW)
+  p='validation/b0-placement-study.json';old=json.loads(subprocess.check_output(['git','show','43bb5c4:'+p],cwd=R));new=json.loads((R/p).read_text());a={x['reference']:x for x in old['placed']};b={x['reference']:x for x in new['placed']};self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(set(b)-set(a),NEW|STARTUP)
  def test_primary_margin_and_timing_not_guaranteed(self):
   d=evaluate();self.assertAlmostEqual(d['margin_v'],.056182574979304345);self.assertGreater(.012,.000450);self.assertLess(d['old_margin_v'],0)
   # All four raw outputs sunk, 1% pullup low corner. This is resistor-only.
@@ -50,9 +51,9 @@ class Feedback(unittest.TestCase):
   self.assertAlmostEqual(17.6e-6*(3.28**2-hi**2)/(2*.5)*1e6,18.455930196)
  def test_only_scoped_circuit_changes(self):
   p='validation/b0-placement-study.json';old=json.loads(subprocess.check_output(['git','show','b4f298d:'+p],cwd=R));new=json.loads((R/p).read_text());a={x['reference']:x for x in old['placed']};b={x['reference']:x for x in new['placed']}
-  self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(set(b)-set(a),{'U1902','R1902','C1902'})
+  self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(set(b)-set(a),{'U1902','R1902','C1902'}|STARTUP)
   for f in S.glob('*.kicad_sch'):
-   if f.stem not in NAMES:self.assertEqual(f.read_bytes(),subprocess.check_output(['git','show','b4f298d:'+str(f.relative_to(R))],cwd=R))
+   if f.stem not in (*NAMES,'23-ai-startup-permission','20-ai-holdup-input'):self.assertEqual(f.read_bytes(),subprocess.check_output(['git','show','b4f298d:'+str(f.relative_to(R))],cwd=R))
   # Compare logical pad net names, not regenerated numeric net IDs.
   def boardmap(t):
    return {props(p)['Reference']:{x[1]:one(x,'net')[2] if one(x,'net') else None for x in children(p,'pad')} for p in children(parse(t),'footprint')}

@@ -12,6 +12,7 @@
  (lib (name "TestPoint") (type "KiCad") (uri "${KIPRJMOD}/../../rev-a5-source/flight/subsection/vendor/TestPoint.pretty") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "The1DarkJ_B0_Brownout") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/revb0/brownout019/The1DarkJ_B0_Brownout.pretty") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "The1DarkJ_B0_Discharge") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/revb0/discharge014/The1DarkJ_B0_Discharge.pretty") (options "") (descr "Rev B0 engineering candidate"))
+ (lib (name "The1DarkJ_B0_Startup") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/revb0/startup030/The1DarkJ_B0_Startup.pretty") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "The1DarkJ_B0_Valid") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/revb0/valid015/The1DarkJ_B0_Valid.pretty") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "WhoopAIO") (type "KiCad") (uri "${KIPRJMOD}/../../esc/WhoopAIO.pretty") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "Whoop_PowerEntry") (type "KiCad") (uri "${KIPRJMOD}/../../rev-a5-source/power-entry/Whoop_PowerEntry.pretty") (options "") (descr "Rev B0 engineering candidate"))

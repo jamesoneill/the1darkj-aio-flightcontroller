@@ -1,10 +1,10 @@
 {
   "status": "PARTIAL / UNROUTED / NOT FOR FABRICATION",
-  "placed_electrical_footprints": 117,
-  "named_nets": 144,
+  "placed_electrical_footprints": 124,
+  "named_nets": 146,
   "tracks": 0,
   "vias": 0,
-  "all_on_board_symbols": 491,
+  "all_on_board_symbols": 498,
   "placed": [
     {
       "reference": "U1301",
@@ -1175,6 +1175,76 @@
       "pin_count": 2,
       "connected_named_pads": 2,
       "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "U2401",
+      "value": "TPS3808G01DBVR",
+      "side": "B",
+      "x_mm": 121.25,
+      "y_mm": 103.0,
+      "pin_count": 6,
+      "connected_named_pads": 5,
+      "source_footprint": "integrated/revb0/startup030/The1DarkJ_B0_Startup.pretty/TI_DBV0006A_DRAFT.kicad_mod"
+    },
+    {
+      "reference": "C2402",
+      "value": "100nF 10V X7R",
+      "side": "B",
+      "x_mm": 121.25,
+      "y_mm": 105.5,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "R2401",
+      "value": "73.2k 0.1%",
+      "side": "B",
+      "x_mm": 119.25,
+      "y_mm": 105.5,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "R2402",
+      "value": "10k 0.1%",
+      "side": "B",
+      "x_mm": 123.25,
+      "y_mm": 105.5,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "C2401",
+      "value": "1nF 50V C0G",
+      "side": "B",
+      "x_mm": 118.0,
+      "y_mm": 103.0,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "R2403",
+      "value": "10k 1%",
+      "side": "B",
+      "x_mm": 124.5,
+      "y_mm": 103.0,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "R2404",
+      "value": "10k 1% request pull-down",
+      "side": "B",
+      "x_mm": 118.0,
+      "y_mm": 101.75,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
     }
   ],
   "skipped": [],
