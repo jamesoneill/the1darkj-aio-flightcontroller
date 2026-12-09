@@ -145,17 +145,23 @@
       "symbol_instances": 11,
       "pins": 35,
       "geometry_conflicts": {}
+    },
+    {
+      "sheet": "24-ai-aux-discharge-monitor.kicad_sch",
+      "symbol_instances": 6,
+      "pins": 16,
+      "geometry_conflicts": {}
     }
   ],
-  "symbol_instances": 510,
-  "unique_references": 510,
-  "on_board": 502,
-  "fitted_bom": 470,
+  "symbol_instances": 516,
+  "unique_references": 516,
+  "on_board": 508,
+  "fitted_bom": 476,
   "footprint_status": {
-    "BUNDLED_GEOMETRY_UNAPPROVED": 408,
+    "BUNDLED_GEOMETRY_UNAPPROVED": 413,
     "MISSING_FOOTPRINT": 9,
     "MISSING_BUNDLED_GEOMETRY": 59,
-    "DRAFT_LAND_PATTERN": 26
+    "DRAFT_LAND_PATTERN": 27
   },
   "cross_sheet_global_labels": {
     "+3V3_ELRS": [
@@ -183,13 +189,15 @@
     "1V8_AI_AUX": [
       "05-camera-tap.kicad_sch",
       "06-vision-memory.kicad_sch",
-      "13-ai-n657-bga.kicad_sch"
+      "13-ai-n657-bga.kicad_sch",
+      "24-ai-aux-discharge-monitor.kicad_sch"
     ],
     "3V3_AI_AUX": [
       "05-camera-tap.kicad_sch",
       "06-vision-memory.kicad_sch",
       "13-ai-n657-bga.kicad_sch",
-      "22-ai-aux33-supply.kicad_sch"
+      "22-ai-aux33-supply.kicad_sch",
+      "24-ai-aux-discharge-monitor.kicad_sch"
     ],
     "3V3_AI_MAIN": [
       "05-camera-tap.kicad_sch",
@@ -221,7 +229,8 @@
       "18-ai-discharge-monitor.kicad_sch",
       "19-ai-primary-monitor.kicad_sch",
       "20-ai-holdup-input.kicad_sch",
-      "21-ai-battery-monitor.kicad_sch"
+      "21-ai-battery-monitor.kicad_sch",
+      "24-ai-aux-discharge-monitor.kicad_sch"
     ],
     "AI_RESERVOIR_EN": [
       "20-ai-holdup-input.kicad_sch",
@@ -379,7 +388,8 @@
       "20-ai-holdup-input.kicad_sch",
       "21-ai-battery-monitor.kicad_sch",
       "22-ai-aux33-supply.kicad_sch",
-      "23-ai-startup-permission.kicad_sch"
+      "23-ai-startup-permission.kicad_sch",
+      "24-ai-aux-discharge-monitor.kicad_sch"
     ],
     "I2C2_SCL": [
       "03-flight-imu.kicad_sch",
@@ -484,6 +494,8 @@
     "AI_1V8_PMU_FILTERED": "13-ai-n657-bga.kicad_sch",
     "AI_1V8_SW": "06-vision-memory.kicad_sch",
     "AI_AON_EN": "17-ai-aon-supply.kicad_sch",
+    "AI_AUX18_ABOVE_RAW": "24-ai-aux-discharge-monitor.kicad_sch",
+    "AI_AUX33_BELOW_RAW": "24-ai-aux-discharge-monitor.kicad_sch",
     "AI_AUX33_CT": "22-ai-aux33-supply.kicad_sch",
     "AI_AUX33_EN": "22-ai-aux33-supply.kicad_sch",
     "AI_AUX_ENABLE_FROM_SEQUENCER": "06-vision-memory.kicad_sch",
