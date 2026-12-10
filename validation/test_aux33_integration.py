@@ -9,7 +9,7 @@ class Aux33(unittest.TestCase):
   g=graph(S)
   self.assertEqual(g,{'U2301':{'1':'3V3_AI_MAIN','2':'GND','3':'AI_AUX33_EN','4':'AI_AUX33_CT','5':'3V3_AI_AUX','6':'3V3_AI_AUX'},'C2301':{'1':'3V3_AI_MAIN','2':'GND'},'C2302':{'1':'AI_AUX33_CT','2':'GND'},'R2301':{'1':'AI_AUX33_EN','2':'GND'}})
   self.assertEqual(graph(O/'sheets/16-ai-main-supply.kicad_sch')['U1601']['6'],g['U2301']['1'])
-  self.assertEqual([f.name for f in (O/'sheets').glob('*.kicad_sch') if 'AI_AUX33_EN' in [l[1] for l in children(parse(f.read_text()),'global_label')]],[S.name])
+  self.assertEqual({f.name for f in (O/'sheets').glob('*.kicad_sch') if 'AI_AUX33_EN' in [l[1] for l in children(parse(f.read_text()),'global_label')]},{S.name,'28-ai-discharge-veto.kicad_sch'})
  def test_loads_and_existing_sheets_unchanged(self):
   for name in ('05-camera-tap','06-vision-memory','13-ai-n657-bga','02-regulated-power','09-analogue-video','03-flight-imu'):
    p=O/'sheets'/(name+'.kicad_sch')

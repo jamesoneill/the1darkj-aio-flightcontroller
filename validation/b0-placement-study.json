@@ -1,10 +1,10 @@
 {
   "status": "PARTIAL / UNROUTED / NOT FOR FABRICATION",
-  "placed_electrical_footprints": 149,
-  "named_nets": 160,
+  "placed_electrical_footprints": 156,
+  "named_nets": 162,
   "tracks": 0,
   "vias": 0,
-  "all_on_board_symbols": 523,
+  "all_on_board_symbols": 530,
   "placed": [
     {
       "reference": "U1301",
@@ -1495,6 +1495,76 @@
       "pin_count": 2,
       "connected_named_pads": 2,
       "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "U2901",
+      "value": "74LVC1G97GW",
+      "side": "B",
+      "x_mm": 102.5,
+      "y_mm": 125.5,
+      "pin_count": 6,
+      "connected_named_pads": 6,
+      "source_footprint": "integrated/revb0/interlock036/The1DarkJ_B0_Interlock036.pretty/Nexperia_SOT363-2_DRAFT.kicad_mod"
+    },
+    {
+      "reference": "C2901",
+      "value": "100nF 10V X7R",
+      "side": "B",
+      "x_mm": 102.5,
+      "y_mm": 123.5,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "R2901",
+      "value": "100k 1% request pull-down",
+      "side": "B",
+      "x_mm": 102.5,
+      "y_mm": 127.5,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "U2902",
+      "value": "74LVC1G97GW",
+      "side": "B",
+      "x_mm": 124.75,
+      "y_mm": 109.0,
+      "pin_count": 6,
+      "connected_named_pads": 6,
+      "source_footprint": "integrated/revb0/interlock036/The1DarkJ_B0_Interlock036.pretty/Nexperia_SOT363-2_DRAFT.kicad_mod"
+    },
+    {
+      "reference": "C2902",
+      "value": "100nF 10V X7R",
+      "side": "B",
+      "x_mm": 124.75,
+      "y_mm": 107.0,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "U2903",
+      "value": "74LVC1G97GW",
+      "side": "B",
+      "x_mm": 102.5,
+      "y_mm": 107.75,
+      "pin_count": 6,
+      "connected_named_pads": 6,
+      "source_footprint": "integrated/revb0/interlock036/The1DarkJ_B0_Interlock036.pretty/Nexperia_SOT363-2_DRAFT.kicad_mod"
+    },
+    {
+      "reference": "C2903",
+      "value": "100nF 10V X7R",
+      "side": "B",
+      "x_mm": 102.5,
+      "y_mm": 105.75,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod"
     }
   ],
   "skipped": [],

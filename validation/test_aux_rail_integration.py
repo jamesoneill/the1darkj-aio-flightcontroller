@@ -33,7 +33,7 @@ class AuxiliaryRail(unittest.TestCase):
   self.assertEqual(self.g['R323'],{'1':'AI_AUX_ENABLE_FROM_SEQUENCER','2':'GND'})
   self.assertEqual(self.g['R322'],{'1':'AI_1V8_PG','2':'3V3_AI_MAIN'})
   owners=[f.name for f in (O/'sheets').glob('*.kicad_sch') if 'AI_AUX_ENABLE_FROM_SEQUENCER' in [l[1] for l in children(parse(f.read_text()),'global_label')]]
-  self.assertEqual(owners,[self.sheet.name])
+  self.assertEqual(set(owners),{self.sheet.name,'28-ai-discharge-veto.kicad_sch'})
  def test_bom_and_actual_board_pads(self):
   d=parse((O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb').read_text())
   parts={props(f).get('Reference'):f for f in children(d,'footprint')}

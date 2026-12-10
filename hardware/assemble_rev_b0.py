@@ -39,14 +39,16 @@ files += ['revb0/auxdischarge032/24-ai-aux-discharge-monitor.kicad_sch']
 files += ['revb0/control033/25-ai-control-reservoir.kicad_sch']
 files += ['revb0/controlvalid034/26-ai-control-validity.kicad_sch']
 files += ['revb0/discharge035/27-ai-switched-discharge.kicad_sch']
+files += ['revb0/interlock036/28-ai-discharge-veto.kicad_sch']
 files.sort(key=lambda f:Path(f).name)
-assert len(files)==28 and len(set(files))==28
+assert len(files)==29 and len(set(files))==29
 # Preserve all original source sheets. Rebind each generated child to its actual parent sheet UUID.
-root=[f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {ROOT_ID}) (paper "A1")','(title_block (title "the1darkj WHOOP AIO Rev B0 - consolidated electrical draft") (rev "B0 / NOT FOR FABRICATION") (comment 1 "28 recovered circuit sheets; power sequencer and routing unfinished"))','(lib_symbols)']
+root=[f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {ROOT_ID}) (paper "A1")','(title_block (title "the1darkj WHOOP AIO Rev B0 - consolidated electrical draft") (rev "B0 / NOT FOR FABRICATION") (comment 1 "29 recovered circuit sheets; power sequencer and routing unfinished"))','(lib_symbols)']
 refs={}; labels=collections.defaultdict(set); missinglibs=collections.defaultdict(dict); reports=[]
 sym_paths=libtable(I/'sym-lib-table'); fp_paths=libtable(I/'fp-lib-table')
 # Preserve the existing RF symbol path even after the legacy A8 regenerator drops its table entry.
 sym_paths.setdefault('the1darkj_RevB0_RF','revb0/the1darkj_RevB0_RF.kicad_sym')
+fp_paths['The1DarkJ_B0_Interlock036']='revb0/interlock036/The1DarkJ_B0_Interlock036.pretty'
 fp_paths['The1DarkJ_B0_Discharge035']='revb0/discharge035/The1DarkJ_B0_Discharge035.pretty'
 fp_paths['the1darkj-B0-Power010']='revb0/the1darkj-B0-Power010.pretty'
 fp_paths['the1darkj-RevB0-AI']='the1darkj-RevB0-AI.pretty'
