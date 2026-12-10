@@ -1,10 +1,10 @@
 {
   "status": "PARTIAL / UNROUTED / NOT FOR FABRICATION",
-  "placed_electrical_footprints": 156,
+  "placed_electrical_footprints": 158,
   "named_nets": 162,
   "tracks": 0,
   "vias": 0,
-  "all_on_board_symbols": 530,
+  "all_on_board_symbols": 532,
   "placed": [
     {
       "reference": "U1301",
@@ -1565,6 +1565,26 @@
       "pin_count": 2,
       "connected_named_pads": 2,
       "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "C3001",
+      "value": "470uF 6.3V polymer",
+      "side": "B",
+      "x_mm": 131.75,
+      "y_mm": 120.5,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/revb0/retention037/The1DarkJ_B0_Retention037.pretty/KEMET_W_7343-15_DRAFT.kicad_mod"
+    },
+    {
+      "reference": "C3002",
+      "value": "470uF 6.3V polymer",
+      "side": "B",
+      "x_mm": 133.0,
+      "y_mm": 125.75,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/revb0/retention037/The1DarkJ_B0_Retention037.pretty/KEMET_W_7343-15_DRAFT.kicad_mod"
     }
   ],
   "skipped": [],

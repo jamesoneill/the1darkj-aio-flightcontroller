@@ -30,9 +30,9 @@ class Veto(unittest.TestCase):
    self.assertEqual(n['AI_AUX18_DISCHARGE_EN'],int(req and valid and not e18));self.assertEqual(n['AI_AUX33_DISCHARGE_EN'],int(req and valid and not e33))
  def test_prior_sheets_pads_positions(self):
   for f in S.glob('*.kicad_sch'):
-   if f.name!=F:self.assertEqual(f.read_bytes(),old(f))
-  p=O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb';a=pads(old(p).decode());b=pads(p.read_text());self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(set(b)-set(a),set(E));self.assertEqual(E,{r:b[r] for r in E});self.assertFalse(children(parse(p.read_text()),'segment'));self.assertFalse(children(parse(p.read_text()),'via'))
-  p=R/'validation/b0-placement-study.json';a={x['reference']:x for x in json.loads(old(p))['placed']};b={x['reference']:x for x in json.loads(p.read_text())['placed']};self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(set(b)-set(a),set(E));self.assertTrue(all(b[r]['side']=='B' for r in E))
+   if f.name not in (F,'29-ai-main-retention.kicad_sch'):self.assertEqual(f.read_bytes(),old(f))
+  p=O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb';a=pads(old(p).decode());b=pads(p.read_text());self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(set(b)-set(a),set(E)|{'C3001','C3002'});self.assertEqual(E,{r:b[r] for r in E});self.assertFalse(children(parse(p.read_text()),'segment'));self.assertFalse(children(parse(p.read_text()),'via'))
+  p=R/'validation/b0-placement-study.json';a={x['reference']:x for x in json.loads(old(p))['placed']};b={x['reference']:x for x in json.loads(p.read_text())['placed']};self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(set(b)-set(a),set(E)|{'C3001','C3002'});self.assertTrue(all(b[r]['side']=='B' for r in E))
  def test_bom_and_footprint(self):
   with (R/'manufacturing/b0-component-inventory-DRAFT.csv').open() as f:rows={r['reference']:r for r in csv.DictReader(f)}
   for r in E:self.assertEqual(rows[r]['production_approved'],'NO');self.assertTrue(rows[r]['footprint_path']);self.assertTrue(rows[r]['candidate_mpn'])

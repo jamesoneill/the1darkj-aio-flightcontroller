@@ -14,6 +14,7 @@
  (lib (name "The1DarkJ_B0_ELRS_Power") (type "KiCad") (uri "${KIPRJMOD}/libraries/The1DarkJ_B0_ELRS_Power.kicad_sym") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "The1DarkJ_B0_Holdup") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/revb0/holdup018/The1DarkJ_B0_Holdup.kicad_sym") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "The1DarkJ_B0_Interlock036") (type "KiCad") (uri "${KIPRJMOD}/libraries/The1DarkJ_B0_Interlock036.kicad_sym") (options "") (descr "Rev B0 engineering candidate"))
+ (lib (name "The1DarkJ_B0_Retention037") (type "KiCad") (uri "${KIPRJMOD}/libraries/The1DarkJ_B0_Retention037.kicad_sym") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "The1DarkJ_B0_SMPS_Power") (type "KiCad") (uri "${KIPRJMOD}/libraries/The1DarkJ_B0_SMPS_Power.kicad_sym") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "The1DarkJ_B0_Startup") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/revb0/startup030/The1DarkJ_B0_Startup.kicad_sym") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "The1DarkJ_B0_Valid") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/revb0/valid015/The1DarkJ_B0_Valid.kicad_sym") (options "") (descr "Rev B0 engineering candidate"))

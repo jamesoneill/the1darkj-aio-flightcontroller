@@ -175,17 +175,23 @@
       "symbol_instances": 7,
       "pins": 26,
       "geometry_conflicts": {}
+    },
+    {
+      "sheet": "29-ai-main-retention.kicad_sch",
+      "symbol_instances": 2,
+      "pins": 4,
+      "geometry_conflicts": {}
     }
   ],
-  "symbol_instances": 538,
-  "unique_references": 538,
-  "on_board": 530,
-  "fitted_bom": 498,
+  "symbol_instances": 540,
+  "unique_references": 540,
+  "on_board": 532,
+  "fitted_bom": 500,
   "footprint_status": {
     "BUNDLED_GEOMETRY_UNAPPROVED": 426,
+    "DRAFT_LAND_PATTERN": 38,
     "MISSING_FOOTPRINT": 9,
-    "MISSING_BUNDLED_GEOMETRY": 59,
-    "DRAFT_LAND_PATTERN": 36
+    "MISSING_BUNDLED_GEOMETRY": 59
   },
   "cross_sheet_global_labels": {
     "+3V3_ELRS": [
@@ -281,7 +287,8 @@
       "18-ai-discharge-monitor.kicad_sch",
       "19-ai-primary-monitor.kicad_sch",
       "20-ai-holdup-input.kicad_sch",
-      "21-ai-battery-monitor.kicad_sch"
+      "21-ai-battery-monitor.kicad_sch",
+      "29-ai-main-retention.kicad_sch"
     ],
     "AI_RESERVOIR_EN": [
       "20-ai-holdup-input.kicad_sch",
@@ -444,7 +451,8 @@
       "25-ai-control-reservoir.kicad_sch",
       "26-ai-control-validity.kicad_sch",
       "27-ai-switched-discharge.kicad_sch",
-      "28-ai-discharge-veto.kicad_sch"
+      "28-ai-discharge-veto.kicad_sch",
+      "29-ai-main-retention.kicad_sch"
     ],
     "I2C2_SCL": [
       "03-flight-imu.kicad_sch",

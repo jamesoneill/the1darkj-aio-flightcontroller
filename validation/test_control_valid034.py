@@ -20,12 +20,12 @@ class Validity(unittest.TestCase):
   for ref in ('R2503','R2504','R2701'):self.assertEqual(rows[ref]['candidate_mpn'],'RC0402FR-07100KL');self.assertEqual(rows[ref]['value'],'100k 1%')
   for ref in E:self.assertTrue(rows[ref]['footprint_path']);self.assertEqual(rows[ref]['production_approved'],'NO')
  def test_preserve_pads_and_placement(self):
-  p=O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb';a=pads(old(p).decode());b=pads(p.read_text());self.assertEqual(set(b)-set(a),set(E)|{'Q2801','Q2802','R2801','R2802','R2803','R2804'}|{'U2901','U2902','U2903','C2901','C2902','C2903','R2901'});self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(E,{r:b[r] for r in E});self.assertFalse(children(parse(p.read_text()),'segment'));self.assertFalse(children(parse(p.read_text()),'via'))
+  p=O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb';a=pads(old(p).decode());b=pads(p.read_text());self.assertEqual(set(b)-set(a),set(E)|{'Q2801','Q2802','R2801','R2802','R2803','R2804'}|{'U2901','U2902','U2903','C2901','C2902','C2903','R2901'}|{'C3001','C3002'});self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(E,{r:b[r] for r in E});self.assertFalse(children(parse(p.read_text()),'segment'));self.assertFalse(children(parse(p.read_text()),'via'))
   p=R/'validation/b0-placement-study.json';a={x['reference']:x for x in json.loads(old(p))['placed']};b={x['reference']:x for x in json.loads(p.read_text())['placed']}
   for r in ('R2503','R2504'):a[r]['value']='100k 1%'
-  self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(set(b)-set(a),set(E)|{'Q2801','Q2802','R2801','R2802','R2803','R2804'}|{'U2901','U2902','U2903','C2901','C2902','C2903','R2901'});self.assertTrue(all(b[r]['side']=='B' for r in E))
+  self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(set(b)-set(a),set(E)|{'Q2801','Q2802','R2801','R2802','R2803','R2804'}|{'U2901','U2902','U2903','C2901','C2902','C2903','R2901'}|{'C3001','C3002'});self.assertTrue(all(b[r]['side']=='B' for r in E))
   for f in S.glob('*.kicad_sch'):
-   if f.name not in (F,A,'27-ai-switched-discharge.kicad_sch','28-ai-discharge-veto.kicad_sch'):self.assertEqual(f.read_bytes(),old(f))
+   if f.name not in (F,A,'27-ai-switched-discharge.kicad_sch','28-ai-discharge-veto.kicad_sch','29-ai-main-retention.kicad_sch'):self.assertEqual(f.read_bytes(),old(f))
  def test_static_threshold_screen(self):
   # TI SBVS050N: fixed <=3.3V threshold ±1.5%; max hysteresis 2.5%.
   lo,hi=2.33*.985,2.33*1.015;rise=hi*1.025
