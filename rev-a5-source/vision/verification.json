@@ -1,0 +1,663 @@
+{
+  "scope": "Engineering subsection only. No N6 full schematic, board DRC, fabrication or hardware qualification.",
+  "tool": "KiCad 10.0.8 exported XML independently reviewed",
+  "date": "2026-12-04",
+  "checks_passed": 126,
+  "checks": [
+    {
+      "check": "Exported pin-function map: TVP5150AM1PBS",
+      "pass": true,
+      "detail": "Source register S4/S5/S6/S7/S8/S9; short aliases explicitly defined in schematic."
+    },
+    {
+      "check": "Exported pin-function map: THS7314D",
+      "pass": true,
+      "detail": "Source register S4/S5/S6/S7/S8/S9; short aliases explicitly defined in schematic."
+    },
+    {
+      "check": "Exported pin-function map: TMUX1072RUT",
+      "pass": true,
+      "detail": "Source register S4/S5/S6/S7/S8/S9; short aliases explicitly defined in schematic."
+    },
+    {
+      "check": "Exported pin-function map: SN74LVC1G125DCK",
+      "pass": true,
+      "detail": "Source register S4/S5/S6/S7/S8/S9; short aliases explicitly defined in schematic."
+    },
+    {
+      "check": "Exported pin-function map: TPS62823DLC",
+      "pass": true,
+      "detail": "Source register S4/S5/S6/S7/S8/S9; short aliases explicitly defined in schematic."
+    },
+    {
+      "check": "Exported pin-function map: W25Q256JV_WSON8",
+      "pass": true,
+      "detail": "Source register S4/S5/S6/S7/S8/S9; short aliases explicitly defined in schematic."
+    },
+    {
+      "check": "Exported net: CAM_CVBS",
+      "pass": true,
+      "detail": "[('C301', '1'), ('C302', '1'), ('R301', '1')]"
+    },
+    {
+      "check": "Exported net: TAP_PILOT_IN",
+      "pass": true,
+      "detail": "[('C301', '2'), ('U301', '1')]"
+    },
+    {
+      "check": "Exported net: TAP_AI_IN",
+      "pass": true,
+      "detail": "[('C302', '2'), ('U301', '2')]"
+    },
+    {
+      "check": "Exported net: PILOT_BUFFER_OUT",
+      "pass": true,
+      "detail": "[('R302', '1'), ('U301', '8')]"
+    },
+    {
+      "check": "Exported net: PILOT_TO_OSD",
+      "pass": true,
+      "detail": "[('R302', '2'), ('R303', '1')]"
+    },
+    {
+      "check": "Exported net: AI_BUFFER_OUT",
+      "pass": true,
+      "detail": "[('R304', '1'), ('U301', '7')]"
+    },
+    {
+      "check": "Exported net: AI_BUFFER_SOURCE",
+      "pass": true,
+      "detail": "[('R304', '2'), ('U302', '11')]"
+    },
+    {
+      "check": "Exported net: AI_CVBS_CONNECTED",
+      "pass": true,
+      "detail": "[('R305', '1'), ('U302', '10')]"
+    },
+    {
+      "check": "Exported net: AI_CVBS_DIV",
+      "pass": true,
+      "detail": "[('C303', '1'), ('R305', '2'), ('R306', '1')]"
+    },
+    {
+      "check": "Exported net: DEC_AIP1A",
+      "pass": true,
+      "detail": "[('C303', '2'), ('U303', '1')]"
+    },
+    {
+      "check": "Exported net: DEC_AIP1B",
+      "pass": true,
+      "detail": "[('C304', '1'), ('U303', '2')]"
+    },
+    {
+      "check": "Exported net: CAM_PCLK",
+      "pass": true,
+      "detail": "[('R309', '1'), ('U304', '4')]"
+    },
+    {
+      "check": "Exported net: DEC_SCLK",
+      "pass": true,
+      "detail": "[('U303', '9'), ('U304', '2')]"
+    },
+    {
+      "check": "Exported net: CAM_CLK_DISABLE",
+      "pass": true,
+      "detail": "[('R308', '1'), ('U304', '1')]"
+    },
+    {
+      "check": "Exported net: DEC_REFP",
+      "pass": true,
+      "detail": "[('C305', '1'), ('C307', '1'), ('U303', '29')]"
+    },
+    {
+      "check": "Exported net: DEC_REFM",
+      "pass": true,
+      "detail": "[('C306', '1'), ('C307', '2'), ('U303', '30')]"
+    },
+    {
+      "check": "Exported net: DEC_RESET_N",
+      "pass": true,
+      "detail": "[('R310', '1'), ('U303', '8')]"
+    },
+    {
+      "check": "Exported net: DEC_PDN",
+      "pass": true,
+      "detail": "[('R311', '1'), ('U303', '28')]"
+    },
+    {
+      "check": "TVP camera bit order D0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "TVP camera bit order D1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "TVP camera bit order D2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "TVP camera bit order D3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "TVP camera bit order D4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "TVP camera bit order D5",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "TVP camera bit order D6",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "TVP camera bit order D7",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Video buffer remains on video rail",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "AI switch exclusively powered by AI auxiliary rail",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Decoder 1V8 power pins segregated from 3V3 I/O",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Buck input comes from cell rail",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Buck output is after inductor",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "NOR pin connection: FLASH_nCS",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "NOR pin connection: FLASH_CLK",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "NOR pin connection: FLASH_IO0",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "NOR pin connection: FLASH_IO1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "NOR pin connection: FLASH_IO2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "NOR pin connection: FLASH_IO3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Source table has 142 distinct bonded ball rows",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Wrapped PB4/PB5 table rows identified",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Unique N6 signal balls",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source ball: CAM_D0",
+      "pass": true,
+      "detail": "P11=PA9"
+    },
+    {
+      "check": "N6 source ball: CAM_D1",
+      "pass": true,
+      "detail": "R11=PA10"
+    },
+    {
+      "check": "N6 source ball: CAM_D2",
+      "pass": true,
+      "detail": "A8=PC8"
+    },
+    {
+      "check": "N6 source ball: CAM_D3",
+      "pass": true,
+      "detail": "B8=PC9"
+    },
+    {
+      "check": "N6 source ball: CAM_D4",
+      "pass": true,
+      "detail": "C14=PB0"
+    },
+    {
+      "check": "N6 source ball: CAM_D5",
+      "pass": true,
+      "detail": "G14=PN9"
+    },
+    {
+      "check": "N6 source ball: CAM_D6",
+      "pass": true,
+      "detail": "D15=PB6"
+    },
+    {
+      "check": "N6 source ball: CAM_D7",
+      "pass": true,
+      "detail": "E12=PB7"
+    },
+    {
+      "check": "N6 source ball: CAM_PCLK",
+      "pass": true,
+      "detail": "P13=PA6"
+    },
+    {
+      "check": "N6 source ball: CAM_HSYNC",
+      "pass": true,
+      "detail": "K1=PF4"
+    },
+    {
+      "check": "N6 source ball: CAM_FID_OPTION",
+      "pass": true,
+      "detail": "L1=PF2"
+    },
+    {
+      "check": "N6 source ball: CAM_VSYNC",
+      "pass": true,
+      "detail": "L14=PB4"
+    },
+    {
+      "check": "N6 source ball: FLASH_nCS",
+      "pass": true,
+      "detail": "D14=PN1"
+    },
+    {
+      "check": "N6 source ball: FLASH_CLK",
+      "pass": true,
+      "detail": "G15=PN6"
+    },
+    {
+      "check": "N6 source ball: FLASH_IO0",
+      "pass": true,
+      "detail": "H15=PN2"
+    },
+    {
+      "check": "N6 source ball: FLASH_IO1",
+      "pass": true,
+      "detail": "K15=PN3"
+    },
+    {
+      "check": "N6 source ball: FLASH_IO2",
+      "pass": true,
+      "detail": "E14=PN4"
+    },
+    {
+      "check": "N6 source ball: FLASH_IO3",
+      "pass": true,
+      "detail": "F15=PN5"
+    },
+    {
+      "check": "N6 source ball: DEC_SCL",
+      "pass": true,
+      "detail": "A9=PC10"
+    },
+    {
+      "check": "N6 source ball: DEC_SDA",
+      "pass": true,
+      "detail": "B9=PC11"
+    },
+    {
+      "check": "N6 source ball: AI_UART_TX",
+      "pass": true,
+      "detail": "R14=PA0"
+    },
+    {
+      "check": "N6 source ball: AI_UART_RX",
+      "pass": true,
+      "detail": "P14=PA1"
+    },
+    {
+      "check": "N6 source ball: DEC_RESET_N",
+      "pass": true,
+      "detail": "A14=PE0"
+    },
+    {
+      "check": "N6 source ball: DEC_PDN",
+      "pass": true,
+      "detail": "B14=PE1"
+    },
+    {
+      "check": "N6 source ball: AI_TAP_DISABLE",
+      "pass": true,
+      "detail": "B15=PE2"
+    },
+    {
+      "check": "N6 source ball: CAM_CLK_DISABLE",
+      "pass": true,
+      "detail": "C15=PE3"
+    },
+    {
+      "check": "N6 source ball: SWDIO",
+      "pass": true,
+      "detail": "R9=PA13"
+    },
+    {
+      "check": "N6 source ball: SWCLK",
+      "pass": true,
+      "detail": "R8=PA14"
+    },
+    {
+      "check": "N6 source ball: SWO_OPTION",
+      "pass": true,
+      "detail": "M15=PB5"
+    },
+    {
+      "check": "N6 source ball: AI_PWR_ON",
+      "pass": true,
+      "detail": "D2=PWR_ON"
+    },
+    {
+      "check": "N6 source ball: N6_RESET_N",
+      "pass": true,
+      "detail": "C2=NRST"
+    },
+    {
+      "check": "N6 source ball: BOOT0",
+      "pass": true,
+      "detail": "B2=BOOT0"
+    },
+    {
+      "check": "N6 source power/system ball F12",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball G12",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball H12",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball D1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball E4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball A1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball K12",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball L12",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball D8",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball J1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball J2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball J3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball F1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball K4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball R3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball D4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball B6",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball R7",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball P8",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball M5",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball M6",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball M7",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball M8",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball M9",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball H1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball H2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball H3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball F3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball E1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball P2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball R2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball P3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball F4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball F2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball G1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball G2",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball G3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball A15",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball D9",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball J12",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball M4",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball M10",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball M12",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball R1",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "N6 source power/system ball R15",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "D5 assigned to required PN9 AF10",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "D5 memory-bank voltage is 3.3V",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "No octal IO4-7 or PSRAM assignment",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "erc": {
+    "vision-power-memory-erc.json": {
+      "errors": 4,
+      "warnings": 4,
+      "by_type": {
+        "power_pin_not_driven": 3,
+        "pin_not_driven": 1,
+        "isolated_pin_label": 4
+      }
+    },
+    "vision-capture-erc.json": {
+      "errors": 7,
+      "warnings": 10,
+      "by_type": {
+        "power_pin_not_driven": 7,
+        "isolated_pin_label": 10
+      }
+    }
+  },
+  "release_approved": false,
+  "open_items": "See release-status.csv and README.md",
+  "reviewed_export_sha256": {
+    "vision-power-memory.xml": "f94a9efe4222ab79b2dc7772a1ef0a430034dbc53a4bc7325f09b43cccbcd811",
+    "vision-capture.xml": "e936e803dcb6de652098fbc89033c39ffa887906a57ce659e6624433b456561c"
+  }
+}

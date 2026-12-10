@@ -1,0 +1,14 @@
+{
+  "part_count": 168,
+  "fitted": 152,
+  "fets": 24,
+  "mcu": 4,
+  "each_esc_3_high_3_low": true,
+  "bridge_off_pullups_pulldowns": true,
+  "all_phase_nets_have_2_switches_1_pad": true,
+  "four_independent_dshot": true,
+  "no_duplicate_pin_map": true,
+  "balanced_parentheses": true,
+  "whole_board_ERC": "NOT RUN: KiCad executable unavailable; subsection interface model checks only",
+  "thermal_current_rating": "NOT APPROVED"
+}

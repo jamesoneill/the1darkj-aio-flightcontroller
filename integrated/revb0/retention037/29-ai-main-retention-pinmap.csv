@@ -1,0 +1,5 @@
+ref,pin,name,net
+C3001,1,+,AI_PRIMARY_VIN
+C3001,2,-,GND
+C3002,1,+,AI_PRIMARY_VIN
+C3002,2,-,GND

@@ -1,0 +1,16 @@
+reference,mpn,manufacturer,per_aio,four_aio,package_or_requirement,status,source
+U_N6,STM32N657Z0H3Q,ST,1,4,VFBGA142 8x8mm pitch0.5mm h<=1.0mm,SELECTED_PACKAGE; full circuit OPEN,S1;S2
+U303,TVP5150AM1IPBS,TI,1,4,PBS TQFP32 body5x5mm overall<=7.10x7.10mm h<=1.20mm,SOURCE_CHECKED; native draft,S4;S15
+U301,THS7314D,TI,1,4,SOIC8 body4.9x3.9mm leadspan6mm nominal,SOURCE_CHECKED; native draft,S5
+U302,TMUX1072RUTR,TI,1,4,UQFN12 2x1.7mm,SOURCE_CHECKED; final landpattern OPEN,S6
+U304,SN74LVC1G125DCKR,TI,1,4,SC70-5 2x2.1mm nominal including pins,SOURCE_CHECKED; gate timing qualification OPEN,S7
+U320,TPS62823DLCR,TI,1,4,VSON-HR8 2x1.5mm,REFERENCE BUCK; full load and sequencer OPEN,S8
+L320,TFM201610ALM-R47MTAA,TDK,1,4,2x1.6x1.0mm;470nH,TI REFERENCE CANDIDATE; current procurement validation OPEN,S8 table4
+C320,JMK107BB7475MA-T,Taiyo Yuden,1,4,0603;4.7uF;6.3V;X7R,TI REFERENCE CANDIDATE; current procurement validation OPEN,S8 table2
+C321/C322,GRM188Z71A106MA73D,Murata,2,8,0603;10uF;10V;X7R,TI REFERENCE CANDIDATE; effective capacitance review OPEN,S8 table2
+C323,GRM1885C1H121JA01D,Murata,1,4,0603;120pF;50V;C0G,TI REFERENCE CANDIDATE; procurement validation OPEN,S8 table2
+U321,W25Q256JVEIQ,Winbond,1,4,WSON8 8x6mm,PROTOTYPE ONLY; current NRND; production replacement BLOCKED,S9;S10
+OPTION_NOR,W25Q256JVEAQ,Winbond,0,0,SON8 8x6mm,PRODUCTION ALTERNATIVE CANDIDATE; grade-specific datasheet/interface not approved,S11
+OPTION_SWITCH,TPS22919DCKR,TI,0,0,SC70-6 2x2.1mm nominal,MAIN-RAIL SWITCH CANDIDATE; sequencing not designed,https://www.ti.com/product/TPS22919
+Y301,UNSELECTED,UNSELECTED,1,4,14.31818MHz total error<=50ppm,BLOCKED: crystal and load capacitors unselected,S4
+PSRAM,NOT_FITTED,,0,0,No footprint committed,DEFERRED,S1 package constraints

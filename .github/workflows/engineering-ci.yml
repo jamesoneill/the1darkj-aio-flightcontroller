@@ -1,0 +1,46 @@
+name: AIO engineering checks
+on:
+  pull_request:
+    branches: [integration, main]
+  push:
+    branches: [integration, main]
+permissions:
+  contents: read
+jobs:
+  offline-verification:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out commit
+        uses: actions/checkout@v4
+      - name: Python dependencies
+        run: python3 -m pip install --user Pillow
+      - name: GCC/Python version
+        run: |
+          python3 --version
+          gcc --version | head -1
+      - name: Run combined B0 offline draft regression
+        run: python3 validation/run_b0_combined.py
+      - name: Verify integration guardrails
+        run: python3 scripts/release_gate.py --phase integration
+      - name: Test production evidence integrity (synthetic fixtures)
+        run: python3 -m unittest discover -s validation -p test_release_gate.py -v
+      - name: Publish test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aio-engineering-evidence
+          path: |
+            validation/a8-optimization-verification.json
+            validation/a7-verification-report.json
+            validation/b0-assembly-static.json
+            validation/b0-placement-study.json
+            validation/check-output.log
+  production-release-hold:
+    if: github.base_ref == 'main' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require physical evidence for production release
+        run: python3 scripts/release_gate.py --phase production

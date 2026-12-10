@@ -1,0 +1,727 @@
+{
+  "checks_total": 27,
+  "static_connected": 12,
+  "not_yet_connected": 15,
+  "results": [
+    {
+      "title": "Battery+ through current shunt",
+      "nets": [
+        "BAT_CELL"
+      ],
+      "expected": [
+        "01-battery-reservoir",
+        "08-current-monitor"
+      ],
+      "observed": {
+        "BAT_CELL": [
+          "01-battery-reservoir",
+          "08-current-monitor"
+        ]
+      },
+      "pass": true,
+      "missing_sections": {
+        "BAT_CELL": []
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "High-side shunt output to consumers",
+      "nets": [
+        "VBAT"
+      ],
+      "expected": [
+        "02-regulated-power",
+        "07-four-esc",
+        "08-current-monitor"
+      ],
+      "observed": {
+        "VBAT": [
+          "01-battery-reservoir",
+          "02-regulated-power",
+          "07-four-esc",
+          "08-current-monitor"
+        ]
+      },
+      "pass": true,
+      "missing_sections": {
+        "VBAT": []
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "Flight rail 3.3V",
+      "nets": [
+        "+3V3_FC"
+      ],
+      "expected": [
+        "02-regulated-power",
+        "03-flight-imu",
+        "04-flow-tof"
+      ],
+      "observed": {
+        "+3V3_FC": [
+          "02-regulated-power",
+          "03-flight-imu",
+          "04-flow-tof",
+          "08-current-monitor"
+        ]
+      },
+      "pass": true,
+      "missing_sections": {
+        "+3V3_FC": []
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "Battery ADC",
+      "nets": [
+        "BAT_ADC"
+      ],
+      "expected": [
+        "02-regulated-power",
+        "03-flight-imu"
+      ],
+      "observed": {
+        "BAT_ADC": [
+          "02-regulated-power",
+          "03-flight-imu"
+        ]
+      },
+      "pass": true,
+      "missing_sections": {
+        "BAT_ADC": []
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "Current ADC",
+      "nets": [
+        "CURR_ADC"
+      ],
+      "expected": [
+        "03-flight-imu",
+        "08-current-monitor"
+      ],
+      "observed": {
+        "CURR_ADC": [
+          "03-flight-imu",
+          "08-current-monitor"
+        ]
+      },
+      "pass": true,
+      "missing_sections": {
+        "CURR_ADC": []
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "DSHOT motor 1",
+      "nets": [
+        "DSHOT1"
+      ],
+      "expected": [
+        "03-flight-imu",
+        "07-four-esc"
+      ],
+      "observed": {
+        "DSHOT1": [
+          "03-flight-imu",
+          "07-four-esc"
+        ]
+      },
+      "pass": true,
+      "missing_sections": {
+        "DSHOT1": []
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "DSHOT motor 2",
+      "nets": [
+        "DSHOT2"
+      ],
+      "expected": [
+        "03-flight-imu",
+        "07-four-esc"
+      ],
+      "observed": {
+        "DSHOT2": [
+          "03-flight-imu",
+          "07-four-esc"
+        ]
+      },
+      "pass": true,
+      "missing_sections": {
+        "DSHOT2": []
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "DSHOT motor 3",
+      "nets": [
+        "DSHOT3"
+      ],
+      "expected": [
+        "03-flight-imu",
+        "07-four-esc"
+      ],
+      "observed": {
+        "DSHOT3": [
+          "03-flight-imu",
+          "07-four-esc"
+        ]
+      },
+      "pass": true,
+      "missing_sections": {
+        "DSHOT3": []
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "DSHOT motor 4",
+      "nets": [
+        "DSHOT4"
+      ],
+      "expected": [
+        "03-flight-imu",
+        "07-four-esc"
+      ],
+      "observed": {
+        "DSHOT4": [
+          "03-flight-imu",
+          "07-four-esc"
+        ]
+      },
+      "pass": true,
+      "missing_sections": {
+        "DSHOT4": []
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "Down optical flow SPI",
+      "nets": [
+        "PMW_CS_N",
+        "SPI2_SCK",
+        "SPI2_MISO",
+        "SPI2_MOSI"
+      ],
+      "expected": [
+        "03-flight-imu",
+        "04-flow-tof"
+      ],
+      "observed": {
+        "PMW_CS_N": [
+          "03-flight-imu",
+          "04-flow-tof"
+        ],
+        "SPI2_SCK": [
+          "03-flight-imu",
+          "04-flow-tof"
+        ],
+        "SPI2_MISO": [
+          "03-flight-imu",
+          "04-flow-tof"
+        ],
+        "SPI2_MOSI": [
+          "03-flight-imu",
+          "04-flow-tof"
+        ]
+      },
+      "pass": true,
+      "missing_sections": {
+        "PMW_CS_N": [],
+        "SPI2_SCK": [],
+        "SPI2_MISO": [],
+        "SPI2_MOSI": []
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "Down range ToF bus",
+      "nets": [
+        "I2C2_SCL",
+        "I2C2_SDA",
+        "TOF_DOWN_XSHUT"
+      ],
+      "expected": [
+        "03-flight-imu",
+        "04-flow-tof"
+      ],
+      "observed": {
+        "I2C2_SCL": [
+          "03-flight-imu",
+          "04-flow-tof"
+        ],
+        "I2C2_SDA": [
+          "03-flight-imu",
+          "04-flow-tof"
+        ],
+        "TOF_DOWN_XSHUT": [
+          "03-flight-imu",
+          "04-flow-tof"
+        ]
+      },
+      "pass": true,
+      "missing_sections": {
+        "I2C2_SCL": [],
+        "I2C2_SDA": [],
+        "TOF_DOWN_XSHUT": []
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "Video enable",
+      "nets": [
+        "VIDEO_EN"
+      ],
+      "expected": [
+        "02-regulated-power",
+        "03-flight-imu"
+      ],
+      "observed": {
+        "VIDEO_EN": [
+          "02-regulated-power",
+          "03-flight-imu"
+        ]
+      },
+      "pass": true,
+      "missing_sections": {
+        "VIDEO_EN": []
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "Pilot CVBS to video OSD",
+      "nets": [
+        "PILOT_TO_OSD"
+      ],
+      "expected": [
+        "05-camera-tap",
+        "09-analogue-osd"
+      ],
+      "observed": {
+        "PILOT_TO_OSD": [
+          "05-camera-tap"
+        ]
+      },
+      "pass": false,
+      "missing_sections": {
+        "PILOT_TO_OSD": [
+          "09-analogue-osd"
+        ]
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "Analogue 5V to camera+VTX",
+      "nets": [
+        "+5V_VIDEO"
+      ],
+      "expected": [
+        "02-regulated-power",
+        "09-analogue-osd"
+      ],
+      "observed": {
+        "+5V_VIDEO": [
+          "02-regulated-power"
+        ]
+      },
+      "pass": false,
+      "missing_sections": {
+        "+5V_VIDEO": [
+          "09-analogue-osd"
+        ]
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "OSD SPI select",
+      "nets": [
+        "OSD_CS_N"
+      ],
+      "expected": [
+        "03-flight-imu",
+        "09-analogue-osd"
+      ],
+      "observed": {
+        "OSD_CS_N": [
+          "03-flight-imu"
+        ]
+      },
+      "pass": false,
+      "missing_sections": {
+        "OSD_CS_N": [
+          "09-analogue-osd"
+        ]
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "VTX SmartAudio control",
+      "nets": [
+        "VTX_CTRL"
+      ],
+      "expected": [
+        "03-flight-imu",
+        "09-analogue-osd"
+      ],
+      "observed": {
+        "VTX_CTRL": [
+          "03-flight-imu"
+        ]
+      },
+      "pass": false,
+      "missing_sections": {
+        "VTX_CTRL": [
+          "09-analogue-osd"
+        ]
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "ELRS CRSF flight UART TX",
+      "nets": [
+        "FC_ELRS_TX"
+      ],
+      "expected": [
+        "03-flight-imu",
+        "10-elrs-rf"
+      ],
+      "observed": {
+        "FC_ELRS_TX": [
+          "03-flight-imu"
+        ]
+      },
+      "pass": false,
+      "missing_sections": {
+        "FC_ELRS_TX": [
+          "10-elrs-rf"
+        ]
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "ELRS CRSF flight UART RX",
+      "nets": [
+        "FC_ELRS_RX"
+      ],
+      "expected": [
+        "03-flight-imu",
+        "10-elrs-rf"
+      ],
+      "observed": {
+        "FC_ELRS_RX": [
+          "03-flight-imu"
+        ]
+      },
+      "pass": false,
+      "missing_sections": {
+        "FC_ELRS_RX": [
+          "10-elrs-rf"
+        ]
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "GNSS flight UART TX",
+      "nets": [
+        "FC_GPS_TX"
+      ],
+      "expected": [
+        "03-flight-imu",
+        "11-gnss"
+      ],
+      "observed": {
+        "FC_GPS_TX": [
+          "03-flight-imu"
+        ]
+      },
+      "pass": false,
+      "missing_sections": {
+        "FC_GPS_TX": [
+          "11-gnss"
+        ]
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "GNSS flight UART RX",
+      "nets": [
+        "FC_GPS_RX"
+      ],
+      "expected": [
+        "03-flight-imu",
+        "11-gnss"
+      ],
+      "observed": {
+        "FC_GPS_RX": [
+          "03-flight-imu"
+        ]
+      },
+      "pass": false,
+      "missing_sections": {
+        "FC_GPS_RX": [
+          "11-gnss"
+        ]
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "USB data",
+      "nets": [
+        "USB_DM",
+        "USB_DP"
+      ],
+      "expected": [
+        "03-flight-imu",
+        "12-usb-protection"
+      ],
+      "observed": {
+        "USB_DM": [
+          "03-flight-imu"
+        ],
+        "USB_DP": [
+          "03-flight-imu"
+        ]
+      },
+      "pass": false,
+      "missing_sections": {
+        "USB_DM": [
+          "12-usb-protection"
+        ],
+        "USB_DP": [
+          "12-usb-protection"
+        ]
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "AI power request",
+      "nets": [
+        "AI_EN"
+      ],
+      "expected": [
+        "03-flight-imu",
+        "13-ai-power-sequencer"
+      ],
+      "observed": {
+        "AI_EN": [
+          "03-flight-imu"
+        ]
+      },
+      "pass": false,
+      "missing_sections": {
+        "AI_EN": [
+          "13-ai-power-sequencer"
+        ]
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "AI power and SWD isolation",
+      "nets": [
+        "AI_AUX_ENABLE_FROM_SEQUENCER"
+      ],
+      "expected": [
+        "06-vision-memory",
+        "13-ai-power-sequencer"
+      ],
+      "observed": {
+        "AI_AUX_ENABLE_FROM_SEQUENCER": [
+          "06-vision-memory"
+        ]
+      },
+      "pass": false,
+      "missing_sections": {
+        "AI_AUX_ENABLE_FROM_SEQUENCER": [
+          "13-ai-power-sequencer"
+        ]
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "FC -> AI control UART",
+      "nets": [
+        "FC_AI_TX"
+      ],
+      "expected": [
+        "03-flight-imu",
+        "14-ai-host-interface"
+      ],
+      "observed": {
+        "FC_AI_TX": [
+          "03-flight-imu"
+        ]
+      },
+      "pass": false,
+      "missing_sections": {
+        "FC_AI_TX": [
+          "14-ai-host-interface"
+        ]
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "AI -> FC control UART",
+      "nets": [
+        "FC_AI_RX"
+      ],
+      "expected": [
+        "03-flight-imu",
+        "14-ai-host-interface"
+      ],
+      "observed": {
+        "FC_AI_RX": [
+          "03-flight-imu"
+        ]
+      },
+      "pass": false,
+      "missing_sections": {
+        "FC_AI_RX": [
+          "14-ai-host-interface"
+        ]
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "N6 flash data",
+      "nets": [
+        "FLASH_IO0",
+        "FLASH_IO1",
+        "FLASH_IO2",
+        "FLASH_IO3",
+        "FLASH_CLK",
+        "FLASH_nCS"
+      ],
+      "expected": [
+        "06-vision-memory",
+        "14-ai-host-interface"
+      ],
+      "observed": {
+        "FLASH_IO0": [
+          "06-vision-memory"
+        ],
+        "FLASH_IO1": [
+          "06-vision-memory"
+        ],
+        "FLASH_IO2": [
+          "06-vision-memory"
+        ],
+        "FLASH_IO3": [
+          "06-vision-memory"
+        ],
+        "FLASH_CLK": [
+          "06-vision-memory"
+        ],
+        "FLASH_nCS": [
+          "06-vision-memory"
+        ]
+      },
+      "pass": false,
+      "missing_sections": {
+        "FLASH_IO0": [
+          "14-ai-host-interface"
+        ],
+        "FLASH_IO1": [
+          "14-ai-host-interface"
+        ],
+        "FLASH_IO2": [
+          "14-ai-host-interface"
+        ],
+        "FLASH_IO3": [
+          "14-ai-host-interface"
+        ],
+        "FLASH_CLK": [
+          "14-ai-host-interface"
+        ],
+        "FLASH_nCS": [
+          "14-ai-host-interface"
+        ]
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    },
+    {
+      "title": "N6 video sensor interface",
+      "nets": [
+        "CAM_D0",
+        "CAM_D1",
+        "CAM_D2",
+        "CAM_D3",
+        "CAM_D4",
+        "CAM_D5",
+        "CAM_D6",
+        "CAM_D7",
+        "CAM_PCLK"
+      ],
+      "expected": [
+        "05-camera-tap",
+        "14-ai-host-interface"
+      ],
+      "observed": {
+        "CAM_D0": [
+          "05-camera-tap"
+        ],
+        "CAM_D1": [
+          "05-camera-tap"
+        ],
+        "CAM_D2": [
+          "05-camera-tap"
+        ],
+        "CAM_D3": [
+          "05-camera-tap"
+        ],
+        "CAM_D4": [
+          "05-camera-tap"
+        ],
+        "CAM_D5": [
+          "05-camera-tap"
+        ],
+        "CAM_D6": [
+          "05-camera-tap"
+        ],
+        "CAM_D7": [
+          "05-camera-tap"
+        ],
+        "CAM_PCLK": [
+          "05-camera-tap"
+        ]
+      },
+      "pass": false,
+      "missing_sections": {
+        "CAM_D0": [
+          "14-ai-host-interface"
+        ],
+        "CAM_D1": [
+          "14-ai-host-interface"
+        ],
+        "CAM_D2": [
+          "14-ai-host-interface"
+        ],
+        "CAM_D3": [
+          "14-ai-host-interface"
+        ],
+        "CAM_D4": [
+          "14-ai-host-interface"
+        ],
+        "CAM_D5": [
+          "14-ai-host-interface"
+        ],
+        "CAM_D6": [
+          "14-ai-host-interface"
+        ],
+        "CAM_D7": [
+          "14-ai-host-interface"
+        ],
+        "CAM_PCLK": [
+          "14-ai-host-interface"
+        ]
+      },
+      "scope": "STATIC CONNECTIVITY ONLY: no real electrical check or functionality"
+    }
+  ],
+  "native_erc": "NOT RUN",
+  "pcb_drc": "NOT RUN",
+  "hardware_bringup": "NOT RUN",
+  "fabrication_ready": false
+}

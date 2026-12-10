@@ -1,0 +1,10 @@
+board_mm,thickness_mm,mass_material_model_g,status
+33x33,0.6,1.787,Unapproved packaging / stackup trial
+33x33,0.8,2.18,Unapproved packaging / stackup trial
+33x33,1.0,2.572,Unapproved packaging / stackup trial
+36x36,0.6,2.116,Unapproved packaging / stackup trial
+36x36,0.8,2.586,Unapproved packaging / stackup trial
+36x36,1.0,3.055,Unapproved packaging / stackup trial
+40x40,0.6,2.6,Unapproved packaging / stackup trial
+40x40,0.8,3.182,Current mechanical target only
+40x40,1.0,3.763,Unapproved packaging / stackup trial

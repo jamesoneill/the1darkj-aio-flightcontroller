@@ -1,0 +1,7 @@
+ref,value,footprint_candidate,mpn_status
+U1401,TXU0202DCUR,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,TI active MPN; footprint review pending
+R1401,47k,Resistor_SMD:R_0402_1005Metric,passive MPN unresolved
+R1402,47k,Resistor_SMD:R_0402_1005Metric,passive MPN unresolved
+R1403,47k,Resistor_SMD:R_0402_1005Metric,passive MPN unresolved
+C1401,100nF,Capacitor_SMD:C_0402_1005Metric,passive MPN unresolved
+C1402,100nF,Capacitor_SMD:C_0402_1005Metric,passive MPN unresolved

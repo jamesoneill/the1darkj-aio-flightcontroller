@@ -1,0 +1,7 @@
+ref,value,candidate_mpn,draft_footprint,qty_board,qty_four,status
+R2601,220R 1%,RC0402FR-07220RL,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT - independent review pending
+R2602,220R 1%,RC0402FR-07220RL,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT - independent review pending
+U2601,LM66100DCKR,LM66100DCKR,the1darkj-B0-Holdup018:TI_DCK0006A_DRAFT,1,4,DRAFT - independent review pending
+C2601,1uF 10V X5R,GRM155R61A105KE15,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT - independent review pending
+C2602,22uF 10V X5R,GRM188R61A226ME15,Capacitor_SMD:C_0603_1608Metric,1,4,DRAFT - independent review pending
+C2603,22uF 10V X5R,GRM188R61A226ME15,Capacitor_SMD:C_0603_1608Metric,1,4,DRAFT - independent review pending

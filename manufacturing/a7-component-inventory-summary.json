@@ -1,0 +1,14 @@
+{
+  "component_instances": 349,
+  "fitted_components_per_board": 309,
+  "parts_four_boards": 1236,
+  "check_categories": {
+    "REQUIRES_NATIVE_KICAD_AND_MFG_CHECK": 307,
+    "NO_FOOTPRINT": 25,
+    "MISSING_LOCAL_LIBRARY_OR_UNVALIDATED": 11,
+    "DRAFT_FOOTPRINT": 6
+  },
+  "schematic_only": true,
+  "real_price_unknown": true,
+  "production_approved": false
+}

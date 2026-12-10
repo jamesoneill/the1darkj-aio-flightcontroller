@@ -1,0 +1,31 @@
+# Rev B0 RF-006 — ELRS pad-level circuit adaptation (not printable)
+
+Date: 2026-12-05. Single-agent RF lane; no independent approval. Base: integration `7695e4d`. No merges to integration/main. No private AIO repository found in connected GitHub searches for `whoop` and `the1darkj`.
+
+## Real source changes
+
+- `integrated/revb0/10-elrs-rf.kicad_sch`: editable KiCad candidate sheet built from the **actual** AnyLeaf single-radio board pad connectivity and its schematic pin names. 46 retained components, 169 pads, 155 connected pin-to-label endpoints, 14 explicitly open pads copied from the upstream design. Standalone symbol library, draft BOM and per-pad source/AIO crosswalk included. All imported pad symbols are passive placeholders for **electrical types**, not a manufacturer-validated library; the circuit topology itself is populated. Stock footprint identifiers are retained, not verified locally.
+- `integrated/the1darkj-whoop-aio-b0-rf-review.kicad_sch`: 12-sheet RF review hierarchy, separate from A7 baseline and RF/AI branches. `FC_ELRS_TX` -> ESP U0RXD pin 25; ESP U0TXD pin 26 -> `FC_ELRS_RX`. Existing AT32F435 USART1 labels present. The final combined B0 hierarchy still requires reviewed integration. Prior A7 child project-instance metadata has not been validated against native KiCad.
+- The actual source **SX1281** (not the earlier SX1280 assumption), ESP8285 and SE2431L RF front-end, filter, matching values, crystals, SPI/reset/boot and UART pads retained. The two source RF antenna connectors are retained as a review candidate; final mass/fit/reliability decision pending. No new sensors or features. Source LED is the reference receiver's link/status circuit, not decorative lighting.
+- Removed reference LDO U1 (MCP1802-style 3.3 V 500 mA source), input capacitor C1, and external host connector J7; J4 becomes ELRS supply test pad. The new `+3V3_ELRS` net deliberately has **no regulator/source**: no direct VBAT, no assumed FC rail capacity, no switchable AI rail. This makes the candidate non-operational until power sizing, isolation, and supply implementation; do not energise any subset of this circuit. CRSF UART back-power under rail faults still needs verification.
+
+## Upstream provenance
+
+[AnyLeaf ELRS hardware](https://github.com/AnyLeaf/elrs-hardware/tree/7302cdf9603394e0e5582ab852437479b31553e1), commit `7302cdf9603394e0e5582ab852437479b31553e1`. MIT licence (exact upstream text in `LICENSE-AnyLeaf.txt`). `single radio schematic.kicad_sch` Git blob `a5c02bddc7e9a1fb210c54d3561e1e0381a5f432`; `single radio pcb.kicad_pcb` blob `a69d6115d202f14f8c05e5c32c55f0d2c77999c6`. Both fetched from the connector at the pinned commit and parsed to extract the 49 non-power schematic instances and their board pads/nets. The canonical 49-row extract independently checks to 4,783 ASCII bytes and FNV-1a32 `d32aa518`; local snapshot matches. A reproducible extractor verifies the exact Git blob IDs on a locally populated checkout. The local environment cannot fetch the Git submodule over the network, so that extractor's full source replay was not executed locally. The upstream PCB layout, RF traces, Wi-Fi antenna, vias, and RF matching geometry are **not** copied. Board source graph is not evidence of verified schematic/PCB parity or manufacturer conformance.
+
+## Remaining hard blockers
+
+1. RF supply topology/rail budget, battery droop, power-on/off order, UART back-power and FC fail-safe independence. No regulator on `+3V3_ELRS` yet. Need vendor peak TX/receive currents and measured thermal/EMI margin; no unsupported current or mass estimates.
+2. Validate SX1281/ESP8285/SE2431L/filter against primary manufacturer documents, exact firmware target and footprint/land patterns. Source ESP8285 is an ESP8266EX library symbol; VDD_RTC pin 5 open in upstream, must verify. Filter U1004 has five pins in the upstream symbol (hidden pin 5) but only four numbered PCB pads; unresolved discrepancy. Six unnamed SE2431L pads are source-unconnected and not established NC by datasheet. Do not suppress them for ERC. `ELRS_ANT_TRACE` is a singleton schematic net requiring the original ESP antenna geometry or validated replacement; source-layout details and Wi-Fi provisioning behavior pending. Custom filter footprint unavailable locally. No confirmed orderable MPNs for passive values.
+3. Native KiCad ERC/DRC (CLI unavailable); geometry checks are not ERC. Validate RF matching and impedance from actual PCB stackup, not reference board stackup; full 40 mm fit, separation from GNSS, 5.8 GHz video and ESC switching, return currents, antenna keepouts and measured link/range/EMI still unresolved.
+4. Native ELRS firmware build, safe provisioning/binding, lost-link test, FC failsafe and manual pilot video independence, four-board prototype package and independent sign-off not complete.
+
+## Verification
+
+`python3 rf/test_elrs_sheet.py`: eight tests passed, including source snapshot, exact pad-to-wire-to-global-label graph, CRSF direction, RF chain, clocks, unresolved pins, power hold and root/reference uniqueness. `python3 validation/run_a8.py` on unchanged integration baseline passed; software integration gate passed and production gate blocked as intended. Logs attached. No native ERC/DRC, build, hardware or manufacturing outputs generated. The new candidate is not independently approved.
+
+## Integration instructions
+
+Review against `agent/rf/004-elrs-reference` and AI branch `agent/power-ai/005-n657-bga-breakout`; preserve their independent history. Correct earlier SX1280 and buck-regulator assumptions in any consolidated RF contract before approval. Incorporate this RF sheet into final B0 hierarchy (rather than using the standalone RF-only review project as final product); use native ERC to confirm project-instance records and replace passive pad symbols with manufacturer-validated types. Do not merge solely because host tests pass. Run `python3 rf/extract_reference_padmap.py third_party/anyleaf-elrs` after fetching the pinned submodule. Keep fabrication gate closed.
+
+A disposable no-commit combination of RF-006, RF-004, AI-005 and validation-003 had no merge conflict; eight RF and five pre-fab gate unit tests passed. This is a source merge test only, not a merged final hierarchy or independent review.

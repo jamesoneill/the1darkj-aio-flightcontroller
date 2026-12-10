@@ -1,0 +1,692 @@
+(kicad_sch (version 20250114) (generator "eeschema") (uuid dcdb1cb9-d9c8-57e2-b72d-5190f74c2e76) (paper "A4")
+(title_block (title "WHOOP AIO — battery reservoir subsection") (date "2026-12-04") (rev "A4/P1") (comment 1 "CONNECTED INPUT CAPACITORS ONLY; MAIN POWER DESIGN IS NOT COMPLETE"))
+(lib_symbols
+(symbol "Whoop_PowerEntry:C_Polarized"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C_Polarized"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Polarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "CP_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_Polarized_0_1"
+			(rectangle
+				(start -2.286 0.508)
+				(end 2.286 1.016)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.778 2.286) (xy -0.762 2.286)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.27 2.794) (xy -1.27 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 2.286 -0.508)
+				(end -2.286 -1.016)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+		)
+		(symbol "C_Polarized_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Whoop_PowerEntry:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Whoop_PowerEntry:Conn_01x02"
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "J"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x02"
+			(at 0 -5.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "connector"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Conn_01x02_1_1"
+			(rectangle
+				(start -1.27 1.27)
+				(end 1.27 -3.81)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(rectangle
+				(start -1.27 0.127)
+				(end 0 -0.127)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start -1.27 -2.413)
+				(end 0 -2.667)
+				(stroke
+					(width 0.1524)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 3.81)
+				(name "Pin_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -5.08 -2.54 0)
+				(length 3.81)
+				(name "Pin_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Whoop_PowerEntry:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
+(symbol (lib_id "Whoop_PowerEntry:Conn_01x02") (at 55.88 55.88 0) (unit 1) (in_bom no) (on_board yes) (dnp no) (uuid 5e9ab009-5eeb-5a19-823c-4caa5cb2d6a0)
+(property "Reference" "J601" (at 59.690000000000005 54.61 0) (effects (font (size 1.0 1.0)) (justify left) ))
+(property "Value" "1S battery pads" (at 59.690000000000005 57.150000000000006 0) (effects (font (size 1.0 1.0)) (justify left) ))
+(property "Footprint" "Whoop_PowerEntry:Battery_2_Pads" (at 55.88 55.88 0) (effects (font (size 1.0 1.0)) (justify left) (hide yes)))
+(pin "1" (uuid 963f1a06-ae9b-543e-aa32-34f299177e02))
+(pin "2" (uuid 8a16e82b-e03e-56cd-ab56-5ec30425644f))
+(instances (project "whoop-aio-a4-power-entry" (path "/dcdb1cb9-d9c8-57e2-b72d-5190f74c2e76" (reference "J601") (unit 1)))))
+(wire (pts (xy 50.800000000000004 55.88) (xy 43.18000000000001 55.88)) (stroke (width 0) (type default)) (uuid 7797d17e-ff13-5f16-a313-1e4f804a341e))
+(global_label "GND" (shape passive) (at 43.18000000000001 55.88 0) (effects (font (size 1.0 1.0)) (justify left bottom)) (uuid a1f8dc5b-60c2-57ab-b18e-a2d11de356f4))
+(wire (pts (xy 50.800000000000004 58.42) (xy 43.18000000000001 58.42)) (stroke (width 0) (type default)) (uuid ef1190c7-34ea-54b1-82a8-9f53ab939e40))
+(global_label "BAT_CELL" (shape passive) (at 43.18000000000001 58.42 0) (effects (font (size 1.0 1.0)) (justify left bottom)) (uuid 34d20b6d-6eb2-5a20-bc21-acc1bd77b56e))
+(symbol (lib_id "Whoop_PowerEntry:C_Polarized") (at 101.6 66.04 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 64c9b75e-9231-5856-95ab-f13dd8278a2e)
+(property "Reference" "C601" (at 105.41 64.77000000000001 0) (effects (font (size 1.0 1.0)) (justify left) ))
+(property "Value" "220uF / 6.3V — 6SVPC220MV" (at 105.41 67.31 0) (effects (font (size 1.0 1.0)) (justify left) ))
+(property "Footprint" "Whoop_PowerEntry:Panasonic_SVPC_C6" (at 101.6 66.04 0) (effects (font (size 1.0 1.0)) (justify left) (hide yes)))
+(pin "1" (uuid 48a50b30-91c6-5c05-adb9-f25c786d560f))
+(pin "2" (uuid d9200eca-ba88-5e00-aa3c-0b61dd3cc384))
+(instances (project "whoop-aio-a4-power-entry" (path "/dcdb1cb9-d9c8-57e2-b72d-5190f74c2e76" (reference "C601") (unit 1)))))
+(wire (pts (xy 101.6 62.230000000000004) (xy 101.6 45.72)) (stroke (width 0) (type default)) (uuid b661c405-7514-56e0-84ec-649965c92980))
+(global_label "VBAT" (shape passive) (at 101.6 45.72 0) (effects (font (size 1.0 1.0)) (justify left bottom)) (uuid 8c88ba29-ca53-5815-8779-8ef071979a9f))
+(wire (pts (xy 101.6 69.85000000000001) (xy 101.6 86.36)) (stroke (width 0) (type default)) (uuid 841e5e73-fa30-54bc-a0b2-24eb9637a37e))
+(global_label "GND" (shape passive) (at 101.6 86.36 0) (effects (font (size 1.0 1.0)) (justify left bottom)) (uuid 244ef3e7-9253-539d-9193-77bf0e4d32e8))
+(symbol (lib_id "Whoop_PowerEntry:C") (at 160.02 66.04 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 092c9294-7502-5ee0-89a1-c94a1bfee29f)
+(property "Reference" "C602" (at 163.83 64.77000000000001 0) (effects (font (size 1.0 1.0)) (justify left) ))
+(property "Value" "22uF / 10V X5R candidate" (at 163.83 67.31 0) (effects (font (size 1.0 1.0)) (justify left) ))
+(property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 160.02 66.04 0) (effects (font (size 1.0 1.0)) (justify left) (hide yes)))
+(pin "1" (uuid f262e9b1-6064-5002-bb04-a0094e77c018))
+(pin "2" (uuid b041b495-613c-57fa-b6d0-8c01433adadd))
+(instances (project "whoop-aio-a4-power-entry" (path "/dcdb1cb9-d9c8-57e2-b72d-5190f74c2e76" (reference "C602") (unit 1)))))
+(wire (pts (xy 160.02 62.230000000000004) (xy 160.02 45.72)) (stroke (width 0) (type default)) (uuid 62e64027-d2ab-5272-afb1-f15e0c60b1ee))
+(global_label "VBAT" (shape passive) (at 160.02 45.72 0) (effects (font (size 1.0 1.0)) (justify left bottom)) (uuid 57d344ca-71fc-5eb3-921e-a8d6dab15b68))
+(wire (pts (xy 160.02 69.85000000000001) (xy 160.02 86.36)) (stroke (width 0) (type default)) (uuid 2ee1e402-63f9-5314-a9c8-6c09333bd11f))
+(global_label "GND" (shape passive) (at 160.02 86.36 0) (effects (font (size 1.0 1.0)) (justify left bottom)) (uuid 0b5e7955-03c8-5605-92a6-17794ee8f7a5))
+(symbol (lib_id "Whoop_PowerEntry:C") (at 220.98 66.04 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid fd8ea9d8-7386-5a80-9cb7-79139914ee63)
+(property "Reference" "C603" (at 224.79 64.77000000000001 0) (effects (font (size 1.0 1.0)) (justify left) ))
+(property "Value" "100nF / 10V X7R candidate" (at 224.79 67.31 0) (effects (font (size 1.0 1.0)) (justify left) ))
+(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 220.98 66.04 0) (effects (font (size 1.0 1.0)) (justify left) (hide yes)))
+(pin "1" (uuid 9a6a3836-91ba-5e7b-a0c5-e65bdbcb76b3))
+(pin "2" (uuid c48867d1-4a11-5200-9a2d-87032dd03b01))
+(instances (project "whoop-aio-a4-power-entry" (path "/dcdb1cb9-d9c8-57e2-b72d-5190f74c2e76" (reference "C603") (unit 1)))))
+(wire (pts (xy 220.98 62.230000000000004) (xy 220.98 45.72)) (stroke (width 0) (type default)) (uuid b1a6f455-1994-5d4c-a482-67e2a6bc30de))
+(global_label "VBAT" (shape passive) (at 220.98 45.72 0) (effects (font (size 1.0 1.0)) (justify left bottom)) (uuid c4b48e50-5188-59a3-9ead-7787896594fe))
+(wire (pts (xy 220.98 69.85000000000001) (xy 220.98 86.36)) (stroke (width 0) (type default)) (uuid 57add37e-2a78-5330-97a9-9cf26b0acdcd))
+(global_label "GND" (shape passive) (at 220.98 86.36 0) (effects (font (size 1.0 1.0)) (justify left bottom)) (uuid 163259d9-5583-5677-933e-d4f4f57defdc))
+(symbol (lib_id "Whoop_PowerEntry:PWR_FLAG") (at 76.2 43.18 0) (unit 1) (in_bom no) (on_board no) (dnp no) (uuid 72564e5c-6d72-5297-befd-2ecd39fdf06a)
+(property "Reference" "#FLG601" (at 80.01 41.91 0) (effects (font (size 1.0 1.0)) (justify left) (hide yes)))
+(property "Value" "PWR_FLAG" (at 80.01 44.45 0) (effects (font (size 1.0 1.0)) (justify left) (hide yes)))
+(property "Footprint" "" (at 76.2 43.18 0) (effects (font (size 1.0 1.0)) (justify left) (hide yes)))
+(pin "1" (uuid b2285a8d-3f9e-566e-8763-ff19b64b0916))
+(instances (project "whoop-aio-a4-power-entry" (path "/dcdb1cb9-d9c8-57e2-b72d-5190f74c2e76" (reference "#FLG601") (unit 1)))))
+(wire (pts (xy 76.2 43.18) (xy 76.2 48.26)) (stroke (width 0) (type default)) (uuid 3966c1e3-b5b9-5737-8a27-efcb2d297812))
+(global_label "VBAT" (shape passive) (at 76.2 48.26 0) (effects (font (size 1.0 1.0)) (justify left bottom)) (uuid 87e2dd92-c4b7-5e11-959a-347a923f1cdc))
+(symbol (lib_id "Whoop_PowerEntry:PWR_FLAG") (at 76.2 88.9 0) (unit 1) (in_bom no) (on_board no) (dnp no) (uuid 756bdab9-0df4-5d25-8d94-4929675662e6)
+(property "Reference" "#FLG602" (at 80.01 87.63000000000001 0) (effects (font (size 1.0 1.0)) (justify left) (hide yes)))
+(property "Value" "PWR_FLAG" (at 80.01 90.17 0) (effects (font (size 1.0 1.0)) (justify left) (hide yes)))
+(property "Footprint" "" (at 76.2 88.9 0) (effects (font (size 1.0 1.0)) (justify left) (hide yes)))
+(pin "1" (uuid 7c156c94-9cb5-51c6-a751-876102a43851))
+(instances (project "whoop-aio-a4-power-entry" (path "/dcdb1cb9-d9c8-57e2-b72d-5190f74c2e76" (reference "#FLG602") (unit 1)))))
+(wire (pts (xy 76.2 88.9) (xy 76.2 93.98)) (stroke (width 0) (type default)) (uuid 14c3af3b-2420-5f6d-93db-02847eaf49eb))
+(global_label "GND" (shape passive) (at 76.2 93.98 0) (effects (font (size 1.0 1.0)) (justify left bottom)) (uuid 4756d6cc-ad8b-5c39-a7b6-79dfac681383))
+(wire (pts (xy 101.6 45.72) (xy 160.02 45.72)) (stroke (width 0) (type default)) (uuid 471ac11d-968a-5111-b3c1-b208631fb7a8))
+(wire (pts (xy 160.02 45.72) (xy 220.98 45.72)) (stroke (width 0) (type default)) (uuid 850995e3-7f31-526f-bf47-a90fa731793a))
+(junction (at 101.6 45.72) (diameter 0) (color 0 0 0 0) (uuid 0046d423-20bb-5416-8a5e-ea886b246b78))
+(junction (at 160.02 45.72) (diameter 0) (color 0 0 0 0) (uuid 44e3a487-f9d6-538e-b402-e1d4f3fe7343))
+(junction (at 220.98 45.72) (diameter 0) (color 0 0 0 0) (uuid a345823f-882d-593a-8bad-4909a695cdfd))
+(wire (pts (xy 101.6 86.36) (xy 160.02 86.36)) (stroke (width 0) (type default)) (uuid 1fcfa8f8-6a9f-5a24-a6e9-eef3588f99a6))
+(wire (pts (xy 160.02 86.36) (xy 220.98 86.36)) (stroke (width 0) (type default)) (uuid 20e325f7-8dba-592b-8a9a-5a70565744b1))
+(junction (at 101.6 86.36) (diameter 0) (color 0 0 0 0) (uuid 7a498fc4-bbf5-51f5-a0ae-d4a738622e15))
+(junction (at 160.02 86.36) (diameter 0) (color 0 0 0 0) (uuid e3525491-4e7d-557d-ba39-4d3852384682))
+(junction (at 220.98 86.36) (diameter 0) (color 0 0 0 0) (uuid 77eea734-f412-5930-9165-76b5473fe220))
+(text "BATTERY: 1S Li-ion target; 4.20V maximum normal charge voltage. Final cell, connector, current and cutoff are not selected." (at 17.78 106.68 0) (effects (font (size 1.05 1.05)) (justify left)) (uuid 4b9b3b16-5df2-5782-b326-678edb4b3e54))
+(text "C601 is connected in PARALLEL across BAT+ / BAT−. Pin1 is positive; pin2 is ground. It is never placed in series with the battery." (at 17.78 111.76 0) (effects (font (size 1.05 1.05)) (justify left)) (uuid 35470f3a-ecdf-51a5-9460-f7c7e9cf6348))
+(text "Updated capacitor candidate: 6SVPC220MV. Panasonic marks the older6SVPC220M as not recommended for new designs." (at 17.78 116.84 0) (effects (font (size 1.05 1.05)) (justify left)) (uuid 5fc9ebe8-e29b-520f-b6f2-90ffe1c4cee8))
+(text "Place reservoir and ceramics by battery entry / ESC distribution with short, wide supply and return copper." (at 17.78 121.92 0) (effects (font (size 1.05 1.05)) (justify left)) (uuid 302dd20b-36e7-516a-9f91-afd464a3308d))
+(text "VBAT feeds four ESC bridges and the input of the future logic/video/AI power circuits; those circuits are absent from this sheet." (at 17.78 127.0 0) (effects (font (size 1.05 1.05)) (justify left)) (uuid 48de4b60-cc81-515e-b224-741e721e9a10))
+(text "No reverse-polarity protection, charger, fuse, current sensor, TVS, USB isolation or regulator is implied by this input subsection." (at 17.78 132.08 0) (effects (font (size 1.05 1.05)) (justify left)) (uuid 308cf345-c876-5e26-ace1-042a7cd5d7c4))
+(text "220uF is a starting value. Measure plug-in and motor-switching transients, ripple current, thermal behavior and brownouts." (at 17.78 137.16 0) (effects (font (size 1.05 1.05)) (justify left)) (uuid ea0d9ff0-8621-52a4-b568-6c52264d2979))
+(text "6.3V rating is not permission for6.3V spikes. Establish operating margin; select a higher-rated option if measured transients require it." (at 17.78 142.24 0) (effects (font (size 1.05 1.05)) (justify left)) (uuid 96203158-f635-5f55-8325-eff41445c646))
+(text "C601 mechanical candidate: C6 case,6.3mm diameter /5.9mm nominal height; provide tolerance and vibration restraint in final frame CAD." (at 17.78 147.32 0) (effects (font (size 1.05 1.05)) (justify left)) (uuid d3759687-e296-54b1-b422-44de6862f7b8))
+(text "C602 / C603 exact MPNs and effective capacitance remain open. This sheet has no PCB routing or assembly release." (at 17.78 152.4 0) (effects (font (size 1.05 1.05)) (justify left)) (uuid 16223f18-4983-55de-b4de-3f57373455bf))
+(text "Manufacturer: https://industrial.panasonic.com/ww/products/pt/os-con/models/6SVPC220MV" (at 17.78 157.48000000000002 0) (effects (font (size 1.05 1.05)) (justify left)) (uuid 489034f6-b6ec-5b57-8467-eb201a830ad2))
+(text "Land geometry: Panasonic AAB8000COL10, C6 recommendation. Footprint/paste still need assembler review before fabrication." (at 17.78 162.56 0) (effects (font (size 1.05 1.05)) (justify left)) (uuid 4c486aca-1983-546e-a1ec-374c81140dcf))
+(embedded_fonts no))

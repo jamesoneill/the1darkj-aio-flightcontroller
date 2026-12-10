@@ -1,0 +1,52 @@
+{
+  "status": "REFERENCE_IMPORT_ONLY_NOT_A_FABRICATION_READY_RF_CIRCUIT",
+  "upstream": {
+    "repository": "https://github.com/AnyLeaf/elrs-hardware",
+    "revision": "7302cdf9603394e0e5582ab852437479b31553e1",
+    "license": "MIT",
+    "copyright": "Copyright 2023 AnyLeaf LLC",
+    "schematic": "third_party/anyleaf-elrs/kicad files/single radio schematic.kicad_sch",
+    "pcb": "third_party/anyleaf-elrs/kicad files/single radio pcb.kicad_pcb",
+    "hardware_note": "Independent published receiver schematic and PCB, NOT integrated into the the1darkj PCB"
+  },
+  "radio": {
+    "candidate_mcu": "ESP8285",
+    "radio_ic": "SX1280",
+    "front_end": "SE2431L",
+    "frequency_band_MHz": [2400, 2483.5],
+    "reference_antenna_count": 2,
+    "requires_review": [
+      "RF front-end component sourcing and telemetry range versus energy",
+      "52MHz clock, oscillator load and pin matching",
+      "Antenna options (coax/PCB) and stack-up-dependent 50-ohm reference",
+      "Separation from 5.8GHz VTX, GPS and motor-switching copper",
+      "ESD and RF match network measured VNA / spectrum performance",
+      "1S Li-ion regulator topology and voltage droop",
+      "RX software hardware-target mapping and passthrough flashing",
+      "BGA/ESC/AI coexistence and 40x40mm placement feasibility"
+    ]
+  },
+  "fc_interface": {
+    "net_elrs_tx_to_flight_rx": "FC_ELRS_RX",
+    "net_flight_tx_to_elrs_rx": "FC_ELRS_TX",
+    "flight_uart": "USART1 / AT32F435 PA9 TX PA10 RX, per existing resource map",
+    "data_protocol": "CRSF UART",
+    "must_be_independent_of_ai_power": true,
+    "must_failsafe_on_lost_link": true
+  },
+  "power": {
+    "existing_flight_regulated_net": "+3V3_FC",
+    "potential_radio_power": "+3V3_FC or independently filtered 3V3 radio branch, NOT decided",
+    "do_not_feed_reference_buck_from_3v3_without_regulator_validation": true,
+    "power_off_ai_does_not_cut_radio": true
+  },
+  "validation": {
+    "upstream_source_pinned": true,
+    "reference_netlist_imported_to_aio": false,
+    "integrated_rf_schematic_native_erc": false,
+    "impedance_calculated_from_supplier_stackup": false,
+    "pcb_routed_and_native_drc": false,
+    "elrs_target_firmware_compiled": false,
+    "binding_failsafe_hardware_tested": false
+  }
+}

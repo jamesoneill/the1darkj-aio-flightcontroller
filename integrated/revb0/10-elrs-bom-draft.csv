@@ -1,0 +1,47 @@
+source_ref,aio_ref,value,reference_footprint,per_board,four_boards,status
+C2,C1002,2.2u,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+C3,C1003,10n,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+C4,C1004,"470n, 10V",Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+C5,C1005,10n,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+C6,C1006,100n,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+C7,C1007,100n,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+C8,C1008,10p,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+C9,C1009,10p,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+C10,C1010,1u 25v,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+C11,C1011,100n,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+C12,C1012,10u,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+C13,C1013,1u 25v,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+C14,C1014,1.2p,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+C15,C1015,1.2p,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+C16,C1016,1.2p,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+C17,C1017,10p,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+C18,C1018,100n,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+C19,C1019,10p,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+C20,C1020,1.2p,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+D1,D1001,LED,LED_SMD:LED_0603_1608Metric,1,4,DRAFT / sourcing and land pattern unverified
+J1,J1001,Conn_Coaxial,Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical,1,4,DRAFT / sourcing and land pattern unverified
+J3,J1003,Conn_01x01_Female,TestPoint:TestPoint_Pad_2.5x2.5mm,1,4,DRAFT / sourcing and land pattern unverified
+J4,J1004,Conn_01x01_Female,TestPoint:TestPoint_Pad_2.5x2.5mm,1,4,DRAFT / sourcing and land pattern unverified
+J5,J1005,Conn_01x01_Female,TestPoint:TestPoint_Pad_2.5x2.5mm,1,4,DRAFT / sourcing and land pattern unverified
+J6,J1006,Conn_01x01_Female,TestPoint:TestPoint_Pad_2.5x2.5mm,1,4,DRAFT / sourcing and land pattern unverified
+J8,J1008,Conn_Coaxial,Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical,1,4,DRAFT / sourcing and land pattern unverified
+J10,J1010,Conn_01x01_Female,TestPoint:TestPoint_Pad_1.0x1.0mm,1,4,DRAFT / sourcing and land pattern unverified
+J11,J1011,Conn_01x01_Female,TestPoint:TestPoint_Pad_1.0x1.0mm,1,4,DRAFT / sourcing and land pattern unverified
+L1,L1001,15u,Inductor_SMD:L_0805_2012Metric,1,4,DRAFT / sourcing and land pattern unverified
+L2,L1002,3n,Inductor_SMD:L_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+L3,L1003,3n,Inductor_SMD:L_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+R1,R1001,100k,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+R2,R1002,10k,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+R3,R1003,2.2k,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+R4,R1004,1.2k,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+R5,R1005,3.3k,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+R6,R1006,12k,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+R7,R1007,10k,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+R8,R1008,10k,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+R9,R1009,10k,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT / sourcing and land pattern unverified
+U2,U1002,SX1281,Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm,1,4,DRAFT / sourcing and land pattern unverified
+U3,U1003,ESP8285,Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm,1,4,DRAFT / sourcing and land pattern unverified
+U4,U1004,2450FM07D0034T,Anyleaf_Shared:2450FM07D0034,1,4,DRAFT / sourcing and land pattern unverified
+U6,U1006,SE2431L,Package_DFN_QFN:QFN-24-1EP_3x4mm_P0.4mm_EP1.65x2.65mm,1,4,DRAFT / sourcing and land pattern unverified
+Y1,Y1001,26M,Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm,1,4,DRAFT / sourcing and land pattern unverified
+Y2,Y1002,"52Mhz, 8pF",Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm,1,4,DRAFT / sourcing and land pattern unverified

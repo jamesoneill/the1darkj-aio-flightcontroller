@@ -1,0 +1,148 @@
+{
+  "source": "LibrePCB stm-db 6f8736f / STM32N657Z0HxQ.json; licensed MIT",
+  "pinout_count": 142,
+  "assigned_pin_count": 69,
+  "explicit_nc_pin_count": 73,
+  "selected_interfaces": [
+    {
+      "ball": "P11",
+      "gpio": "PA9",
+      "function": "DCMIPP_D0",
+      "net": "CAM_D0"
+    },
+    {
+      "ball": "R11",
+      "gpio": "PA10",
+      "function": "DCMIPP_D1",
+      "net": "CAM_D1"
+    },
+    {
+      "ball": "A8",
+      "gpio": "PC8",
+      "function": "DCMIPP_D2",
+      "net": "CAM_D2"
+    },
+    {
+      "ball": "B8",
+      "gpio": "PC9",
+      "function": "DCMIPP_D3",
+      "net": "CAM_D3"
+    },
+    {
+      "ball": "C14",
+      "gpio": "PB0",
+      "function": "DCMIPP_D4",
+      "net": "CAM_D4"
+    },
+    {
+      "ball": "G14",
+      "gpio": "PN9",
+      "function": "DCMIPP_D5",
+      "net": "CAM_D5"
+    },
+    {
+      "ball": "D15",
+      "gpio": "PB6",
+      "function": "DCMIPP_D6",
+      "net": "CAM_D6"
+    },
+    {
+      "ball": "E12",
+      "gpio": "PB7",
+      "function": "DCMIPP_D7",
+      "net": "CAM_D7"
+    },
+    {
+      "ball": "K1",
+      "gpio": "PF4",
+      "function": "DCMIPP_HSYNC",
+      "net": "CAM_HSYNC"
+    },
+    {
+      "ball": "L14",
+      "gpio": "PB4(NJTRST)",
+      "function": "DCMIPP_VSYNC",
+      "net": "CAM_VSYNC"
+    },
+    {
+      "ball": "P13",
+      "gpio": "PA6",
+      "function": "DCMIPP_PIXCLK",
+      "net": "CAM_PCLK"
+    },
+    {
+      "ball": "G15",
+      "gpio": "PN6",
+      "function": "XSPIM_P2_CLK",
+      "net": "FLASH_CLK"
+    },
+    {
+      "ball": "D14",
+      "gpio": "PN1",
+      "function": "XSPIM_P2_NCS1",
+      "net": "FLASH_nCS"
+    },
+    {
+      "ball": "H15",
+      "gpio": "PN2",
+      "function": "XSPIM_P2_IO0",
+      "net": "FLASH_IO0"
+    },
+    {
+      "ball": "K15",
+      "gpio": "PN3",
+      "function": "XSPIM_P2_IO1",
+      "net": "FLASH_IO1"
+    },
+    {
+      "ball": "E14",
+      "gpio": "PN4",
+      "function": "XSPIM_P2_IO2",
+      "net": "FLASH_IO2"
+    },
+    {
+      "ball": "F15",
+      "gpio": "PN5",
+      "function": "XSPIM_P2_IO3",
+      "net": "FLASH_IO3"
+    },
+    {
+      "ball": "B14",
+      "gpio": "PE1",
+      "function": "USART3_TX",
+      "net": "N657_UART_TX"
+    },
+    {
+      "ball": "B9",
+      "gpio": "PC11",
+      "function": "USART3_RX",
+      "net": "N657_UART_RX"
+    },
+    {
+      "ball": "R8",
+      "gpio": "PA14(JTCK/SWCLK)",
+      "function": "SWD_CLK",
+      "net": "AI_SWCLK"
+    },
+    {
+      "ball": "R9",
+      "gpio": "PA13(JTMS/SWDIO)",
+      "function": "SWD_IO",
+      "net": "AI_SWDIO"
+    }
+  ],
+  "passives": 36,
+  "missing_native_check": true,
+  "open_gates": [
+    "power sequencing",
+    "VDDCSI power requirements",
+    "PDR_ON behaviour",
+    "BOOT configuration",
+    "power rail stability",
+    "inductor and bead ratings",
+    "footprint land pattern",
+    "native KiCad ERC/DRC",
+    "firmware build",
+    "physical validation"
+  ]
+}

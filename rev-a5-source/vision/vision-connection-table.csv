@@ -1,0 +1,170 @@
+sheet,reference,mpn_or_value,pin,net,source,status
+vision-capture,U301,THS7314D,1,TAP_PILOT_IN,"S5 pp3-4,13-14",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U301,THS7314D,2,TAP_AI_IN,"S5 pp3-4,13-14",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U301,THS7314D,3,GND,"S5 pp3-4,13-14",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U301,THS7314D,4,3V3_VIDEO,"S5 pp3-4,13-14",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U301,THS7314D,8,PILOT_BUFFER_OUT,"S5 pp3-4,13-14",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U301,THS7314D,7,AI_BUFFER_OUT,"S5 pp3-4,13-14",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U301,THS7314D,5,GND,"S5 pp3-4,13-14",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U302,TMUX1072RUTR,11,AI_BUFFER_SOURCE,"S6 pp3,15-16",PIN CHECKED; RUT land pattern not yet committed
+vision-capture,U302,TMUX1072RUTR,1,GND,"S6 pp3,15-16",PIN CHECKED; RUT land pattern not yet committed
+vision-capture,U302,TMUX1072RUTR,5,GND,"S6 pp3,15-16",PIN CHECKED; RUT land pattern not yet committed
+vision-capture,U302,TMUX1072RUTR,6,AI_TAP_DISABLE,"S6 pp3,15-16",PIN CHECKED; RUT land pattern not yet committed
+vision-capture,U302,TMUX1072RUTR,9,3V3_AI_AUX,"S6 pp3,15-16",PIN CHECKED; RUT land pattern not yet committed
+vision-capture,U302,TMUX1072RUTR,10,AI_CVBS_CONNECTED,"S6 pp3,15-16",PIN CHECKED; RUT land pattern not yet committed
+vision-capture,U302,TMUX1072RUTR,3,GND,"S6 pp3,15-16",PIN CHECKED; RUT land pattern not yet committed
+vision-capture,U303,TVP5150AM1IPBS,1,DEC_AIP1A,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,2,DEC_AIP1B,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,5,DEC_XTAL1,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,6,DEC_XTAL2,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,8,DEC_RESET_N,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,28,DEC_PDN,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,21,DEC_SCL,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,22,DEC_SDA,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,4,1V8_DEC_PLL,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,32,1V8_DEC_ANA,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,20,1V8_AI_AUX,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,10,3V3_AI_AUX,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,3,GND,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,7,GND,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,19,GND,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,31,GND,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,18,CAM_D0,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,17,CAM_D1,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,16,CAM_D2,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,15,CAM_D3,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,14,CAM_D4,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,13,CAM_D5,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,12,CAM_D6,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,11,CAM_D7,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,9,DEC_SCLK,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,25,CAM_HSYNC,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,24,CAM_VSYNC,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,23,CAM_FID_OPTION,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,27,DEC_INT_DISABLED,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,29,DEC_REFP,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U303,TVP5150AM1IPBS,30,DEC_REFM,"S4 pp7-9,24-26,74-75,80",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U304,SN74LVC1G125DCKR,2,DEC_SCLK,"S7 pp1,3",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U304,SN74LVC1G125DCKR,1,CAM_CLK_DISABLE,"S7 pp1,3",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U304,SN74LVC1G125DCKR,5,3V3_AI_MAIN,"S7 pp1,3",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U304,SN74LVC1G125DCKR,4,CAM_PCLK,"S7 pp1,3",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,U304,SN74LVC1G125DCKR,3,GND,"S7 pp1,3",PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open
+vision-capture,R301,75R 1%,1,CAM_CVBS,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R301,75R 1%,2,GND,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C301,100nF,1,CAM_CVBS,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C301,100nF,2,TAP_PILOT_IN,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C302,100nF,1,CAM_CVBS,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C302,100nF,2,TAP_AI_IN,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R302,75R 1%,1,PILOT_BUFFER_OUT,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R302,75R 1%,2,PILOT_TO_OSD,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R303,75R 1%,1,PILOT_TO_OSD,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R303,75R 1%,2,GND,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R304,75R 1%,1,AI_BUFFER_OUT,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R304,75R 1%,2,AI_BUFFER_SOURCE,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R305,37.4R 1%,1,AI_CVBS_CONNECTED,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R305,37.4R 1%,2,AI_CVBS_DIV,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R306,37.4R 1%,1,AI_CVBS_DIV,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R306,37.4R 1%,2,GND,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C303,100nF,1,AI_CVBS_DIV,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C303,100nF,2,DEC_AIP1A,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C304,100nF,1,DEC_AIP1B,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C304,100nF,2,GND,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R307,100k,1,AI_TAP_DISABLE,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R307,100k,2,3V3_AI_AUX,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R308,10k,1,CAM_CLK_DISABLE,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R308,10k,2,3V3_AI_MAIN,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R309,10k BOOT1,1,CAM_PCLK,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R309,10k BOOT1,2,GND,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R310,10k,1,DEC_RESET_N,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R310,10k,2,GND,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R311,10k,1,DEC_PDN,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R311,10k,2,3V3_AI_AUX,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R312,2.2k,1,DEC_SCL,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R312,2.2k,2,3V3_AI_AUX,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R313,2.2k,1,DEC_SDA,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R313,2.2k,2,3V3_AI_AUX,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R314,10k I2C=0x5C,1,CAM_D7,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R314,10k I2C=0x5C,2,GND,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R315,10k,1,DEC_INT_DISABLED,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R315,10k,2,GND,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C305,1uF,1,DEC_REFP,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C305,1uF,2,GND,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C306,1uF,1,DEC_REFM,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C306,1uF,2,GND,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C307,1uF,1,DEC_REFP,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C307,1uF,2,DEC_REFM,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C308,100nF,1,3V3_AI_AUX,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C308,100nF,2,GND,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C309,100nF,1,1V8_AI_AUX,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C309,100nF,2,GND,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C310,100nF,1,1V8_DEC_PLL,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C310,100nF,2,GND,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C311,100nF,1,1V8_DEC_ANA,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C311,100nF,2,GND,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C312,100nF,1,3V3_VIDEO,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C312,100nF,2,GND,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C313,100nF,1,3V3_AI_MAIN,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C313,100nF,2,GND,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C314,100nF,1,3V3_AI_AUX,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C314,100nF,2,GND,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R316,0R / filter option,1,1V8_AI_AUX,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R316,0R / filter option,2,1V8_DEC_PLL,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R317,0R / filter option,1,1V8_AI_AUX,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R317,0R / filter option,2,1V8_DEC_ANA,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C315,10uF,1,3V3_VIDEO,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C315,10uF,2,GND,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C316,1uF,1,1V8_DEC_PLL,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C316,1uF,2,GND,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C317,1uF,1,1V8_DEC_ANA,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C317,1uF,2,GND,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,Y301,14.31818MHz TOTAL +/-50ppm,1,DEC_XTAL1,S4/S5/S6/S7; review notes,OPEN: exact crystal/load capacitor selection and oscillator margin required
+vision-capture,Y301,14.31818MHz TOTAL +/-50ppm,2,DEC_XTAL2,S4/S5/S6/S7; review notes,OPEN: exact crystal/load capacitor selection and oscillator margin required
+vision-capture,R318,100k,1,DEC_XTAL1,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,R318,100k,2,DEC_XTAL2,S4/S5/S6/S7; review notes,PROVISIONAL passive value; exact MPN/DC-bias/derating review open
+vision-capture,C318,LOAD_C1 TBD,1,DEC_XTAL1,S4/S5/S6/S7; review notes,OPEN: exact crystal/load capacitor selection and oscillator margin required
+vision-capture,C318,LOAD_C1 TBD,2,GND,S4/S5/S6/S7; review notes,OPEN: exact crystal/load capacitor selection and oscillator margin required
+vision-capture,C319,LOAD_C2 TBD,1,DEC_XTAL2,S4/S5/S6/S7; review notes,OPEN: exact crystal/load capacitor selection and oscillator margin required
+vision-capture,C319,LOAD_C2 TBD,2,GND,S4/S5/S6/S7; review notes,OPEN: exact crystal/load capacitor selection and oscillator margin required
+vision-power-memory,U320,TPS62823DLCR,7,VBAT_FILTERED,"S8 pp3,10-13",REFERENCE BUCK ONLY; sequencer and load validation OPEN
+vision-power-memory,U320,TPS62823DLCR,1,AI_AUX_ENABLE_FROM_SEQUENCER,"S8 pp3,10-13",REFERENCE BUCK ONLY; sequencer and load validation OPEN
+vision-power-memory,U320,TPS62823DLCR,3,GND,"S8 pp3,10-13",REFERENCE BUCK ONLY; sequencer and load validation OPEN
+vision-power-memory,U320,TPS62823DLCR,5,GND,"S8 pp3,10-13",REFERENCE BUCK ONLY; sequencer and load validation OPEN
+vision-power-memory,U320,TPS62823DLCR,6,AI_1V8_SW,"S8 pp3,10-13",REFERENCE BUCK ONLY; sequencer and load validation OPEN
+vision-power-memory,U320,TPS62823DLCR,2,AI_1V8_FB,"S8 pp3,10-13",REFERENCE BUCK ONLY; sequencer and load validation OPEN
+vision-power-memory,U320,TPS62823DLCR,8,AI_1V8_PG,"S8 pp3,10-13",REFERENCE BUCK ONLY; sequencer and load validation OPEN
+vision-power-memory,U321,W25Q256JVEIQ PROTOTYPE ONLY,1,FLASH_nCS,"S9 pp6,39,92; S10 lifecycle",ELECTRICAL CANDIDATE; NRND found; production substitution OPEN
+vision-power-memory,U321,W25Q256JVEIQ PROTOTYPE ONLY,6,FLASH_CLK,"S9 pp6,39,92; S10 lifecycle",ELECTRICAL CANDIDATE; NRND found; production substitution OPEN
+vision-power-memory,U321,W25Q256JVEIQ PROTOTYPE ONLY,5,FLASH_IO0,"S9 pp6,39,92; S10 lifecycle",ELECTRICAL CANDIDATE; NRND found; production substitution OPEN
+vision-power-memory,U321,W25Q256JVEIQ PROTOTYPE ONLY,2,FLASH_IO1,"S9 pp6,39,92; S10 lifecycle",ELECTRICAL CANDIDATE; NRND found; production substitution OPEN
+vision-power-memory,U321,W25Q256JVEIQ PROTOTYPE ONLY,3,FLASH_IO2,"S9 pp6,39,92; S10 lifecycle",ELECTRICAL CANDIDATE; NRND found; production substitution OPEN
+vision-power-memory,U321,W25Q256JVEIQ PROTOTYPE ONLY,7,FLASH_IO3,"S9 pp6,39,92; S10 lifecycle",ELECTRICAL CANDIDATE; NRND found; production substitution OPEN
+vision-power-memory,U321,W25Q256JVEIQ PROTOTYPE ONLY,8,3V3_AI_AUX,"S9 pp6,39,92; S10 lifecycle",ELECTRICAL CANDIDATE; NRND found; production substitution OPEN
+vision-power-memory,U321,W25Q256JVEIQ PROTOTYPE ONLY,4,GND,"S9 pp6,39,92; S10 lifecycle",ELECTRICAL CANDIDATE; NRND found; production substitution OPEN
+vision-power-memory,L320,470nH TFM201610ALM-R47MTAA,1,AI_1V8_SW,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,L320,470nH TFM201610ALM-R47MTAA,2,1V8_AI_AUX,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,C320,4.7uF 6.3V X7R,1,VBAT_FILTERED,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,C320,4.7uF 6.3V X7R,2,GND,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,C321,10uF 10V X7R,1,1V8_AI_AUX,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,C321,10uF 10V X7R,2,GND,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,C322,10uF 10V X7R,1,1V8_AI_AUX,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,C322,10uF 10V X7R,2,GND,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,R320,200k 0.1%,1,1V8_AI_AUX,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,R320,200k 0.1%,2,AI_1V8_FB,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,R321,100k 0.1%,1,AI_1V8_FB,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,R321,100k 0.1%,2,GND,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,C323,120pF C0G,1,1V8_AI_AUX,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,C323,120pF C0G,2,AI_1V8_FB,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,R322,100k,1,AI_1V8_PG,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,R322,100k,2,3V3_AI_MAIN,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,R323,470k,1,AI_AUX_ENABLE_FROM_SEQUENCER,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,R323,470k,2,GND,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,C324,100nF,1,3V3_AI_AUX,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,C324,100nF,2,GND,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,C325,1uF,1,3V3_AI_AUX,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,C325,1uF,2,GND,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,R324,10k,1,FLASH_nCS,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,R324,10k,2,3V3_AI_AUX,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,R325,10k,1,FLASH_IO2,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,R325,10k,2,3V3_AI_AUX,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,R326,10k,1,FLASH_IO3,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes
+vision-power-memory,R326,10k,2,3V3_AI_AUX,S8 pp10-13 / S9,PROVISIONAL value and footprint; specific MPNs listed in BOM notes

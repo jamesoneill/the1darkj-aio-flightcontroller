@@ -1,0 +1,9 @@
+the1darkj Rev A7 OFFLINE VERIFICATION
+Date: 2026-12-05
+Schematic sheets: 11; pins: 1008; wire segments: 940
+Static interfaces: 22/29 matched; 7 absent
+Static geometry conflicts: 0; unexplained pin opens: 0
+Host AI-link mutation tests: PASS; optical-flow synthetic tests: PASS
+Native ERC: NOT RUN; native DRC: NOT RUN; PCB NOT ROUTED; Gerbers NOT GENERATED
+RELEASE: BLOCKED. No hardware was assembled, commissioned or flown.
+All eight gates: FAIL / NOT COMPLETED

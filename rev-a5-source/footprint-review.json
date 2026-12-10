@@ -1,0 +1,23 @@
+{
+  "tool": "KiCad10.0.8 pcbnew",
+  "scope": "Corrected custom footprint readback only",
+  "pmw_mask_aperture_count": 28,
+  "pmw_no_duplicate_mask_on_peripheral_copper_pads": true,
+  "c6_pads_x_y_width_height_mm": {
+    "1": [
+      -2.8,
+      0.0,
+      3.5,
+      1.6
+    ],
+    "2": [
+      2.8,
+      0.0,
+      3.5,
+      1.6
+    ]
+  },
+  "c6_inner_gap_mm": 2.1,
+  "c6_outer_span_mm": 9.1,
+  "review_status": "Numeric corrections verified; process, stencil and final board validation remain open"
+}

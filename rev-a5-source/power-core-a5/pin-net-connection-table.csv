@@ -1,0 +1,78 @@
+ref,component,value,pin,pin_name,net,DNP,status
+U610,TPS63802DLA,TPS63802DLAR,1,EN,VBAT,False,source checked
+U610,TPS63802DLA,TPS63802DLAR,2,MODE,GND,False,source checked
+U610,TPS63802DLA,TPS63802DLAR,3,AGND,GND,False,source checked
+U610,TPS63802DLA,TPS63802DLAR,4,FB,FC_FB,False,source checked
+U610,TPS63802DLA,TPS63802DLAR,5,PG,FC_PG_N,False,source checked
+U610,TPS63802DLA,TPS63802DLAR,6,VOUT,+3V3_FC,False,source checked
+U610,TPS63802DLA,TPS63802DLAR,7,L2,FC_SW_R,False,source checked
+U610,TPS63802DLA,TPS63802DLAR,8,GND,GND,False,source checked
+U610,TPS63802DLA,TPS63802DLAR,9,L1,FC_SW_L,False,source checked
+U610,TPS63802DLA,TPS63802DLAR,10,VIN,VBAT,False,source checked
+L610,L,0.47uH; Isat>=5.4A; 4x4x2mm,1,1,FC_SW_L,False,prototype candidate
+L610,L,0.47uH; Isat>=5.4A; 4x4x2mm,2,2,FC_SW_R,False,prototype candidate
+R610,R,511k 1%,1,1,+3V3_FC,False,prototype candidate
+R610,R,511k 1%,2,2,FC_FB,False,prototype candidate
+R611,R,91k 1%,1,1,FC_FB,False,prototype candidate
+R611,R,91k 1%,2,2,GND,False,prototype candidate
+R612,R,100k PG pullup,1,1,+3V3_FC,False,prototype candidate
+R612,R,100k PG pullup,2,2,FC_PG_N,False,prototype candidate
+C610,C,10uF 10V X7R input,1,1,VBAT,False,prototype candidate
+C610,C,10uF 10V X7R input,2,2,GND,False,prototype candidate
+C611,C,100nF 10V input,1,1,VBAT,False,prototype candidate
+C611,C,100nF 10V input,2,2,GND,False,prototype candidate
+C612,C,22uF 10V X7R out,1,1,+3V3_FC,False,prototype candidate
+C612,C,22uF 10V X7R out,2,2,GND,False,prototype candidate
+C613,C,22uF 10V X7R out,1,1,+3V3_FC,False,prototype candidate
+C613,C,22uF 10V X7R out,2,2,GND,False,prototype candidate
+U620,TPS61023DRL,TPS61023DRLR,1,FB,VIDEO_FB,False,source checked
+U620,TPS61023DRL,TPS61023DRLR,2,EN,VIDEO_EN,False,source checked
+U620,TPS61023DRL,TPS61023DRLR,3,VIN,VBAT,False,source checked
+U620,TPS61023DRL,TPS61023DRLR,4,GND,GND,False,source checked
+U620,TPS61023DRL,TPS61023DRLR,5,SW,VIDEO_SW,False,source checked
+U620,TPS61023DRL,TPS61023DRLR,6,VOUT,+5V_VIDEO_RAW,False,source checked
+L620,L,1uH Isat>=7A,1,1,VBAT,False,prototype candidate
+L620,L,1uH Isat>=7A,2,2,VIDEO_SW,False,prototype candidate
+R620,R,680k 1%,1,1,+5V_VIDEO_RAW,False,prototype candidate
+R620,R,680k 1%,2,2,VIDEO_FB,False,prototype candidate
+R621,R,91k 1%,1,1,VIDEO_FB,False,prototype candidate
+R621,R,91k 1%,2,2,GND,False,prototype candidate
+R622,R,100k EN pullup; VIDEO ON default,1,1,VBAT,False,prototype candidate
+R622,R,100k EN pullup; VIDEO ON default,2,2,VIDEO_EN,False,prototype candidate
+R623,R,1k video-disable gate; DNP,1,1,FC_VIDEO_DISABLE,True,prototype candidate
+R623,R,1k video-disable gate; DNP,2,2,VIDEO_GATE,True,prototype candidate
+R624,R,100k gate pulldown; DNP,1,1,VIDEO_GATE,True,prototype candidate
+R624,R,100k gate pulldown; DNP,2,2,GND,True,prototype candidate
+Q620,NMOS_SOT23,"2N7002, DNP",1,G,VIDEO_GATE,True,prototype candidate
+Q620,NMOS_SOT23,"2N7002, DNP",2,S,GND,True,prototype candidate
+Q620,NMOS_SOT23,"2N7002, DNP",3,D,VIDEO_EN,True,prototype candidate
+FB620,FB,"Power ferrite >=1A, impedance TBD",1,1,+5V_VIDEO_RAW,False,prototype candidate
+FB620,FB,"Power ferrite >=1A, impedance TBD",2,2,+5V_VIDEO,False,prototype candidate
+C620,C,10uF 10V X7R input,1,1,VBAT,False,prototype candidate
+C620,C,10uF 10V X7R input,2,2,GND,False,prototype candidate
+C621,C,100nF 10V input,1,1,VBAT,False,prototype candidate
+C621,C,100nF 10V input,2,2,GND,False,prototype candidate
+C622,C,22uF 10V X7R output,1,1,+5V_VIDEO_RAW,False,prototype candidate
+C622,C,22uF 10V X7R output,2,2,GND,False,prototype candidate
+C623,C,22uF 10V X7R output,1,1,+5V_VIDEO_RAW,False,prototype candidate
+C623,C,22uF 10V X7R output,2,2,GND,False,prototype candidate
+C624,C,22uF 10V after ferrite,1,1,+5V_VIDEO,False,prototype candidate
+C624,C,22uF 10V after ferrite,2,2,GND,False,prototype candidate
+C625,C,220pF feedforward DNP,1,1,+5V_VIDEO_RAW,True,prototype candidate
+C625,C,220pF feedforward DNP,2,2,VIDEO_FB,True,prototype candidate
+FB630,FB,3V3 video bead 1A / DCR TBD,1,1,+3V3_FC,False,prototype candidate
+FB630,FB,3V3 video bead 1A / DCR TBD,2,2,3V3_VIDEO,False,prototype candidate
+C632,C,10uF 6.3V X7R,1,1,3V3_VIDEO,False,prototype candidate
+C632,C,10uF 6.3V X7R,2,2,GND,False,prototype candidate
+C633,C,100nF 10V X7R,1,1,3V3_VIDEO,False,prototype candidate
+C633,C,100nF 10V X7R,2,2,GND,False,prototype candidate
+R630,R,100k 1%,1,1,VBAT,False,prototype candidate
+R630,R,100k 1%,2,2,BAT_ADC,False,prototype candidate
+R631,R,33k 1%,1,1,BAT_ADC,False,prototype candidate
+R631,R,33k 1%,2,2,GND,False,prototype candidate
+C630,C,100nF 10V ADC filter,1,1,BAT_ADC,False,prototype candidate
+C630,C,100nF 10V ADC filter,2,2,GND,False,prototype candidate
+TP610,TP,VBAT_TEST,1,TEST,VBAT,False,prototype candidate
+TP611,TP,FC_3V3_TEST,1,TEST,+3V3_FC,False,prototype candidate
+TP612,TP,VIDEO_5V_TEST,1,TEST,+5V_VIDEO,False,prototype candidate
+TP613,TP,GROUND_TEST,1,TEST,GND,False,prototype candidate

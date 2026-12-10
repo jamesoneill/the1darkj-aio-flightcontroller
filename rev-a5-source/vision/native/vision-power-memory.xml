@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/workspace/scratch/1a9db5884b8c/whoop-aio-rev-a4/vision/native/vision-power-memory.kicad_sch</source>
+    <date>2026-12-04T11:08:59</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>1S-compatible auxiliary buck and quad boot memory</title>
+        <company/>
+        <rev>A4-DRAFT</rev>
+        <date>2026-12-04</date>
+        <source>vision-power-memory.kicad_sch</source>
+        <comment number="1" value="ENGINEERING SUBSECTION ONLY - NOT FABRICATION RELEASE"/>
+        <comment number="2" value="Source-checked pins; external N6/rail sequencer and full PCB integration remain open."/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C320">
+      <value>4.7uF 6.3V X7R</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-power-memory"/>
+      <property name="Sheetfile" value="vision-power-memory.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7bc6c29b-2a85-5466-b17b-715cb02563da</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C321">
+      <value>10uF 10V X7R</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-power-memory"/>
+      <property name="Sheetfile" value="vision-power-memory.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c6065e47-7437-5697-8e6d-55108a4e233c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C322">
+      <value>10uF 10V X7R</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-power-memory"/>
+      <property name="Sheetfile" value="vision-power-memory.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8311c686-87f9-5caf-bce6-132e4017b256</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C323">
+      <value>120pF C0G</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-power-memory"/>
+      <property name="Sheetfile" value="vision-power-memory.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>81e57998-1e62-576f-b6fd-05c21e059131</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C324">
+      <value>100nF</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-power-memory"/>
+      <property name="Sheetfile" value="vision-power-memory.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>36c4f484-d298-5c82-857d-2a6fa2a99a85</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C325">
+      <value>1uF</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-power-memory"/>
+      <property name="Sheetfile" value="vision-power-memory.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f67eef3a-1423-5f80-8160-7bdfc1e0b687</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="L320">
+      <value>470nH TFM201610ALM-R47MTAA</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="L" description=""/>
+      <property name="Sheetname" value="vision-power-memory"/>
+      <property name="Sheetfile" value="vision-power-memory.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3505305b-c889-58b2-bed8-6fc9e768c174</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R320">
+      <value>200k 0.1%</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-power-memory"/>
+      <property name="Sheetfile" value="vision-power-memory.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>79cbc57f-9e6e-5c69-9a80-18f3210957e6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R321">
+      <value>100k 0.1%</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-power-memory"/>
+      <property name="Sheetfile" value="vision-power-memory.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0d4dc04d-26f2-5b93-b698-8b39897a352f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R322">
+      <value>100k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-power-memory"/>
+      <property name="Sheetfile" value="vision-power-memory.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6fe263f7-3b42-5ab2-b63f-7e6ada61b144</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R323">
+      <value>470k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-power-memory"/>
+      <property name="Sheetfile" value="vision-power-memory.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>86360230-5fc1-5edc-8693-e4567a093c50</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R324">
+      <value>10k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-power-memory"/>
+      <property name="Sheetfile" value="vision-power-memory.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>23461929-c59a-53ec-9366-cdb901d0315d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R325">
+      <value>10k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-power-memory"/>
+      <property name="Sheetfile" value="vision-power-memory.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0207e5a6-c165-53b6-ba4c-c96dacfa5ea5</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R326">
+      <value>10k</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-power-memory"/>
+      <property name="Sheetfile" value="vision-power-memory.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6d963974-860d-579c-8033-49824834dc01</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U320">
+      <value>TPS62823DLCR</value>
+      <footprint>Package_SON:Texas_VSON-HR-8_1.5x2mm_P0.5mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tps62823.pdf</datasheet>
+      <fields>
+        <field name="Footprint">Package_SON:Texas_VSON-HR-8_1.5x2mm_P0.5mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tps62823.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="TPS62823DLC" description=""/>
+      <property name="Sheetname" value="vision-power-memory"/>
+      <property name="Sheetfile" value="vision-power-memory.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e22a6049-e84d-591c-a084-336af9ceb518</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="7"/>
+            <pin num="1"/>
+            <pin num="3"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="2"/>
+            <pin num="8"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U321">
+      <value>W25Q256JVEIQ PROTOTYPE ONLY</value>
+      <datasheet>https://www.winbond.com/resource-files/W25Q256JV%20SPI%20RevR%2005042026%20Plus.pdf</datasheet>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.winbond.com/resource-files/W25Q256JV%20SPI%20RevR%2005042026%20Plus.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="W25Q256JV_WSON8" description=""/>
+      <property name="Sheetname" value="vision-power-memory"/>
+      <property name="Sheetfile" value="vision-power-memory.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a9aeb9c2-b533-5f0c-8897-ed976acf501a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="6"/>
+            <pin num="5"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="7"/>
+            <pin num="8"/>
+            <pin num="4"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="WhoopVision" part="C">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="WhoopVision" part="L">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">L</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="WhoopVision" part="R">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="WhoopVision" part="TPS62823DLC">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TPS62823DLC</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="EN" type="input"/>
+        <pin num="2" name="FB" type="input"/>
+        <pin num="3" name="AGND" type="power_in"/>
+        <pin num="4" name="NC" type="no_connect"/>
+        <pin num="5" name="PGND" type="power_in"/>
+        <pin num="6" name="SW" type="power_out"/>
+        <pin num="7" name="VIN" type="power_in"/>
+        <pin num="8" name="PG" type="open_collector"/>
+      </pins>
+    </libpart>
+    <libpart lib="WhoopVision" part="W25Q256JV_WSON8">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">W25Q256JV_WSON8</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="CS_N" type="input"/>
+        <pin num="2" name="IO1" type="bidirectional"/>
+        <pin num="3" name="IO2" type="bidirectional"/>
+        <pin num="4" name="GND" type="power_in"/>
+        <pin num="5" name="IO0" type="bidirectional"/>
+        <pin num="6" name="CLK" type="input"/>
+        <pin num="7" name="IO3" type="bidirectional"/>
+        <pin num="8" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="WhoopVision">
+      <uri>${KIPRJMOD}/WhoopVision.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/1V8_AI_AUX" class="Default">
+      <node ref="C321" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C322" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C323" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="L320" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R320" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="2" name="/3V3_AI_AUX" class="Default">
+      <node ref="C324" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C325" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R324" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R325" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R326" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U321" pin="8" pinfunction="VCC_8" pintype="power_in"/>
+    </net>
+    <net code="3" name="/3V3_AI_MAIN" class="Default">
+      <node ref="R322" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="4" name="/AI_1V8_FB" class="Default">
+      <node ref="C323" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R320" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R321" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U320" pin="2" pinfunction="FB_2" pintype="input"/>
+    </net>
+    <net code="5" name="/AI_1V8_PG" class="Default">
+      <node ref="R322" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U320" pin="8" pinfunction="PG_8" pintype="open_collector"/>
+    </net>
+    <net code="6" name="/AI_1V8_SW" class="Default">
+      <node ref="L320" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U320" pin="6" pinfunction="SW_6" pintype="power_out"/>
+    </net>
+    <net code="7" name="/AI_AUX_ENABLE_FROM_SEQUENCER" class="Default">
+      <node ref="R323" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U320" pin="1" pinfunction="EN_1" pintype="input"/>
+    </net>
+    <net code="8" name="/FLASH_CLK" class="Default">
+      <node ref="U321" pin="6" pinfunction="CLK_6" pintype="input"/>
+    </net>
+    <net code="9" name="/FLASH_IO0" class="Default">
+      <node ref="U321" pin="5" pinfunction="IO0_5" pintype="bidirectional"/>
+    </net>
+    <net code="10" name="/FLASH_IO1" class="Default">
+      <node ref="U321" pin="2" pinfunction="IO1_2" pintype="bidirectional"/>
+    </net>
+    <net code="11" name="/FLASH_IO2" class="Default">
+      <node ref="R325" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U321" pin="3" pinfunction="IO2_3" pintype="bidirectional"/>
+    </net>
+    <net code="12" name="/FLASH_IO3" class="Default">
+      <node ref="R326" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U321" pin="7" pinfunction="IO3_7" pintype="bidirectional"/>
+    </net>
+    <net code="13" name="/FLASH_nCS" class="Default">
+      <node ref="R324" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U321" pin="1" pinfunction="CS_N_1" pintype="input"/>
+    </net>
+    <net code="14" name="/GND" class="Default">
+      <node ref="C320" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C321" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C322" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C324" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C325" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R321" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R323" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U320" pin="3" pinfunction="AGND_3" pintype="power_in"/>
+      <node ref="U320" pin="5" pinfunction="PGND_5" pintype="power_in"/>
+      <node ref="U321" pin="4" pinfunction="GND_4" pintype="power_in"/>
+    </net>
+    <net code="15" name="/VBAT_FILTERED" class="Default">
+      <node ref="C320" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U320" pin="7" pinfunction="VIN_7" pintype="power_in"/>
+    </net>
+    <net code="16" name="unconnected-(U320-NC-Pad4)" class="Default">
+      <node ref="U320" pin="4" pinfunction="NC_4" pintype="no_connect"/>
+    </net>
+  </nets>
+</export>

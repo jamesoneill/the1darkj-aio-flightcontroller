@@ -1,0 +1,59 @@
+sheet,reference,quantity_per_aio,quantity_four_aio,mpn_or_value,footprint,status,source
+vision-capture,U301,1,4,THS7314D,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open,"S5 pp3-4,13-14"
+vision-capture,U302,1,4,TMUX1072RUTR,,PIN CHECKED; RUT land pattern not yet committed,"S6 pp3,15-16"
+vision-capture,U303,1,4,TVP5150AM1IPBS,Package_QFP:TQFP-32_5x5mm_P0.5mm,PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open,"S4 pp7-9,24-26,74-75,80"
+vision-capture,U304,1,4,SN74LVC1G125DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,PIN/REFERENCE-CIRCUIT CHECKED; layout and bench validation open,"S7 pp1,3"
+vision-capture,R301,1,4,75R 1%,Resistor_SMD:R_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,C301,1,4,100nF,Capacitor_SMD:C_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,C302,1,4,100nF,Capacitor_SMD:C_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,R302,1,4,75R 1%,Resistor_SMD:R_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,R303,1,4,75R 1%,Resistor_SMD:R_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,R304,1,4,75R 1%,Resistor_SMD:R_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,R305,1,4,37.4R 1%,Resistor_SMD:R_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,R306,1,4,37.4R 1%,Resistor_SMD:R_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,C303,1,4,100nF,Capacitor_SMD:C_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,C304,1,4,100nF,Capacitor_SMD:C_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,R307,1,4,100k,Resistor_SMD:R_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,R308,1,4,10k,Resistor_SMD:R_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,R309,1,4,10k BOOT1,Resistor_SMD:R_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,R310,1,4,10k,Resistor_SMD:R_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,R311,1,4,10k,Resistor_SMD:R_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,R312,1,4,2.2k,Resistor_SMD:R_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,R313,1,4,2.2k,Resistor_SMD:R_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,R314,1,4,10k I2C=0x5C,Resistor_SMD:R_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,R315,1,4,10k,Resistor_SMD:R_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,C305,1,4,1uF,Capacitor_SMD:C_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,C306,1,4,1uF,Capacitor_SMD:C_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,C307,1,4,1uF,Capacitor_SMD:C_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,C308,1,4,100nF,Capacitor_SMD:C_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,C309,1,4,100nF,Capacitor_SMD:C_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,C310,1,4,100nF,Capacitor_SMD:C_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,C311,1,4,100nF,Capacitor_SMD:C_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,C312,1,4,100nF,Capacitor_SMD:C_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,C313,1,4,100nF,Capacitor_SMD:C_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,C314,1,4,100nF,Capacitor_SMD:C_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,R316,1,4,0R / filter option,Resistor_SMD:R_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,R317,1,4,0R / filter option,Resistor_SMD:R_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,C315,1,4,10uF,Capacitor_SMD:C_0603_1608Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,C316,1,4,1uF,Capacitor_SMD:C_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,C317,1,4,1uF,Capacitor_SMD:C_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,Y301,1,4,14.31818MHz TOTAL +/-50ppm,,OPEN: exact crystal/load capacitor selection and oscillator margin required,S4/S5/S6/S7; review notes
+vision-capture,R318,1,4,100k,Resistor_SMD:R_0402_1005Metric,PROVISIONAL passive value; exact MPN/DC-bias/derating review open,S4/S5/S6/S7; review notes
+vision-capture,C318,1,4,LOAD_C1 TBD,Capacitor_SMD:C_0402_1005Metric,OPEN: exact crystal/load capacitor selection and oscillator margin required,S4/S5/S6/S7; review notes
+vision-capture,C319,1,4,LOAD_C2 TBD,Capacitor_SMD:C_0402_1005Metric,OPEN: exact crystal/load capacitor selection and oscillator margin required,S4/S5/S6/S7; review notes
+vision-power-memory,U320,1,4,TPS62823DLCR,Package_SON:Texas_VSON-HR-8_1.5x2mm_P0.5mm,REFERENCE BUCK ONLY; sequencer and load validation OPEN,"S8 pp3,10-13"
+vision-power-memory,U321,1,4,W25Q256JVEIQ PROTOTYPE ONLY,,ELECTRICAL CANDIDATE; NRND found; production substitution OPEN,"S9 pp6,39,92; S10 lifecycle"
+vision-power-memory,L320,1,4,470nH TFM201610ALM-R47MTAA,,PROVISIONAL value and footprint; specific MPNs listed in BOM notes,S8 pp10-13 / S9
+vision-power-memory,C320,1,4,4.7uF 6.3V X7R,,PROVISIONAL value and footprint; specific MPNs listed in BOM notes,S8 pp10-13 / S9
+vision-power-memory,C321,1,4,10uF 10V X7R,,PROVISIONAL value and footprint; specific MPNs listed in BOM notes,S8 pp10-13 / S9
+vision-power-memory,C322,1,4,10uF 10V X7R,,PROVISIONAL value and footprint; specific MPNs listed in BOM notes,S8 pp10-13 / S9
+vision-power-memory,R320,1,4,200k 0.1%,,PROVISIONAL value and footprint; specific MPNs listed in BOM notes,S8 pp10-13 / S9
+vision-power-memory,R321,1,4,100k 0.1%,,PROVISIONAL value and footprint; specific MPNs listed in BOM notes,S8 pp10-13 / S9
+vision-power-memory,C323,1,4,120pF C0G,,PROVISIONAL value and footprint; specific MPNs listed in BOM notes,S8 pp10-13 / S9
+vision-power-memory,R322,1,4,100k,,PROVISIONAL value and footprint; specific MPNs listed in BOM notes,S8 pp10-13 / S9
+vision-power-memory,R323,1,4,470k,,PROVISIONAL value and footprint; specific MPNs listed in BOM notes,S8 pp10-13 / S9
+vision-power-memory,C324,1,4,100nF,,PROVISIONAL value and footprint; specific MPNs listed in BOM notes,S8 pp10-13 / S9
+vision-power-memory,C325,1,4,1uF,,PROVISIONAL value and footprint; specific MPNs listed in BOM notes,S8 pp10-13 / S9
+vision-power-memory,R324,1,4,10k,,PROVISIONAL value and footprint; specific MPNs listed in BOM notes,S8 pp10-13 / S9
+vision-power-memory,R325,1,4,10k,,PROVISIONAL value and footprint; specific MPNs listed in BOM notes,S8 pp10-13 / S9
+vision-power-memory,R326,1,4,10k,,PROVISIONAL value and footprint; specific MPNs listed in BOM notes,S8 pp10-13 / S9
