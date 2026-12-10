@@ -1,0 +1,79 @@
+[PASS] esc/generate_esc4.py: {
+  "part_count": 168,
+  "fitted": 152,
+  "fets": 24,
+  "mcu": 4,
+  "each_esc_3_high_3_low": true,
+  "bridge_off_pullups_pulldowns": true,
+  "all_phase_nets_have_2_switches_1_pad": true,
+  "four_independent_dshot": true,
+  "no_duplicate_pin_map": true,
+  "balanced_parentheses": true,
+  "whole_board_ERC": "NOT RUN: KiCad executable unavailable; subsection interface model checks only",
+  "thermal_current_rating": "NOT APPROVED"
+}
+
+[PASS] monitor/generate_current_monitor.py: Generated monitor {'components': 5, 'monitor_supply': '+3V3_FC', 'battery_pre_shunt_net': 'BAT_CELL', 'battery_after_shunt_net': 'VBAT', 'adc_net': 'CURR_ADC', 'pinout_ina180_A': {'1': 'MONITOR_OUT', '2': 'GND', '3': 'BAT_CELL', '4': 'VBAT', '5': '+3V3_FC'}, 'calc_20A': {'voltage_out_v': 2.0, 'shunt_loss_w': 0.4}, 'qualification': 'NOT VALIDATED', 'native_erc': 'NOT RUN'}
+
+[PASS] integrated/build_project.py: {
+  "sheets": 8,
+  "labels": 867,
+  "shared_nets": 25,
+  "dshot_crosswalk": {
+    "DSHOT1": [
+      "03-flight-imu",
+      "07-four-esc"
+    ],
+    "DSHOT2": [
+      "03-flight-imu",
+      "07-four-esc"
+    ],
+    "DSHOT3": [
+      "03-flight-imu",
+      "07-four-esc"
+    ],
+    "DSHOT4": [
+      "03-flight-imu",
+      "07-four-esc"
+    ]
+  }
+}
+
+[PASS] integrated/prepare_libraries.py: Footprint references 27 bundled 18 unresolved 9
+  HOLD Inductor_SMD:L_0805_2012Metric NO_LIBRARY_TABLE_ENTRY / CUSTOM FOOTPRINT MISSING
+  HOLD Inductor_SMD:L_Coilcraft_XEL4030 NO_LIBRARY_TABLE_ENTRY / CUSTOM FOOTPRINT MISSING
+  HOLD Inductor_SMD:L_Coilcraft_XFL4015 NO_LIBRARY_TABLE_ENTRY / CUSTOM FOOTPRINT MISSING
+  HOLD Package_DFN_QFN:Texas_DLA0010A_3x2mm_P0.5mm NO_LIBRARY_TABLE_ENTRY / CUSTOM FOOTPRINT MISSING
+  HOLD Package_TO_SOT_SMD:SOT-23 REFERENCE_USES_SYSTEM_KICAD_LIB_OR_MISSING_FOOTPRINT
+  HOLD Package_TO_SOT_SMD:SOT-353_SC-70-5 REFERENCE_USES_SYSTEM_KICAD_LIB_OR_MISSING_FOOTPRINT
+  HOLD Package_TO_SOT_SMD:SOT-563 REFERENCE_USES_SYSTEM_KICAD_LIB_OR_MISSING_FOOTPRINT
+  HOLD Resistor_SMD:R_2512_6332Metric REFERENCE_USES_SYSTEM_KICAD_LIB_OR_MISSING_FOOTPRINT
+  HOLD The1DarkJ_ESC4:EFM8BB51_QFN20_EP NO_LIBRARY_TABLE_ENTRY / CUSTOM FOOTPRINT MISSING
+
+[PASS] mechanical/board_fit_study.py: /mnt/data/the1darkj-aio-rev-a6/mechanical/rev-a6-board-envelope.png
+
+[PASS] validation/esc_power_envelope.py: ESC/power screening complete: 7 FET points; 15 boost points. NOT a thermal rating.
+
+[PASS] validation/interface_audit.py: Static interface audit 12 cross-sheet connections present; 15 unconnected design interfaces.
+  BLOCKED Pilot CVBS to video OSD
+  BLOCKED Analogue 5V to camera+VTX
+  BLOCKED OSD SPI select
+  BLOCKED VTX SmartAudio control
+  BLOCKED ELRS CRSF flight UART TX
+  BLOCKED ELRS CRSF flight UART RX
+  BLOCKED GNSS flight UART TX
+  BLOCKED GNSS flight UART RX
+  BLOCKED USB data
+  BLOCKED AI power request
+  BLOCKED AI power and SWD isolation
+  BLOCKED FC -> AI control UART
+  BLOCKED AI -> FC control UART
+  BLOCKED N6 flash data
+  BLOCKED N6 video sensor interface
+
+[PASS] manufacturing/make_four_board_plan.py: Build matrix 30 lines; validation 92 blank test records
+
+[PASS] gcc compiled + UBSAN host C test: ai_link: PASS CRC, frame roundtrip, corruption, truncated, stale, disarm, lost RC, failsafe, speed cap, rollover, future timestamp
+[PASS] integrated named-net + required interface contract: 8 sheets; 12 / 27 expected interfaces; 15 missing
+[PASS] manufacturing: serial traceability created: 92 tests currently NOT_RUN
+[PASS] footprint-resolution inventory: 9 unresolved references, explicitly blocking release

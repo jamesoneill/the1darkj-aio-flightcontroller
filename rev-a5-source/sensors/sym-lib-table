@@ -1,0 +1,1 @@
+(sym_lib_table (version 7) (lib (name "Whoop_Sensors") (type "KiCad") (uri "${KIPRJMOD}/Whoop_Sensors.kicad_sym") (options "") (descr "A4 connected sensor subsection")))

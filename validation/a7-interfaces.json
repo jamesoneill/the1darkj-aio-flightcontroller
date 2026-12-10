@@ -1,0 +1,496 @@
+{
+  "revision": "A7",
+  "date": "2026-12-05",
+  "contracts": 29,
+  "cross_sheet_present": 22,
+  "missing": 7,
+  "native_erc": "NOT RUN",
+  "pcb_drc": "NOT RUN",
+  "physical_built": 0,
+  "fabrication_release": false,
+  "scoped_out_of_base_build": "MAX7456 OSD omitted to avoid obsolete component; analogue video direct to VTX",
+  "evidence": "net labels only, never mechanical or electrical-signoff",
+  "results": [
+    {
+      "contract": "Battery cell into current shunt",
+      "pass_static": true,
+      "nets": [
+        "BAT_CELL"
+      ],
+      "expected_sheets": [
+        "01-battery-reservoir",
+        "08-current-monitor"
+      ],
+      "missing": {},
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "Shunt after to power stage",
+      "pass_static": true,
+      "nets": [
+        "VBAT"
+      ],
+      "expected_sheets": [
+        "08-current-monitor",
+        "02-regulated-power"
+      ],
+      "missing": {},
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "Shunt after to motor bridges",
+      "pass_static": true,
+      "nets": [
+        "VBAT"
+      ],
+      "expected_sheets": [
+        "08-current-monitor",
+        "07-four-esc"
+      ],
+      "missing": {},
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "Flight always-on 3V3",
+      "pass_static": true,
+      "nets": [
+        "+3V3_FC"
+      ],
+      "expected_sheets": [
+        "02-regulated-power",
+        "03-flight-imu"
+      ],
+      "missing": {},
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "Flight sensors supply",
+      "pass_static": true,
+      "nets": [
+        "+3V3_FC"
+      ],
+      "expected_sheets": [
+        "02-regulated-power",
+        "04-flow-tof"
+      ],
+      "missing": {},
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "Battery voltage ADC",
+      "pass_static": true,
+      "nets": [
+        "BAT_ADC"
+      ],
+      "expected_sheets": [
+        "02-regulated-power",
+        "03-flight-imu"
+      ],
+      "missing": {},
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "Current ADC",
+      "pass_static": true,
+      "nets": [
+        "CURR_ADC"
+      ],
+      "expected_sheets": [
+        "08-current-monitor",
+        "03-flight-imu"
+      ],
+      "missing": {},
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "Video power to camera",
+      "pass_static": true,
+      "nets": [
+        "+5V_VIDEO"
+      ],
+      "expected_sheets": [
+        "02-regulated-power",
+        "09-analogue-video"
+      ],
+      "missing": {},
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "Video camera to video tap",
+      "pass_static": true,
+      "nets": [
+        "CAM_CVBS"
+      ],
+      "expected_sheets": [
+        "09-analogue-video",
+        "05-camera-tap"
+      ],
+      "missing": {},
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "Video pilot output to VTX",
+      "pass_static": true,
+      "nets": [
+        "PILOT_TO_OSD"
+      ],
+      "expected_sheets": [
+        "05-camera-tap",
+        "09-analogue-video"
+      ],
+      "missing": {},
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "VTX control UART",
+      "pass_static": true,
+      "nets": [
+        "VTX_CTRL"
+      ],
+      "expected_sheets": [
+        "03-flight-imu",
+        "09-analogue-video"
+      ],
+      "missing": {},
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "Gyro power",
+      "pass_static": true,
+      "nets": [
+        "+3V3_FC"
+      ],
+      "expected_sheets": [
+        "03-flight-imu",
+        "04-flow-tof"
+      ],
+      "missing": {},
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "Down optical flow SPI",
+      "pass_static": true,
+      "nets": [
+        "PMW_CS_N",
+        "SPI2_SCK",
+        "SPI2_MOSI",
+        "SPI2_MISO"
+      ],
+      "expected_sheets": [
+        "03-flight-imu",
+        "04-flow-tof"
+      ],
+      "missing": {},
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "Down rangefinder I2C",
+      "pass_static": true,
+      "nets": [
+        "I2C2_SCL",
+        "I2C2_SDA",
+        "TOF_DOWN_XSHUT"
+      ],
+      "expected_sheets": [
+        "03-flight-imu",
+        "04-flow-tof"
+      ],
+      "missing": {},
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "Flight USB D+/-",
+      "pass_static": true,
+      "nets": [
+        "USB_DP",
+        "USB_DM"
+      ],
+      "expected_sheets": [
+        "03-flight-imu",
+        "12-usb-swd"
+      ],
+      "missing": {},
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "Flight SWD",
+      "pass_static": true,
+      "nets": [
+        "SWCLK",
+        "SWDIO",
+        "FC_NRST"
+      ],
+      "expected_sheets": [
+        "03-flight-imu",
+        "12-usb-swd"
+      ],
+      "missing": {},
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "GPS UART",
+      "pass_static": true,
+      "nets": [
+        "FC_GPS_TX",
+        "FC_GPS_RX"
+      ],
+      "expected_sheets": [
+        "03-flight-imu",
+        "11-gnss"
+      ],
+      "missing": {},
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "GPS regulated rail",
+      "pass_static": true,
+      "nets": [
+        "+3V3_FC"
+      ],
+      "expected_sheets": [
+        "02-regulated-power",
+        "11-gnss"
+      ],
+      "missing": {},
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "ELRS UART",
+      "pass_static": false,
+      "nets": [
+        "FC_ELRS_RX",
+        "FC_ELRS_TX"
+      ],
+      "expected_sheets": [
+        "03-flight-imu",
+        "10-elrs-rf"
+      ],
+      "missing": {
+        "FC_ELRS_RX": [
+          "10-elrs-rf"
+        ],
+        "FC_ELRS_TX": [
+          "10-elrs-rf"
+        ]
+      },
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "AI enable",
+      "pass_static": false,
+      "nets": [
+        "AI_EN"
+      ],
+      "expected_sheets": [
+        "03-flight-imu",
+        "13-ai-supply"
+      ],
+      "missing": {
+        "AI_EN": [
+          "13-ai-supply"
+        ]
+      },
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "AI reset and power-good",
+      "pass_static": false,
+      "nets": [
+        "AI_EN",
+        "3V3_AI_MAIN",
+        "1V8_AI_AON"
+      ],
+      "expected_sheets": [
+        "13-ai-supply",
+        "14-ai-n6-breakout"
+      ],
+      "missing": {
+        "AI_EN": [
+          "13-ai-supply",
+          "14-ai-n6-breakout"
+        ],
+        "3V3_AI_MAIN": [
+          "13-ai-supply",
+          "14-ai-n6-breakout"
+        ],
+        "1V8_AI_AON": [
+          "13-ai-supply",
+          "14-ai-n6-breakout"
+        ]
+      },
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "Flight->AI UART",
+      "pass_static": false,
+      "nets": [
+        "FC_AI_TX"
+      ],
+      "expected_sheets": [
+        "03-flight-imu",
+        "14-ai-n6-breakout"
+      ],
+      "missing": {
+        "FC_AI_TX": [
+          "14-ai-n6-breakout"
+        ]
+      },
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "AI->Flight UART",
+      "pass_static": false,
+      "nets": [
+        "FC_AI_RX"
+      ],
+      "expected_sheets": [
+        "03-flight-imu",
+        "14-ai-n6-breakout"
+      ],
+      "missing": {
+        "FC_AI_RX": [
+          "14-ai-n6-breakout"
+        ]
+      },
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "AI flash bus",
+      "pass_static": false,
+      "nets": [
+        "FLASH_CLK",
+        "FLASH_nCS",
+        "FLASH_IO0",
+        "FLASH_IO1",
+        "FLASH_IO2",
+        "FLASH_IO3"
+      ],
+      "expected_sheets": [
+        "06-vision-memory",
+        "14-ai-n6-breakout"
+      ],
+      "missing": {
+        "FLASH_CLK": [
+          "14-ai-n6-breakout"
+        ],
+        "FLASH_nCS": [
+          "14-ai-n6-breakout"
+        ],
+        "FLASH_IO0": [
+          "14-ai-n6-breakout"
+        ],
+        "FLASH_IO1": [
+          "14-ai-n6-breakout"
+        ],
+        "FLASH_IO2": [
+          "14-ai-n6-breakout"
+        ],
+        "FLASH_IO3": [
+          "14-ai-n6-breakout"
+        ]
+      },
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "AI camera parallel bus",
+      "pass_static": false,
+      "nets": [
+        "CAM_PCLK",
+        "CAM_D0",
+        "CAM_D1",
+        "CAM_D2",
+        "CAM_D3",
+        "CAM_D4",
+        "CAM_D5",
+        "CAM_D6",
+        "CAM_D7"
+      ],
+      "expected_sheets": [
+        "05-camera-tap",
+        "14-ai-n6-breakout"
+      ],
+      "missing": {
+        "CAM_PCLK": [
+          "14-ai-n6-breakout"
+        ],
+        "CAM_D0": [
+          "14-ai-n6-breakout"
+        ],
+        "CAM_D1": [
+          "14-ai-n6-breakout"
+        ],
+        "CAM_D2": [
+          "14-ai-n6-breakout"
+        ],
+        "CAM_D3": [
+          "14-ai-n6-breakout"
+        ],
+        "CAM_D4": [
+          "14-ai-n6-breakout"
+        ],
+        "CAM_D5": [
+          "14-ai-n6-breakout"
+        ],
+        "CAM_D6": [
+          "14-ai-n6-breakout"
+        ],
+        "CAM_D7": [
+          "14-ai-n6-breakout"
+        ]
+      },
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "Motor 1 DShot",
+      "pass_static": true,
+      "nets": [
+        "DSHOT1"
+      ],
+      "expected_sheets": [
+        "03-flight-imu",
+        "07-four-esc"
+      ],
+      "missing": {},
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "Motor 2 DShot",
+      "pass_static": true,
+      "nets": [
+        "DSHOT2"
+      ],
+      "expected_sheets": [
+        "03-flight-imu",
+        "07-four-esc"
+      ],
+      "missing": {},
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "Motor 3 DShot",
+      "pass_static": true,
+      "nets": [
+        "DSHOT3"
+      ],
+      "expected_sheets": [
+        "03-flight-imu",
+        "07-four-esc"
+      ],
+      "missing": {},
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    },
+    {
+      "contract": "Motor 4 DShot",
+      "pass_static": true,
+      "nets": [
+        "DSHOT4"
+      ],
+      "expected_sheets": [
+        "03-flight-imu",
+        "07-four-esc"
+      ],
+      "missing": {},
+      "scope": "net-label crosswalk ONLY; pinout, RF, ERC, PCB unverified"
+    }
+  ]
+}

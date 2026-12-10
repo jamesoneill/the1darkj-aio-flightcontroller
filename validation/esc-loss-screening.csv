@@ -1,0 +1,8 @@
+illustrative_current_A,P_channel_conduction_W,N_channel_conduction_W,one_PplusN_current_path_W,interpretation
+0.5,0.021,0.007,0.028,"Simplified simultaneous conducting path, excludes PWM duty, third phase, switching, routing, hot RDSon, body-diode recovery and back-EMF"
+1.0,0.085,0.027,0.112,"Simplified simultaneous conducting path, excludes PWM duty, third phase, switching, routing, hot RDSon, body-diode recovery and back-EMF"
+1.5,0.191,0.061,0.252,"Simplified simultaneous conducting path, excludes PWM duty, third phase, switching, routing, hot RDSon, body-diode recovery and back-EMF"
+2.0,0.34,0.108,0.448,"Simplified simultaneous conducting path, excludes PWM duty, third phase, switching, routing, hot RDSon, body-diode recovery and back-EMF"
+3.0,0.765,0.243,1.008,"Simplified simultaneous conducting path, excludes PWM duty, third phase, switching, routing, hot RDSon, body-diode recovery and back-EMF"
+4.0,1.36,0.432,1.792,"Simplified simultaneous conducting path, excludes PWM duty, third phase, switching, routing, hot RDSon, body-diode recovery and back-EMF"
+5.0,2.125,0.675,2.8,"Simplified simultaneous conducting path, excludes PWM duty, third phase, switching, routing, hot RDSon, body-diode recovery and back-EMF"

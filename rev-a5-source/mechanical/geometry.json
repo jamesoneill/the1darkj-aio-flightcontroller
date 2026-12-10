@@ -1,0 +1,102 @@
+{
+  "brand": "the1darkj",
+  "branding_artwork_date": "2026-12-05",
+  "brand_silkscreen": {
+    "layer": "F.SilkS",
+    "centre_mm": [
+      16.5,
+      14.2
+    ],
+    "text_height_mm": 1.4
+  },
+  "status": "MECHANICAL_ORIENTATION_STUDY_NOT_FOR_FABRICATION",
+  "board_size_mm": [
+    33,
+    33
+  ],
+  "corner_radius_mm": 2,
+  "mount_grid_mm": [
+    25.5,
+    25.5
+  ],
+  "mount_hole_diameter_mm": 3,
+  "mount_hole_centres_mm": [
+    [
+      3.75,
+      3.75
+    ],
+    [
+      29.25,
+      3.75
+    ],
+    [
+      3.75,
+      29.25
+    ],
+    [
+      29.25,
+      29.25
+    ]
+  ],
+  "origin": "top-left of board in top view",
+  "front_vector": [
+    0,
+    -1
+  ],
+  "stackup_target_mm": 1.0,
+  "stackup_target_copper_layers": 6,
+  "bottom_flow_allowance_mm": [
+    5.7,
+    11.7,
+    17.7,
+    23.7
+  ],
+  "bottom_tof_allowance_mm": [
+    18.5,
+    13.7,
+    26.5,
+    19.7
+  ],
+  "pmw3901_with_L214_package_envelope_mm": [
+    6,
+    6,
+    3.08
+  ],
+  "vl53l1x_package_envelope_mm": [
+    4.9,
+    2.5,
+    1.56
+  ],
+  "package_envelopes_are_not_frame_apertures": true,
+  "front_tof_pad_bank": {
+    "centre_mm": [
+      23.5,
+      1.65
+    ],
+    "pad_size_mm": [
+      0.7,
+      1.0
+    ],
+    "pitch_mm": 1.0,
+    "pins": {
+      "1": "+2V8_TOF",
+      "2": "GND",
+      "3": "I2C2_SCL",
+      "4": "I2C2_SDA",
+      "5": "GPIO1_RESERVED_MAIN_NC",
+      "6": "TOF_FRONT_XSHUT"
+    }
+  },
+  "motor_positions_default_QUADX": {
+    "M1": "rear-right",
+    "M2": "front-right",
+    "M3": "rear-left",
+    "M4": "front-left"
+  },
+  "pad_positions_provisional": true,
+  "complete_electrical_fit_proven": false,
+  "track_segments": 0,
+  "net_count": 1,
+  "footprints": 14,
+  "manufacturing_outputs_released": false
+}

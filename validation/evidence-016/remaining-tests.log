@@ -1,0 +1,24 @@
+--- Continuation after execution timeout ---
+Partial study: 51 footprints; 122 named nets; 0 rejected placements; 0 tracks
+test_duplicate_references_rejected (test_pre_fab_gate.PreFabTests.test_duplicate_references_rejected) ... ok
+test_indented_board_and_nested_nets (test_pre_fab_gate.PreFabTests.test_indented_board_and_nested_nets) ... ok
+test_manifest_binds_child_and_bom (test_pre_fab_gate.PreFabTests.test_manifest_binds_child_and_bom) ... ok
+test_missing_input_fails_closed (test_pre_fab_gate.PreFabTests.test_missing_input_fails_closed) ... ok
+test_outline_is_not_routed (test_pre_fab_gate.PreFabTests.test_outline_is_not_routed) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.005s
+
+OK
+test_integration_baseline_passes (test_release_gate.ReleaseGateTest.test_integration_baseline_passes) ... ok
+test_malicious_or_placeholder_production_manifests_are_rejected (test_release_gate.ReleaseGateTest.test_malicious_or_placeholder_production_manifests_are_rejected) ... ok
+test_production_missing_evidence_stays_blocked (test_release_gate.ReleaseGateTest.test_production_missing_evidence_stays_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.025s
+
+OK
+PASS: agent policy
+PASS: agent scopes
+PASS: source not production-released
+PASS: 4-unit purchasing hold

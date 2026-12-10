@@ -1,0 +1,13 @@
+{
+  "scope": "FC/IMU connected schematic subsection only; external interface circuits absent",
+  "checked_pin_instances": 111,
+  "mismatches": [],
+  "erc_errors": 0,
+  "erc_warnings": 29,
+  "erc_warning_types": {
+    "isolated_pin_label": 28,
+    "pin_to_pin": 1
+  },
+  "erc_warning_explanation": "External boundary labels plus ground-connected configurable INT2/FSYNC pin per TDK typical application; none suppressed",
+  "pcb_routing_status": "No PCB created; land-pattern proposals and generic snapshots need independent review"
+}

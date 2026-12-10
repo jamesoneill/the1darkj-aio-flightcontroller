@@ -1,0 +1,6 @@
+REV A8 OFFLINE CHECK PASS; A7 regression PASS; ECO policy 128/128 PASS; camera strap default SAFE; MANUFACTURING BLOCKED
+PASS: AGENTS policy
+PASS: agent scopes
+PASS: rev A8 source status
+PASS: 4 unit hold
+BLOCK: no manufacturing/production-evidence.json

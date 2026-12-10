@@ -1,0 +1,7 @@
+(fp_lib_table (version 7)
+(lib (name "AIO_FC") (type "KiCad") (uri "${KIPRJMOD}/AIO_FC.pretty") (options "") (descr "Engineering custom QFN land pattern"))
+(lib (name "Package_LGA") (type "KiCad") (uri "${KIPRJMOD}/vendor/Package_LGA.pretty") (options "") (descr "KiCad library snapshot"))
+(lib (name "Capacitor_SMD") (type "KiCad") (uri "${KIPRJMOD}/vendor/Capacitor_SMD.pretty") (options "") (descr "KiCad library snapshot"))
+(lib (name "Resistor_SMD") (type "KiCad") (uri "${KIPRJMOD}/vendor/Resistor_SMD.pretty") (options "") (descr "KiCad library snapshot"))
+(lib (name "Crystal") (type "KiCad") (uri "${KIPRJMOD}/vendor/Crystal.pretty") (options "") (descr "KiCad library snapshot"))
+(lib (name "TestPoint") (type "KiCad") (uri "${KIPRJMOD}/vendor/TestPoint.pretty") (options "") (descr "KiCad library snapshot")))

@@ -1,0 +1,6 @@
+Reference,Value,Footprint,Four-board quantity,Qualification note
+R801,1mR 1% 2W shunt,Resistor_SMD:R_2512_6332Metric,4,"VERIFY: selected 4-terminal/Kelvin construction, burst temperature, PCB copper and layout"
+U801,INA180A3IDBVR,Package_TO_SOT_SMD:SOT-23-5,4,"100V/V high-side amplifier SOT23 pinout A; IN+ battery side, IN- load side"
+R802,1k ADC isolation,Resistor_SMD:R_0402_1005Metric,4,RC filter and protect FC ADC input
+C802,10n 10V X7R,Capacitor_SMD:C_0402_1005Metric,4,Output filter before AT32 ADC; settle at sample time
+C801,100n 10V X7R,Capacitor_SMD:C_0402_1005Metric,4,Amplifier supply bypass; place at pin5

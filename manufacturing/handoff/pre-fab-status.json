@@ -1,0 +1,154 @@
+{
+  "revision": "A9 pre-fab audit",
+  "prototype_quantity": 4,
+  "date_utc": "2026-12-05T20:16:38.666486+00:00",
+  "safe_to_export_fab_files": false,
+  "physical_test_performed": false,
+  "checks": {
+    "required_sheets": {
+      "missing": [
+        "integrated/10-elrs-rf.kicad_sch",
+        "integrated/13-ai-power-sequencer.kicad_sch",
+        "integrated/14-ai-host-interface.kicad_sch"
+      ],
+      "root_exists": true
+    },
+    "bom_footprints": {
+      "fitted_count": 309,
+      "missing_count": 17,
+      "missing_refs": [
+        "C320",
+        "C321",
+        "C322",
+        "C323",
+        "C324",
+        "C325",
+        "L320",
+        "R320",
+        "R321",
+        "R322",
+        "R323",
+        "R324",
+        "R325",
+        "R326",
+        "U302",
+        "U321",
+        "Y301"
+      ],
+      "draft_count": 6,
+      "draft_refs": [
+        "J1101",
+        "J1201",
+        "J1202",
+        "J901",
+        "J902",
+        "U1101"
+      ],
+      "unvalidated_count": 16,
+      "unvalidated_refs": [
+        "FB1101",
+        "FB620",
+        "FB630",
+        "J1101",
+        "J1201",
+        "J1202",
+        "J901",
+        "J902",
+        "L610",
+        "L620",
+        "U1101",
+        "U610",
+        "U701",
+        "U702",
+        "U703",
+        "U704"
+      ]
+    },
+    "board": {
+      "exists": true,
+      "footprints": 4,
+      "signal_footprints": 0,
+      "tracks": 0,
+      "vias": 0,
+      "zones": 0,
+      "nets": 0,
+      "reference_ids": [
+        "H1",
+        "H2",
+        "H3",
+        "H4"
+      ],
+      "missing_fitted_reference_count": 309,
+      "missing_fitted_reference_examples": [
+        "C101",
+        "C102",
+        "C103",
+        "C104",
+        "C105",
+        "C106",
+        "C107",
+        "C108",
+        "C109",
+        "C110",
+        "C1101",
+        "C1102",
+        "C201",
+        "C202",
+        "C203",
+        "C301",
+        "C302",
+        "C303",
+        "C304",
+        "C305",
+        "C306",
+        "C307",
+        "C308",
+        "C309",
+        "C310",
+        "C311",
+        "C312",
+        "C313",
+        "C314",
+        "C315"
+      ]
+    },
+    "firmware": {
+      "firmware/build/betaflight-the1darkj.hex": {
+        "present": false,
+        "sha256": null
+      },
+      "firmware/build/elrs-rx.bin": {
+        "present": false,
+        "sha256": null
+      },
+      "firmware/build/bluejay-efm8bb51.hex": {
+        "present": false,
+        "sha256": null
+      },
+      "firmware/build/stm32n657-ai.bin": {
+        "present": false,
+        "sha256": null
+      }
+    },
+    "native_kicad": {
+      "available": false,
+      "cli_path": null,
+      "erc": null,
+      "drc": null
+    },
+    "independent_review": "not present"
+  },
+  "blockers": [
+    "Missing authoritative electrical PCB: pcb/the1darkj-whoop-aio.kicad_pcb",
+    "Missing essential flight radio and/or AI processor/power schematic sections",
+    "Fitted BOM has missing/draft/unvalidated footprints",
+    "Missing reviewed orderable BOM with manufacturer part numbers and supplier sourcing",
+    "PCB lacks placement matching the fitted BOM",
+    "PCB is a mechanical drawing without routed electrical nets",
+    "Missing pinned and compiled Betaflight target configuration for actual MCU resources",
+    "Native Betaflight, ELRS, ESC and AI firmware build evidence is incomplete",
+    "Missing pinned native firmware provenance and artifact-hash manifest",
+    "Native KiCad CLI not available or was not executed",
+    "No independent review approval for exact schematic and PCB"
+  ]
+}

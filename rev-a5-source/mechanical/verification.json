@@ -1,0 +1,130 @@
+{
+  "front_pad_centre_mm": [
+    23.5,
+    1.65
+  ],
+  "front_pads": [
+    {
+      "pin": "1",
+      "centre_mm": [
+        21.0,
+        1.65
+      ],
+      "size_mm": [
+        0.7,
+        1.0
+      ]
+    },
+    {
+      "pin": "2",
+      "centre_mm": [
+        22.0,
+        1.65
+      ],
+      "size_mm": [
+        0.7,
+        1.0
+      ]
+    },
+    {
+      "pin": "3",
+      "centre_mm": [
+        23.0,
+        1.65
+      ],
+      "size_mm": [
+        0.7,
+        1.0
+      ]
+    },
+    {
+      "pin": "4",
+      "centre_mm": [
+        24.0,
+        1.65
+      ],
+      "size_mm": [
+        0.7,
+        1.0
+      ]
+    },
+    {
+      "pin": "5",
+      "centre_mm": [
+        25.0,
+        1.65
+      ],
+      "size_mm": [
+        0.7,
+        1.0
+      ]
+    },
+    {
+      "pin": "6",
+      "centre_mm": [
+        26.0,
+        1.65
+      ],
+      "size_mm": [
+        0.7,
+        1.0
+      ]
+    }
+  ],
+  "mount_holes": [
+    {
+      "ref": "H1",
+      "centre_mm": [
+        3.75,
+        3.75
+      ],
+      "drill_mm": 3.0
+    },
+    {
+      "ref": "H2",
+      "centre_mm": [
+        29.25,
+        3.75
+      ],
+      "drill_mm": 3.0
+    },
+    {
+      "ref": "H3",
+      "centre_mm": [
+        3.75,
+        29.25
+      ],
+      "drill_mm": 3.0
+    },
+    {
+      "ref": "H4",
+      "centre_mm": [
+        29.25,
+        29.25
+      ],
+      "drill_mm": 3.0
+    }
+  ],
+  "arrows": {
+    "G1": {
+      "tip_mm": [
+        16.5,
+        1.35
+      ],
+      "tail_y_mm": 6.35,
+      "layer": "F.Silkscreen"
+    },
+    "G2": {
+      "tip_mm": [
+        16.5,
+        1.35
+      ],
+      "tail_y_mm": 6.35,
+      "layer": "B.Silkscreen"
+    }
+  },
+  "tracks": 0,
+  "named_nets": [],
+  "footprints": 14,
+  "status": "PASS: specified mechanical geometry only; not electrical or fabrication validation"
+}

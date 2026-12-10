@@ -1,0 +1,8 @@
+ref,value,candidate_mpn,draft_footprint,qty_board,qty_four,status
+U2901,74LVC1G97GW,"74LVC1G97GW,125",The1DarkJ_B0_Interlock036:Nexperia_SOT363-2_DRAFT,1,4,DRAFT - independent review pending
+U2902,74LVC1G97GW,"74LVC1G97GW,125",The1DarkJ_B0_Interlock036:Nexperia_SOT363-2_DRAFT,1,4,DRAFT - independent review pending
+U2903,74LVC1G97GW,"74LVC1G97GW,125",The1DarkJ_B0_Interlock036:Nexperia_SOT363-2_DRAFT,1,4,DRAFT - independent review pending
+R2901,100k 1% request pull-down,RC0402FR-07100KL,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT - independent review pending
+C2901,100nF 10V X7R,GRM155R71A104KA01D,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT - independent review pending
+C2902,100nF 10V X7R,GRM155R71A104KA01D,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT - independent review pending
+C2903,100nF 10V X7R,GRM155R71A104KA01D,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT - independent review pending

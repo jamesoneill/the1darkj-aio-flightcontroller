@@ -1,0 +1,86 @@
+$ /opt/pyvenv/bin/python validation/run_a8.py
+REV A8 OFFLINE CHECK PASS; A7 regression PASS; ECO policy 128/128 PASS; camera strap default SAFE; MANUFACTURING BLOCKED
+$ /opt/pyvenv/bin/python validation/run_b0_ai.py
+$ /opt/pyvenv/bin/python integrated/generate_n657_breakout.py -> 0 
+Generated 13-ai-n657-bga.kicad_sch ball count 142 NC 73 passives 31
+
+$ /opt/pyvenv/bin/python integrated/generate_uart_isolation.py -> 0 
+
+$ /opt/pyvenv/bin/python integrated/make_b0_hierarchy.py -> 0 
+Wrote B0 hierarchy
+
+$ /opt/pyvenv/bin/python integrated/make_n657_draft_footprint.py -> 0 
+Created UNAPPROVED footprint 142 pads, 0.5mm pitch
+Created one-part placement study; zero routed nets
+
+$ /opt/pyvenv/bin/python -m unittest validation/test_n657_bga.py -v -> 0 
+test_142_unique_balls (validation.test_n657_bga.STM32N657PinProof.test_142_unique_balls) ... ok
+test_camera_one_to_one_and_separate_from_quad_flash (validation.test_n657_bga.STM32N657PinProof.test_camera_one_to_one_and_separate_from_quad_flash) ... ok
+test_critical_power_nets_are_explicit (validation.test_n657_bga.STM32N657PinProof.test_critical_power_nets_are_explicit) ... ok
+test_footprint_142_pads_and_unique_positions (validation.test_n657_bga.STM32N657PinProof.test_footprint_142_pads_and_unique_positions) ... ok
+test_generated_schematic_symbol_pins_match_ball_map (validation.test_n657_bga.STM32N657PinProof.test_generated_schematic_symbol_pins_match_ball_map) ... ok
+test_geometry_no_shared_wire_collisions_or_open_pins (validation.test_n657_bga.STM32N657PinProof.test_geometry_no_shared_wire_collisions_or_open_pins) ... ok
+test_hierarchy_and_study_not_manufacturable (validation.test_n657_bga.STM32N657PinProof.test_hierarchy_and_study_not_manufacturable) ... ok
+test_smps_high_current_and_filtered_pmu_are_distinct (validation.test_n657_bga.STM32N657PinProof.test_smps_high_current_and_filtered_pmu_are_distinct) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.074s
+
+OK
+
+$ /opt/pyvenv/bin/python -m unittest validation/test_uart_isolation.py -v -> 0 
+test_geometry (validation.test_uart_isolation.UART.test_geometry) ... ok
+test_hierarchy (validation.test_uart_isolation.UART.test_hierarchy) ... ok
+test_no_direct_bga_uart_bypass (validation.test_uart_isolation.UART.test_no_direct_bga_uart_bypass) ... ok
+test_pin_net_mapping (validation.test_uart_isolation.UART.test_pin_net_mapping) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.005s
+
+OK
+
+$ /opt/pyvenv/bin/python scripts/release_gate.py --phase integration -> 0 
+PASS: agent policy
+PASS: agent scopes
+PASS: source not production-released
+PASS: 4-unit purchasing hold
+
+PASS: Verified AI draft source. MANUFACTURING RELEASE STILL BLOCKED.
+$ /opt/pyvenv/bin/python rf/test_elrs_sheet.py
+test_crossed_uart_direction (__main__.TestRF.test_crossed_uart_direction) ... ok
+test_every_pad_matches_source_mapping (__main__.TestRF.test_every_pad_matches_source_mapping) ... ok
+test_geometry (__main__.TestRF.test_geometry) ... ok
+test_known_unresolved_pads_not_hidden (__main__.TestRF.test_known_unresolved_pads_not_hidden) ... ok
+test_power_hold (__main__.TestRF.test_power_hold) ... ok
+test_rf_and_clock (__main__.TestRF.test_rf_and_clock) ... ok
+test_root_and_reference_uniqueness (__main__.TestRF.test_root_and_reference_uniqueness) ... ok
+test_source_snapshot (__main__.TestRF.test_source_snapshot) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.129s
+
+OK
+46 reference components, 169 pads, 155 connected, source opens retained; 3 components removed; NO FABRICATION
+$ /opt/pyvenv/bin/python integrated/revb0/test_elrs_supply.py
+test_bom_pinmap (__main__.SupplyTest.test_bom_pinmap) ... ok
+test_exact_connectivity (__main__.SupplyTest.test_exact_connectivity) ... ok
+test_geometry (__main__.SupplyTest.test_geometry) ... ok
+test_global_scope (__main__.SupplyTest.test_global_scope) ... ok
+test_reference_uniqueness (__main__.SupplyTest.test_reference_uniqueness) ... ok
+test_regeneration (__main__.SupplyTest.test_regeneration) ... ok
+test_screening_not_guarantee (__main__.SupplyTest.test_screening_not_guarantee) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.707s
+
+OK
+$ /opt/pyvenv/bin/python integrated/revb0/compose_elrs_power_review.py
+/mnt/data/b0-one-shot/repo/integrated/the1darkj-whoop-aio-b0-rf-power-review.kicad_sch
+$ /opt/pyvenv/bin/python integrated/revb0/test_elrs_power_composition.py
+13 existing sheet paths; ELRS supply label crosswalk: {'revb0/10-elrs-rf.kicad_sch': 27, 'revb0/02b-elrs-supply.kicad_sch': 4} (static, not ERC)
+$ cc -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=undefined firmware/ai_sequence.c firmware/test_ai_sequence.c -o /tmp/tmp_uhxl7it/sequence
+$ /tmp/tmp_uhxl7it/sequence
+PASS: startup/shutdown/fault sequence; 49152 state/input combinations
+$ /opt/pyvenv/bin/python hardware/assemble_rev_b0.py
+Consolidated 15 sheets; 442 unique symbol references; 434 on-board symbols; 402 fitted BOM entries; {'BUNDLED_GEOMETRY_UNAPPROVED': 347, 'MISSING_FOOTPRINT': 18, 'MISSING_BUNDLED_GEOMETRY': 59, 'DRAFT_LAND_PATTERN': 10}
+$ /opt/pyvenv/bin/python hardware/place_rev_b0_study.py

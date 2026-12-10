@@ -1,0 +1,151 @@
+{
+  "fet_p_channel_max_RDSon_25C_at_minus_2p5V_ohm": 0.085,
+  "fet_n_channel_max_RDSon_25C_at_plus_2p5V_ohm": 0.027,
+  "video_boost_assumed_efficiency": 0.85,
+  "note": "NOT an electrical/thermal rating. MOSFET switching and hot behavior require measurement; 5A continuous per motor NOT APPROVED.",
+  "max_cell_voltage_normal": 4.2,
+  "minimum_useful_cell_voltage": "TBD motor/prop/cell under load; do not infer from logic regulator voltage",
+  "mosfet_loss_rows": [
+    {
+      "illustrative_current_A": 0.5,
+      "P_channel_conduction_W": 0.021,
+      "N_channel_conduction_W": 0.007,
+      "one_PplusN_current_path_W": 0.028,
+      "interpretation": "Simplified simultaneous conducting path, excludes PWM duty, third phase, switching, routing, hot RDSon, body-diode recovery and back-EMF"
+    },
+    {
+      "illustrative_current_A": 1.0,
+      "P_channel_conduction_W": 0.085,
+      "N_channel_conduction_W": 0.027,
+      "one_PplusN_current_path_W": 0.112,
+      "interpretation": "Simplified simultaneous conducting path, excludes PWM duty, third phase, switching, routing, hot RDSon, body-diode recovery and back-EMF"
+    },
+    {
+      "illustrative_current_A": 1.5,
+      "P_channel_conduction_W": 0.191,
+      "N_channel_conduction_W": 0.061,
+      "one_PplusN_current_path_W": 0.252,
+      "interpretation": "Simplified simultaneous conducting path, excludes PWM duty, third phase, switching, routing, hot RDSon, body-diode recovery and back-EMF"
+    },
+    {
+      "illustrative_current_A": 2.0,
+      "P_channel_conduction_W": 0.34,
+      "N_channel_conduction_W": 0.108,
+      "one_PplusN_current_path_W": 0.448,
+      "interpretation": "Simplified simultaneous conducting path, excludes PWM duty, third phase, switching, routing, hot RDSon, body-diode recovery and back-EMF"
+    },
+    {
+      "illustrative_current_A": 3.0,
+      "P_channel_conduction_W": 0.765,
+      "N_channel_conduction_W": 0.243,
+      "one_PplusN_current_path_W": 1.008,
+      "interpretation": "Simplified simultaneous conducting path, excludes PWM duty, third phase, switching, routing, hot RDSon, body-diode recovery and back-EMF"
+    },
+    {
+      "illustrative_current_A": 4.0,
+      "P_channel_conduction_W": 1.36,
+      "N_channel_conduction_W": 0.432,
+      "one_PplusN_current_path_W": 1.792,
+      "interpretation": "Simplified simultaneous conducting path, excludes PWM duty, third phase, switching, routing, hot RDSon, body-diode recovery and back-EMF"
+    },
+    {
+      "illustrative_current_A": 5.0,
+      "P_channel_conduction_W": 2.125,
+      "N_channel_conduction_W": 0.675,
+      "one_PplusN_current_path_W": 2.8,
+      "interpretation": "Simplified simultaneous conducting path, excludes PWM duty, third phase, switching, routing, hot RDSon, body-diode recovery and back-EMF"
+    }
+  ],
+  "boost_rows": [
+    {
+      "cell_voltage_V": 2.8,
+      "video_load_5V_A": 0.2,
+      "video_load_W": 1.0,
+      "battery_amps_at_assumed_85pct_efficiency": 0.42
+    },
+    {
+      "cell_voltage_V": 2.8,
+      "video_load_5V_A": 0.5,
+      "video_load_W": 2.5,
+      "battery_amps_at_assumed_85pct_efficiency": 1.05
+    },
+    {
+      "cell_voltage_V": 2.8,
+      "video_load_5V_A": 1.0,
+      "video_load_W": 5.0,
+      "battery_amps_at_assumed_85pct_efficiency": 2.1
+    },
+    {
+      "cell_voltage_V": 3.0,
+      "video_load_5V_A": 0.2,
+      "video_load_W": 1.0,
+      "battery_amps_at_assumed_85pct_efficiency": 0.39
+    },
+    {
+      "cell_voltage_V": 3.0,
+      "video_load_5V_A": 0.5,
+      "video_load_W": 2.5,
+      "battery_amps_at_assumed_85pct_efficiency": 0.98
+    },
+    {
+      "cell_voltage_V": 3.0,
+      "video_load_5V_A": 1.0,
+      "video_load_W": 5.0,
+      "battery_amps_at_assumed_85pct_efficiency": 1.96
+    },
+    {
+      "cell_voltage_V": 3.3,
+      "video_load_5V_A": 0.2,
+      "video_load_W": 1.0,
+      "battery_amps_at_assumed_85pct_efficiency": 0.36
+    },
+    {
+      "cell_voltage_V": 3.3,
+      "video_load_5V_A": 0.5,
+      "video_load_W": 2.5,
+      "battery_amps_at_assumed_85pct_efficiency": 0.89
+    },
+    {
+      "cell_voltage_V": 3.3,
+      "video_load_5V_A": 1.0,
+      "video_load_W": 5.0,
+      "battery_amps_at_assumed_85pct_efficiency": 1.78
+    },
+    {
+      "cell_voltage_V": 3.7,
+      "video_load_5V_A": 0.2,
+      "video_load_W": 1.0,
+      "battery_amps_at_assumed_85pct_efficiency": 0.32
+    },
+    {
+      "cell_voltage_V": 3.7,
+      "video_load_5V_A": 0.5,
+      "video_load_W": 2.5,
+      "battery_amps_at_assumed_85pct_efficiency": 0.79
+    },
+    {
+      "cell_voltage_V": 3.7,
+      "video_load_5V_A": 1.0,
+      "video_load_W": 5.0,
+      "battery_amps_at_assumed_85pct_efficiency": 1.59
+    },
+    {
+      "cell_voltage_V": 4.2,
+      "video_load_5V_A": 0.2,
+      "video_load_W": 1.0,
+      "battery_amps_at_assumed_85pct_efficiency": 0.28
+    },
+    {
+      "cell_voltage_V": 4.2,
+      "video_load_5V_A": 0.5,
+      "video_load_W": 2.5,
+      "battery_amps_at_assumed_85pct_efficiency": 0.7
+    },
+    {
+      "cell_voltage_V": 4.2,
+      "video_load_5V_A": 1.0,
+      "video_load_W": 5.0,
+      "battery_amps_at_assumed_85pct_efficiency": 1.4
+    }
+  ]
+}

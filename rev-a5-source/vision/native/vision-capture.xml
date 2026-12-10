@@ -1,0 +1,1383 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/workspace/scratch/1a9db5884b8c/whoop-aio-rev-a4/vision/native/vision-capture.kicad_sch</source>
+    <date>2026-12-04T11:08:59</date>
+    <tool>Eeschema 10.0.8</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Shared camera capture and AI-off isolation</title>
+        <company/>
+        <rev>A4-DRAFT</rev>
+        <date>2026-12-04</date>
+        <source>vision-capture.kicad_sch</source>
+        <comment number="1" value="ENGINEERING SUBSECTION ONLY - NOT FABRICATION RELEASE"/>
+        <comment number="2" value="Source-checked pins; external N6/rail sequencer and full PCB integration remain open."/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C301">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>30386b8b-8a11-5d72-b6dc-323e805da789</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C302">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>08f33dc0-e8cc-5526-9a3e-88c946c725bc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C303">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b1036600-d95b-54df-a7b9-4852a65c683f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C304">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f5d00d27-a346-521d-bb4e-7a1be3f6b5d8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C305">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>413799b7-9d13-5147-91c9-99d066a5d26f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C306">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d1fc0de9-fa7e-5f0c-be8b-4b255de995b1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C307">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>863398f6-f3d9-5229-9a52-bd5ab953a3c6</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C308">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7657accd-d0bf-5436-85a3-5cc48154fef8</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C309">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ce24ad3e-3301-5798-a735-208eea1bb10f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C310">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b51e8540-279a-5319-97b7-e3a099137787</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C311">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>450f1c66-8753-5e96-97d3-1ad63f347aea</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C312">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>449ad3ac-cea0-5f21-b807-8e5cd4336849</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C313">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cdef0436-731d-54d9-9ccd-288a81252f08</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C314">
+      <value>100nF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5f2be557-acde-5469-b7ac-1c627b76793b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C315">
+      <value>10uF</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d760e374-a0f6-50ba-baeb-48148cf561a0</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C316">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d4aff2e5-db91-59e1-8d7d-6a4737fb6783</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C317">
+      <value>1uF</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7c1907a1-ce46-5115-a682-53bf2078c98d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C318">
+      <value>LOAD_C1 TBD</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f59a0f79-80bb-53f8-9c2e-a58e1b0b1249</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="C319">
+      <value>LOAD_C2 TBD</value>
+      <footprint>Capacitor_SMD:C_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Capacitor_SMD:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="C" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1fef048a-77ca-5d7d-8960-2c3de07e5044</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R301">
+      <value>75R 1%</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f50e58bd-306f-55e9-87be-4a5974f8d45b</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R302">
+      <value>75R 1%</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7f9ddcc1-c537-5385-80c8-0759f038dd7c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R303">
+      <value>75R 1%</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>05529580-667e-55c2-99e4-1a1d7f3012ca</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R304">
+      <value>75R 1%</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d1c2037b-94f7-59fa-8a29-cd653a082b6c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R305">
+      <value>37.4R 1%</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9a754456-78ff-50a7-8eca-784551436053</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R306">
+      <value>37.4R 1%</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b1cc022d-bbff-5d04-af62-b8815823aba7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R307">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>29079a2f-7f32-5696-975b-22c7783ed296</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R308">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f393e01a-448f-57e7-b7a5-d9a57f2d0c0f</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R309">
+      <value>10k BOOT1</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ecc19f46-3bec-5e63-b765-279904b7532a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R310">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>505dbddb-71ca-5303-a6c6-5cb606463ba9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R311">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bd097964-1695-5409-847b-42864e321ac1</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R312">
+      <value>2.2k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>416128c0-4bbf-5872-bb69-a2c5d150ad4d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R313">
+      <value>2.2k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fb3912a2-544c-5f4f-83b8-050ced0b4c90</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R314">
+      <value>10k I2C=0x5C</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ef92bf2b-578c-5f74-aa71-9817058bb6d4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R315">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2a6db1fe-a18f-5608-bea1-94b85189fe9c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R316">
+      <value>0R / filter option</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5e95cc9d-8919-57cc-a90d-a252873fe268</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R317">
+      <value>0R / filter option</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a1bee37e-3039-54e4-b4bc-74f6158a7a2e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R318">
+      <value>100k</value>
+      <footprint>Resistor_SMD:R_0402_1005Metric</footprint>
+      <fields>
+        <field name="Footprint">Resistor_SMD:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="R" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>0a36f092-a3a8-5c23-b3ed-0b5da7dd4dc4</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U301">
+      <value>THS7314D</value>
+      <footprint>Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/ths7314.pdf</datasheet>
+      <fields>
+        <field name="Footprint">Package_SO:SOIC-8_3.9x4.9mm_P1.27mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/ths7314.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="THS7314D" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d9a6f17e-ea9e-59e4-bd0a-30e083b57c89</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="3"/>
+            <pin num="4"/>
+            <pin num="8"/>
+            <pin num="7"/>
+            <pin num="6"/>
+            <pin num="5"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U302">
+      <value>TMUX1072RUTR</value>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tmux1072.pdf</datasheet>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tmux1072.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="TMUX1072RUT" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3a9ad40a-52e9-5f06-8773-1761d083385a</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="11"/>
+            <pin num="7"/>
+            <pin num="1"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="9"/>
+            <pin num="10"/>
+            <pin num="2"/>
+            <pin num="8"/>
+            <pin num="4"/>
+            <pin num="12"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U303">
+      <value>TVP5150AM1IPBS</value>
+      <footprint>Package_QFP:TQFP-32_5x5mm_P0.5mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tvp5150am1.pdf</datasheet>
+      <fields>
+        <field name="Footprint">Package_QFP:TQFP-32_5x5mm_P0.5mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tvp5150am1.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="TVP5150AM1PBS" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bae60e5c-21d6-5ab2-97dc-a8bafc0d8658</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="5"/>
+            <pin num="6"/>
+            <pin num="8"/>
+            <pin num="28"/>
+            <pin num="21"/>
+            <pin num="22"/>
+            <pin num="4"/>
+            <pin num="32"/>
+            <pin num="20"/>
+            <pin num="10"/>
+            <pin num="3"/>
+            <pin num="7"/>
+            <pin num="19"/>
+            <pin num="31"/>
+            <pin num="18"/>
+            <pin num="17"/>
+            <pin num="16"/>
+            <pin num="15"/>
+            <pin num="14"/>
+            <pin num="13"/>
+            <pin num="12"/>
+            <pin num="11"/>
+            <pin num="9"/>
+            <pin num="25"/>
+            <pin num="24"/>
+            <pin num="23"/>
+            <pin num="26"/>
+            <pin num="27"/>
+            <pin num="29"/>
+            <pin num="30"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="U304">
+      <value>SN74LVC1G125DCKR</value>
+      <footprint>Package_TO_SOT_SMD:SOT-353_SC-70-5</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/sn74lvc1g125.pdf</datasheet>
+      <fields>
+        <field name="Footprint">Package_TO_SOT_SMD:SOT-353_SC-70-5</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/sn74lvc1g125.pdf</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="SN74LVC1G125DCK" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>53c60425-9dfa-5e11-a6f0-1d15815e7f17</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="2"/>
+            <pin num="1"/>
+            <pin num="5"/>
+            <pin num="4"/>
+            <pin num="3"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="Y301">
+      <value>14.31818MHz TOTAL +/-50ppm</value>
+      <fields>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="WhoopVision" part="Crystal" description=""/>
+      <property name="Sheetname" value="vision-capture"/>
+      <property name="Sheetfile" value="vision-capture.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>204177a9-fcc6-5afb-a3c7-c85f1485b8a2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="WhoopVision" part="C">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">C</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="WhoopVision" part="Crystal">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">Crystal</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="WhoopVision" part="R">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="WhoopVision" part="SN74LVC1G125DCK">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SN74LVC1G125DCK</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="OE_N" type="input"/>
+        <pin num="2" name="A" type="input"/>
+        <pin num="3" name="GND" type="power_in"/>
+        <pin num="4" name="Y" type="tri_state"/>
+        <pin num="5" name="VCC" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="WhoopVision" part="THS7314D">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">THS7314D</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="CH1_IN" type="input"/>
+        <pin num="2" name="CH2_IN" type="input"/>
+        <pin num="3" name="CH3_IN" type="input"/>
+        <pin num="4" name="VS+" type="power_in"/>
+        <pin num="5" name="GND" type="power_in"/>
+        <pin num="6" name="CH3_OUT" type="output"/>
+        <pin num="7" name="CH2_OUT" type="output"/>
+        <pin num="8" name="CH1_OUT" type="output"/>
+      </pins>
+    </libpart>
+    <libpart lib="WhoopVision" part="TMUX1072RUT">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TMUX1072RUT</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="SEL1" type="input"/>
+        <pin num="2" name="NO1" type="passive"/>
+        <pin num="3" name="GND" type="power_in"/>
+        <pin num="4" name="NO2" type="passive"/>
+        <pin num="5" name="SEL2" type="input"/>
+        <pin num="6" name="OE_N" type="input"/>
+        <pin num="7" name="COM2" type="passive"/>
+        <pin num="8" name="NC2" type="passive"/>
+        <pin num="9" name="VCC" type="power_in"/>
+        <pin num="10" name="NC1" type="passive"/>
+        <pin num="11" name="COM1" type="passive"/>
+        <pin num="12" name="FAULT_N" type="open_collector"/>
+      </pins>
+    </libpart>
+    <libpart lib="WhoopVision" part="TVP5150AM1PBS">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TVP5150AM1PBS</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="AIP1A" type="input"/>
+        <pin num="2" name="AIP1B" type="input"/>
+        <pin num="3" name="PLL_AGND" type="power_in"/>
+        <pin num="4" name="PLL_AVDD" type="power_in"/>
+        <pin num="5" name="XTAL1" type="input"/>
+        <pin num="6" name="XTAL2" type="output"/>
+        <pin num="7" name="AGND" type="power_in"/>
+        <pin num="8" name="RESETB" type="input"/>
+        <pin num="9" name="SCLK" type="output"/>
+        <pin num="10" name="IO_DVDD" type="power_in"/>
+        <pin num="11" name="YOUT7/I2CSEL" type="bidirectional"/>
+        <pin num="12" name="YOUT6" type="output"/>
+        <pin num="13" name="YOUT5" type="output"/>
+        <pin num="14" name="YOUT4" type="output"/>
+        <pin num="15" name="YOUT3" type="output"/>
+        <pin num="16" name="YOUT2" type="output"/>
+        <pin num="17" name="YOUT1" type="output"/>
+        <pin num="18" name="YOUT0" type="output"/>
+        <pin num="19" name="DGND" type="power_in"/>
+        <pin num="20" name="DVDD" type="power_in"/>
+        <pin num="21" name="SCL" type="bidirectional"/>
+        <pin num="22" name="SDA" type="bidirectional"/>
+        <pin num="23" name="FID" type="output"/>
+        <pin num="24" name="VSYNC" type="output"/>
+        <pin num="25" name="HSYNC" type="output"/>
+        <pin num="26" name="AVID" type="output"/>
+        <pin num="27" name="INTREQ" type="output"/>
+        <pin num="28" name="PDN" type="input"/>
+        <pin num="29" name="REFP" type="passive"/>
+        <pin num="30" name="REFM" type="passive"/>
+        <pin num="31" name="CH_AGND" type="power_in"/>
+        <pin num="32" name="CH_AVDD" type="power_in"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="WhoopVision">
+      <uri>${KIPRJMOD}/WhoopVision.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/1V8_AI_AUX" class="Default">
+      <node ref="C309" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R316" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R317" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U303" pin="20" pinfunction="DVDD_20" pintype="power_in"/>
+    </net>
+    <net code="2" name="/1V8_DEC_ANA" class="Default">
+      <node ref="C311" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C317" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R317" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U303" pin="32" pinfunction="CH_AVDD_32" pintype="power_in"/>
+    </net>
+    <net code="3" name="/1V8_DEC_PLL" class="Default">
+      <node ref="C310" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C316" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R316" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U303" pin="4" pinfunction="PLL_AVDD_4" pintype="power_in"/>
+    </net>
+    <net code="4" name="/3V3_AI_AUX" class="Default">
+      <node ref="C308" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C314" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R307" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R311" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R312" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R313" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U302" pin="9" pinfunction="VCC_9" pintype="power_in"/>
+      <node ref="U303" pin="10" pinfunction="IO_DVDD_10" pintype="power_in"/>
+    </net>
+    <net code="5" name="/3V3_AI_MAIN" class="Default">
+      <node ref="C313" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R308" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U304" pin="5" pinfunction="VCC_5" pintype="power_in"/>
+    </net>
+    <net code="6" name="/3V3_VIDEO" class="Default">
+      <node ref="C312" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C315" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U301" pin="4" pinfunction="VS+_4" pintype="power_in"/>
+    </net>
+    <net code="7" name="/AI_BUFFER_OUT" class="Default">
+      <node ref="R304" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U301" pin="7" pinfunction="CH2_OUT_7" pintype="output"/>
+    </net>
+    <net code="8" name="/AI_BUFFER_SOURCE" class="Default">
+      <node ref="R304" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U302" pin="11" pinfunction="COM1_11" pintype="passive"/>
+    </net>
+    <net code="9" name="/AI_CVBS_CONNECTED" class="Default">
+      <node ref="R305" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U302" pin="10" pinfunction="NC1_10" pintype="passive"/>
+    </net>
+    <net code="10" name="/AI_CVBS_DIV" class="Default">
+      <node ref="C303" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R305" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R306" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="11" name="/AI_TAP_DISABLE" class="Default">
+      <node ref="R307" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U302" pin="6" pinfunction="OE_N_6" pintype="input"/>
+    </net>
+    <net code="12" name="/CAM_CLK_DISABLE" class="Default">
+      <node ref="R308" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U304" pin="1" pinfunction="OE_N_1" pintype="input"/>
+    </net>
+    <net code="13" name="/CAM_CVBS" class="Default">
+      <node ref="C301" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C302" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R301" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="14" name="/CAM_D0" class="Default">
+      <node ref="U303" pin="18" pinfunction="YOUT0_18" pintype="output"/>
+    </net>
+    <net code="15" name="/CAM_D1" class="Default">
+      <node ref="U303" pin="17" pinfunction="YOUT1_17" pintype="output"/>
+    </net>
+    <net code="16" name="/CAM_D2" class="Default">
+      <node ref="U303" pin="16" pinfunction="YOUT2_16" pintype="output"/>
+    </net>
+    <net code="17" name="/CAM_D3" class="Default">
+      <node ref="U303" pin="15" pinfunction="YOUT3_15" pintype="output"/>
+    </net>
+    <net code="18" name="/CAM_D4" class="Default">
+      <node ref="U303" pin="14" pinfunction="YOUT4_14" pintype="output"/>
+    </net>
+    <net code="19" name="/CAM_D5" class="Default">
+      <node ref="U303" pin="13" pinfunction="YOUT5_13" pintype="output"/>
+    </net>
+    <net code="20" name="/CAM_D6" class="Default">
+      <node ref="U303" pin="12" pinfunction="YOUT6_12" pintype="output"/>
+    </net>
+    <net code="21" name="/CAM_D7" class="Default">
+      <node ref="R314" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U303" pin="11" pinfunction="YOUT7/I2CSEL_11" pintype="bidirectional"/>
+    </net>
+    <net code="22" name="/CAM_FID_OPTION" class="Default">
+      <node ref="U303" pin="23" pinfunction="FID_23" pintype="output"/>
+    </net>
+    <net code="23" name="/CAM_HSYNC" class="Default">
+      <node ref="U303" pin="25" pinfunction="HSYNC_25" pintype="output"/>
+    </net>
+    <net code="24" name="/CAM_PCLK" class="Default">
+      <node ref="R309" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U304" pin="4" pinfunction="Y_4" pintype="tri_state"/>
+    </net>
+    <net code="25" name="/CAM_VSYNC" class="Default">
+      <node ref="U303" pin="24" pinfunction="VSYNC_24" pintype="output"/>
+    </net>
+    <net code="26" name="/DEC_AIP1A" class="Default">
+      <node ref="C303" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U303" pin="1" pinfunction="AIP1A_1" pintype="input"/>
+    </net>
+    <net code="27" name="/DEC_AIP1B" class="Default">
+      <node ref="C304" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U303" pin="2" pinfunction="AIP1B_2" pintype="input"/>
+    </net>
+    <net code="28" name="/DEC_INT_DISABLED" class="Default">
+      <node ref="R315" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U303" pin="27" pinfunction="INTREQ_27" pintype="output"/>
+    </net>
+    <net code="29" name="/DEC_PDN" class="Default">
+      <node ref="R311" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U303" pin="28" pinfunction="PDN_28" pintype="input"/>
+    </net>
+    <net code="30" name="/DEC_REFM" class="Default">
+      <node ref="C306" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C307" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U303" pin="30" pinfunction="REFM_30" pintype="passive"/>
+    </net>
+    <net code="31" name="/DEC_REFP" class="Default">
+      <node ref="C305" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="C307" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U303" pin="29" pinfunction="REFP_29" pintype="passive"/>
+    </net>
+    <net code="32" name="/DEC_RESET_N" class="Default">
+      <node ref="R310" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U303" pin="8" pinfunction="RESETB_8" pintype="input"/>
+    </net>
+    <net code="33" name="/DEC_SCL" class="Default">
+      <node ref="R312" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U303" pin="21" pinfunction="SCL_21" pintype="bidirectional"/>
+    </net>
+    <net code="34" name="/DEC_SCLK" class="Default">
+      <node ref="U303" pin="9" pinfunction="SCLK_9" pintype="output"/>
+      <node ref="U304" pin="2" pinfunction="A_2" pintype="input"/>
+    </net>
+    <net code="35" name="/DEC_SDA" class="Default">
+      <node ref="R313" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U303" pin="22" pinfunction="SDA_22" pintype="bidirectional"/>
+    </net>
+    <net code="36" name="/DEC_XTAL1" class="Default">
+      <node ref="C318" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R318" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U303" pin="5" pinfunction="XTAL1_5" pintype="input"/>
+      <node ref="Y301" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="37" name="/DEC_XTAL2" class="Default">
+      <node ref="C319" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="R318" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U303" pin="6" pinfunction="XTAL2_6" pintype="output"/>
+      <node ref="Y301" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="38" name="/GND" class="Default">
+      <node ref="C304" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C305" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C306" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C308" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C309" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C310" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C311" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C312" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C313" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C314" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C315" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C316" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C317" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C318" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="C319" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R301" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R303" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R306" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R309" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R310" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R314" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R315" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U301" pin="3" pinfunction="CH3_IN_3" pintype="input"/>
+      <node ref="U301" pin="5" pinfunction="GND_5" pintype="power_in"/>
+      <node ref="U302" pin="1" pinfunction="SEL1_1" pintype="input"/>
+      <node ref="U302" pin="3" pinfunction="GND_3" pintype="power_in"/>
+      <node ref="U302" pin="5" pinfunction="SEL2_5" pintype="input"/>
+      <node ref="U303" pin="19" pinfunction="DGND_19" pintype="power_in"/>
+      <node ref="U303" pin="3" pinfunction="PLL_AGND_3" pintype="power_in"/>
+      <node ref="U303" pin="31" pinfunction="CH_AGND_31" pintype="power_in"/>
+      <node ref="U303" pin="7" pinfunction="AGND_7" pintype="power_in"/>
+      <node ref="U304" pin="3" pinfunction="GND_3" pintype="power_in"/>
+    </net>
+    <net code="39" name="/PILOT_BUFFER_OUT" class="Default">
+      <node ref="R302" pin="1" pinfunction="1_1" pintype="passive"/>
+      <node ref="U301" pin="8" pinfunction="CH1_OUT_8" pintype="output"/>
+    </net>
+    <net code="40" name="/PILOT_TO_OSD" class="Default">
+      <node ref="R302" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R303" pin="1" pinfunction="1_1" pintype="passive"/>
+    </net>
+    <net code="41" name="/TAP_AI_IN" class="Default">
+      <node ref="C302" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U301" pin="2" pinfunction="CH2_IN_2" pintype="input"/>
+    </net>
+    <net code="42" name="/TAP_PILOT_IN" class="Default">
+      <node ref="C301" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="U301" pin="1" pinfunction="CH1_IN_1" pintype="input"/>
+    </net>
+    <net code="43" name="unconnected-(U301-CH3_OUT-Pad6)" class="Default">
+      <node ref="U301" pin="6" pinfunction="CH3_OUT_6" pintype="output+no_connect"/>
+    </net>
+    <net code="44" name="unconnected-(U302-COM2-Pad7)" class="Default">
+      <node ref="U302" pin="7" pinfunction="COM2_7" pintype="passive+no_connect"/>
+    </net>
+    <net code="45" name="unconnected-(U302-FAULT_N-Pad12)" class="Default">
+      <node ref="U302" pin="12" pinfunction="FAULT_N_12" pintype="open_collector+no_connect"/>
+    </net>
+    <net code="46" name="unconnected-(U302-NC2-Pad8)" class="Default">
+      <node ref="U302" pin="8" pinfunction="NC2_8" pintype="passive+no_connect"/>
+    </net>
+    <net code="47" name="unconnected-(U302-NO1-Pad2)" class="Default">
+      <node ref="U302" pin="2" pinfunction="NO1_2" pintype="passive+no_connect"/>
+    </net>
+    <net code="48" name="unconnected-(U302-NO2-Pad4)" class="Default">
+      <node ref="U302" pin="4" pinfunction="NO2_4" pintype="passive+no_connect"/>
+    </net>
+    <net code="49" name="unconnected-(U303-AVID-Pad26)" class="Default">
+      <node ref="U303" pin="26" pinfunction="AVID_26" pintype="output+no_connect"/>
+    </net>
+  </nets>
+</export>

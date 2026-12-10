@@ -1,0 +1,3 @@
+[submodule "third_party/anyleaf-elrs"]
+    path = third_party/anyleaf-elrs
+    url = https://github.com/AnyLeaf/elrs-hardware.git

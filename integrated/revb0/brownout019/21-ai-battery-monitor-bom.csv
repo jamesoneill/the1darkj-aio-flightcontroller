@@ -1,0 +1,7 @@
+ref,value,candidate_mpn,draft_footprint,qty_board,qty_four,status
+U2101,TPS3808G01DBVR,TPS3808G01DBVR,The1DarkJ_B0_Brownout:TI_DBV0006A_DRAFT,1,4,DRAFT - independent review pending
+R2101,73.2k 0.1%,RT0402BRD0773K2L,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT - independent review pending
+R2102,10k 0.1%,RT0402BRD0710KL,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT - independent review pending
+R2103,100k 1%,RC0402FR-07100KL,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT - independent review pending
+C2101,1nF 50V C0G,GRM1555C1H102JA01D,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT - independent review pending
+C2102,100nF 10V X7R,GRM155R71A104KA01D,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT - independent review pending

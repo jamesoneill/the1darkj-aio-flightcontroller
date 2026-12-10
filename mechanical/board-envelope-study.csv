@@ -1,0 +1,12 @@
+Parameter,33mm legacy,40mm feasibility trial,Status
+"Overall X,Y","33,33","40,40",Not fixed until full placement
+Mounting hole pitch,25.5,25.5,Retained trial; check M2 stand-off/prop guard
+Hole diameter,3.0,3.0,Legacy mechanical placeholder; M2 hole dimensions review
+Corner hole centre to board edge,3.75,7.25,40mm improves perimeter region but not proof of fit
+Front orientation,Camera + FRONT arrow,Camera + FRONT arrow,Fixed
+Downward PMW3901 optics,Reserved,Reserved underside,Test lens/battery clearance
+Downward VL53L1X,Reserved,Reserved underside,Test optical path and surface reflections
+Onboard STM32N657,8x8 VFBGA142,Reserved area,Needs HDI/breakout and full power sequencing
+GNSS RF antenna,coax external,coax external,External sky-facing antenna remains
+ELRS antenna,external antenna,external antenna,Qualified 50ohm RF tuning required
+Four ESCs,24 discrete MOSFETs,24 discrete MOSFETs,Thermal + routing not proved

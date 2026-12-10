@@ -1,0 +1,20 @@
+{
+  "release_status": "NOT MANUFACTURABLE: unfinished RF/AI schematics and no routed electrical PCB",
+  "board_target_material_model_g": 3.182,
+  "board_36mm_if_fits_material_model_g": 2.586,
+  "pcb_mass_not_included": "solder, assembled components, cables, battery, camera, VTX, antenna, motors, frame; copper fill and density assumed",
+  "12W_motor_example": {
+    "base_5V_camera_AI_on_W": 14.944,
+    "3V3_cam_AI_on_W": 14.826,
+    "3V3_cam_AI_off_W": 13.893,
+    "3V3_camera_saving_W": 0.118,
+    "AI_off_saving_vs_3V3_AI_on_W": 0.933
+  },
+  "assumptions_source": "optimization/inputs.json",
+  "notes": [
+    "Motor power example is not a measured hover load.",
+    "C03 values are part-specific. Validate installed camera before selecting 3V3.",
+    "AI off unavailable for missions relying on AI.",
+    "GPS PSM only while the flight mode does not require fast position fixes."
+  ]
+}

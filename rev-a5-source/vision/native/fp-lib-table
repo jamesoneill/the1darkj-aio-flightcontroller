@@ -1,0 +1,8 @@
+(fp_lib_table (version 7)
+(lib (name "Capacitor_SMD") (type "KiCad") (uri "${KIPRJMOD}/vendor/Capacitor_SMD.pretty") (options "") (descr "KiCad source snapshot; layout not released"))
+(lib (name "Package_QFP") (type "KiCad") (uri "${KIPRJMOD}/vendor/Package_QFP.pretty") (options "") (descr "KiCad source snapshot; layout not released"))
+(lib (name "Package_SO") (type "KiCad") (uri "${KIPRJMOD}/vendor/Package_SO.pretty") (options "") (descr "KiCad source snapshot; layout not released"))
+(lib (name "Package_SON") (type "KiCad") (uri "${KIPRJMOD}/vendor/Package_SON.pretty") (options "") (descr "KiCad source snapshot; layout not released"))
+(lib (name "Package_TO_SOT_SMD") (type "KiCad") (uri "${KIPRJMOD}/vendor/Package_TO_SOT_SMD.pretty") (options "") (descr "KiCad source snapshot; layout not released"))
+(lib (name "Resistor_SMD") (type "KiCad") (uri "${KIPRJMOD}/vendor/Resistor_SMD.pretty") (options "") (descr "KiCad source snapshot; layout not released"))
+)

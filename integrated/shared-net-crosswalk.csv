@@ -1,0 +1,26 @@
+Global net,Sections sharing net
++3V3_FC,02-regulated-power; 03-flight-imu; 04-flow-tof; 08-current-monitor
+1V8_AI_AUX,05-camera-tap; 06-vision-memory
+3V3_AI_AUX,05-camera-tap; 06-vision-memory
+3V3_AI_MAIN,05-camera-tap; 06-vision-memory
+3V3_VIDEO,02-regulated-power; 05-camera-tap
+BAT_ADC,02-regulated-power; 03-flight-imu
+BAT_CELL,01-battery-reservoir; 08-current-monitor
+CURR_ADC,03-flight-imu; 08-current-monitor
+DSHOT1,03-flight-imu; 07-four-esc
+DSHOT2,03-flight-imu; 07-four-esc
+DSHOT3,03-flight-imu; 07-four-esc
+DSHOT4,03-flight-imu; 07-four-esc
+GND,01-battery-reservoir; 02-regulated-power; 03-flight-imu; 04-flow-tof; 05-camera-tap; 06-vision-memory; 07-four-esc; 08-current-monitor
+I2C2_SCL,03-flight-imu; 04-flow-tof
+I2C2_SDA,03-flight-imu; 04-flow-tof
+PMW_CS_N,03-flight-imu; 04-flow-tof
+PMW_MOTION_N,03-flight-imu; 04-flow-tof
+PMW_RESET_N,03-flight-imu; 04-flow-tof
+SPI2_MISO,03-flight-imu; 04-flow-tof
+SPI2_MOSI,03-flight-imu; 04-flow-tof
+SPI2_SCK,03-flight-imu; 04-flow-tof
+TOF_DOWN_XSHUT,03-flight-imu; 04-flow-tof
+TOF_FRONT_XSHUT,03-flight-imu; 04-flow-tof
+VBAT,01-battery-reservoir; 02-regulated-power; 07-four-esc; 08-current-monitor
+VIDEO_EN,02-regulated-power; 03-flight-imu

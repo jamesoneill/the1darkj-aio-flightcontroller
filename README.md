@@ -2,61 +2,61 @@
 
 # the1darkj // WHOOP AIO
 
-**Compact FPV flight controller • 1S Li-ion • Rev B0**
+**1S Li-ion FPV flight controller · Rev B0 · Engineering prototype**
 
-![Status](https://img.shields.io/badge/status-engineering%20prototype-orange)
-![CAD](https://img.shields.io/badge/CAD-KiCad-blue)
-![Target](https://img.shields.io/badge/target-40×40%20mm-555)
+![Status](https://img.shields.io/badge/fabrication-blocked-b42318)
+![CAD](https://img.shields.io/badge/KiCad-10.0.8-155794)
+![Layout](https://img.shields.io/badge/layout-partial%20%E2%80%A2%20unrouted-c17a11)
+
+[KiCad project](hardware/rev-b0/) · [Firmware](firmware/) · [Test results](validation/import-038/) · [Contributing](docs/SETUP-QUICKSTART.md)
 
 </div>
 
+This project brings flight control, four ESCs, radio, navigation and a vision companion onto a single board for a custom indoor whoop. The design goal is to keep manual control, failsafe and pilot video available even when the companion loses power.
+
 > [!WARNING]
-> Engineering development only. Not fabrication-ready, flight-tested or approved for assembly. Source migration is pending.
+> **Do not fabricate, assemble or fly this revision.** The schematic opens in KiCad, but electrical checks fail. The board is a partial placement study with zero routed tracks. The 40 × 40 mm fit, weight, endurance and power-off isolation remain unproven.
 
-## Design objectives
+![Top and bottom views generated from the partial Rev B0 placement study](renders/Rev-B0-actual-CAD-partial-placement.png)
 
-An integrated lightweight flight controller for indoor FPV, with independent pilot control and video, efficient power delivery and optional companion processing.
+## Where to start
 
-| Subsystem | Design target |
+| Open | What it contains |
 |---|---|
-| Flight controller | AT32F435 / Betaflight |
-| Motor control | Four 1S ESC channels; Bluejay candidates |
-| Receiver | UART ExpressLRS |
-| GNSS | MIA-M10Q |
-| Companion | STM32N657 |
-| Vision | Shared analogue camera with independent pilot video |
-| Downward sensing | PMW3901 and ToF |
+| [Root schematic](hardware/rev-b0/the1darkj-whoop-aio.kicad_sch) | 30 child sheets and 540 symbol instances, including seven power flags |
+| [Placement study](hardware/rev-b0/DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb) | 158 of 532 on-board symbols placed, 162 named nets and no routing |
+| [Candidate inventory](manufacturing/b0-component-inventory-DRAFT.csv) | 500 provisional fitted entries. The inventory carries no purchasing approval. |
+| [Companion power and standby](docs/AI-DECODER-STANDBY-038.md) | Decoder standby latency, missing controls and shutdown limits |
+| [Import and native checks](validation/import-038/) | Source provenance, regression logs, ERC and placement DRC failures |
 
-## Architecture
+## Design targets
 
-```mermaid
-flowchart LR
- B[1S battery] --> F[Flight controller]
- B --> E[ESCs]
- B --> R[ELRS]
- B --> V[Pilot video]
- B --> P[Protected AI power]
- R --> F
- F --> E
- P --> A[AI companion]
- V -. camera signal .-> A
- A -. isolated interface .-> F
+| Function | Candidate hardware |
+|---|---|
+| Pilot control and motors | AT32F435 with Betaflight, UART ExpressLRS and four EFM8BB51 ESC channels targeting Bluejay |
+| Navigation and motion | MIA-M10Q GNSS with remote antenna, downward PMW3901 optical flow and VL53L1X ranging |
+| Companion | STM32N657 with switched supplies and external memory |
+| Video | One analogue FPV camera with a separate buffered tap for the TVP5150AM1 decoder |
+
+The [host code](firmware/) exercises parts of the design. Target firmware builds, physical measurements and flight tests are outstanding.
+
+## Run the engineering checks
+
+Use a regular Git clone with history. Several regressions compare earlier board revisions by commit ID. On Linux, install Python 3.10 or newer, Pillow, DejaVu fonts and GCC with sanitizer support. Run in a clean working copy because the generators write reports and CAD files.
+
+```bash
+git clone --recurse-submodules --branch integration https://github.com/jamesoneill/the1darkj-aio-flightcontroller.git
+cd the1darkj-aio-flightcontroller
+python3 rf/verify_reference.py
+python3 validation/run_b0_combined.py
+python3 -m unittest discover -s validation -v
+python3 scripts/release_gate.py --phase integration
 ```
 
-## Rev B0 release gates
+The [production gate](scripts/release_gate.py) returns a blocking result until physical evidence and approvals exist. The [pre-fabrication gate](scripts/pre_fab_gate.py) also remains closed. Keep new changes on scoped branches and submit them to `integration`.
 
-- [ ] Complete electrical integration and verified component footprints
-- [ ] Full PCB placement and routing
-- [ ] Native KiCad ERC and DRC
-- [ ] Reproducible target firmware builds
-- [ ] Validated BOM, assembly and manufacturing files
-- [ ] Independent pre-fabrication review
-- [ ] Four-board engineering prototype batch and physical testing
+## Source and licensing
 
-The 40 × 40 mm envelope, assembled mass and endurance are design targets, not demonstrated results.
+All 40 original branch tips are recorded in the [source manifest](history/refs-038.txt). Earlier revision notes describe their own snapshots. Start with [Rev B0](hardware/rev-b0/) for current work.
 
-## Development
-
-The intended workflow is scoped feature branches, reviewed integration changes and owner-approved main releases. Historical engineering branches must be audited before public import. No manufacturing outputs are approved.
-
-Third-party firmware and reference designs retain their respective licences and attribution. The repository's existing licence does not override those terms.
+The [MIT licence](LICENSE) covers original project contributions. The [AnyLeaf receiver](rf/LICENSE-AnyLeaf.txt), [LibrePCB database](integrated/LICENSE-STMDB.txt) and [KiCad libraries](rev-a5-source/flight/subsection/vendor/NOTICE.md) retain their respective licences and attribution. Upstream firmware projects retain their own terms.

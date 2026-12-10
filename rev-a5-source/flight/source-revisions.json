@@ -1,0 +1,32 @@
+[
+  {
+    "repo": "betaflight/betaflight",
+    "ref": "2026.12.1",
+    "commit": "f788303e009a5d3b5f151345db622bd756b0b7e0",
+    "tree": "636444a5897985b744a96c289fe8ba14eb520b09"
+  },
+  {
+    "repo": "AnyLeaf/elrs-hardware",
+    "ref": "main",
+    "commit": "7302cdf9603394e0e5582ab852437479b31553e1",
+    "tree": "9760df6eaf600a7041c20ad1e682322bf9e255b5"
+  },
+  {
+    "repo": "bird-sanctuary/bluejay",
+    "ref": "main",
+    "commit": "0368d114b72f3939ea49c671b199bf0d13d9079d",
+    "tree": "45ab8738f1ea05c3fbf6ca37b251aeff3637aa47"
+  },
+  {
+    "repo": "fishpepper/tinyPEPPER",
+    "ref": "master",
+    "commit": "bf62c6cb189f7c47af3f74e92bf46a44e15586e6",
+    "tree": "721df1c6fdceee9b0b18694194ea5febefe1871b"
+  },
+  {
+    "repo": "ExpressLRS/ExpressLRS-Hardware",
+    "ref": "master",
+    "commit": "98b4ce0eea727e9da4fd2483aed0ebae0b6561d8",
+    "tree": "a14b999b1f38eaf84026744323a20201019551c8"
+  }
+]

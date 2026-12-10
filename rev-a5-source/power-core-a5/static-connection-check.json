@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-05",
+  "revision": "A5",
+  "kicad_cli_available": false,
+  "schematic_symbol_count": 34,
+  "pin_connection_count": 77,
+  "unpopulated_options": 4,
+  "checks": {
+    "all_symbol_pins_assigned": true,
+    "regulator_pin_numbers_against_manufacturer": true,
+    "power_inductors_correctly_isolated": true,
+    "core_net_minimum_connectivity": true,
+    "nominal_feedback_ratio": true,
+    "battery_adc_range": true,
+    "sexpression_balanced": true,
+    "native_erc": "NOT RUN: KiCad CLI unavailable",
+    "whole_board_drc": "NOT RUN: no integrated routed board"
+  },
+  "computed": {
+    "fc_nominal_v": 3.3077,
+    "video_nominal_v": 5.0412,
+    "battery_adc_v_at_4p2": 1.0421,
+    "divider_current_uA_at_4p2": 31.579,
+    "video_boost_input_A_at_2p8_5V1A_85pct_efficiency_assumption": 2.101
+  },
+  "files_parsed": {
+    "the1darkj-whoop-aio-power-core-a5.kicad_sch": 60407,
+    "The1DarkJ_A5_Power.kicad_sym": 7267,
+    "sym-lib-table": 184,
+    "fp-lib-table": 27
+  },
+  "scope": "Static design audit only, not KiCad ERC or hardware proof"
+}

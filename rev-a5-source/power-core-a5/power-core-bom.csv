@@ -1,0 +1,35 @@
+reference,qty_per_board,qty_for_four,value,MPN,footprint,DNP,source_note,status
+U610,1,4,TPS63802DLAR,TPS63802DLAR,Package_DFN_QFN:Texas_DLA0010A_3x2mm_P0.5mm,False,Pin map verified from TI Table 7-1. Exact package land pattern review OPEN.,CANDIDATE - NOT SOURCING RELEASED
+L610,1,4,0.47uH; Isat>=5.4A; 4x4x2mm,XFL4015-471ME,Inductor_SMD:L_Coilcraft_XFL4015,False,"TI recommended; check space, saturation and DCR.",CANDIDATE - NOT SOURCING RELEASED
+R610,1,4,511k 1%,SELECT,Resistor_SMD:R_0402_1005Metric,False,,CANDIDATE - NOT SOURCING RELEASED
+R611,1,4,91k 1%,SELECT,Resistor_SMD:R_0402_1005Metric,False,,CANDIDATE - NOT SOURCING RELEASED
+R612,1,4,100k PG pullup,SELECT,Resistor_SMD:R_0402_1005Metric,False,,CANDIDATE - NOT SOURCING RELEASED
+C610,1,4,10uF 10V X7R input,SELECT,Capacitor_SMD:C_0603_1608Metric,False,Effective capacitance under DC bias must be checked.,CANDIDATE - NOT SOURCING RELEASED
+C611,1,4,100nF 10V input,SELECT,Capacitor_SMD:C_0603_1608Metric,False,Effective capacitance under DC bias must be checked.,CANDIDATE - NOT SOURCING RELEASED
+C612,1,4,22uF 10V X7R out,SELECT,Capacitor_SMD:C_0805_2012Metric,False,Effective capacitance under DC bias must be checked.,CANDIDATE - NOT SOURCING RELEASED
+C613,1,4,22uF 10V X7R out,SELECT,Capacitor_SMD:C_0805_2012Metric,False,Effective capacitance under DC bias must be checked.,CANDIDATE - NOT SOURCING RELEASED
+U620,1,4,TPS61023DRLR,TPS61023DRLR,Package_TO_SOT_SMD:SOT-563,False,Pin map from TI Table 5-1; production footprint needs exact DRL review.,CANDIDATE - NOT SOURCING RELEASED
+L620,1,4,1uH Isat>=7A,XEL4030-102ME,Inductor_SMD:L_Coilcraft_XEL4030,False,TI recommended; 4x4x3.1mm may dominate vertical envelope.,CANDIDATE - NOT SOURCING RELEASED
+R620,1,4,680k 1%,SELECT,Resistor_SMD:R_0402_1005Metric,False,,CANDIDATE - NOT SOURCING RELEASED
+R621,1,4,91k 1%,SELECT,Resistor_SMD:R_0402_1005Metric,False,,CANDIDATE - NOT SOURCING RELEASED
+R622,1,4,100k EN pullup; VIDEO ON default,SELECT,Resistor_SMD:R_0402_1005Metric,False,,CANDIDATE - NOT SOURCING RELEASED
+R623,0,0,1k video-disable gate; DNP,SELECT,Resistor_SMD:R_0402_1005Metric,True,,CANDIDATE - NOT SOURCING RELEASED
+R624,0,0,100k gate pulldown; DNP,SELECT,Resistor_SMD:R_0402_1005Metric,True,,CANDIDATE - NOT SOURCING RELEASED
+Q620,0,0,"2N7002, DNP",2N7002,Package_TO_SOT_SMD:SOT-23,True,"DNP for first build. If fitted, FC command HIGH disables video; failsafe policy review.",CANDIDATE - NOT SOURCING RELEASED
+FB620,1,4,"Power ferrite >=1A, impedance TBD",SELECT,Inductor_SMD:L_0805_2012Metric,False,Prototype tuning item; fit 0R in first test if no validated ferrite specification.,CANDIDATE - NOT SOURCING RELEASED
+C620,1,4,10uF 10V X7R input,SELECT,Capacitor_SMD:C_0603_1608Metric,False,,CANDIDATE - NOT SOURCING RELEASED
+C621,1,4,100nF 10V input,SELECT,Capacitor_SMD:C_0603_1608Metric,False,,CANDIDATE - NOT SOURCING RELEASED
+C622,1,4,22uF 10V X7R output,SELECT,Capacitor_SMD:C_0805_2012Metric,False,,CANDIDATE - NOT SOURCING RELEASED
+C623,1,4,22uF 10V X7R output,SELECT,Capacitor_SMD:C_0805_2012Metric,False,,CANDIDATE - NOT SOURCING RELEASED
+C624,1,4,22uF 10V after ferrite,SELECT,Capacitor_SMD:C_0805_2012Metric,False,,CANDIDATE - NOT SOURCING RELEASED
+C625,0,0,220pF feedforward DNP,SELECT,Capacitor_SMD:C_0402_1005Metric,True,Tune only after transient and stability checks (not a default populated value).,CANDIDATE - NOT SOURCING RELEASED
+FB630,1,4,3V3 video bead 1A / DCR TBD,SELECT,Inductor_SMD:L_0805_2012Metric,False,Provisional EMI part; may fit validated 0R in first bench prototype.,CANDIDATE - NOT SOURCING RELEASED
+C632,1,4,10uF 6.3V X7R,SELECT,Capacitor_SMD:C_0603_1608Metric,False,,CANDIDATE - NOT SOURCING RELEASED
+C633,1,4,100nF 10V X7R,SELECT,Capacitor_SMD:C_0402_1005Metric,False,,CANDIDATE - NOT SOURCING RELEASED
+R630,1,4,100k 1%,SELECT,Resistor_SMD:R_0402_1005Metric,False,,CANDIDATE - NOT SOURCING RELEASED
+R631,1,4,33k 1%,SELECT,Resistor_SMD:R_0402_1005Metric,False,,CANDIDATE - NOT SOURCING RELEASED
+C630,1,4,100nF 10V ADC filter,SELECT,Capacitor_SMD:C_0402_1005Metric,False,,CANDIDATE - NOT SOURCING RELEASED
+TP610,1,4,VBAT_TEST,SELECT,TestPoint:TestPoint_Pad_D1.0mm,False,Single-pin testpad; physical body and access clearance require placement review.,CANDIDATE - NOT SOURCING RELEASED
+TP611,1,4,FC_3V3_TEST,SELECT,TestPoint:TestPoint_Pad_D1.0mm,False,Single-pin testpad; physical body and access clearance require placement review.,CANDIDATE - NOT SOURCING RELEASED
+TP612,1,4,VIDEO_5V_TEST,SELECT,TestPoint:TestPoint_Pad_D1.0mm,False,Single-pin testpad; physical body and access clearance require placement review.,CANDIDATE - NOT SOURCING RELEASED
+TP613,1,4,GROUND_TEST,SELECT,TestPoint:TestPoint_Pad_D1.0mm,False,Single-pin testpad; physical body and access clearance require placement review.,CANDIDATE - NOT SOURCING RELEASED

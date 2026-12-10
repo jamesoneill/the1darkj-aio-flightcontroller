@@ -1,0 +1,5 @@
+ref,value,candidate_mpn,draft_footprint,qty_board,qty_four,status
+U1701,LD39020ADTPU18R,LD39020ADTPU18R,the1darkj-B0-AON:ST_DFN4_1x1_LD39020_DRAFT,1,4,"DRAFT - Fig 29 land pattern, mask/paste/assembly unqualified"
+C1701,1uF 10V X7R,GRM188R71A105KA61D,Capacitor_SMD:C_0603_1608Metric,1,4,DRAFT - verify passive MPN / effective capacitance
+C1702,1uF 10V X7R,GRM188R71A105KA61D,Capacitor_SMD:C_0603_1608Metric,1,4,DRAFT - verify passive MPN / effective capacitance
+R1701,100k 1%,RC0402FR-07100KL,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT - verify passive MPN / effective capacitance
