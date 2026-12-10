@@ -13,6 +13,17 @@ jobs:
     steps:
       - name: Check out commit
         uses: actions/checkout@v4
+        with:
+          # Placement and power isolation tests compare against original Git objects.
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check historical regression inputs
+        run: |
+          (cd history && sha256sum -c SHA256SUMS)
+          git bundle verify history/rev-b0-ai-038-branches.git.bundle
+          while read -r revision ref; do
+            git merge-base --is-ancestor "$revision" HEAD || { echo "Missing $ref"; exit 1; }
+          done < history/refs-038.txt
       - name: Python dependencies
         run: python3 -m pip install --user Pillow
       - name: GCC/Python version
@@ -21,6 +32,8 @@ jobs:
           gcc --version | head -1
       - name: Run combined B0 offline draft regression
         run: python3 validation/run_b0_combined.py
+      - name: Run the full validation suite including retention and standby
+        run: python3 -m unittest discover -s validation -v
       - name: Verify integration guardrails
         run: python3 scripts/release_gate.py --phase integration
       - name: Test production evidence integrity (synthetic fixtures)

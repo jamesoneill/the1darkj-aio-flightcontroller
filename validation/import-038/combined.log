@@ -1,0 +1,400 @@
+$ python3 validation/run_a8.py
+REV A8 OFFLINE CHECK PASS; A7 regression PASS; ECO policy 128/128 PASS; camera strap default SAFE; MANUFACTURING BLOCKED
+$ python3 validation/run_b0_ai.py
+$ python3 integrated/generate_n657_breakout.py -> 0
+Generated 13-ai-n657-bga.kicad_sch ball count 142 NC 73 passives 36
+
+$ python3 integrated/generate_uart_isolation.py -> 0
+
+$ python3 integrated/make_b0_hierarchy.py -> 0
+Wrote B0 hierarchy
+
+$ python3 integrated/make_n657_draft_footprint.py -> 0
+Created UNAPPROVED footprint 142 pads, 0.5mm pitch
+Created one-part placement study; zero routed nets
+
+$ python3 -m unittest validation/test_n657_bga.py -v -> 0
+test_142_unique_balls (validation.test_n657_bga.STM32N657PinProof.test_142_unique_balls) ... ok
+test_camera_one_to_one_and_separate_from_quad_flash (validation.test_n657_bga.STM32N657PinProof.test_camera_one_to_one_and_separate_from_quad_flash) ... ok
+test_critical_power_nets_are_explicit (validation.test_n657_bga.STM32N657PinProof.test_critical_power_nets_are_explicit) ... ok
+test_footprint_142_pads_and_unique_positions (validation.test_n657_bga.STM32N657PinProof.test_footprint_142_pads_and_unique_positions) ... ok
+test_generated_schematic_symbol_pins_match_ball_map (validation.test_n657_bga.STM32N657PinProof.test_generated_schematic_symbol_pins_match_ball_map) ... ok
+test_geometry_no_shared_wire_collisions_or_open_pins (validation.test_n657_bga.STM32N657PinProof.test_geometry_no_shared_wire_collisions_or_open_pins) ... ok
+test_hierarchy_and_study_not_manufacturable (validation.test_n657_bga.STM32N657PinProof.test_hierarchy_and_study_not_manufacturable) ... ok
+test_smps_high_current_and_filtered_pmu_are_distinct (validation.test_n657_bga.STM32N657PinProof.test_smps_high_current_and_filtered_pmu_are_distinct) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.041s
+
+OK
+
+$ python3 -m unittest validation/test_uart_isolation.py -v -> 0
+test_geometry (validation.test_uart_isolation.UART.test_geometry) ... ok
+test_hierarchy (validation.test_uart_isolation.UART.test_hierarchy) ... ok
+test_no_direct_bga_uart_bypass (validation.test_uart_isolation.UART.test_no_direct_bga_uart_bypass) ... ok
+test_pin_net_mapping (validation.test_uart_isolation.UART.test_pin_net_mapping) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.008s
+
+OK
+
+$ python3 scripts/release_gate.py --phase integration -> 0
+PASS: agent policy
+PASS: agent scopes
+PASS: source not production-released
+PASS: 4-unit purchasing hold
+
+PASS: Verified AI draft source. MANUFACTURING RELEASE STILL BLOCKED.
+$ python3 rf/test_elrs_sheet.py
+test_crossed_uart_direction (__main__.TestRF.test_crossed_uart_direction) ... ok
+test_every_pad_matches_source_mapping (__main__.TestRF.test_every_pad_matches_source_mapping) ... ok
+test_geometry (__main__.TestRF.test_geometry) ... ok
+test_known_unresolved_pads_not_hidden (__main__.TestRF.test_known_unresolved_pads_not_hidden) ... ok
+test_power_hold (__main__.TestRF.test_power_hold) ... ok
+test_rf_and_clock (__main__.TestRF.test_rf_and_clock) ... ok
+test_root_and_reference_uniqueness (__main__.TestRF.test_root_and_reference_uniqueness) ... ok
+test_source_snapshot (__main__.TestRF.test_source_snapshot) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.115s
+
+OK
+46 reference components, 169 pads, 155 connected, source opens retained; 3 components removed; NO FABRICATION
+$ python3 integrated/revb0/test_elrs_supply.py
+test_bom_pinmap (__main__.SupplyTest.test_bom_pinmap) ... ok
+test_exact_connectivity (__main__.SupplyTest.test_exact_connectivity) ... ok
+test_geometry (__main__.SupplyTest.test_geometry) ... ok
+test_global_scope (__main__.SupplyTest.test_global_scope) ... ok
+test_reference_uniqueness (__main__.SupplyTest.test_reference_uniqueness) ... ok
+test_regeneration (__main__.SupplyTest.test_regeneration) ... ok
+test_screening_not_guarantee (__main__.SupplyTest.test_screening_not_guarantee) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.120s
+
+OK
+$ python3 integrated/revb0/compose_elrs_power_review.py
+integrated/the1darkj-whoop-aio-b0-rf-power-review.kicad_sch
+$ python3 integrated/revb0/test_elrs_power_composition.py
+13 existing sheet paths; ELRS supply label crosswalk: {'revb0/10-elrs-rf.kicad_sch': 27, 'revb0/02b-elrs-supply.kicad_sch': 4} (static, not ERC)
+$ cc -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=undefined firmware/ai_sequence.c firmware/test_ai_sequence.c -o <temp>/sequence
+$ <temp>/sequence
+PASS: startup/shutdown/fault sequence; 49152 state/input combinations
+$ python3 integrated/revb0/auxdischarge032/generate_aux_discharge.py
+$ python3 integrated/revb0/control033/generate_control.py
+$ python3 integrated/revb0/controlvalid034/generate_control_valid.py
+$ python3 integrated/revb0/discharge035/generate_discharge.py
+$ python3 hardware/assemble_rev_b0.py
+Consolidated 30 sheets; 540 unique symbol references; 532 on-board symbols; 500 fitted BOM entries; {'BUNDLED_GEOMETRY_UNAPPROVED': 426, 'DRAFT_LAND_PATTERN': 38, 'MISSING_FOOTPRINT': 9, 'MISSING_BUNDLED_GEOMETRY': 59}
+$ python3 hardware/place_rev_b0_study.py
+Partial study: 158 footprints; 162 named nets; 0 rejected placements; 0 tracks
+$ python3 integrated/revb0/primary011/test_ai_main_supply.py
+test_bom_pinmap (__main__.SupplyTest.test_bom_pinmap) ... ok
+test_boost_screening (__main__.SupplyTest.test_boost_screening) ... ok
+test_default_off_and_independent (__main__.SupplyTest.test_default_off_and_independent) ... ok
+test_exact_connectivity (__main__.SupplyTest.test_exact_connectivity) ... ok
+test_feedback_parts_match_cad_and_bom (__main__.SupplyTest.test_feedback_parts_match_cad_and_bom) ... ok
+test_geometry (__main__.SupplyTest.test_geometry) ... ok
+test_global_scope (__main__.SupplyTest.test_global_scope) ... ok
+test_reference_footprints (__main__.SupplyTest.test_reference_footprints) ... ok
+test_reference_uniqueness (__main__.SupplyTest.test_reference_uniqueness) ... ok
+test_regeneration (__main__.SupplyTest.test_regeneration) ... ok
+test_screening_not_guarantee (__main__.SupplyTest.test_screening_not_guarantee) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.153s
+
+OK
+$ python3 integrated/revb0/holdup018/test_holdup.py
+test_bom (__main__.HoldupTest.test_bom) ... ok
+test_charge_screen (__main__.HoldupTest.test_charge_screen) ... ok
+test_current_limiter_series (__main__.HoldupTest.test_current_limiter_series) ... ok
+test_default_off (__main__.HoldupTest.test_default_off) ... ok
+test_energy (__main__.HoldupTest.test_energy) ... ok
+test_footprint (__main__.HoldupTest.test_footprint) ... ok
+test_independence (__main__.HoldupTest.test_independence) ... ok
+test_invalid (__main__.HoldupTest.test_invalid) ... ok
+test_limiter_land_pattern (__main__.HoldupTest.test_limiter_land_pattern) ... ok
+test_pin_graph (__main__.HoldupTest.test_pin_graph) ... ok
+test_pinmap (__main__.HoldupTest.test_pinmap) ... ok
+test_regeneration (__main__.HoldupTest.test_regeneration) ... ok
+test_static_geometry (__main__.HoldupTest.test_static_geometry) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.081s
+
+OK
+$ python3 integrated/revb0/holdup018/test_input_budget.py
+test_auxiliary_reduces_capacity (__main__.Budget.test_auxiliary_reduces_capacity) ... ok
+test_capacity_matches_limit (__main__.Budget.test_capacity_matches_limit) ... ok
+test_energy_balance (__main__.Budget.test_energy_balance) ... ok
+test_invalid (__main__.Budget.test_invalid) ... ok
+test_no_solution (__main__.Budget.test_no_solution) ... ok
+test_original_no_loss_case (__main__.Budget.test_original_no_loss_case) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
+$ python3 integrated/revb0/brownout019/test_brownout.py
+test_bom_pinmap_consistency (__main__.Validity.test_bom_pinmap_consistency) ... ok
+test_dbv_land_pattern (__main__.Validity.test_dbv_land_pattern) ... ok
+test_deterministic_generator (__main__.Validity.test_deterministic_generator) ... ok
+test_exact_graph (__main__.Validity.test_exact_graph) ... ok
+test_holdup_interface (__main__.Validity.test_holdup_interface) ... ok
+test_local_sense_and_nc (__main__.Validity.test_local_sense_and_nc) ... ok
+test_no_timing_guarantee (__main__.Validity.test_no_timing_guarantee) ... ok
+test_pin_graph (__main__.Validity.test_pin_graph) ... ok
+test_voltage_corner (__main__.Validity.test_voltage_corner) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.060s
+
+OK
+$ python3 integrated/revb0/aon013/test_aon.py
+test_bga_interface (__main__.AON.test_bga_interface) ... ok
+test_bom_pinmap_consistent (__main__.AON.test_bom_pinmap_consistent) ... ok
+test_decoupling (__main__.AON.test_decoupling) ... ok
+test_default_off_and_no_pilot_rail (__main__.AON.test_default_off_and_no_pilot_rail) ... ok
+test_manufacturer_pinout (__main__.AON.test_manufacturer_pinout) ... ok
+test_nominal_discharge_not_a_bound (__main__.AON.test_nominal_discharge_not_a_bound) ... ok
+test_pin_graph (__main__.AON.test_pin_graph) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.008s
+
+OK
+$ python3 validation/test_ai_input_composition.py
+test_bom_and_pad_nets (__main__.InputComposition.test_bom_and_pad_nets) ... ok
+test_limit_mismatch (__main__.InputComposition.test_limit_mismatch) ... ok
+test_no_control_or_pilot_connections_added (__main__.InputComposition.test_no_control_or_pilot_connections_added) ... ok
+test_partial_placement (__main__.InputComposition.test_partial_placement) ... ok
+test_reservoir_chain (__main__.InputComposition.test_reservoir_chain) ... ok
+test_reservoir_default_off (__main__.InputComposition.test_reservoir_default_off) ... ok
+test_root_child_instances (__main__.InputComposition.test_root_child_instances) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.436s
+
+OK
+$ python3 validation/test_aon_integration.py
+test_aon_power_source_and_default_off (__main__.AONIntegration.test_aon_power_source_and_default_off) ... ok
+test_board_aon_pdr_connection (__main__.AONIntegration.test_board_aon_pdr_connection) ... ok
+test_footprint_orientation_and_dimensions (__main__.AONIntegration.test_footprint_orientation_and_dimensions) ... ok
+test_primary_input_budget_not_qualified (__main__.AONIntegration.test_primary_input_budget_not_qualified) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.213s
+
+OK
+$ python3 integrated/revb0/test_ai_smps_supply.py
+test_bom_pinmap (__main__.SupplyTest.test_bom_pinmap) ... ok
+test_default_off (__main__.SupplyTest.test_default_off) ... ok
+test_exact_connectivity (__main__.SupplyTest.test_exact_connectivity) ... ok
+test_footprint_pad_geometry (__main__.SupplyTest.test_footprint_pad_geometry) ... ok
+test_geometry (__main__.SupplyTest.test_geometry) ... ok
+test_global_scope (__main__.SupplyTest.test_global_scope) ... ok
+test_inductor_land_pattern (__main__.SupplyTest.test_inductor_land_pattern) ... ok
+test_reference_uniqueness (__main__.SupplyTest.test_reference_uniqueness) ... ok
+test_regeneration (__main__.SupplyTest.test_regeneration) ... ok
+test_screening_not_guarantee (__main__.SupplyTest.test_screening_not_guarantee) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.114s
+
+OK
+$ python3 validation/test_smps_integration.py
+test_board_and_inventory (__main__.SMPSIntegration.test_board_and_inventory) ... ok
+test_core_bypass (__main__.SMPSIntegration.test_core_bypass) ... ok
+test_enable_undriven (__main__.SMPSIntegration.test_enable_undriven) ... ok
+test_inductor_start_lead_and_local_placement (__main__.SMPSIntegration.test_inductor_start_lead_and_local_placement) ... ok
+test_source_and_separate_rails (__main__.SMPSIntegration.test_source_and_separate_rails) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.204s
+
+OK
+$ python3 validation/test_aux_rail_integration.py
+test_bom_and_actual_board_pads (__main__.AuxiliaryRail.test_bom_and_actual_board_pads) ... ok
+test_existing_buck_reused_and_isolated (__main__.AuxiliaryRail.test_existing_buck_reused_and_isolated) ... ok
+test_existing_loads_and_default_off (__main__.AuxiliaryRail.test_existing_loads_and_default_off) ... ok
+test_feedback_and_filter (__main__.AuxiliaryRail.test_feedback_and_filter) ... ok
+test_inductor_manufacturer_dimensions (__main__.AuxiliaryRail.test_inductor_manufacturer_dimensions) ... ok
+test_input_headroom_screen (__main__.AuxiliaryRail.test_input_headroom_screen) ... ok
+test_overlay_and_geometry (__main__.AuxiliaryRail.test_overlay_and_geometry) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.201s
+
+OK
+$ python3 validation/test_aux33_integration.py
+test_board_and_bom (__main__.Aux33.test_board_and_bom) ... ok
+test_footprint (__main__.Aux33.test_footprint) ... ok
+test_geometry (__main__.Aux33.test_geometry) ... ok
+test_loads_and_existing_sheets_unchanged (__main__.Aux33.test_loads_and_existing_sheets_unchanged) ... ok
+test_preserved_placement (__main__.Aux33.test_preserved_placement) ... ok
+test_switch_pins_and_default_off (__main__.Aux33.test_switch_pins_and_default_off) ... ok
+test_typical_timing_screens (__main__.Aux33.test_typical_timing_screens) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.201s
+
+OK
+$ python3 integrated/revb0/discharge014/test_discharge.py
+test_bga_interfaces (__main__.Monitor.test_bga_interfaces) ... ok
+test_bom_pinmap_consistency (__main__.Monitor.test_bom_pinmap_consistency) ... ok
+test_ddc_pinout (__main__.Monitor.test_ddc_pinout) ... ok
+test_deterministic_generator (__main__.Monitor.test_deterministic_generator) ... ok
+test_footprint_geometry (__main__.Monitor.test_footprint_geometry) ... ok
+test_no_direct_supply_or_enable_connection (__main__.Monitor.test_no_direct_supply_or_enable_connection) ... ok
+test_pin_graph (__main__.Monitor.test_pin_graph) ... ok
+test_qualified_logic_not_raw_outputs (__main__.Monitor.test_qualified_logic_not_raw_outputs) ... ok
+test_threshold_static_budget (__main__.Monitor.test_threshold_static_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.052s
+
+OK
+$ python3 integrated/revb0/valid015/test_valid.py
+test_bom_pinmap_consistency (__main__.Validity.test_bom_pinmap_consistency) ... ok
+test_dbv_land_pattern (__main__.Validity.test_dbv_land_pattern) ... ok
+test_deterministic_generator (__main__.Validity.test_deterministic_generator) ... ok
+test_discharge_monitor_interface (__main__.Validity.test_discharge_monitor_interface) ... ok
+test_local_pullup_no_pilot_supply (__main__.Validity.test_local_pullup_no_pilot_supply) ... ok
+test_pin_graph (__main__.Validity.test_pin_graph) ... ok
+test_pinout_and_ct_open (__main__.Validity.test_pinout_and_ct_open) ... ok
+test_release_delay_and_low_voltage_caveat (__main__.Validity.test_release_delay_and_low_voltage_caveat) ... ok
+test_static_voltage_corner_exposes_nonrelease (__main__.Validity.test_static_voltage_corner_exposes_nonrelease) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.054s
+
+OK
+$ python3 validation/test_sequence_feedback_integration.py
+test_board_pad_and_bom (__main__.Feedback.test_board_pad_and_bom) ... ok
+test_graph (__main__.Feedback.test_graph) ... ok
+test_no_raw_output_or_enable_driver (__main__.Feedback.test_no_raw_output_or_enable_driver) ... ok
+test_only_scoped_circuit_changes (__main__.Feedback.test_only_scoped_circuit_changes) ... ok
+test_preserved_existing_placement (__main__.Feedback.test_preserved_existing_placement) ... ok
+test_primary_margin_and_timing_not_guaranteed (__main__.Feedback.test_primary_margin_and_timing_not_guaranteed) ... ok
+test_real_rail_mapping (__main__.Feedback.test_real_rail_mapping) ... ok
+test_reservoir_window_not_shutdown_guarantee (__main__.Feedback.test_reservoir_window_not_shutdown_guarantee) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.316s
+
+OK
+$ python3 validation/test_startup_permission.py
+test_bom_and_placed_pad_mapping (__main__.Startup.test_bom_and_placed_pad_mapping) ... ok
+test_brownout_held_request (__main__.Startup.test_brownout_held_request) ... ok
+test_charger_only_control (__main__.Startup.test_charger_only_control) ... ok
+test_deterministic_generator (__main__.Startup.test_deterministic_generator) ... ok
+test_exact_graph (__main__.Startup.test_exact_graph) ... ok
+test_exhaustive_discrete_sequences (__main__.Startup.test_exhaustive_discrete_sequences) ... ok
+test_hold_up_not_solved (__main__.Startup.test_hold_up_not_solved) ... ok
+test_land_geometry (__main__.Startup.test_land_geometry) ... ok
+test_preserve_previous_placement_and_pins (__main__.Startup.test_preserve_previous_placement_and_pins) ... ok
+test_stable_endpoint_screen (__main__.Startup.test_stable_endpoint_screen) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.421s
+
+OK
+$ python3 validation/test_aux_discharge032.py
+test_bom_pads (__main__.AuxDischarge.test_bom_pads) ... ok
+test_deterministic (__main__.AuxDischarge.test_deterministic) ... ok
+test_graph (__main__.AuxDischarge.test_graph) ... ok
+test_no_output_receivers (__main__.AuxDischarge.test_no_output_receivers) ... ok
+test_preservation (__main__.AuxDischarge.test_preservation) ... ok
+test_real_rails (__main__.AuxDischarge.test_real_rails) ... ok
+test_timing_sensitivity_not_qualification (__main__.AuxDischarge.test_timing_sensitivity_not_qualification) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.397s
+
+OK
+$ python3 validation/test_control033.py
+test_bom (__main__.Control.test_bom) ... ok
+test_control_only_powers_aux_feedback (__main__.Control.test_control_only_powers_aux_feedback) ... ok
+test_deterministic (__main__.Control.test_deterministic) ... ok
+test_graph (__main__.Control.test_graph) ... ok
+test_pad_preservation (__main__.Control.test_pad_preservation) ... ok
+test_previous_coordinates_and_sheets (__main__.Control.test_previous_coordinates_and_sheets) ... ok
+test_screen_not_guarantee (__main__.Control.test_screen_not_guarantee) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.401s
+
+OK
+$ python3 validation/test_control_valid034.py
+test_bom_and_pullups (__main__.Validity.test_bom_and_pullups) ... ok
+test_connectivity (__main__.Validity.test_connectivity) ... ok
+test_deterministic (__main__.Validity.test_deterministic) ... ok
+test_load_sensitivity (__main__.Validity.test_load_sensitivity) ... ok
+test_no_authority (__main__.Validity.test_no_authority) ... ok
+test_preserve_pads_and_placement (__main__.Validity.test_preserve_pads_and_placement) ... ok
+test_static_threshold_screen (__main__.Validity.test_static_threshold_screen) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.375s
+
+OK
+$ python3 validation/test_discharge035.py
+test_bom_geometry (__main__.Discharge.test_bom_geometry) ... ok
+test_default_off_and_no_other_authority (__main__.Discharge.test_default_off_and_no_other_authority) ... ok
+test_deterministic (__main__.Discharge.test_deterministic) ... ok
+test_graph (__main__.Discharge.test_graph) ... ok
+test_pads_and_positions (__main__.Discharge.test_pads_and_positions) ... ok
+test_resistor_fault_and_rc_screen (__main__.Discharge.test_resistor_fault_and_rc_screen) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.392s
+
+OK
+$ python3 validation/test_interlock036.py
+test_actual_enable_and_gate_bindings (__main__.Veto.test_actual_enable_and_gate_bindings) ... ok
+test_bom_and_footprint (__main__.Veto.test_bom_and_footprint) ... ok
+test_deterministic (__main__.Veto.test_deterministic) ... ok
+test_energy_cost_screen (__main__.Veto.test_energy_cost_screen) ... ok
+test_graph (__main__.Veto.test_graph) ... ok
+test_prior_sheets_pads_positions (__main__.Veto.test_prior_sheets_pads_positions) ... ok
+test_truth_table_from_pinmap (__main__.Veto.test_truth_table_from_pinmap) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.313s
+
+OK
+$ python3 -m unittest discover -s validation/tests -p test_pre_fab_gate.py -v
+test_duplicate_references_rejected (test_pre_fab_gate.PreFabTests.test_duplicate_references_rejected) ... ok
+test_indented_board_and_nested_nets (test_pre_fab_gate.PreFabTests.test_indented_board_and_nested_nets) ... ok
+test_manifest_binds_child_and_bom (test_pre_fab_gate.PreFabTests.test_manifest_binds_child_and_bom) ... ok
+test_missing_input_fails_closed (test_pre_fab_gate.PreFabTests.test_missing_input_fails_closed) ... ok
+test_outline_is_not_routed (test_pre_fab_gate.PreFabTests.test_outline_is_not_routed) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.006s
+
+OK
+$ python3 -m unittest discover -s validation -p test_release_gate.py -v
+test_integration_baseline_passes (test_release_gate.ReleaseGateTest.test_integration_baseline_passes) ... ok
+test_malicious_or_placeholder_production_manifests_are_rejected (test_release_gate.ReleaseGateTest.test_malicious_or_placeholder_production_manifests_are_rejected) ... ok
+test_production_missing_evidence_stays_blocked (test_release_gate.ReleaseGateTest.test_production_missing_evidence_stays_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.331s
+
+OK
+$ python3 validation/test_standby038.py
+PASS: 28 decoder standby cases (including 10 write failures, 13 authorisation losses, wait/PDN failures, invalid adapters)
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.122s
+
+OK
+$ python3 scripts/release_gate.py --phase integration
+PASS: agent policy
+PASS: agent scopes
+PASS: source not production-released
+PASS: 4-unit purchasing hold
+OFFLINE DRAFT REGRESSION PASS; NO NATIVE HARDWARE VALIDATION
