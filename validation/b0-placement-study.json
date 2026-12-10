@@ -1,10 +1,10 @@
 {
   "status": "PARTIAL / UNROUTED / NOT FOR FABRICATION",
-  "placed_electrical_footprints": 140,
-  "named_nets": 155,
+  "placed_electrical_footprints": 143,
+  "named_nets": 156,
   "tracks": 0,
   "vias": 0,
-  "all_on_board_symbols": 514,
+  "all_on_board_symbols": 517,
   "placed": [
     {
       "reference": "U1301",
@@ -1318,7 +1318,7 @@
     },
     {
       "reference": "R2503",
-      "value": "10k 1%",
+      "value": "100k 1%",
       "side": "B",
       "x_mm": 110.5,
       "y_mm": 128.0,
@@ -1328,7 +1328,7 @@
     },
     {
       "reference": "R2504",
-      "value": "10k 1%",
+      "value": "100k 1%",
       "side": "B",
       "x_mm": 115.0,
       "y_mm": 128.0,
@@ -1405,6 +1405,36 @@
       "pin_count": 2,
       "connected_named_pads": 2,
       "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod"
+    },
+    {
+      "reference": "U2701",
+      "value": "TPS3808G25DBVR",
+      "side": "B",
+      "x_mm": 106.25,
+      "y_mm": 125.5,
+      "pin_count": 6,
+      "connected_named_pads": 5,
+      "source_footprint": "integrated/revb0/valid015/The1DarkJ_B0_Valid.pretty/TI_DBV0006A_DRAFT.kicad_mod"
+    },
+    {
+      "reference": "C2701",
+      "value": "100nF 10V X7R",
+      "side": "B",
+      "x_mm": 106.25,
+      "y_mm": 123.0,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "R2701",
+      "value": "100k 1%",
+      "side": "B",
+      "x_mm": 106.25,
+      "y_mm": 128.0,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
     }
   ],
   "skipped": [],

@@ -37,10 +37,11 @@ files += ['revb0/discharge014/18-ai-discharge-monitor.kicad_sch','revb0/valid015
 files += ['revb0/startup030/23-ai-startup-permission.kicad_sch']
 files += ['revb0/auxdischarge032/24-ai-aux-discharge-monitor.kicad_sch']
 files += ['revb0/control033/25-ai-control-reservoir.kicad_sch']
+files += ['revb0/controlvalid034/26-ai-control-validity.kicad_sch']
 files.sort(key=lambda f:Path(f).name)
-assert len(files)==26 and len(set(files))==26
+assert len(files)==27 and len(set(files))==27
 # Preserve all original source sheets. Rebind each generated child to its actual parent sheet UUID.
-root=[f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {ROOT_ID}) (paper "A1")','(title_block (title "the1darkj WHOOP AIO Rev B0 - consolidated electrical draft") (rev "B0 / NOT FOR FABRICATION") (comment 1 "26 recovered circuit sheets; power sequencer and routing unfinished"))','(lib_symbols)']
+root=[f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {ROOT_ID}) (paper "A1")','(title_block (title "the1darkj WHOOP AIO Rev B0 - consolidated electrical draft") (rev "B0 / NOT FOR FABRICATION") (comment 1 "27 recovered circuit sheets; power sequencer and routing unfinished"))','(lib_symbols)']
 refs={}; labels=collections.defaultdict(set); missinglibs=collections.defaultdict(dict); reports=[]
 sym_paths=libtable(I/'sym-lib-table'); fp_paths=libtable(I/'fp-lib-table')
 fp_paths['the1darkj-B0-Power010']='revb0/the1darkj-B0-Power010.pretty'

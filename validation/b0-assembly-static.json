@@ -157,17 +157,23 @@
       "symbol_instances": 6,
       "pins": 16,
       "geometry_conflicts": {}
+    },
+    {
+      "sheet": "26-ai-control-validity.kicad_sch",
+      "symbol_instances": 3,
+      "pins": 10,
+      "geometry_conflicts": {}
     }
   ],
-  "symbol_instances": 522,
-  "unique_references": 522,
-  "on_board": 514,
-  "fitted_bom": 482,
+  "symbol_instances": 525,
+  "unique_references": 525,
+  "on_board": 517,
+  "fitted_bom": 485,
   "footprint_status": {
-    "BUNDLED_GEOMETRY_UNAPPROVED": 418,
+    "BUNDLED_GEOMETRY_UNAPPROVED": 420,
     "MISSING_FOOTPRINT": 9,
     "MISSING_BUNDLED_GEOMETRY": 59,
-    "DRAFT_LAND_PATTERN": 28
+    "DRAFT_LAND_PATTERN": 29
   },
   "cross_sheet_global_labels": {
     "+3V3_ELRS": [
@@ -225,7 +231,8 @@
     ],
     "AI_CONTROL_VIN": [
       "24-ai-aux-discharge-monitor.kicad_sch",
-      "25-ai-control-reservoir.kicad_sch"
+      "25-ai-control-reservoir.kicad_sch",
+      "26-ai-control-validity.kicad_sch"
     ],
     "AI_CORE": [
       "13-ai-n657-bga.kicad_sch",
@@ -399,7 +406,8 @@
       "22-ai-aux33-supply.kicad_sch",
       "23-ai-startup-permission.kicad_sch",
       "24-ai-aux-discharge-monitor.kicad_sch",
-      "25-ai-control-reservoir.kicad_sch"
+      "25-ai-control-reservoir.kicad_sch",
+      "26-ai-control-validity.kicad_sch"
     ],
     "I2C2_SCL": [
       "03-flight-imu.kicad_sch",
@@ -515,6 +523,7 @@
     "AI_BUFFER_OUT": "05-camera-tap.kicad_sch",
     "AI_BUFFER_SOURCE": "05-camera-tap.kicad_sch",
     "AI_CHARGE_REQUEST": "23-ai-startup-permission.kicad_sch",
+    "AI_CONTROL_VALID_RAW": "26-ai-control-validity.kicad_sch",
     "AI_CORE_ABOVE_RAW": "18-ai-discharge-monitor.kicad_sch",
     "AI_CORE_SENSE": "18-ai-discharge-monitor.kicad_sch",
     "AI_CSI_SUPPLY_REVIEW": "13-ai-n657-bga.kicad_sch",

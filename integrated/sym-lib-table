@@ -9,5 +9,4 @@
  (lib (name "Device") (type "KiCad") (uri "${KIPRJMOD}/../rev-a5-source/flight/subsection/vendor/Device.kicad_sym") (options "") (descr "source snapshot / engineering draft"))
  (lib (name "Connector") (type "KiCad") (uri "${KIPRJMOD}/../rev-a5-source/flight/subsection/vendor/Connector.kicad_sym") (options "") (descr "source snapshot / engineering draft"))
  (lib (name "power") (type "KiCad") (uri "${KIPRJMOD}/../rev-a5-source/flight/subsection/vendor/power.kicad_sym") (options "") (descr "source snapshot / engineering draft"))
- (lib (name "the1darkj_RevB0_RF") (type "KiCad") (uri "${KIPRJMOD}/revb0/the1darkj_RevB0_RF.kicad_sym") (options "") (descr "reference pad graph draft, passive pin types"))
 )
