@@ -18,15 +18,15 @@ class Control(unittest.TestCase):
   g=graph(S/A);self.assertEqual(g['U2501']['5'],'AI_CONTROL_VIN');self.assertEqual(g['R2503']['1'],'AI_CONTROL_VIN');self.assertEqual(g['R2504']['1'],'AI_CONTROL_VIN');self.assertEqual(g['C2501']['1'],'AI_CONTROL_VIN')
   self.assertNotIn('AI_PRIMARY_VIN',{v for x in E.values() for v in x.values()});self.assertEqual(graph(S/'20-ai-holdup-input.kicad_sch')['U2001']['6'],'AI_PRIMARY_VIN')
  def test_pad_preservation(self):
-  p=O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb';a=pads(previous(p).decode());b=pads(p.read_text());self.assertEqual(set(b)-set(a),set(E)|{'U2701','R2701','C2701'});self.assertEqual({r:b[r] for r in E},E)
+  p=O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb';a=pads(previous(p).decode());b=pads(p.read_text());self.assertEqual(set(b)-set(a),set(E)|{'U2701','R2701','C2701'}|{'Q2801','Q2802','R2801','R2802','R2803','R2804'});self.assertEqual({r:b[r] for r in E},E)
   for ref in ['U2501','R2503','R2504','C2501']:a[ref]={k:'AI_CONTROL_VIN' if v=='AI_PRIMARY_VIN' else v for k,v in a[ref].items()}
   self.assertEqual(a,{r:b[r] for r in a});self.assertFalse(children(parse(p.read_text()),'segment'));self.assertFalse(children(parse(p.read_text()),'via'))
  def test_previous_coordinates_and_sheets(self):
   p=R/'validation/b0-placement-study.json';a={x['reference']:x for x in json.loads(previous(p))['placed']};b={x['reference']:x for x in json.loads(p.read_text())['placed']};
   for ref in ('R2503','R2504'):a[ref]['value']='100k 1%'
-  self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(set(b)-set(a),set(E)|{'U2701','R2701','C2701'})
+  self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(set(b)-set(a),set(E)|{'U2701','R2701','C2701'}|{'Q2801','Q2802','R2801','R2802','R2803','R2804'})
   for f in S.glob('*.kicad_sch'):
-   if f.name not in (A,F,'26-ai-control-validity.kicad_sch'):self.assertEqual(f.read_bytes(),previous(f))
+   if f.name not in (A,F,'26-ai-control-validity.kicad_sch','27-ai-switched-discharge.kicad_sch'):self.assertEqual(f.read_bytes(),previous(f))
  def test_bom(self):
   with (R/'manufacturing/b0-component-inventory-DRAFT.csv').open() as f:rows={r['reference']:r for r in csv.DictReader(f)}
   for r in E:self.assertTrue(rows[r]['candidate_mpn']);self.assertTrue(rows[r]['footprint_path']);self.assertEqual(rows[r]['production_approved'],'NO')

@@ -201,6 +201,16 @@ for ref in ('U2701','C2701','R2701'):
    occupied['B'].append(a);loc[ref]=(x,y,'B');break
  else:raise ValueError('No conservative study position for '+ref)
  if ref=='U2701':anchor=loc[ref][:2]
+# 035: switched discharge near corresponding regulator. Bottom-side mechanical study only.
+for refs,anchor in [(('Q2801','R2801','R2803'),loc['U320'][:2]),(('Q2802','R2802','R2804'),loc['U2301'][:2])]:
+ for ref in refs:
+  candidates=sorted(((x/4,y/4) for x in range(404,553) for y in range(404,553)),key=lambda p:((p[0]-anchor[0])**2+(p[1]-anchor[1])**2,p))
+  for x,y in candidates:
+   a=rect(ref,x,y,'B')
+   if inside(a) and all(disjoint(a,b) for b in occupied['B']):
+    occupied['B'].append(a);loc[ref]=(x,y,'B');break
+  else:raise ValueError('No conservative study position for '+ref)
+  if ref.startswith('Q'):anchor=loc[ref][:2]
 # The full circuit inventory remains authoritative; no other parts are silently deemed placed.
 def sheet_info(name):
  d=parse((O/'sheets'/name).read_text()); lib={s[1]:s for s in children(one(d,'lib_symbols'),'symbol')}; uf=UF()

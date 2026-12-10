@@ -30,9 +30,9 @@ class AuxDischarge(unittest.TestCase):
   self.assertEqual(sum(map(len,E.values())),16);self.assertFalse(children(b,'segment'));self.assertFalse(children(b,'via'))
   self.assertEqual(rows['U2501']['candidate_mpn'],rows['U1801']['candidate_mpn']);self.assertEqual(rows['U2501']['footprint_path'],rows['U1801']['footprint_path'])
  def test_preservation(self):
-  p=R/'validation/b0-placement-study.json';a={x['reference']:x for x in json.loads(old(p))['placed']};b={x['reference']:x for x in json.loads(p.read_text())['placed']};self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(set(b)-set(a),set(E)|{'U2601','R2601','R2602','C2601','C2602','C2603'}|{'U2701','R2701','C2701'})
+  p=R/'validation/b0-placement-study.json';a={x['reference']:x for x in json.loads(old(p))['placed']};b={x['reference']:x for x in json.loads(p.read_text())['placed']};self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(set(b)-set(a),set(E)|{'U2601','R2601','R2602','C2601','C2602','C2603'}|{'U2701','R2701','C2701'}|{'Q2801','Q2802','R2801','R2802','R2803','R2804'})
   for f in S.glob('*.kicad_sch'):
-   if f.name not in (F,'25-ai-control-reservoir.kicad_sch','26-ai-control-validity.kicad_sch'):self.assertEqual(f.read_bytes(),old(f))
+   if f.name not in (F,'25-ai-control-reservoir.kicad_sch','26-ai-control-validity.kicad_sch','27-ai-switched-discharge.kicad_sch'):self.assertEqual(f.read_bytes(),old(f))
   def padmap(s):return {props(p)['Reference']:{x[1]:one(x,'net')[2] if one(x,'net') else None for x in children(p,'pad')} for p in children(parse(s),'footprint')}
   p=O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb';a=padmap(old(p).decode());b=padmap(p.read_text());self.assertEqual(a,{r:b[r] for r in a})
  def test_timing_sensitivity_not_qualification(self):

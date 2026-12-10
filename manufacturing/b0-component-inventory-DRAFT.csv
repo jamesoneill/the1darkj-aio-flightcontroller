@@ -233,6 +233,8 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 07-four-esc.kicad_sch,Q212,IRLML6244 N-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,IRLML6244TRPBF,NO
 07-four-esc.kicad_sch,Q221,AO3401A P-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,AO3401A,NO
 07-four-esc.kicad_sch,Q222,IRLML6244 N-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,IRLML6244TRPBF,NO
+27-ai-switched-discharge.kicad_sch,Q2801,DMN3200U-7,The1DarkJ_B0_Discharge035:SOT23_DMN3200U_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/discharge035/The1DarkJ_B0_Discharge035.pretty/SOT23_DMN3200U_DRAFT.kicad_mod,DMN3200U-7,NO
+27-ai-switched-discharge.kicad_sch,Q2802,DMN3200U-7,The1DarkJ_B0_Discharge035:SOT23_DMN3200U_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/discharge035/The1DarkJ_B0_Discharge035.pretty/SOT23_DMN3200U_DRAFT.kicad_mod,DMN3200U-7,NO
 07-four-esc.kicad_sch,Q301,AO3401A P-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,AO3401A,NO
 07-four-esc.kicad_sch,Q302,IRLML6244 N-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,IRLML6244TRPBF,NO
 07-four-esc.kicad_sch,Q311,AO3401A P-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,AO3401A,NO
@@ -296,6 +298,10 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 25-ai-control-reservoir.kicad_sch,R2601,220R 1%,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,RC0402FR-07220RL,NO
 25-ai-control-reservoir.kicad_sch,R2602,220R 1%,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,RC0402FR-07220RL,NO
 26-ai-control-validity.kicad_sch,R2701,100k 1%,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,RC0402FR-07100KL,NO
+27-ai-switched-discharge.kicad_sch,R2801,33R 1% 0.25W,The1DarkJ_B0_Discharge035:R1206_YAGEO_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/discharge035/The1DarkJ_B0_Discharge035.pretty/R1206_YAGEO_DRAFT.kicad_mod,RC1206FR-0733RL,NO
+27-ai-switched-discharge.kicad_sch,R2802,68R 1% 0.25W,The1DarkJ_B0_Discharge035:R1206_YAGEO_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/discharge035/The1DarkJ_B0_Discharge035.pretty/R1206_YAGEO_DRAFT.kicad_mod,RC1206FR-0768RL,NO
+27-ai-switched-discharge.kicad_sch,R2803,10k 1%,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,RC0402FR-0710KL,NO
+27-ai-switched-discharge.kicad_sch,R2804,10k 1%,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,RC0402FR-0710KL,NO
 05-camera-tap.kicad_sch,R301,75R 1%,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,,NO
 05-camera-tap.kicad_sch,R302,75R 1%,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,,NO
 05-camera-tap.kicad_sch,R303,75R 1%,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,,NO

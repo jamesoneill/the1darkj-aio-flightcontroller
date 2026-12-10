@@ -1,10 +1,10 @@
 {
   "status": "PARTIAL / UNROUTED / NOT FOR FABRICATION",
-  "placed_electrical_footprints": 143,
-  "named_nets": 156,
+  "placed_electrical_footprints": 149,
+  "named_nets": 160,
   "tracks": 0,
   "vias": 0,
-  "all_on_board_symbols": 517,
+  "all_on_board_symbols": 523,
   "placed": [
     {
       "reference": "U1301",
@@ -1432,6 +1432,66 @@
       "side": "B",
       "x_mm": 106.25,
       "y_mm": 128.0,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "Q2801",
+      "value": "DMN3200U-7",
+      "side": "B",
+      "x_mm": 124.75,
+      "y_mm": 113.5,
+      "pin_count": 3,
+      "connected_named_pads": 3,
+      "source_footprint": "integrated/revb0/discharge035/The1DarkJ_B0_Discharge035.pretty/SOT23_DMN3200U_DRAFT.kicad_mod"
+    },
+    {
+      "reference": "R2801",
+      "value": "33R 1% 0.25W",
+      "side": "B",
+      "x_mm": 127.25,
+      "y_mm": 116.5,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/revb0/discharge035/The1DarkJ_B0_Discharge035.pretty/R1206_YAGEO_DRAFT.kicad_mod"
+    },
+    {
+      "reference": "R2803",
+      "value": "10k 1%",
+      "side": "B",
+      "x_mm": 124.75,
+      "y_mm": 111.0,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
+    },
+    {
+      "reference": "Q2802",
+      "value": "DMN3200U-7",
+      "side": "B",
+      "x_mm": 104.5,
+      "y_mm": 112.25,
+      "pin_count": 3,
+      "connected_named_pads": 3,
+      "source_footprint": "integrated/revb0/discharge035/The1DarkJ_B0_Discharge035.pretty/SOT23_DMN3200U_DRAFT.kicad_mod"
+    },
+    {
+      "reference": "R2802",
+      "value": "68R 1% 0.25W",
+      "side": "B",
+      "x_mm": 108.75,
+      "y_mm": 112.25,
+      "pin_count": 2,
+      "connected_named_pads": 2,
+      "source_footprint": "integrated/revb0/discharge035/The1DarkJ_B0_Discharge035.pretty/R1206_YAGEO_DRAFT.kicad_mod"
+    },
+    {
+      "reference": "R2804",
+      "value": "10k 1%",
+      "side": "B",
+      "x_mm": 103.0,
+      "y_mm": 109.75,
       "pin_count": 2,
       "connected_named_pads": 2,
       "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
