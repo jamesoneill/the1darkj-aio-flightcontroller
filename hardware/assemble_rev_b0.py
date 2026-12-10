@@ -93,7 +93,8 @@ for idx,f in enumerate(files):
   if previous and parse(previous)!=parse(text):raise ValueError(f'Conflicting cached symbol {prefix}:{symbol}')
   missinglibs[prefix][symbol]=text
  reports.append({'sheet':name,'symbol_instances':n,'pins':pins(dest)['pin_total'],'geometry_conflicts':audit(dest)['copper_short_conflicts']})
-root.extend(['(instances (project "'+PROJECT+'" (path "/'+ROOT_ID+'" (page "1"))))','(embedded_fonts no))'])
+# The root page uses sheet_instances. Only child sheets use project instance records.
+root.extend(['(sheet_instances (path "/" (page "1")))','(embedded_fonts no))'])
 (O/(PROJECT+'.kicad_sch')).write_text('\n'.join(root)+'\n')
 (O/(PROJECT+'.kicad_pro')).write_text(json.dumps({'meta':{'filename':PROJECT+'.kicad_pro','version':1}},indent=2)+'\n')
 for prefix,defs in missinglibs.items():

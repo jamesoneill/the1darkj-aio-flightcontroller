@@ -121,5 +121,5 @@
  (property "Sheetname" "29-AI-MAIN-RETENTION" (at 221.27 442.73 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
  (property "Sheetfile" "sheets/29-ai-main-retention.kicad_sch" (at 221.27 477.27 0) (effects (font (size 1.27 1.27)) (justify left top)))
  (instances (project "the1darkj-whoop-aio" (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6" (page "31")))))
-(instances (project "the1darkj-whoop-aio" (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6" (page "1"))))
+(sheet_instances (path "/" (page "1")))
 (embedded_fonts no))
