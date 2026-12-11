@@ -1,5 +1,5 @@
 {
-  "status": "REFERENCE_IMPORT_ONLY_NOT_A_FABRICATION_READY_RF_CIRCUIT",
+  "status": "REV_B0_CONNECTED_SCHEMATIC_DRAFT_NOT_RF_QUALIFIED",
   "upstream": {
     "repository": "https://github.com/AnyLeaf/elrs-hardware",
     "revision": "7302cdf9603394e0e5582ab852437479b31553e1",
@@ -7,11 +7,11 @@
     "copyright": "Copyright 2023 AnyLeaf LLC",
     "schematic": "third_party/anyleaf-elrs/kicad files/single radio schematic.kicad_sch",
     "pcb": "third_party/anyleaf-elrs/kicad files/single radio pcb.kicad_pcb",
-    "hardware_note": "Independent published receiver schematic and PCB, NOT integrated into the the1darkj PCB"
+    "hardware_note": "Pinned independent receiver reference. Its pad-net graph is adapted in RF006 and the B0 schematic; its PCB routing and antenna geometry are not integrated."
   },
   "radio": {
     "candidate_mcu": "ESP8285",
-    "radio_ic": "SX1280",
+    "radio_ic": "SX1281",
     "front_end": "SE2431L",
     "frequency_band_MHz": [2400, 2483.5],
     "reference_antenna_count": 2,
@@ -21,7 +21,7 @@
       "Antenna options (coax/PCB) and stack-up-dependent 50-ohm reference",
       "Separation from 5.8GHz VTX, GPS and motor-switching copper",
       "ESD and RF match network measured VNA / spectrum performance",
-      "1S Li-ion regulator topology and voltage droop",
+      "TPS63802 candidate supply qualification, battery droop and UART back-power",
       "RX software hardware-target mapping and passthrough flashing",
       "BGA/ESC/AI coexistence and 40x40mm placement feasibility"
     ]
@@ -34,19 +34,58 @@
     "must_be_independent_of_ai_power": true,
     "must_failsafe_on_lost_link": true
   },
+  "firmware": {
+    "status": "PINMAP_CANDIDATE_ONLY_NOT_A_FLASHABLE_TARGET",
+    "upstream_target": "RX/Generic 2400 Diversity PA.json",
+    "upstream_target_revision": "c93edbcc6db36fd6d83f0b3f98f9bc3fe4c405b1",
+    "upstream_target_url": "https://github.com/ExpressLRS/Targets/blob/c93edbcc6db36fd6d83f0b3f98f9bc3fe4c405b1/RX/Generic%202400%20Diversity%20PA.json",
+    "candidate_gpio": {
+      "serial_rx": 3, "serial_tx": 1,
+      "radio_busy": 5, "radio_dio1": 4, "radio_miso": 12,
+      "radio_mosi": 13, "radio_nss": 15, "radio_rst": 2, "radio_sck": 14,
+      "ant_ctrl": 9, "power_txen": 10, "button": 0, "led": 16
+    },
+    "qualification_note": "GPIO mapping matches the existing schematic. Upstream PA power values, LNA gain, DC-DC operation, RF modes, ESP flash variant/boot and regulatory configuration require exact-version review and bench qualification. No power table or flashable board target is created.",
+    "esp8285_lifecycle": "NRND in Espressif datasheet revision history November 2025; retain candidate pending sourcing/design decision, no replacement authorized",
+    "esp8285_datasheet": "https://documentation.espressif.com/0a-esp8285_datasheet_en.pdf"
+  },
   "power": {
     "existing_flight_regulated_net": "+3V3_FC",
-    "potential_radio_power": "+3V3_FC or independently filtered 3V3 radio branch, NOT decided",
+    "radio_power_net": "+3V3_ELRS",
+    "regulator_reference": "U670",
+    "candidate_regulator": "TPS63802DLAR",
+    "input_net": "VBAT",
+    "enable_net": "VBAT",
+    "mode_net": "GND",
+    "nominal_output_V": 3.3076923076923075,
+    "reference": "https://www.ti.com/lit/ds/symlink/tps63802.pdf",
+    "topology_note": "Dedicated always-on buck-boost candidate, EN physically on post-shunt VBAT. Shared battery/ground faults and serial back-power remain unvalidated.",
     "do_not_feed_reference_buck_from_3v3_without_regulator_validation": true,
-    "power_off_ai_does_not_cut_radio": true
+    "power_off_ai_does_not_intentionally_switch_radio_rail": true,
+    "measured_mass_g": null,
+    "measured_receiver_current_A": null,
+    "measured_battery_energy_per_flight_Wh": null
+  },
+  "gnss": {
+    "candidate_receiver": "MIA-M10Q",
+    "supply_net": "+3V3_GPS",
+    "supply_source": "+3V3_FC through FB1101",
+    "antenna": "External passive antenna on suitable carrier, short 50-ohm coax; no active-antenna bias source is implemented",
+    "reference": "https://content.u-blox.com/sites/default/files/documents/MIA-M10Q_IntegrationManual_UBX-21028173.pdf",
+    "receiver_tx": "G1 -> FC_GPS_RX -> AT32F435 PB0 pin 18 (USART2 RX MUX6; Artery RM Table 6-2)",
+    "receiver_rx": "H1 <- FC_GPS_TX <- AT32F435 PA2 pin 12 (USART2 TX MUX7; Artery RM Table 6-1)",
+    "fc_mux_reference": "https://www.arterychip.com/download/RM/RM_AT32F435_437_V2.09_EN.pdf",
+    "fc_mux_firmware_reference": "https://github.com/betaflight/betaflight/blob/f788303e009a5d3b5f151345db622bd756b0b7e0/src/platform/AT32/serial_uart_at32f43x.c",
+    "hardware_validated": false
   },
   "validation": {
     "upstream_source_pinned": true,
-    "reference_netlist_imported_to_aio": false,
+    "reference_netlist_imported_to_aio": true,
     "integrated_rf_schematic_native_erc": false,
     "impedance_calculated_from_supplier_stackup": false,
     "pcb_routed_and_native_drc": false,
     "elrs_target_firmware_compiled": false,
-    "binding_failsafe_hardware_tested": false
+    "binding_failsafe_hardware_tested": false,
+    "note": "Connected draft schematic present. Connectivity and native netlist export do not establish RF correctness, physical isolation, firmware compatibility or release approval."
   }
 }

@@ -1,5 +1,7 @@
 # ELRS single-radio reference imported as a pinned Git submodule — not integrated
 
+> Historical reference-import snapshot. Current Rev B0 schematic integration and outstanding qualification work are recorded in [issue #4 RF/GNSS status and plan](elrs-and-gps-integration.md). The actual adapted radio is SX1281; supply007 and RF006 are present in the consolidated B0 hierarchy. This original import-only note is not current release status.
+
 This is a real, MIT-licensed full open-source KiCad RF schematic/PCB source, pinned to the last known AnyLeaf revision. Its presence **does not** qualify the proposed the1darkj 40×40 mm board for manufacture. The upstream complete standalone receiver is physically larger and the component values, RF front-end, available telemetry and antenna options need review for our 1S battery and local GPS/AI/VTX emissions.
 
 To inspect after cloning: `git submodule update --init third_party/anyleaf-elrs`. Review `third_party/anyleaf-elrs/kicad files/single radio schematic.kicad_sch` and its matching layout; update only in a dedicated, separately checked integration copy. Do **not** connect the AIO's regulated 3.3V to the upstream input regulator without validating headroom and transient load.

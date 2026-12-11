@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Verify ELRS upstream reference provenance and interface contract.
+"""Verify pinned ELRS provenance and current connected B0 interface contract.
 
-Does not count as the native RF schematic, a functioning receiver, or a
-manufacturer qualification. `git submodule update --init` fetches source.
+Does not count as native ERC, a functioning receiver, or manufacturer
+qualification. `git submodule update --init` fetches the independent reference.
 """
 from __future__ import annotations
 import configparser
@@ -11,6 +11,8 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from verify_integrated import check as check_integrated
+from extract_reference_padmap import extract
 
 ROOT=Path(__file__).resolve().parents[1]
 CONTRACT=ROOT/'rf/elrs_reference_contract.json'
@@ -35,14 +37,21 @@ def check():
     populated=(refroot/'kicad files/single radio schematic.kicad_sch').is_file()
     if populated:
         text=(refroot/'kicad files/single radio schematic.kicad_sch').read_text()
-        assert all(part in text for part in ('SX1280','ESP8285','SE2431'))
+        assert all(part in text for part in ('SX1281','ESP8285','SE2431'))
         assert (refroot/'LICENSE').read_text().startswith('Copyright 2023 AnyLeaf LLC')
-    # Never claim a source submodule constitutes a connected RF section.
-    assert not data['validation']['reference_netlist_imported_to_aio']
-    assert not data['validation']['integrated_rf_schematic_native_erc']
+        # Exact Git blob digests and reproduced source-pad mapping, rather than
+        # trusting merely that a schematic with plausible part names exists.
+        expected=sorted(line for line in (ROOT/'rf/anyleaf-single-radio-padmap.tsv').read_text().splitlines()
+                        if line and not line.startswith('#'))
+        if extract(refroot)!=expected:
+            raise ValueError('pinned upstream CAD differs from adapted pad-map snapshot')
+    # A pinned source alone does not establish integration. Check actual source
+    # and consolidated sheet endpoints instead of asserting obsolete absence.
+    report=check_integrated(ROOT)
     print('PASS: source pinned, license cited, CRSF interface/failsafe contract defined')
     print(f'UPSTREAM SOURCE PRESENT: {populated} (fetch with git submodule update --init)')
-    print('RF INTEGRATION: BLOCKED — submodule is design reference only')
+    print('RF SCHEMATIC CONNECTIVITY:',report['status'])
+    print('RF HARDWARE/FIRMWARE QUALIFICATION: BLOCKED - no native ERC pass, routed layout, target image or bench evidence')
 
 if __name__=='__main__':
     try: check()
