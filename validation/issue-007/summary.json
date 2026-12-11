@@ -1,0 +1,149 @@
+{
+  "status": "UNFINISHED ENGINEERING PROTOTYPE - FABRICATION BLOCKED",
+  "tested_source_commit": "532f879f7d58da1a831ba4c8ba548c7789764eaf",
+  "host": "Windows PowerShell; KiCad Python 3.11.5; KiCad CLI 10.0.8",
+  "native_checks": {
+    "erc": {
+      "exit_code": 5,
+      "artifact": "validation/issue-007/baseline-erc.json",
+      "sha256": "7f515e5c45ddd657aa503bf25f92226b1677ce4402f4a26ad4c4758b5c5140b6",
+      "counts": {
+        "warning": 1082,
+        "error": 24
+      },
+      "error_types": {
+        "pin_to_pin": 8,
+        "power_pin_not_driven": 15,
+        "pin_not_driven": 1
+      },
+      "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+      ],
+      "ignored_checks": [
+        {
+          "description": "Global label only appears once in the schematic",
+          "key": "single_global_label"
+        },
+        {
+          "description": "Four connection points are joined together",
+          "key": "four_way_junction"
+        },
+        {
+          "description": "SPICE model issue",
+          "key": "simulation_model_issue"
+        },
+        {
+          "description": "Assigned footprint doesn't match footprint filters",
+          "key": "footprint_filter"
+        }
+      ],
+      "ignored_check_count": 4,
+      "excluded_items": 0
+    },
+    "drc": {
+      "exit_code": 5,
+      "artifact": "validation/issue-007/baseline-drc.json",
+      "sha256": "aec7f68d770345d8083bcd3be40f1a7bfd5c430c709ce0046e2a3e3af7760fac",
+      "counts": {
+        "error": 60,
+        "warning": 711
+      },
+      "error_types": {
+        "clearance": 57,
+        "courtyards_overlap": 3
+      },
+      "unconnected_items": 400,
+      "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+      ],
+      "ignored_checks": [
+        {
+          "description": "Footprint has no courtyard defined",
+          "key": "missing_courtyard"
+        },
+        {
+          "description": "Track endpoint not centered on via",
+          "key": "track_not_centered_on_via"
+        },
+        {
+          "description": "Tuning profile track geometries",
+          "key": "tuning_profile_track_geometries"
+        },
+        {
+          "description": "Footprint doesn't match symbol's footprint filters",
+          "key": "footprint_filters_mismatch"
+        },
+        {
+          "description": "Footprint component type doesn't match footprint pads",
+          "key": "footprint_type_mismatch"
+        }
+      ],
+      "ignored_check_count": 5,
+      "excluded_items": 0
+    }
+  },
+  "release_results": {
+    "run_a8_exit": 1,
+    "run_a8_limitation": "gcc unavailable; regression did not complete",
+    "integration_gate_exit": 0,
+    "production_gate_exit": 2,
+    "production_blocker": "manufacturing/production-evidence.json missing",
+    "validation_discovery_exit": 1,
+    "validation_discovery": "106 tests; 7 CRLF deterministic-output failures; 12 historical git path errors and 1 missing cc compiler error",
+    "pre_fab_report_exit": 0,
+    "pre_fab_status": "BLOCKED; reporting succeeded without export",
+    "pre_fab_gate_tests": "21 pass",
+    "production_manifest_tests": "3 pass"
+  },
+  "physical_test_performed": false,
+  "mass_power_impact": "No hardware change; no measured mass, power or endurance result.",
+  "native_input_sha256": {
+    "hardware/rev-b0/DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb": "bb9f76bd146ac96d24a758e18c55c659ca150ca919d38bb8ef9e4a7d3c2394f8",
+    "hardware/rev-b0/libraries/B0_UART.kicad_sym": "6cd1c9f48165ae8f9bd16a6f6be65790e59d90e939ae6a4ae6dda0d433b12fd4",
+    "hardware/rev-b0/libraries/the1darkj-A7-IO.kicad_sym": "183ce0c7202377f35583a943d9884b39b800d1ca5850e8af9059fe88dabd5337",
+    "hardware/rev-b0/libraries/the1darkj-RevB0-AI.kicad_sym": "ae7aabe7288464c99c88a5dfdf5050f19660383ee3f118ba12d9795c01de7c46",
+    "hardware/rev-b0/libraries/The1DarkJ_B0_AUX33.kicad_sym": "051870afd02947488640690e31ff13df82d4cb7d2d8aef5ca108a2ea05dd473f",
+    "hardware/rev-b0/libraries/The1DarkJ_B0_ControlValid034.kicad_sym": "91fbff9e0925418c39951f33fa7e909b3b7ff5c3cc06d1ef2e4eaa1e6e451f6a",
+    "hardware/rev-b0/libraries/The1DarkJ_B0_Discharge035.kicad_sym": "c2018a2235e58d79cd749d9dd27df12b6de4fdec19d945be1375e1bf21a3befc",
+    "hardware/rev-b0/libraries/The1DarkJ_B0_ELRS_Power.kicad_sym": "8e37c88ec9fb58cfa4713e501a59f27d5e3eb3268d93950467ce254bdf3bbc60",
+    "hardware/rev-b0/libraries/The1DarkJ_B0_Interlock036.kicad_sym": "6006ce9bda2a99cc5e0f5f39a3d015244324fed9ee2ca503458d8477dfad1f10",
+    "hardware/rev-b0/libraries/The1DarkJ_B0_Retention037.kicad_sym": "ba49fc8f796252fccce76e999d489bf1182cb1ce3a8be1fdb8bc40db4bba13f6",
+    "hardware/rev-b0/libraries/The1DarkJ_B0_SMPS_Power.kicad_sym": "d9f1c11984d75e1fd94ca08228fb2c80f29ffd1537847424e7170e5780d9581a",
+    "hardware/rev-b0/sheets/01-battery-reservoir.kicad_sch": "d0caf924de98230d46afc5eca7e4b0d7d233b46a9c892f9597b0dbf6bc7a8208",
+    "hardware/rev-b0/sheets/02-regulated-power.kicad_sch": "5e0b862a419174bb424b288b39a1c426ad053b0560924e9dc1a8e4c2ed150cbf",
+    "hardware/rev-b0/sheets/02b-elrs-supply.kicad_sch": "2702b45ab18ddd9b04d0f50aba333d45b7e3d4b5fdaca2f2f60d0af712a20ed6",
+    "hardware/rev-b0/sheets/03-flight-imu.kicad_sch": "a920a93dae830d83add63da0a3a8be7b6ce36b80da6a3d135f373ce8fc0a9e45",
+    "hardware/rev-b0/sheets/04-flow-tof.kicad_sch": "62993708ff71c254aa0b03cee3f5adebee003bdd5a65c5c0e3a42edfb9d5f108",
+    "hardware/rev-b0/sheets/05-camera-tap.kicad_sch": "b7723793e7a3191838e8d558a8a048d2ce889503f3e06c016d3082fca0fec27d",
+    "hardware/rev-b0/sheets/06-vision-memory.kicad_sch": "6a60606e215f35e4505cc484aaff817341cfe19868551599571f674d05384270",
+    "hardware/rev-b0/sheets/07-four-esc.kicad_sch": "9709c0d4e416040ba7af3a8cb366fffc1c45c8fca2576fb585004b7ae4f76b4a",
+    "hardware/rev-b0/sheets/08-current-monitor.kicad_sch": "a7b55f6462f523b12ef8320aab66493ce0ab535abf797cb0bb3a35d06356f26e",
+    "hardware/rev-b0/sheets/09-analogue-video.kicad_sch": "323657469914b28af77abcb49baadfb94797df69607d00c3ad2ea28c2b892774",
+    "hardware/rev-b0/sheets/10-elrs-rf.kicad_sch": "f5fa29083ade3060c762f800881cc667960937cb3abce855a96ebee15354a88f",
+    "hardware/rev-b0/sheets/11-gnss.kicad_sch": "47f79f651be7f946ce05a0ae0294776a28c1824fb0420985ed0dded62256f191",
+    "hardware/rev-b0/sheets/12-usb-swd.kicad_sch": "0a82dea37784d5438f93108027044225faafe95a06a8cd34f0bbd91fb50cb464",
+    "hardware/rev-b0/sheets/13-ai-n657-bga.kicad_sch": "83a570fb2cbc99f3b3220a946511e1df764b1b4d117c984a8c8d82f40797e1e1",
+    "hardware/rev-b0/sheets/14-ai-uart-isolation.kicad_sch": "6778ef53a4c2b62d37a640623b080ac5d1f24735f981818076bb29fd0ecc2142",
+    "hardware/rev-b0/sheets/15-ai-smps-supply.kicad_sch": "a43037203a0d359a7c2f7691d4aa7ea43cbb5a83e085964e69d087e4d262d410",
+    "hardware/rev-b0/sheets/16-ai-main-supply.kicad_sch": "33b5b4eaa44dca747ca308fb85d56820190ac60b553de847179c393d4b316633",
+    "hardware/rev-b0/sheets/17-ai-aon-supply.kicad_sch": "b63c7a7aeb0997f21fcd0aad55eeae3f1bf84a7353d2b92fd46ac116e320bc9a",
+    "hardware/rev-b0/sheets/18-ai-discharge-monitor.kicad_sch": "ec51522301c6965e0df84ff2252c3e49a2a607a0d1e9dc3c25cc6f594168aa38",
+    "hardware/rev-b0/sheets/19-ai-primary-monitor.kicad_sch": "4aa1a2b96bcd95e503c7bc116b0181b224abfffa42c99d5d114dfd3a8fb456c5",
+    "hardware/rev-b0/sheets/20-ai-holdup-input.kicad_sch": "90006f805b008af89089ff6b145fc581a4277b8941b74c74de0e0d637aa69177",
+    "hardware/rev-b0/sheets/21-ai-battery-monitor.kicad_sch": "813e4a83e087167a8eec0ec76439796de9bfd873d464a43eeb0fc15f728f92e9",
+    "hardware/rev-b0/sheets/22-ai-aux33-supply.kicad_sch": "7687615813431c6c84b202962597d5bfa43963de524dcc62682fdb963982ab18",
+    "hardware/rev-b0/sheets/23-ai-startup-permission.kicad_sch": "aeeaf771657463d77fc85f87a55a4292dfb313bc646877673bd40de6ceda4b79",
+    "hardware/rev-b0/sheets/24-ai-aux-discharge-monitor.kicad_sch": "a1fc67fdb494df223faff36807269abbc507f38e115f7de22d20e9861db020f0",
+    "hardware/rev-b0/sheets/25-ai-control-reservoir.kicad_sch": "32a1d760daec4b387931f6420a5f61845b9c12adb451073fd26cd4573c4a6c43",
+    "hardware/rev-b0/sheets/26-ai-control-validity.kicad_sch": "7ee69a17ce7f8f60cce315337f458eb71c9f650978f75dba42d25077b8b2b53c",
+    "hardware/rev-b0/sheets/27-ai-switched-discharge.kicad_sch": "cc360dd751ab1a2086d9ab6eeafaaad4aebecf8b370434dc9a7772920c19664f",
+    "hardware/rev-b0/sheets/28-ai-discharge-veto.kicad_sch": "ed011cc6aeb8b453767ee0002ab0fffaa9b710d3711b0803902d3e6af969511d",
+    "hardware/rev-b0/sheets/29-ai-main-retention.kicad_sch": "34907454a292c8e584f42617fe3f6a66e9ac43f54074a498a47225a8507fbe66",
+    "hardware/rev-b0/the1darkj-whoop-aio.kicad_pro": "5ab7315bd269edcbd9b114543b5c4951bac23d70c6b39c95d00cd86e4ce409a9",
+    "hardware/rev-b0/the1darkj-whoop-aio.kicad_sch": "36cefe45cb1a6335d3e79232290a78402cad13da1598ef3949d6bec66c3fbff1"
+  }
+}

@@ -1,0 +1,5 @@
+19:28:11: Error: Can't create registry key 'HKCU\Software\kicad-cli' (error 5: Access is denied.)
+19:28:11: Error: Can't open registry key 'HKCU\Software\kicad-cli' (error 2: The system cannot find the file specified.)
+Found 771 violations
+Found 400 unconnected items
+Saved DRC Report to validation/issue-007/baseline-drc.json

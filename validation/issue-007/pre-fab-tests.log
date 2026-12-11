@@ -1,0 +1,26 @@
+test_clean_native_erc_and_drc_can_pass (test_pre_fab_gate.NativeReportTests.test_clean_native_erc_and_drc_can_pass) ... ok
+test_disabled_checks_block_even_when_native_reports_no_violations (test_pre_fab_gate.NativeReportTests.test_disabled_checks_block_even_when_native_reports_no_violations) ... ok
+test_hidden_error_warning_or_exclusion_coverage_blocks (test_pre_fab_gate.NativeReportTests.test_hidden_error_warning_or_exclusion_coverage_blocks) ... ok
+test_invalid_json_and_empty_object_never_pass_exit_zero (test_pre_fab_gate.NativeReportTests.test_invalid_json_and_empty_object_never_pass_exit_zero) ... ok
+test_malformed_severity_coverage_and_excluded_flag_block (test_pre_fab_gate.NativeReportTests.test_malformed_severity_coverage_and_excluded_flag_block) ... ok
+test_missing_or_malformed_ignored_checks_metadata_blocks (test_pre_fab_gate.NativeReportTests.test_missing_or_malformed_ignored_checks_metadata_blocks) ... ok
+test_native_failure_cannot_be_overridden_by_clean_report (test_pre_fab_gate.NativeReportTests.test_native_failure_cannot_be_overridden_by_clean_report) ... ok
+test_omitted_error_severity_and_unknown_schema_block (test_pre_fab_gate.NativeReportTests.test_omitted_error_severity_and_unknown_schema_block) ... ok
+test_report_errors_block_even_with_exit_zero (test_pre_fab_gate.NativeReportTests.test_report_errors_block_even_with_exit_zero) ... ok
+test_stale_report_is_removed_and_cannot_replace_missing_output (test_pre_fab_gate.NativeReportTests.test_stale_report_is_removed_and_cannot_replace_missing_output) ... ok
+test_unconnected_parity_and_excluded_items_block (test_pre_fab_gate.NativeReportTests.test_unconnected_parity_and_excluded_items_block) ... ok
+test_unknown_violation_severity_blocks (test_pre_fab_gate.NativeReportTests.test_unknown_violation_severity_blocks) ... ok
+test_warnings_remain_visible_for_independent_review (test_pre_fab_gate.NativeReportTests.test_warnings_remain_visible_for_independent_review) ... ok
+test_wrong_source_and_missing_sections_block (test_pre_fab_gate.NativeReportTests.test_wrong_source_and_missing_sections_block) ... ok
+test_actual_consolidated_sheets_are_required_and_linked (test_pre_fab_gate.PreFabTests.test_actual_consolidated_sheets_are_required_and_linked) ... ok
+test_duplicate_references_rejected (test_pre_fab_gate.PreFabTests.test_duplicate_references_rejected) ... ok
+test_indented_board_and_nested_nets (test_pre_fab_gate.PreFabTests.test_indented_board_and_nested_nets) ... ok
+test_manifest_binds_child_and_bom (test_pre_fab_gate.PreFabTests.test_manifest_binds_child_and_bom) ... ok
+test_missing_input_fails_closed (test_pre_fab_gate.PreFabTests.test_missing_input_fails_closed) ... ok
+test_missing_power_sheet_blocks_even_if_root_links_it (test_pre_fab_gate.PreFabTests.test_missing_power_sheet_blocks_even_if_root_links_it) ... ok
+test_outline_is_not_routed (test_pre_fab_gate.PreFabTests.test_outline_is_not_routed) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.508s
+
+OK
