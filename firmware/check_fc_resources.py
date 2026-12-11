@@ -46,10 +46,13 @@ def audit(netlist: Path, pin_map: Path = PIN_MAP, header: Path = HEADER) -> dict
     with pin_map.open(newline="", encoding="utf-8") as stream:
         rows = list(csv.DictReader(stream))
     header_text = header.read_text(encoding="utf-8")
-    # Strip comments before interpreting preprocessor definitions.
-    uncommented = re.sub(r"/\*.*?\*/|//[^\n]*", "", header_text, flags=re.S)
+    # C translation splices backslash-newline before removing comments. Honor
+    # that order so split directives and continued // comments cannot bypass
+    # duplicate checks. This remains a deliberately limited fragment checker.
+    spliced = header_text.replace("\\\n", "")
+    uncommented = re.sub(r"/\*.*?\*/|//[^\n]*", " ", spliced, flags=re.S)
     definitions: dict[str, list[str]] = {}
-    for name, value in re.findall(r"^\s*#define\s+(\w+)\s+([^\n]+)", uncommented, re.M):
+    for name, value in re.findall(r"^\s*#\s*define\s+(\w+)\s+([^\n]+)", uncommented, re.M):
         definitions.setdefault(name, []).append(value.strip())
     errors = []
     if re.search(r"^\s*#\s*(?:if|ifdef|ifndef|elif|else|undef|include)\b", uncommented, re.M):

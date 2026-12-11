@@ -8,7 +8,7 @@ Date: 11 December 2026. Issue: [#5](https://github.com/jamesoneill/the1darkj-aio
 
 The new stateful advisory receiver combines the previously separate CRC/decode, safety and replay checks. Its polling API expires advice during UART silence and revokes it immediately when any safety predicate fails. Rejected advice is zeroed. Invalid frames, timeout and safety recovery cannot erase replay history or reactivate cached advice. These are host-tested software properties; no motor-control path has been added.
 
-The resource checker compares a fresh native Rev B0 schematic netlist against the existing provisional FC pin allocation and resource fragment. It detects changed MCU pins, UART direction swaps, motor resource drift, missing/duplicate assignments, wrong timer occurrences and DMA collisions. Its JSON explicitly reports that target firmware is not built and fabrication is not released. Thirteen mutation tests exercise these failure cases under normal validation discovery.
+The resource checker compares a fresh native Rev B0 schematic netlist against the existing provisional FC pin allocation and resource fragment. It detects changed MCU pins, UART direction swaps, motor resource drift, missing/duplicate assignments, wrong timer occurrences and DMA collisions. Its JSON explicitly reports that target firmware is not built and fabrication is not released. Sixteen mutation tests exercise these failure cases under normal validation discovery.
 
 Coordinated scope exception: `validation/test_fc_resources.py` belongs to this issue's feature tests; the independent validation lane was notified before creation. No schematic, PCB, release gate, supplier rating or manufacturing permission was changed.
 
@@ -39,7 +39,7 @@ PB0 was also checked independently against the manufacturer [reference manual V2
 |---|---|
 | MSVC 19.44 C11, `/W4 /WX /O2`, `ai_link.c` + `test_ai_link.c` | Passed original protocol checks and new stateful receive/poll cases, including all seven safety-loss transitions, sequence/timestamp wrap, expiry, rejection clearing and no revival |
 | Same compiler, `ai_link.c` + `test_ai_link_fuzz.c` | Passed 100,000 deterministic wire-frame mutations and seven safety predicates |
-| Python 3.11.5 `unittest` resource mutations | 13 passed |
+| Python 3.11.5 `unittest` resource mutations | 16 passed |
 | Native KiCad 10.0.8 netlist export + resource checker | Passed consistency checks; no electrical acceptance implied |
 | GCC sanitizer regression | Not executed locally: GCC/WSL unavailable; existing Linux CI compiles the expanded `test_ai_link.c` and fuzz test through `validation/run_a7.py` |
 | Real target compilation, flashing and physical validation | Not performed |
@@ -66,6 +66,8 @@ C:\Users\ginge\AppData\Local\Temp\aio-ai-link-fuzz.exe
 ```
 
 These MSVC runs used no sanitizers and are not replacements for the GCC sanitizer CI checks. The helper's hard bounds remain unvalidated proposals, not demonstrated flight-control limits.
+
+Independent software review found no high safety blocker in the receiver under its documented clock/poll contract. The reviewer identified a resource-parser bypass through legal `# define` whitespace; this was corrected along with C backslash-newline normalization before comment stripping. Three added mutations cover spaced and split duplicate overrides and continued line comments. Review did not qualify hardware or a target build.
 
 ## Remaining milestones and acceptance evidence
 

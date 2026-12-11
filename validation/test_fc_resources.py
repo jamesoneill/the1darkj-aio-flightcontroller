@@ -77,6 +77,20 @@ class FlightResourceTests(unittest.TestCase):
             stream.write("\n#define UART1_RX_PIN PA9\n")
         self.assertFalse(self.result()["resource_consistency_passed"])
 
+    def test_spaced_duplicate_directive_is_rejected(self):
+        with self.header.open("a", encoding="utf-8") as stream:
+            stream.write("\n# define MOTOR1_PIN PB7\n")
+        self.assertFalse(self.result()["resource_consistency_passed"])
+
+    def test_split_duplicate_directive_is_rejected(self):
+        with self.header.open("a", encoding="utf-8") as stream:
+            stream.write("\n#de\\\nfine MOTOR1_PIN PB7\n")
+        self.assertFalse(self.result()["resource_consistency_passed"])
+
+    def test_continued_line_comment_does_not_create_a_directive(self):
+        with self.header.open("a", encoding="utf-8") as stream:
+            stream.write("\n// ignored continuation \\\n#define MOTOR1_PIN PB7\n")
+        self.assertTrue(self.result()["resource_consistency_passed"])
     def test_timer_points_at_wrong_motor(self):
         self.change_header("TIMER_PIN_MAP(0, PB6, 1, 0)", "TIMER_PIN_MAP(0, PB7, 1, 0)")
         self.assertFalse(self.result()["resource_consistency_passed"])
