@@ -1,0 +1,14 @@
+{
+  "patch_counts": {
+    "04-flow-tof.kicad_sch": 19,
+    "07-four-esc.kicad_sch": 0,
+    "05-camera-tap.kicad_sch": 0,
+    "02-regulated-power.kicad_sch": 0,
+    "01-battery-reservoir.kicad_sch": 0,
+    "06-vision-memory.kicad_sch": 1,
+    "03-flight-imu.kicad_sch": 0,
+    "08-current-monitor.kicad_sch": 0
+  },
+  "total": 20,
+  "remaining_unintentional_opens_expected": 0
+}

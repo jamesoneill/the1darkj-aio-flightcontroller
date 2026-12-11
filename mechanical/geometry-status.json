@@ -1,0 +1,7 @@
+{
+  "board_mm_legacy": 33,
+  "board_mm_trial": 40,
+  "hole_pitch_mm": 25.5,
+  "hole_diameter_mm_placeholder": 3.0,
+  "note": "Illustrative zones; NOT PCB routing or manufacturer constraints; original Rev A4 PCB remains 33mm unmodified; 40mm is only an option"
+}

@@ -1,0 +1,1121 @@
+{
+  "revision": "A6",
+  "file_count_without_manifest": 223,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2631,
+      "sha256": "c84c83c7e64eb055e95cd516b9f62dc4f65fcde2357c8013ea060863ea74178f"
+    },
+    {
+      "path": "docs/Rev-A6-Engineering-Review.md",
+      "bytes": 11618,
+      "sha256": "c72f3eaed06461224617a93f2063c98001ec4c16b0d03816177bc0e37ae529c2"
+    },
+    {
+      "path": "esc/The1DarkJ_ESC4.kicad_sym",
+      "bytes": 6856,
+      "sha256": "48e68a5bda4dabb5d370a85deafbfff8c9a75e51b5ddaf4fb81d5beed3117fe3"
+    },
+    {
+      "path": "esc/WhoopAIO.pretty/Motor_Phase_Pad.kicad_mod",
+      "bytes": 975,
+      "sha256": "626547d93b93560add1c1427c52a8b9bd5ee52f246f5944afef6334ffc4cc546"
+    },
+    {
+      "path": "esc/esc4-bom.csv",
+      "bytes": 16303,
+      "sha256": "a06a3d4fa1c435c6065aa5e33b530d911c9bb38c093bdf1f13cdcacc84a5fdf8"
+    },
+    {
+      "path": "esc/esc4-netlist-intent.csv",
+      "bytes": 8399,
+      "sha256": "854375da908ac9ce0e93fffa0eb04e517d70e9ec543a84d531a877aceff9417b"
+    },
+    {
+      "path": "esc/fp-lib-table",
+      "bytes": 27,
+      "sha256": "c712cfa161419912eea8e73616d62224ee9ee44d321b4ab68962ff6fa11ad92a"
+    },
+    {
+      "path": "esc/generate_esc4.py",
+      "bytes": 13369,
+      "sha256": "26ae01663f8e42bb96a70a2b41b59adedf774d0e5424eb14d3db69059efc6c50"
+    },
+    {
+      "path": "esc/static-esc-checks.json",
+      "bytes": 432,
+      "sha256": "afaa02a03fc996758daf9139a7333d8b77730f10076be0fcba76a2895243c5ba"
+    },
+    {
+      "path": "esc/sym-lib-table",
+      "bytes": 173,
+      "sha256": "19699e68d5e85df5b42ebeb9d1f8d34008577fda1ce53542a2d20a614363daac"
+    },
+    {
+      "path": "esc/the1darkj-esc4-rev-a6.kicad_pro",
+      "bytes": 87,
+      "sha256": "644d0244bbffdb8c680fd86352bbe252e6384c441babe007e62f5af6638ea260"
+    },
+    {
+      "path": "esc/the1darkj-esc4-rev-a6.kicad_sch",
+      "bytes": 254757,
+      "sha256": "9fd872b69b9671767884f05f69deba5ebebe64bb28e53650260a89d5207790fd"
+    },
+    {
+      "path": "firmware/README.md",
+      "bytes": 2140,
+      "sha256": "afc2038ef536447384df08a00b8c00dd453f4b6e9e0583111718510e5798d743"
+    },
+    {
+      "path": "firmware/ai_link.c",
+      "bytes": 3290,
+      "sha256": "2b93a280c12b7fb6ec0a7378a93be3a1f70d599a81372fc3156da03fe2b9cb6c"
+    },
+    {
+      "path": "firmware/ai_link.h",
+      "bytes": 1948,
+      "sha256": "7612a700f6c250f3d4767a15729512ddf1a375b00ddebaa0e3b4600a405663b2"
+    },
+    {
+      "path": "firmware/test_ai_link.c",
+      "bytes": 2511,
+      "sha256": "3c0d7c01aa9f476c09ea884e03cfd56d3e402fc0281664fbb2a2be47dde3e15d"
+    },
+    {
+      "path": "integrated/01-battery-reservoir.kicad_sch",
+      "bytes": 20705,
+      "sha256": "2df9744dfae399cad25aaab375e56fe20e0814a7b8be8176cd508b5a838801fa"
+    },
+    {
+      "path": "integrated/02-regulated-power.kicad_sch",
+      "bytes": 62209,
+      "sha256": "79387f03304ddc007adc30fc6f65500c3681d48101f85bb11003561c30799b0e"
+    },
+    {
+      "path": "integrated/03-flight-imu.kicad_sch",
+      "bytes": 95004,
+      "sha256": "d84e04ed579d523a3dd7ea733ffbf4d0ed8995ba081d82973a105a56fdf4bcb8"
+    },
+    {
+      "path": "integrated/04-flow-tof.kicad_sch",
+      "bytes": 76045,
+      "sha256": "8d3c3c758fc65df0abce33a6e33e7f9880501c6ab1fe1cb7c6a5f4a9ca76132a"
+    },
+    {
+      "path": "integrated/05-camera-tap.kicad_sch",
+      "bytes": 85838,
+      "sha256": "ba97c9894402aa7f01c232410329c9dc90eafdb1ab3b985f49e40133e7cef7a6"
+    },
+    {
+      "path": "integrated/06-vision-memory.kicad_sch",
+      "bytes": 32426,
+      "sha256": "6ae386d213ab50a8b88da09558d7facc761774c96d6004d867fbfc0a7e7cdbae"
+    },
+    {
+      "path": "integrated/07-four-esc.kicad_sch",
+      "bytes": 263773,
+      "sha256": "0b1285cd78c4f7c9063c841960745ff0ef333c0ea26ab9b07a5a4990e057e82c"
+    },
+    {
+      "path": "integrated/08-current-monitor.kicad_sch",
+      "bytes": 12487,
+      "sha256": "02ab86e6414f77607f54d60ec68cf380b5b1d897376a6eca4898cd2a96e3d0a2"
+    },
+    {
+      "path": "integrated/build_project.py",
+      "bytes": 6058,
+      "sha256": "7bec823339fbde73b646179b90cd9572846cd4f62f0cb576830a7cd9b723ee75"
+    },
+    {
+      "path": "integrated/footprint-resolution.csv",
+      "bytes": 3360,
+      "sha256": "30994e456395ebdbddad5bf7b064389c64fdee9d5e2e21557c3c36d17fa09710"
+    },
+    {
+      "path": "integrated/fp-lib-table",
+      "bytes": 2488,
+      "sha256": "1202ff17171c7c49a2ebdb9a9e0d3f8c68369dcab6a58ba7c95b7ad9c46685e0"
+    },
+    {
+      "path": "integrated/integration-audit.json",
+      "bytes": 4338,
+      "sha256": "e5ce74879f29883288feeb64b9aed77c86fda7c234a26948d095cc9b5df187c4"
+    },
+    {
+      "path": "integrated/prepare_libraries.py",
+      "bytes": 3444,
+      "sha256": "c22bd1e7dc81ff5598dc02f9aabfa0e40ca56dab5473690be75172ef69c0d5bd"
+    },
+    {
+      "path": "integrated/shared-net-crosswalk.csv",
+      "bytes": 1221,
+      "sha256": "3cce2ab95b5d56b41de721aa7036a0bb57538983ad3f1d95f32fd632c43c0425"
+    },
+    {
+      "path": "integrated/sym-lib-table",
+      "bytes": 1781,
+      "sha256": "42f5ba413e3675bc52a5230ccc6eec406743d632e7b5e9328f7f8483ba6fbd2e"
+    },
+    {
+      "path": "integrated/the1darkj-whoop-aio-a6.kicad_pro",
+      "bytes": 89,
+      "sha256": "c21fd660c9d789461bb3f639d49bca8c0b20ca54fe54fc0e28c9a0a25abf9771"
+    },
+    {
+      "path": "integrated/the1darkj-whoop-aio-a6.kicad_sch",
+      "bytes": 4604,
+      "sha256": "ad1c8ff0ff74491a15c5db5b18089f6c27932b42439d4f66ad5b09a246a25236"
+    },
+    {
+      "path": "manufacturing/four-board-build-matrix.csv",
+      "bytes": 3167,
+      "sha256": "034abf07685c24bb8fc63fc815147e5f6c220b25269d822b8d4f10448708c9ef"
+    },
+    {
+      "path": "manufacturing/make_four_board_plan.py",
+      "bytes": 5635,
+      "sha256": "9ffd997033bd586f05d47674eef7130b3795268670e51202255f423daf38cd6b"
+    },
+    {
+      "path": "manufacturing/purchasing-hold.json",
+      "bytes": 327,
+      "sha256": "9d6d861ca080127193817b2c31df5068faf535f4fbe77a4cb1bfa68cd4476b9d"
+    },
+    {
+      "path": "manufacturing/unit-validation-records.csv",
+      "bytes": 5146,
+      "sha256": "8c9e3e43163c6bc84311f84bab8427b5281ea0e2f1b8734071e36828cbdf96e1"
+    },
+    {
+      "path": "mechanical/board-envelope-study.csv",
+      "bytes": 939,
+      "sha256": "6630d93d11a0bc7451e1934e15ebfc960f851bab56e01a83e0c6f8ddeb0f5590"
+    },
+    {
+      "path": "mechanical/board_fit_study.py",
+      "bytes": 5463,
+      "sha256": "6f09336a48ddb796a2ae50c465b039f49ba1e0d2a75303ccbe2ee6b02df553da"
+    },
+    {
+      "path": "mechanical/geometry-status.json",
+      "bytes": 262,
+      "sha256": "ecf9c50cc272579b14ff9354eccea14eb8132eebd3da481a0a2369f242aff7b2"
+    },
+    {
+      "path": "mechanical/rev-a6-board-envelope.png",
+      "bytes": 298938,
+      "sha256": "e86e424bbe1deb9a31831c14ddaef95c6a68d8dca9ec02403ecda3e916c3171a"
+    },
+    {
+      "path": "monitor/The1DarkJ_Current.kicad_sym",
+      "bytes": 2324,
+      "sha256": "7134f0e46429d52cd05f0bad2ba168a0060c4a297e1998b1722f5253ae682fa0"
+    },
+    {
+      "path": "monitor/current-monitor-bom.csv",
+      "bytes": 628,
+      "sha256": "7139081d3d596db17c9b5a7160add122ee27c2328dfcd9da630989a684e6da17"
+    },
+    {
+      "path": "monitor/current-monitor-checks.json",
+      "bytes": 413,
+      "sha256": "23a1e12affa8b182f07edb7e1a08d5b62cb5a876f1dbc0ce2147ad3102b778bb"
+    },
+    {
+      "path": "monitor/generate_current_monitor.py",
+      "bytes": 6242,
+      "sha256": "b32789f605fd9428d95c124a479e26acd96091ce8c92b755be2ec6bd6f89db5f"
+    },
+    {
+      "path": "monitor/sym-lib-table",
+      "bytes": 169,
+      "sha256": "a0112fb4c5e6d12621e57f5e37de2302b67271e3ae9d773830ab9f5dffa40e14"
+    },
+    {
+      "path": "monitor/whoop-current-monitor-a6.kicad_pro",
+      "bytes": 91,
+      "sha256": "b63562cb44f5845f39b7472f511138642e6499d7fcc62f5549da5ce193d2f55b"
+    },
+    {
+      "path": "monitor/whoop-current-monitor-a6.kicad_sch",
+      "bytes": 12487,
+      "sha256": "02ab86e6414f77607f54d60ec68cf380b5b1d897376a6eca4898cd2a96e3d0a2"
+    },
+    {
+      "path": "rev-a5-source/INDEX.md",
+      "bytes": 960,
+      "sha256": "7a01318cb66df5ff8788f7a0bc275498db75926dae97bebe531c7e04b959da04"
+    },
+    {
+      "path": "rev-a5-source/README.md",
+      "bytes": 14819,
+      "sha256": "00d239f1c677036945d616b89c655123ddfd6c8398470a357ac9e43da323ce13"
+    },
+    {
+      "path": "rev-a5-source/REV-A5-CHANGELOG.md",
+      "bytes": 1253,
+      "sha256": "18942cb7940ab737b605bfa677f939bd8494514d16725e2c772647dbcf3e4afb"
+    },
+    {
+      "path": "rev-a5-source/create_a5_power.py",
+      "bytes": 17645,
+      "sha256": "70f8065d0cb9481f1819e3ab5174670317cb966f91b79d1cc3673c0efb2821f4"
+    },
+    {
+      "path": "rev-a5-source/flight/README.md",
+      "bytes": 10185,
+      "sha256": "e50eef3402c1a9cb52cab7884742575e76524a2242408d6d964835c90748a14e"
+    },
+    {
+      "path": "rev-a5-source/flight/betaflight-resources.h",
+      "bytes": 4111,
+      "sha256": "d218f364f7a029e1e655bba2527f105d1b11daa97405020be5ca682c18e112bd"
+    },
+    {
+      "path": "rev-a5-source/flight/esc-elrs-feasibility.md",
+      "bytes": 7433,
+      "sha256": "e602d7aa64a59964118ec25b97a141bbb49ea7653067b6626e4415c6fb953c34"
+    },
+    {
+      "path": "rev-a5-source/flight/fc-components.json",
+      "bytes": 11479,
+      "sha256": "04d1edf15dac2b738375e030d41faee95b6f4f2ea55f8b2c2cebf8158a070edf"
+    },
+    {
+      "path": "rev-a5-source/flight/fc-subsection-bom.csv",
+      "bytes": 3705,
+      "sha256": "d44afd589b6ed15dcf3fe1b8677919f4da9913fdb0ea2934f9d9cc6fc42fe1c3"
+    },
+    {
+      "path": "rev-a5-source/flight/generate_fc.py",
+      "bytes": 19342,
+      "sha256": "7d805d3eb11b5f281f8cdbe18420a1e04216d1e2b5a2a37cd96494e18d31625d"
+    },
+    {
+      "path": "rev-a5-source/flight/pin-resource-allocation.csv",
+      "bytes": 7793,
+      "sha256": "567c1a8fb0a16a45258c896a63357a5989f9052f3b97220a6577fb92b2d981da"
+    },
+    {
+      "path": "rev-a5-source/flight/source-register.md",
+      "bytes": 5450,
+      "sha256": "3b442a44984c27b2448ffc11842e9943853004dc8f51f02c5288cf9147f9f0d1"
+    },
+    {
+      "path": "rev-a5-source/flight/source-revisions.json",
+      "bytes": 912,
+      "sha256": "8e00f53a0f2f6574123f5281f06c12d248e0cd2bc0036304ba504a73009dc29d"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/AIO_FC.pretty/AT32F435CGU7_QFN48_6x6_P0.4_EP3.17.kicad_mod",
+      "bytes": 6685,
+      "sha256": "4aa2be59a0a0e877f3601ef2119af9292d9cb24e1b9f7b4296b0fe71286e98fb"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/connectivity-audit.json",
+      "bytes": 533,
+      "sha256": "b03403614032b1bbd4a7b9d0d3ffeeb69dc98c9120e26b3eca285c63e8daf782"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/erc.json",
+      "bytes": 18837,
+      "sha256": "cf933a1e3926f94e57f98b3ea74415bd4f2e41375a0345f9dd75fb018d824cb4"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/fc-schematic-preview.png",
+      "bytes": 120766,
+      "sha256": "dec2d1c331f63099d8ed87051df044a3271ec5ba541af202ae614a953e42c460"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/fp-lib-table",
+      "bytes": 821,
+      "sha256": "6290e91f99f79ea16a35cb5a841e1c694c0e8e5a58a9c57bf18d195d54364a33"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/netlist.xml",
+      "bytes": 53427,
+      "sha256": "7f05632598adbadb321848ac4e62fca1e9aafe77bbcd18b254c9a918746b0d7b"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/sym-lib-table",
+      "bytes": 592,
+      "sha256": "efe387fdf02a044c80eae9f2ec6995f42c076d8ef390cebc6128421f609f4f5d"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/vendor/AIO_FC.kicad_sym",
+      "bytes": 10784,
+      "sha256": "37315d017d08dc634f12c5644add2c175b7787b5fba9332af93d780e4562853e"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod",
+      "bytes": 1936,
+      "sha256": "0403382fc4583ed510b461b1fa4a36dfaec6f4c0d9b1a67e6b0027837a54e1b5"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod",
+      "bytes": 1928,
+      "sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/vendor/Connector.kicad_sym",
+      "bytes": 1884,
+      "sha256": "eced8da8df14ab6c962bf647bd2dcd6ff0d7930bcfe3a0ea93eb5a3b475dec90"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/vendor/Crystal.pretty/Crystal_SMD_3225-4Pin_3.2x2.5mm.kicad_mod",
+      "bytes": 2150,
+      "sha256": "7648bca15399a8bd7856b5da6a1d2bc3a87049dc63958f8e8a3ab7409941a8e4"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/vendor/Device.kicad_sym",
+      "bytes": 8546,
+      "sha256": "4e1c442f471b52c86f9229d196853c30d23d73380c0717323d21067beef02ed3"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/vendor/KICAD_FOOTPRINT_LICENSE.md",
+      "bytes": 2105,
+      "sha256": "285b027a721577d0bc0198f36e948c6c282ddaa4b58fef8ed826749576eb0aef"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/vendor/KICAD_LIBRARY_LICENSE.md",
+      "bytes": 2105,
+      "sha256": "285b027a721577d0bc0198f36e948c6c282ddaa4b58fef8ed826749576eb0aef"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/vendor/KICAD_LIBRARY_LICENSE_GITLAB.md",
+      "bytes": 2101,
+      "sha256": "45d2bce75e5a4208f5afb01b8fb2c406e700371c4fe2b5f5cd5c443d46db4d8f"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/vendor/NOTICE.md",
+      "bytes": 948,
+      "sha256": "0c2d53af9ccf8464bdf980f3842db3314e831a3e491f9e64c0cdb1e845cf2e86"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/vendor/Package_LGA.pretty/LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y.kicad_mod",
+      "bytes": 4227,
+      "sha256": "0484532e7987014dc4fb9505de57868e23da41a6c5f10673c4e221600d489ace"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod",
+      "bytes": 1937,
+      "sha256": "e05c7605248c220836f642ed1f526133edf0374acdfd5bb2631e58b4e377acfb"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/vendor/TestPoint.pretty/TestPoint_Pad_D1.0mm.kicad_mod",
+      "bytes": 1748,
+      "sha256": "6d602c576b4ab0de29fa4cc096f419a62e828ba45ceee30c1263d86b420b2b12"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/vendor/power.kicad_sym",
+      "bytes": 1832,
+      "sha256": "0c1f7b5733ceb2c06cf7eeddb39d52061bb900f18904cc5915d300f9f9af383e"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/whoop-fc-imu-rev-a4.kicad_pro",
+      "bytes": 86,
+      "sha256": "c0c716aab9ef468855dce4debfc586db484e0b843ccd9e576a3cd1202e14724f"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/whoop-fc-imu-rev-a4.kicad_sch",
+      "bytes": 92382,
+      "sha256": "2adcb78d17e1e5eddfa542d6d03b43eef093fd0302a0733cf8d42a22cfabe19b"
+    },
+    {
+      "path": "rev-a5-source/flight/subsection/whoop-fc-imu-rev-a4.pdf",
+      "bytes": 162840,
+      "sha256": "13affae4b7b05ef531f8380c55e9bbc5b30b47bc5c86af7034fa3fd26ed097c3"
+    },
+    {
+      "path": "rev-a5-source/flight/upstream-source-audit.csv",
+      "bytes": 7817,
+      "sha256": "454eca660c18fc8ec60976632bfdf51b2adf084e2bcb38a820022377335456b9"
+    },
+    {
+      "path": "rev-a5-source/flight/verify_fc.py",
+      "bytes": 1669,
+      "sha256": "654f05aac60068d33f56354be01d24a30f361d3548f11bccd3cfecb25ef02396"
+    },
+    {
+      "path": "rev-a5-source/footprint-review.json",
+      "bytes": 505,
+      "sha256": "0068e6895882e1532434830cd59ae11e42d72678c5a2fc423ba1fcbb6b81dade"
+    },
+    {
+      "path": "rev-a5-source/four-unit-bringup-record.csv",
+      "bytes": 654,
+      "sha256": "1f8bce6a02ff648d4e3eba3c588848103204f8f330b1a87800b8c1a1f9371bf3"
+    },
+    {
+      "path": "rev-a5-source/integration_a5.py",
+      "bytes": 4490,
+      "sha256": "43c46498529ee362efe07dae4aa50a76c5104915a2baafccfdced939723aacc9"
+    },
+    {
+      "path": "rev-a5-source/manifest.json",
+      "bytes": 25653,
+      "sha256": "ced17e5a7265db85cd0aff06bcd944ae82773f890d7441f0a9ff7082b38c4f2a"
+    },
+    {
+      "path": "rev-a5-source/mechanical/README.md",
+      "bytes": 10422,
+      "sha256": "a26540ca2ed45135cf32a3aaa0ab5fe817dbb7e7562b70d23b7914513f97cffd"
+    },
+    {
+      "path": "rev-a5-source/mechanical/WhoopAIO.pretty/Battery_2_Pads_DRAFT.kicad_mod",
+      "bytes": 656,
+      "sha256": "0f13847a4aa7f4fc5b577609096444777b224b1e5d937ab30a6a26752adf40fd"
+    },
+    {
+      "path": "rev-a5-source/mechanical/WhoopAIO.pretty/Camera_3_Pads_DRAFT.kicad_mod",
+      "bytes": 754,
+      "sha256": "18be89417a66dac6afa4fad790a80447a363587500430f629c35341ef59b62e0"
+    },
+    {
+      "path": "rev-a5-source/mechanical/WhoopAIO.pretty/Debug_6_Pads_DRAFT.kicad_mod",
+      "bytes": 1056,
+      "sha256": "0f761c7071e1dec2b7e702277d06d622283939f778aab2b8e80f116762910113"
+    },
+    {
+      "path": "rev-a5-source/mechanical/WhoopAIO.pretty/Front_Arrow_Silk_4x5.kicad_mod",
+      "bytes": 637,
+      "sha256": "7e4d0656f12e871fb870542049407d587dc0f1e69d989e04607ed2dcd09d7b31"
+    },
+    {
+      "path": "rev-a5-source/mechanical/WhoopAIO.pretty/Front_ToF_6_Pads_DRAFT.kicad_mod",
+      "bytes": 1058,
+      "sha256": "d22a63e9c2a0f06874a53768bfa6d0773b07dee2250d30814ba3997ebac6b2be"
+    },
+    {
+      "path": "rev-a5-source/mechanical/WhoopAIO.pretty/Motor_3_Phase_Pads_DRAFT.kicad_mod",
+      "bytes": 764,
+      "sha256": "1d17a7b7f189461344dd35f27c15dbddc082f41371630938618f8ac87df7626c"
+    },
+    {
+      "path": "rev-a5-source/mechanical/compose_review.py",
+      "bytes": 3410,
+      "sha256": "67eb8830b76fb21de42984945ab5af8cdacb8903ca763e5d3ea5accdfb70b942"
+    },
+    {
+      "path": "rev-a5-source/mechanical/dimensioned-mechanical.png",
+      "bytes": 1278544,
+      "sha256": "c256b0556269ffbfd94bd6f7e6aa26a37303c5d24b07c0dd279bc32c205fc060"
+    },
+    {
+      "path": "rev-a5-source/mechanical/dimensioned-mechanical.svg",
+      "bytes": 88500,
+      "sha256": "1a83a21309e87fbba0bfe7e71409c1081c12d7fec2438ffa86850f7b5ce141e2"
+    },
+    {
+      "path": "rev-a5-source/mechanical/fp-lib-table",
+      "bytes": 161,
+      "sha256": "40af8112f64236e06897daaef4191f23be2e28f072490be10635b7844b70f652"
+    },
+    {
+      "path": "rev-a5-source/mechanical/generate_mechanical.py",
+      "bytes": 12376,
+      "sha256": "05e001cbf92f9d039f6b5ffbd94873e30d14d7513b7cb501ba4323bc6efaec9a"
+    },
+    {
+      "path": "rev-a5-source/mechanical/geometry.json",
+      "bytes": 1719,
+      "sha256": "33bacadd34e7a19948f3b4c1b512abad34437933a95a711c114d2ec0d23ba40f"
+    },
+    {
+      "path": "rev-a5-source/mechanical/mechanical-review.png",
+      "bytes": 279602,
+      "sha256": "52bd4369fa6a0d57d8cdec2fade57c9b367fcba27861f0d0ab090a607b8f4698"
+    },
+    {
+      "path": "rev-a5-source/mechanical/mechanical-review.svg",
+      "bytes": 330628,
+      "sha256": "88997783f6e3e5c7e5c7b865faffece4edeb8160e42231c12046edf9db63b89c"
+    },
+    {
+      "path": "rev-a5-source/mechanical/native-render.log",
+      "bytes": 7849,
+      "sha256": "6dca10cd141cdb909ceaae27fb75eed23cc8a0211bdd8ca264ca59c0a8ea92c5"
+    },
+    {
+      "path": "rev-a5-source/mechanical/plots/back-native.png",
+      "bytes": 287246,
+      "sha256": "5bd196f67889678efee81c3a4b06d23a7d734c3875b5ed171fcd42fd8497af6f"
+    },
+    {
+      "path": "rev-a5-source/mechanical/plots/back-native.svg",
+      "bytes": 14647,
+      "sha256": "0c266ad27c48b65e9218e24711a6fe06dd311473cbcc8d09301ee821b8683995"
+    },
+    {
+      "path": "rev-a5-source/mechanical/plots/dimensioned-native.svg",
+      "bytes": 88465,
+      "sha256": "4cff75f504af894e745ccf25067aeaebe1551109ad3eca294e75d9cb512670cb"
+    },
+    {
+      "path": "rev-a5-source/mechanical/plots/front-native.png",
+      "bytes": 500583,
+      "sha256": "136722d5e8bead706e78fc2f01938ae5ca8653efc90f5213e3f091358f8aff6b"
+    },
+    {
+      "path": "rev-a5-source/mechanical/plots/front-native.svg",
+      "bytes": 41663,
+      "sha256": "64bf09903255b28aa71e454fc18e05bf74ad9382b34adf3f8656cc5df87c90d9"
+    },
+    {
+      "path": "rev-a5-source/mechanical/render_native.sh",
+      "bytes": 2105,
+      "sha256": "c6eb04a5163eb2665a3e9fb0d840b838bce482383cc5f4b9273d8ac14754fd54"
+    },
+    {
+      "path": "rev-a5-source/mechanical/renders/bottom-native.png",
+      "bytes": 87646,
+      "sha256": "3cb8b3bdd65a382d507c04a5a31c30ad56bbf9d4c485026eee4029f2cac55e5a"
+    },
+    {
+      "path": "rev-a5-source/mechanical/renders/isometric-native.png",
+      "bytes": 1171185,
+      "sha256": "c985ff46783dd3a004c1069426428d2922018f3fe3e22f39c01dc5746b8893ba"
+    },
+    {
+      "path": "rev-a5-source/mechanical/renders/top-native.png",
+      "bytes": 157707,
+      "sha256": "4bb0cdf5fc8432c48aa0defa3ac05e4ecab4fb9872e425d89f3d6c0fb2c387b1"
+    },
+    {
+      "path": "rev-a5-source/mechanical/verification.json",
+      "bytes": 1814,
+      "sha256": "abf223d6eda84c1bc7f4945c0d5ee8c1fa31be7467b0397e184454bbf0b2f274"
+    },
+    {
+      "path": "rev-a5-source/mechanical/whoop-aio-outline-TARGET.step",
+      "bytes": 20949,
+      "sha256": "65c2db520f8da90b07a64bc19dd8d027ae1ee7219606c03a23c47f94d449b2cb"
+    },
+    {
+      "path": "rev-a5-source/mechanical/whoop-aio-rev-a4-mechanical.kicad_pcb",
+      "bytes": 40248,
+      "sha256": "6ab6db3ea7ed0f022e9780290587bb55f8637fed26b1e27eb15a9ec6e7ef0483"
+    },
+    {
+      "path": "rev-a5-source/power-core-a5/README.md",
+      "bytes": 7740,
+      "sha256": "8af7ce775bc98a7ff2ac1daed846a90095f4ef7ea960b8a44766f5bc88f108b2"
+    },
+    {
+      "path": "rev-a5-source/power-core-a5/The1DarkJ_A5_Power.kicad_sym",
+      "bytes": 7267,
+      "sha256": "c03e3c909f75b20fc64ea01a00f8a158bf6e37646de11c7841a825ad36aeb6b5"
+    },
+    {
+      "path": "rev-a5-source/power-core-a5/design-contract.json",
+      "bytes": 962,
+      "sha256": "530dd5eb9353d40480d97dbd8c0f137d63fb79242715583f00c4508fdc8889e9"
+    },
+    {
+      "path": "rev-a5-source/power-core-a5/fp-lib-table",
+      "bytes": 27,
+      "sha256": "c712cfa161419912eea8e73616d62224ee9ee44d321b4ab68962ff6fa11ad92a"
+    },
+    {
+      "path": "rev-a5-source/power-core-a5/integration-audit.json",
+      "bytes": 1974,
+      "sha256": "21acb1b6c77f59d5439d92bb2bd40e336ecda6b5bfb8e76a3b1dfd2ed7dd123b"
+    },
+    {
+      "path": "rev-a5-source/power-core-a5/integration-net-audit.csv",
+      "bytes": 2197,
+      "sha256": "e83c6446bf1bb4c05e1323969f0f700f0c1bbbbdc6f9c78330ad0c96b70efa8a"
+    },
+    {
+      "path": "rev-a5-source/power-core-a5/pin-net-connection-table.csv",
+      "bytes": 4966,
+      "sha256": "438302103677a24701e59d15f5fbd139e8ec81571e22de82febb7da691789fdf"
+    },
+    {
+      "path": "rev-a5-source/power-core-a5/power-core-bom.csv",
+      "bytes": 4830,
+      "sha256": "b20eb4320d7500679805a055fddb6e380893b1be0e688e112f6828c87f810b3d"
+    },
+    {
+      "path": "rev-a5-source/power-core-a5/rev-a5-power-architecture.png",
+      "bytes": 203661,
+      "sha256": "0e5171990bbc3a03850c13dc599e7f250a601d0b8746e0cbd29e62092b1838c1"
+    },
+    {
+      "path": "rev-a5-source/power-core-a5/rev-a5-power-architecture.svg",
+      "bytes": 6238,
+      "sha256": "ac013b077299625e3e083927c72bf8030f965197622c18b7542a6792268bf3ec"
+    },
+    {
+      "path": "rev-a5-source/power-core-a5/static-connection-check.json",
+      "bytes": 1063,
+      "sha256": "b70471f141624b4138c6c8847ea76ad47a5c8aaf597df81ce7ee676778836228"
+    },
+    {
+      "path": "rev-a5-source/power-core-a5/sym-lib-table",
+      "bytes": 184,
+      "sha256": "bd369402752b130477241277d070a7858abc58aa84561e607f0758a5f85c71d3"
+    },
+    {
+      "path": "rev-a5-source/power-core-a5/the1darkj-whoop-aio-power-core-a5.kicad_pro",
+      "bytes": 100,
+      "sha256": "03849a9931a56aca80cae4085d9f363be59d10557138d95a4bf71e953d551b2f"
+    },
+    {
+      "path": "rev-a5-source/power-core-a5/the1darkj-whoop-aio-power-core-a5.kicad_sch",
+      "bytes": 60438,
+      "sha256": "43cdea484effb09149bb04a1465c397cb2c3cc15adfb8e23e1d354fa522b2152"
+    },
+    {
+      "path": "rev-a5-source/power-entry/README.md",
+      "bytes": 3443,
+      "sha256": "ef118397c5526326dc65a530f00b0e8863640b7e86321ccd895e1f7ef18a80ea"
+    },
+    {
+      "path": "rev-a5-source/power-entry/Whoop_PowerEntry.kicad_sym",
+      "bytes": 9070,
+      "sha256": "2fddaa5670db3764161062a06dd6c66f696fee9b0801280167505d6d28a3d92c"
+    },
+    {
+      "path": "rev-a5-source/power-entry/Whoop_PowerEntry.pretty/Battery_2_Pads.kicad_mod",
+      "bytes": 533,
+      "sha256": "943e2cb049e6909f4bc2fb4bcb4645d762e701211fea52d60eea4cf67f2a8243"
+    },
+    {
+      "path": "rev-a5-source/power-entry/Whoop_PowerEntry.pretty/Panasonic_SVPC_C6.kicad_mod",
+      "bytes": 1034,
+      "sha256": "8e4eda5734d1dca1d1d9e3def7ab38d4e9afe69bff61f17b0bb5122a1c75b8d3"
+    },
+    {
+      "path": "rev-a5-source/power-entry/expected-pin-nets.json",
+      "bytes": 199,
+      "sha256": "d9cf797d4d24362235875b40b6d7915125da835d431755773539f0b55111edb4"
+    },
+    {
+      "path": "rev-a5-source/power-entry/fp-lib-table",
+      "bytes": 298,
+      "sha256": "c185bad2d94c1b71b3d3726f7d05aa4b2ecd54e9422c63c22deb7d4fb2beb441"
+    },
+    {
+      "path": "rev-a5-source/power-entry/generate_power_entry.py",
+      "bytes": 8887,
+      "sha256": "a06769f6fa805cc74d9f524146c6d5303d949edcebbf82a81a01725466fa6854"
+    },
+    {
+      "path": "rev-a5-source/power-entry/reports/erc.json",
+      "bytes": 997,
+      "sha256": "b7e8e5340fe12660463bcdc874fc0f219e03febc716ee93c7b8d6fcbda72af2d"
+    },
+    {
+      "path": "rev-a5-source/power-entry/reports/pin-net-check.json",
+      "bytes": 144,
+      "sha256": "488a603b92fd8efd2f7f08d9a0ce3de048fe490bb17eb23c847c6ce904b9be84"
+    },
+    {
+      "path": "rev-a5-source/power-entry/reports/power-entry-preview.png",
+      "bytes": 157903,
+      "sha256": "8cd6225c2e3b84b75020680a30eea81bd40f1f7ee284b88d14bf704b392a43ef"
+    },
+    {
+      "path": "rev-a5-source/power-entry/reports/power-netlist.xml",
+      "bytes": 7447,
+      "sha256": "2e37cd23a269003b3228cfc5296eeba70d20892313b92a4aa1e597c890a2e517"
+    },
+    {
+      "path": "rev-a5-source/power-entry/reports/whoop-aio-a4-power-entry.pdf",
+      "bytes": 82035,
+      "sha256": "7a69dcd56610154c7be6f31eeba4c2be3776ff1db2007ee34be61c39685323e6"
+    },
+    {
+      "path": "rev-a5-source/power-entry/reports/whoop-aio-a4-power-entry.svg",
+      "bytes": 782933,
+      "sha256": "343687b004c1c18918116fac59ca621b97af3bbd6f0f8db1373374b4774c58bc"
+    },
+    {
+      "path": "rev-a5-source/power-entry/sym-lib-table",
+      "bytes": 169,
+      "sha256": "c1affd5519c12f55dae7334742c827229dfadc4e9f982930575bfd55af2cd77d"
+    },
+    {
+      "path": "rev-a5-source/power-entry/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod",
+      "bytes": 1936,
+      "sha256": "0403382fc4583ed510b461b1fa4a36dfaec6f4c0d9b1a67e6b0027837a54e1b5"
+    },
+    {
+      "path": "rev-a5-source/power-entry/vendor/Capacitor_SMD.pretty/C_0805_2012Metric.kicad_mod",
+      "bytes": 2030,
+      "sha256": "62775a51fe74ba7f1b572de327bdbd3fc92582721b2abcaa47787865590d89cb"
+    },
+    {
+      "path": "rev-a5-source/power-entry/vendor/LICENSE-kicad.md",
+      "bytes": 2101,
+      "sha256": "45d2bce75e5a4208f5afb01b8fb2c406e700371c4fe2b5f5cd5c443d46db4d8f"
+    },
+    {
+      "path": "rev-a5-source/power-entry/whoop-aio-a4-power-entry.kicad_pro",
+      "bytes": 91,
+      "sha256": "ee049b7b5430c3692927f70481f258b402801cdc9613679e6f9e35abc9c70008"
+    },
+    {
+      "path": "rev-a5-source/power-entry/whoop-aio-a4-power-entry.kicad_sch",
+      "bytes": 20471,
+      "sha256": "1730bb27e6e25ef248b184a255e1c284c85452783e7acc9b04dcb33214edf806"
+    },
+    {
+      "path": "rev-a5-source/release-status.csv",
+      "bytes": 1961,
+      "sha256": "e00e2f62ba6124a611ed1ff717ab660650a7eb709b9c1fb8e28cc92087e703ad"
+    },
+    {
+      "path": "rev-a5-source/render_a5.py",
+      "bytes": 6577,
+      "sha256": "774cfaf5756d8ad463b971dceb63e0bcc361123aea3f4181406513c20f8b83aa"
+    },
+    {
+      "path": "rev-a5-source/sensors/README.md",
+      "bytes": 7254,
+      "sha256": "0b6b535f4cb450830e7369a63cc773498a8835c0d0582782bf5acba4039ecf8f"
+    },
+    {
+      "path": "rev-a5-source/sensors/Whoop_Sensors.kicad_sym",
+      "bytes": 17927,
+      "sha256": "a7ec9e98274d857e39cd3fe0742c3ab0e459d7118255fdf06b2b241ef991881f"
+    },
+    {
+      "path": "rev-a5-source/sensors/Whoop_Sensors.pretty/Front_ToF_6_Pads.kicad_mod",
+      "bytes": 923,
+      "sha256": "fd970e2a58fa5bcffd042fa7a1fbf279548ebad335e0bdc5d3779d40f35e6d11"
+    },
+    {
+      "path": "rev-a5-source/sensors/Whoop_Sensors.pretty/PMW3901MB_LGA28_EP_6x6mm.kicad_mod",
+      "bytes": 23759,
+      "sha256": "96688bedd22d0627d230ec69e4ee73fa3f5a54e7a3edda4a7c994dcd8aff893a"
+    },
+    {
+      "path": "rev-a5-source/sensors/expected-pin-nets.json",
+      "bytes": 2356,
+      "sha256": "a600a276ed1bfbd6c0b8c339550a725b4b26ac6fd93ff8eb8674e85b70ca2778"
+    },
+    {
+      "path": "rev-a5-source/sensors/fp-lib-table",
+      "bytes": 772,
+      "sha256": "9a5b73bb811b2f2afd54decca8dced12c29e093d576a515aa73816ea6333a2a7"
+    },
+    {
+      "path": "rev-a5-source/sensors/generate_sensors.py",
+      "bytes": 16304,
+      "sha256": "8dc06b4b241a26dd472d78ebe5b1ef8c6c9860557f261c0ab90d0710f3d8bf19"
+    },
+    {
+      "path": "rev-a5-source/sensors/reports/erc.json",
+      "bytes": 993,
+      "sha256": "a603fcad067f9e2bb2c93d19616ec79d47c2296fbc4b42e67f309535db432dc7"
+    },
+    {
+      "path": "rev-a5-source/sensors/reports/pin-net-check.json",
+      "bytes": 146,
+      "sha256": "236dad519dac7f0e75921cdc9730c48b84e6b26517c328cd9a66252e261b48a9"
+    },
+    {
+      "path": "rev-a5-source/sensors/reports/sensor-netlist.xml",
+      "bytes": 45259,
+      "sha256": "bb88d061d11ca9dcad96c692c068c74f86305f1d27451dbfcc5b4760283a47f1"
+    },
+    {
+      "path": "rev-a5-source/sensors/reports/sensor-schematic-preview.png",
+      "bytes": 413681,
+      "sha256": "4bc469eb291a11fb1e669974b9f725642bae97383bec2ba5b299d9f807c6d3c1"
+    },
+    {
+      "path": "rev-a5-source/sensors/reports/whoop-aio-a4-sensors.pdf",
+      "bytes": 160716,
+      "sha256": "ec55971e13e876bcedc9e1503e035892be58cf3f1b5cb2fb936d5d2e47d99fc5"
+    },
+    {
+      "path": "rev-a5-source/sensors/reports/whoop-aio-a4-sensors.svg",
+      "bytes": 1622513,
+      "sha256": "fdfedc569eb83277f5ead1cc40305a4fc5ab0dba2831ff8060a6f2c0faa202cf"
+    },
+    {
+      "path": "rev-a5-source/sensors/sensor-bom.csv",
+      "bytes": 2751,
+      "sha256": "54ea7c4b3dd9ae606585b327be7eb1617924fc765037805a0fb3b22b3d8d3fec"
+    },
+    {
+      "path": "rev-a5-source/sensors/sym-lib-table",
+      "bytes": 170,
+      "sha256": "e87b0d3b7f7fd128ce729407507490f998b48fd03a2dcbc8e5f95369c3e82682"
+    },
+    {
+      "path": "rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod",
+      "bytes": 1936,
+      "sha256": "0403382fc4583ed510b461b1fa4a36dfaec6f4c0d9b1a67e6b0027837a54e1b5"
+    },
+    {
+      "path": "rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod",
+      "bytes": 1928,
+      "sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405"
+    },
+    {
+      "path": "rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0805_2012Metric.kicad_mod",
+      "bytes": 2030,
+      "sha256": "62775a51fe74ba7f1b572de327bdbd3fc92582721b2abcaa47787865590d89cb"
+    },
+    {
+      "path": "rev-a5-source/sensors/vendor/LICENSE-kicad.md",
+      "bytes": 2101,
+      "sha256": "45d2bce75e5a4208f5afb01b8fb2c406e700371c4fe2b5f5cd5c443d46db4d8f"
+    },
+    {
+      "path": "rev-a5-source/sensors/vendor/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod",
+      "bytes": 4745,
+      "sha256": "455a3f7c3e5eb5b8847eaa5df23e18651e78ab9f75afd09a0883758a0d901761"
+    },
+    {
+      "path": "rev-a5-source/sensors/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod",
+      "bytes": 1937,
+      "sha256": "e05c7605248c220836f642ed1f526133edf0374acdfd5bb2631e58b4e377acfb"
+    },
+    {
+      "path": "rev-a5-source/sensors/vendor/Sensor_Distance.pretty/ST_VL53L1x.kicad_mod",
+      "bytes": 5962,
+      "sha256": "ba9fa81e3d0cce09b312f518dd9d9f82d3c041f28d05604ee9ada85a9343597f"
+    },
+    {
+      "path": "rev-a5-source/sensors/whoop-aio-a4-sensors.kicad_pro",
+      "bytes": 87,
+      "sha256": "ac25ea3eadf0a6e4a251f5cc2cb3f12a53de45c3376801145b2a0aa345c1e39d"
+    },
+    {
+      "path": "rev-a5-source/sensors/whoop-aio-a4-sensors.kicad_sch",
+      "bytes": 73912,
+      "sha256": "9adf8b3bd91289ddd1638863e54db722f3f854861a52193c68849b31c4ee4602"
+    },
+    {
+      "path": "rev-a5-source/vision/README.md",
+      "bytes": 17943,
+      "sha256": "50373d0f23e9a82ac2c2251533fc7203283bf4c47176b1196bfb545f4a2abf86"
+    },
+    {
+      "path": "rev-a5-source/vision/build_vision.py",
+      "bytes": 21270,
+      "sha256": "b3d6a9c95ea13c863a0c0fb99a0bee2fe313935e14810f11c8d506c9ede71e91"
+    },
+    {
+      "path": "rev-a5-source/vision/n6-pin-allocation.csv",
+      "bytes": 6259,
+      "sha256": "e2e1160f433d556a7dbe27810f9c085d4dd458dd3684c7e52da710a18ca76ccc"
+    },
+    {
+      "path": "rev-a5-source/vision/n6-power-ball-review.csv",
+      "bytes": 6873,
+      "sha256": "fb639dc7be099d1be48c17581f1b8bbe36ddf888f9b0358a27350b1ab8d34ca9"
+    },
+    {
+      "path": "rev-a5-source/vision/n6-primary-ball-extract.csv",
+      "bytes": 17753,
+      "sha256": "a20dff7fbd4596afe44667f5728219026781e9670f22a128e7ad44f31281e233"
+    },
+    {
+      "path": "rev-a5-source/vision/native/WhoopVision.kicad_sym",
+      "bytes": 16045,
+      "sha256": "e2d6dc03d00f37153851c8a6ceeedc0c5bdbca63d89f2c6cfd06d5b9dc1a016a"
+    },
+    {
+      "path": "rev-a5-source/vision/native/fp-lib-table",
+      "bytes": 970,
+      "sha256": "be8ed24ac09324059de65f3759c8ede5e133b5be0a15739d6f02e28f225f5004"
+    },
+    {
+      "path": "rev-a5-source/vision/native/sym-lib-table",
+      "bytes": 173,
+      "sha256": "7dc01624e17d116221348385ad4a76f12deef669c97792730c4d5f3e46ffc3b9"
+    },
+    {
+      "path": "rev-a5-source/vision/native/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod",
+      "bytes": 1936,
+      "sha256": "0403382fc4583ed510b461b1fa4a36dfaec6f4c0d9b1a67e6b0027837a54e1b5"
+    },
+    {
+      "path": "rev-a5-source/vision/native/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod",
+      "bytes": 1928,
+      "sha256": "fe0dbfefbb181a0466f93a8de52d84ba7b00fcd9acdbb69575f4128a0af4e405"
+    },
+    {
+      "path": "rev-a5-source/vision/native/vendor/LICENSE-kicad.md",
+      "bytes": 2101,
+      "sha256": "45d2bce75e5a4208f5afb01b8fb2c406e700371c4fe2b5f5cd5c443d46db4d8f"
+    },
+    {
+      "path": "rev-a5-source/vision/native/vendor/Package_QFP.pretty/TQFP-32_5x5mm_P0.5mm.kicad_mod",
+      "bytes": 8924,
+      "sha256": "dbfbc8443ded5f598a0a89c2bc288cfb58b9ce5512885a6830ba368387af8f42"
+    },
+    {
+      "path": "rev-a5-source/vision/native/vendor/Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod",
+      "bytes": 4582,
+      "sha256": "074ecb2092b24fa4b4b9cdd7c926fc587b0d7d6d21e7341e57935fd42d36894f"
+    },
+    {
+      "path": "rev-a5-source/vision/native/vendor/Package_SON.pretty/Texas_VSON-HR-8_1.5x2mm_P0.5mm.kicad_mod",
+      "bytes": 4070,
+      "sha256": "5f77b583e7879ed81dfd6a21864f5f2f0a86d7dcd8bf42e893cd09cd55753d2c"
+    },
+    {
+      "path": "rev-a5-source/vision/native/vendor/Package_TO_SOT_SMD.pretty/SOT-353_SC-70-5.kicad_mod",
+      "bytes": 4895,
+      "sha256": "869e17094994ff787b769a2d69512455a2f20950d59dd5c4103026ec413bb88e"
+    },
+    {
+      "path": "rev-a5-source/vision/native/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod",
+      "bytes": 1937,
+      "sha256": "e05c7605248c220836f642ed1f526133edf0374acdfd5bb2631e58b4e377acfb"
+    },
+    {
+      "path": "rev-a5-source/vision/native/vision-capture-erc.json",
+      "bytes": 11523,
+      "sha256": "d5ebab39b2bb23d9b4eb48c8ee01eacf5733a0a546459c8007563d3b6454249d"
+    },
+    {
+      "path": "rev-a5-source/vision/native/vision-capture-preview.png",
+      "bytes": 121599,
+      "sha256": "398544004c55b50a9899ea48e6b7cfa7737c90f6ffdad7d1387c8c420dc5f450"
+    },
+    {
+      "path": "rev-a5-source/vision/native/vision-capture.kicad_pro",
+      "bytes": 80,
+      "sha256": "85b955a0a6a23498143323cb4ec5de12647dbf9dcc25c3830fcdaad74a92840e"
+    },
+    {
+      "path": "rev-a5-source/vision/native/vision-capture.kicad_sch",
+      "bytes": 82940,
+      "sha256": "e856925e92c2210c07ddbac126c9ff55b6c0fac04673f5d748d3f41e7ea2dd4c"
+    },
+    {
+      "path": "rev-a5-source/vision/native/vision-capture.pdf",
+      "bytes": 188316,
+      "sha256": "5fedf8d613586d1acd2a9c1251704e23cb9eca322dc49006730f7bd24ecfdf77"
+    },
+    {
+      "path": "rev-a5-source/vision/native/vision-capture.xml",
+      "bytes": 52489,
+      "sha256": "e936e803dcb6de652098fbc89033c39ffa887906a57ce659e6624433b456561c"
+    },
+    {
+      "path": "rev-a5-source/vision/native/vision-power-memory-erc.json",
+      "bytes": 5959,
+      "sha256": "9353bb8dd28376614b1f7bfc2c1d8ed121c2fcfb728e030ff344340bab5f3476"
+    },
+    {
+      "path": "rev-a5-source/vision/native/vision-power-memory.kicad_pro",
+      "bytes": 85,
+      "sha256": "e835106e89f40143b4515c51548d17fb1e7617e9c77afc9a5fbd5f5336696b34"
+    },
+    {
+      "path": "rev-a5-source/vision/native/vision-power-memory.kicad_sch",
+      "bytes": 31437,
+      "sha256": "03eed9ca4a6d52ba763f50f2906afc3607936e2877778cf802d0278c84d2f0a3"
+    },
+    {
+      "path": "rev-a5-source/vision/native/vision-power-memory.pdf",
+      "bytes": 122154,
+      "sha256": "c3bfad400080ebbcbfdcd2251b764ff12c865127fc8c7e2151e4c0db89cc9e3a"
+    },
+    {
+      "path": "rev-a5-source/vision/native/vision-power-memory.xml",
+      "bytes": 19421,
+      "sha256": "f94a9efe4222ab79b2dc7772a1ef0a430034dbc53a4bc7325f09b43cccbcd811"
+    },
+    {
+      "path": "rev-a5-source/vision/release-status.csv",
+      "bytes": 2654,
+      "sha256": "0a1a69d673a0b220ddb669b51e773fd257897e15fceed95d06e231134fac0cfe"
+    },
+    {
+      "path": "rev-a5-source/vision/source-register.csv",
+      "bytes": 5158,
+      "sha256": "9b77a8b75561b861e892ddad5c284140eac73d6744093b085411a32af7ed18c8"
+    },
+    {
+      "path": "rev-a5-source/vision/verification.json",
+      "bytes": 14790,
+      "sha256": "db15e4758d50760d645fca493f1b945279e5b90602996edf35d33a84d955486c"
+    },
+    {
+      "path": "rev-a5-source/vision/verify_native.py",
+      "bytes": 7032,
+      "sha256": "664293327c256ce0cbec5dcc0f23225ff6d7cf60d9ace934e15083e46ef89b34"
+    },
+    {
+      "path": "rev-a5-source/vision/vision-bom.csv",
+      "bytes": 8620,
+      "sha256": "4249bb6efd6154ada87737f4499530236bbec8a2b43e6e20151095c1f3ef9235"
+    },
+    {
+      "path": "rev-a5-source/vision/vision-connection-table.csv",
+      "bytes": 22411,
+      "sha256": "a11aae2a735c62753c1bd8cf4f11b1eb231e423feacfc1f5877f8eecd5f19bff"
+    },
+    {
+      "path": "rev-a5-source/vision/vision-key-parts.csv",
+      "bytes": 1768,
+      "sha256": "477c4af5479bf1a40e37161118047bd20b7f8973cbc16022199bc7d32fa0f628"
+    },
+    {
+      "path": "rf/elrs-and-gps-integration.md",
+      "bytes": 3615,
+      "sha256": "d6270eee2fbbbb8007191fb896409f6d97afa49484e1d0de57864cdbbcde226b"
+    },
+    {
+      "path": "validation/check-output.log",
+      "bytes": 3556,
+      "sha256": "89769490cfc3feb2dc9c8ddabb7c6bf49e196dfe4bf3028bbd0e1b3917b54e53"
+    },
+    {
+      "path": "validation/esc-loss-screening.csv",
+      "bytes": 1241,
+      "sha256": "4be53a728025ef569a91581a96528d72c18a7e71d4f3f1e225d4983c9dbbd252"
+    },
+    {
+      "path": "validation/esc_power_envelope.py",
+      "bytes": 1998,
+      "sha256": "b6fa2e67875e2ae50fef5eeefa07c460fd08b0b37b986bfd8139d7fe349f159b"
+    },
+    {
+      "path": "validation/interface-audit.json",
+      "bytes": 15569,
+      "sha256": "497de86be3df5a13c4c61c8069ba67ad31515d4f0eac6586c41450cde1abb06b"
+    },
+    {
+      "path": "validation/interface-gates.csv",
+      "bytes": 2478,
+      "sha256": "2a97adfa65fb7588e73553d8052cb392bac8e56c3cda3c9b0be70b78cbbabb89"
+    },
+    {
+      "path": "validation/interface_audit.py",
+      "bytes": 4245,
+      "sha256": "ee6da59fcbc6a6a75285430e8e3e68533d855f0d693ce5c33aa60407b90cf944"
+    },
+    {
+      "path": "validation/power-envelopes.json",
+      "bytes": 5128,
+      "sha256": "3c2be70cd0d1365ff6ac52ba4cf56ba38b03cd13f4a460ed34d69b8931c0680e"
+    },
+    {
+      "path": "validation/run_offline.py",
+      "bytes": 5105,
+      "sha256": "e432ac8cc0dfc1b382140eb96a7b33bfba149a93775dddfcc79acf59673d8644"
+    },
+    {
+      "path": "validation/verification-report.json",
+      "bytes": 5702,
+      "sha256": "5ada662ef3e5e9b82d4bb8c1d22d3c2c69d1594a3f4051b8b7f457d25db812c8"
+    },
+    {
+      "path": "validation/video-boost-battery-current.csv",
+      "bytes": 353,
+      "sha256": "2972feafd960e2b0afb84e38322cb2d77f27524436cf50dc4665928cf1a991f9"
+    }
+  ]
+}

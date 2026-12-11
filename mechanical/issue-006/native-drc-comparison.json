@@ -1,0 +1,237 @@
+{
+  "issue": 6,
+  "status": "ENGINEERING PROTOTYPE / PARTIAL PLACEMENT / FABRICATION BLOCKED",
+  "tool": "KiCad 10.0.8 kicad-cli pcb drc",
+  "command": "kicad-cli pcb drc --exit-code-violations --format json -o <report.json> hardware/rev-b0/DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb",
+  "source_baseline_commit": "532f879f7d58da1a831ba4c8ba548c7789764eaf",
+  "native_exit_code_before": 5,
+  "native_exit_code_after": 5,
+  "generated_board_sha256_lf": "63a71c18baf90a1658c435e847b0db51a751b8562ca4849ce7496daa8c84d0a2",
+  "design_rule_changes": false,
+  "tracks": 0,
+  "vias": 0,
+  "placed": 158,
+  "unplaced": 374,
+  "relocations": {
+    "TP1501": {
+      "from_mm": [
+        106.5,
+        119.5
+      ],
+      "to_mm": [
+        106.5,
+        120.0
+      ],
+      "side": "B",
+      "reason": "issue #6: include circular testpoint courtyard instead of copper-pad bounds"
+    },
+    "TP1601": {
+      "from_mm": [
+        128.75,
+        130.25
+      ],
+      "to_mm": [
+        128.5,
+        133.25
+      ],
+      "side": "F",
+      "reason": "issue #6: include circular testpoint courtyard instead of copper-pad bounds"
+    }
+  },
+  "runs": {
+    "before": {
+      "tested_at": "2026-12-11T19:21:23",
+      "native_report_sha256": "a8ad559f5bb290a6476dc01338ff60b831459dec1a33ad0e6e71539244632b6e",
+      "counts": [
+        {
+          "severity": "error",
+          "type": "clearance",
+          "count": 57
+        },
+        {
+          "severity": "error",
+          "type": "courtyards_overlap",
+          "count": 3
+        },
+        {
+          "severity": "warning",
+          "type": "lib_footprint_mismatch",
+          "count": 81
+        },
+        {
+          "severity": "warning",
+          "type": "nonmirrored_text_on_back_layer",
+          "count": 199
+        },
+        {
+          "severity": "warning",
+          "type": "silk_edge_clearance",
+          "count": 2
+        },
+        {
+          "severity": "warning",
+          "type": "silk_over_copper",
+          "count": 199
+        },
+        {
+          "severity": "warning",
+          "type": "silk_overlap",
+          "count": 199
+        },
+        {
+          "severity": "warning",
+          "type": "text_height",
+          "count": 31
+        }
+      ],
+      "unconnected_items": 400
+    },
+    "after": {
+      "tested_at": "2026-12-11T19:23:26",
+      "native_report_sha256": "714b898240dd5e9744ee9b6653be1ffe01a09b48d73612678e223db20daf498e",
+      "counts": [
+        {
+          "severity": "error",
+          "type": "clearance",
+          "count": 57
+        },
+        {
+          "severity": "warning",
+          "type": "lib_footprint_mismatch",
+          "count": 81
+        },
+        {
+          "severity": "warning",
+          "type": "nonmirrored_text_on_back_layer",
+          "count": 199
+        },
+        {
+          "severity": "warning",
+          "type": "silk_edge_clearance",
+          "count": 2
+        },
+        {
+          "severity": "warning",
+          "type": "silk_over_copper",
+          "count": 199
+        },
+        {
+          "severity": "warning",
+          "type": "silk_overlap",
+          "count": 199
+        },
+        {
+          "severity": "warning",
+          "type": "text_height",
+          "count": 31
+        }
+      ],
+      "unconnected_items": 400
+    }
+  },
+  "remaining_clearance_groups": [
+    {
+      "type": "clearance",
+      "references": [
+        "U102"
+      ],
+      "count": 10,
+      "native_descriptions": [
+        "Clearance violation ( clearance 0.2000 mm; actual 0.1500 mm)",
+        "Clearance violation ( clearance 0.2000 mm; actual 0.1750 mm)"
+      ]
+    },
+    {
+      "type": "clearance",
+      "references": [
+        "U101"
+      ],
+      "count": 44,
+      "native_descriptions": [
+        "Clearance violation ( clearance 0.2000 mm; actual 0.1800 mm)"
+      ]
+    },
+    {
+      "type": "clearance",
+      "references": [
+        "U1701"
+      ],
+      "count": 3,
+      "native_descriptions": [
+        "Clearance violation ( clearance 0.2000 mm; actual 0.1195 mm)"
+      ]
+    }
+  ],
+  "closed_courtyard_findings": [
+    {
+      "description": "Courtyards overlap",
+      "items": [
+        {
+          "description": "Footprint TP1601",
+          "pos": {
+            "x": 128.75,
+            "y": 130.25
+          },
+          "uuid": "3b79b862-d809-5d16-ba08-2da937b52108"
+        },
+        {
+          "description": "Footprint R1601",
+          "pos": {
+            "x": 129.25,
+            "y": 129.0
+          },
+          "uuid": "829072eb-9de2-5adb-8258-688ba1698563"
+        }
+      ],
+      "severity": "error",
+      "type": "courtyards_overlap"
+    },
+    {
+      "description": "Courtyards overlap",
+      "items": [
+        {
+          "description": "Footprint TP1601",
+          "pos": {
+            "x": 128.75,
+            "y": 130.25
+          },
+          "uuid": "3b79b862-d809-5d16-ba08-2da937b52108"
+        },
+        {
+          "description": "Footprint L1601",
+          "pos": {
+            "x": 126.5,
+            "y": 130.75
+          },
+          "uuid": "b9428d32-366e-5d4c-af98-4fa2855d9498"
+        }
+      ],
+      "severity": "error",
+      "type": "courtyards_overlap"
+    },
+    {
+      "description": "Courtyards overlap",
+      "items": [
+        {
+          "description": "Footprint TP1501",
+          "pos": {
+            "x": 106.5,
+            "y": 119.5
+          },
+          "uuid": "d4d458b0-ef12-537a-a27d-ccf5d8ab04b4"
+        },
+        {
+          "description": "Footprint C1503",
+          "pos": {
+            "x": 104.75,
+            "y": 118.0
+          },
+          "uuid": "dafe6252-c8dc-5f32-925d-a8118d4bd5bd"
+        }
+      ],
+      "severity": "error",
+      "type": "courtyards_overlap"
+    }
+  ],
+  "note": "Fresh native reports remain failing. JSON below records exact counts and native error descriptions, not hardware or manufacturing acceptance."
+}

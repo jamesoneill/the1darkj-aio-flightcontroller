@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "C:\Users\ginge\AppData\Local\Temp\aio-validation-20261211\validation\run_a8.py", line 14, in <module>
+    run('A7 full offline regression',[sys.executable,str(root/'validation/run_a7.py')])
+  File "C:\Users\ginge\AppData\Local\Temp\aio-validation-20261211\validation\run_a8.py", line 12, in run
+    if p.returncode:raise RuntimeError(name+': '+p.stderr[-1500:])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: A7 full offline regression: Traceback (most recent call last):
+  File "C:\Users\ginge\AppData\Local\Temp\aio-validation-20261211\validation\run_a7.py", line 53, in <module>
+    run(name+' compile',['gcc','-std=c11','-O1','-Wall','-Wextra','-Werror','-pedantic','-fno-omit-frame-pointer',*flags,*srcs,'-lm','-o',binary],R/'firmware')
+  File "C:\Users\ginge\AppData\Local\Temp\aio-validation-20261211\validation\run_a7.py", line 17, in run
+    q=subprocess.run(cmd,cwd=cwd,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,timeout=timeout)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified

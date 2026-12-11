@@ -1,0 +1,30 @@
+Footprint ref,Resolution status,Bundled path if any
+AIO_FC:AT32F435CGU7_QFN48_6x6_P0.4_EP3.17,BUNDLED_FILE_PRESENT,../rev-a5-source/flight/subsection/AIO_FC.pretty/AT32F435CGU7_QFN48_6x6_P0.4_EP3.17.kicad_mod
+Capacitor_SMD:C_0402_1005Metric,BUNDLED_FILE_PRESENT,../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod
+Capacitor_SMD:C_0603_1608Metric,BUNDLED_FILE_PRESENT,../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod
+Capacitor_SMD:C_0805_2012Metric,BUNDLED_FILE_PRESENT,../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0805_2012Metric.kicad_mod
+Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,BUNDLED_FILE_PRESENT,../rev-a5-source/flight/subsection/vendor/Crystal.pretty/Crystal_SMD_3225-4Pin_3.2x2.5mm.kicad_mod
+DRAFT:VTX_4pads,NO_LIBRARY_TABLE_ENTRY / CUSTOM FOOTPRINT MISSING,
+Inductor_SMD:L_0805_2012Metric,NO_LIBRARY_TABLE_ENTRY / CUSTOM FOOTPRINT MISSING,
+Inductor_SMD:L_Coilcraft_XEL4030,NO_LIBRARY_TABLE_ENTRY / CUSTOM FOOTPRINT MISSING,
+Inductor_SMD:L_Coilcraft_XFL4015,NO_LIBRARY_TABLE_ENTRY / CUSTOM FOOTPRINT MISSING,
+Package_DFN_QFN:Texas_DLA0010A_3x2mm_P0.5mm,NO_LIBRARY_TABLE_ENTRY / CUSTOM FOOTPRINT MISSING,
+Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y,BUNDLED_FILE_PRESENT,../rev-a5-source/flight/subsection/vendor/Package_LGA.pretty/LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y.kicad_mod
+Package_QFP:TQFP-32_5x5mm_P0.5mm,BUNDLED_FILE_PRESENT,../rev-a5-source/vision/native/vendor/Package_QFP.pretty/TQFP-32_5x5mm_P0.5mm.kicad_mod
+Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,BUNDLED_FILE_PRESENT,../rev-a5-source/vision/native/vendor/Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod
+Package_SON:Texas_VSON-HR-8_1.5x2mm_P0.5mm,BUNDLED_FILE_PRESENT,../rev-a5-source/vision/native/vendor/Package_SON.pretty/Texas_VSON-HR-8_1.5x2mm_P0.5mm.kicad_mod
+Package_TO_SOT_SMD:SOT-23,REFERENCE_USES_SYSTEM_KICAD_LIB_OR_MISSING_FOOTPRINT,
+Package_TO_SOT_SMD:SOT-23-5,BUNDLED_FILE_PRESENT,../rev-a5-source/sensors/vendor/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod
+Package_TO_SOT_SMD:SOT-353_SC-70-5,REFERENCE_USES_SYSTEM_KICAD_LIB_OR_MISSING_FOOTPRINT,
+Package_TO_SOT_SMD:SOT-563,REFERENCE_USES_SYSTEM_KICAD_LIB_OR_MISSING_FOOTPRINT,
+Resistor_SMD:R_0402_1005Metric,BUNDLED_FILE_PRESENT,../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod
+Resistor_SMD:R_2512_6332Metric,REFERENCE_USES_SYSTEM_KICAD_LIB_OR_MISSING_FOOTPRINT,
+Sensor_Distance:ST_VL53L1x,BUNDLED_FILE_PRESENT,../rev-a5-source/sensors/vendor/Sensor_Distance.pretty/ST_VL53L1x.kicad_mod
+TestPoint:TestPoint_Pad_D1.0mm,BUNDLED_FILE_PRESENT,../rev-a5-source/flight/subsection/vendor/TestPoint.pretty/TestPoint_Pad_D1.0mm.kicad_mod
+The1DarkJ_ESC4:EFM8BB51_QFN20_EP,NO_LIBRARY_TABLE_ENTRY / CUSTOM FOOTPRINT MISSING,
+WhoopAIO:Camera_3_Pads_DRAFT,REFERENCE_USES_SYSTEM_KICAD_LIB_OR_MISSING_FOOTPRINT,
+WhoopAIO:Motor_Phase_Pad,BUNDLED_FILE_PRESENT,../esc/WhoopAIO.pretty/Motor_Phase_Pad.kicad_mod
+Whoop_PowerEntry:Battery_2_Pads,BUNDLED_FILE_PRESENT,../rev-a5-source/power-entry/Whoop_PowerEntry.pretty/Battery_2_Pads.kicad_mod
+Whoop_PowerEntry:Panasonic_SVPC_C6,BUNDLED_FILE_PRESENT,../rev-a5-source/power-entry/Whoop_PowerEntry.pretty/Panasonic_SVPC_C6.kicad_mod
+Whoop_Sensors:Front_ToF_6_Pads,BUNDLED_FILE_PRESENT,../rev-a5-source/sensors/Whoop_Sensors.pretty/Front_ToF_6_Pads.kicad_mod
+Whoop_Sensors:PMW3901MB_LGA28_EP_6x6mm,BUNDLED_FILE_PRESENT,../rev-a5-source/sensors/Whoop_Sensors.pretty/PMW3901MB_LGA28_EP_6x6mm.kicad_mod

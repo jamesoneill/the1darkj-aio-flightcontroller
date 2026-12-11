@@ -1,0 +1,3 @@
+(fp_lib_table
+ (lib (name "WhoopAIO")(type "KiCad")(uri "${KIPRJMOD}/WhoopAIO.pretty")(options "")(descr "Draft mechanical artwork and solder-pad proposals"))
+)

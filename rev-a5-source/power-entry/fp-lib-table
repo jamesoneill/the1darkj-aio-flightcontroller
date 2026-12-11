@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "Whoop_PowerEntry") (type "KiCad") (uri "${KIPRJMOD}/Whoop_PowerEntry.pretty") (options "") (descr "Input footprints")) (lib (name "Capacitor_SMD") (type "KiCad") (uri "${KIPRJMOD}/vendor/Capacitor_SMD.pretty") (options "") (descr "KiCad upstream footprints")))

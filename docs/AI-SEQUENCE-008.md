@@ -1,0 +1,10 @@
+# Rev B0 issue 008 — AI rail sequencing draft
+NOT FABRICATION READY. Host control contract only; no physical sequencer or isolation circuit is approved.
+Based on feature 005 (011d23b), not merged into integration. ST AN6000 sections 3.2–3.4 describe external-core sequencing; the existing design uses internal SMPS, so do not copy its external-core regulator or SDEN bypass instruction. Exact internal-SMPS implementation requires AN5967 and DS14791 review.
+Source: https://www.st.com/content/st_com/en/technical-documents/an6000-how-to-build-the-discrete-power-supply-for-stm32n6-mcus-stmicroelectronics_asset/chunk-002-topic-an6000-powermanagement.html
+
+The control contract starts main/AON rails, waits for both good and PWR_ON, then enables auxiliary supply group. Interface isolation is closed only when all rails and boot are confirmed. On lost receiver, battery fault or rail fault it isolates interfaces and disables auxiliary group first; it retains the primary group until measured discharge. A timeout latches a fault rather than authorizing unsafe shutdown. This is an abstract sequencing contract; PWR_ON, internal SMPS and application inhibit mapping remain unverified. Do not connect application inhibit directly to NRST. Core enable is not a separate external regulator command in the internal-SMPS implementation.
+
+Hardware blockers: select and dimension actual 1S regulators, hardware PWR_ON gating and active discharge, feedback supervisors with verified thresholds, independent brownout hold-up or equivalent discharge sequencing, partial-power-down UART buffer, analog camera isolation, SWD back-power prevention. FC firmware must not be the only sequencing enforcement. No current or mass savings claimed. In uncontrolled battery loss software cannot preserve primary rails; actual hold-up and discharge design needed. No native KiCad in this runtime. No changes to schematic, PCB or release gates in this patch. Independent review pending.
+
+Run: cc -std=c11 -Wall -Wextra -Werror -pedantic -fsanitize=undefined firmware/ai_sequence.c firmware/test_ai_sequence.c -o /tmp/aio008-test && /tmp/aio008-test

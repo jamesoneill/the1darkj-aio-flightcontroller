@@ -1,0 +1,292 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-04T11:09:00",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/5815f78a-1d0b-5e19-af09-306ae46eb44e",
+            "violations": [
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U301 Pin 4 [VS+, Power input, Line]",
+                            "pos": {
+                                "x": 67.31,
+                                "y": 58.42
+                            },
+                            "uuid": "b24aa5ef-e141-5629-a8c0-4e041369b77a"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U301 Pin 5 [GND, Power input, Line]",
+                            "pos": {
+                                "x": 102.87,
+                                "y": 58.42
+                            },
+                            "uuid": "c4384c30-ee91-5e55-be0f-8c45247a0697"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U302 Pin 9 [VCC, Power input, Line]",
+                            "pos": {
+                                "x": 207.01,
+                                "y": 66.04
+                            },
+                            "uuid": "6789d4bf-564b-53cf-9249-f652841aa4da"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U304 Pin 5 [VCC, Power input, Line]",
+                            "pos": {
+                                "x": 212.09,
+                                "y": 132.08
+                            },
+                            "uuid": "00c76eef-f97b-578d-822a-29d9da50fe06"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U303 Pin 4 [PLL_AVDD, Power input, Line]",
+                            "pos": {
+                                "x": 400.05,
+                                "y": 125.73
+                            },
+                            "uuid": "8e42933d-1b0c-5443-ad18-085a04fb1ee8"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U303 Pin 32 [CH_AVDD, Power input, Line]",
+                            "pos": {
+                                "x": 400.05,
+                                "y": 128.27
+                            },
+                            "uuid": "575c3554-aa2d-5f05-8a01-3014f7b1d60d"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Input Power pin not driven by any Output Power pins",
+                    "items": [
+                        {
+                            "description": "Symbol U303 Pin 20 [DVDD, Power input, Line]",
+                            "pos": {
+                                "x": 400.05,
+                                "y": 130.81
+                            },
+                            "uuid": "cf1a0969-28d0-5e44-9179-c95c923dab8e"
+                        }
+                    ],
+                    "severity": "error",
+                    "type": "power_pin_not_driven"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'CAM_D0'",
+                            "pos": {
+                                "x": 445.77,
+                                "y": 105.41
+                            },
+                            "uuid": "fc7b1eae-174c-5044-8cee-baf8b0b2b3cf"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'CAM_D1'",
+                            "pos": {
+                                "x": 445.77,
+                                "y": 107.95
+                            },
+                            "uuid": "f0598c6b-4415-5b48-b38c-d175ee93b56e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'CAM_D2'",
+                            "pos": {
+                                "x": 445.77,
+                                "y": 110.49
+                            },
+                            "uuid": "9f15b42d-b6c9-5889-8fbe-edbb13b5a587"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'CAM_D3'",
+                            "pos": {
+                                "x": 445.77,
+                                "y": 113.03
+                            },
+                            "uuid": "42e3c989-df25-5870-8870-b84c4abea07c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'CAM_D4'",
+                            "pos": {
+                                "x": 445.77,
+                                "y": 115.57
+                            },
+                            "uuid": "d6c19c11-586b-5488-bb4d-d7cb4249602d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'CAM_D5'",
+                            "pos": {
+                                "x": 445.77,
+                                "y": 118.11
+                            },
+                            "uuid": "eea9c297-f4c7-5349-9d44-caf0941061ba"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'CAM_D6'",
+                            "pos": {
+                                "x": 445.77,
+                                "y": 120.65
+                            },
+                            "uuid": "0e30e586-6b17-52e2-b944-35c9446ca030"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'CAM_HSYNC'",
+                            "pos": {
+                                "x": 445.77,
+                                "y": 128.27
+                            },
+                            "uuid": "95111e2d-d404-53a7-99d4-60cea58c732c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'CAM_VSYNC'",
+                            "pos": {
+                                "x": 445.77,
+                                "y": 130.81
+                            },
+                            "uuid": "805d71b3-67dc-51c3-a47b-18b0bbc5efb9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Label 'CAM_FID_OPTION'",
+                            "pos": {
+                                "x": 445.77,
+                                "y": 133.35
+                            },
+                            "uuid": "d4d706b5-af56-5adc-a284-6eda7996c6b5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                }
+            ]
+        }
+    ],
+    "source": "vision-capture.kicad_sch"
+}

@@ -1,0 +1,533 @@
+{
+  "U101": {
+    "lib": "AIO_FC:AT32F435CGU7",
+    "value": "AT32F435CGU7",
+    "x": 101.6,
+    "y": 96.52,
+    "fp": "AIO_FC:AT32F435CGU7_QFN48_6x6_P0.4_EP3.17",
+    "nets": {
+      "1": "+3V3_FC",
+      "2": "FC_LED_N",
+      "3": "TOF_DOWN_XSHUT",
+      "4": "TOF_FRONT_XSHUT",
+      "5": "HSE_IN",
+      "6": "HSE_OUT",
+      "7": "FC_NRST",
+      "8": "GND",
+      "9": "+3V3_FC_A",
+      "10": "BAT_ADC",
+      "11": "CURR_ADC",
+      "12": "FC_GPS_TX",
+      "13": "DSHOT3",
+      "14": "GYRO_CS_N",
+      "15": "SPI1_SCK",
+      "16": "SPI1_MISO",
+      "17": "SPI1_MOSI",
+      "18": "FC_GPS_RX",
+      "19": "DSHOT4",
+      "20": "AI_EN",
+      "21": "FC_AI_TX",
+      "22": "FC_AI_RX",
+      "23": "I2C2_SDA",
+      "24": "+3V3_FC",
+      "25": "OSD_CS_N",
+      "26": "SPI2_SCK",
+      "27": "SPI2_MISO",
+      "28": "SPI2_MOSI",
+      "29": "PMW_CS_N",
+      "30": "FC_ELRS_TX",
+      "31": "FC_ELRS_RX",
+      "32": "USB_DM",
+      "33": "USB_DP",
+      "34": "SWDIO",
+      "35": "I2C2_SCL",
+      "36": "+3V3_FC",
+      "37": "SWCLK",
+      "38": "GYRO_INT1",
+      "39": "PMW_MOTION_N",
+      "40": "VTX_CTRL",
+      "41": "FLASH_CS_N",
+      "42": "DSHOT1",
+      "43": "DSHOT2",
+      "44": "FC_BOOT0",
+      "45": "VIDEO_EN",
+      "46": "PMW_RESET_N",
+      "47": "GND",
+      "48": "+3V3_FC",
+      "49": "GND"
+    },
+    "mpn": "AT32F435CGU7",
+    "ds": "https://www.arterychip.com/download/DS/DS_AT32F435_437_V2.30_EN.pdf",
+    "note": "QFN48 pinout verified; proposed land pattern requires independent review",
+    "on_board": true
+  },
+  "U102": {
+    "lib": "AIO_FC:ICM-42688-P",
+    "value": "ICM-42688-P",
+    "x": 248.92,
+    "y": 76.2,
+    "fp": "Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y",
+    "nets": {
+      "1": "SPI1_MISO",
+      "2": "GND",
+      "3": "GND",
+      "4": "GYRO_INT1",
+      "5": "+3V3_IMU",
+      "6": "GND",
+      "7": "GND",
+      "8": "+3V3_IMU",
+      "9": "GND",
+      "10": "GND",
+      "11": "GND",
+      "12": "GYRO_CS_N",
+      "13": "SPI1_SCK",
+      "14": "SPI1_MOSI"
+    },
+    "mpn": "ICM-42688-P",
+    "ds": "https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/ds-000347-icm-42688-p-v1.6.pdf",
+    "note": "Reserved pins and unused FSYNC tied to ground per manufacturer; generic matching-body land pattern needs TDK assembly review",
+    "on_board": true
+  },
+  "C101": {
+    "lib": "Device:C",
+    "value": "100nF",
+    "x": 35.56,
+    "y": 162.56,
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "nets": {
+      "1": "+3V3_FC",
+      "2": "GND"
+    },
+    "mpn": "GRM155R71C104KA88D",
+    "ds": "",
+    "note": "One per VDD pin24/36/48 and VBAT pin1 respectively",
+    "on_board": true
+  },
+  "C102": {
+    "lib": "Device:C",
+    "value": "100nF",
+    "x": 55.88,
+    "y": 162.56,
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "nets": {
+      "1": "+3V3_FC",
+      "2": "GND"
+    },
+    "mpn": "GRM155R71C104KA88D",
+    "ds": "",
+    "note": "One per VDD pin24/36/48 and VBAT pin1 respectively",
+    "on_board": true
+  },
+  "C103": {
+    "lib": "Device:C",
+    "value": "100nF",
+    "x": 76.2,
+    "y": 162.56,
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "nets": {
+      "1": "+3V3_FC",
+      "2": "GND"
+    },
+    "mpn": "GRM155R71C104KA88D",
+    "ds": "",
+    "note": "One per VDD pin24/36/48 and VBAT pin1 respectively",
+    "on_board": true
+  },
+  "C104": {
+    "lib": "Device:C",
+    "value": "100nF",
+    "x": 96.52,
+    "y": 162.56,
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "nets": {
+      "1": "+3V3_FC",
+      "2": "GND"
+    },
+    "mpn": "GRM155R71C104KA88D",
+    "ds": "",
+    "note": "One per VDD pin24/36/48 and VBAT pin1 respectively",
+    "on_board": true
+  },
+  "C105": {
+    "lib": "Device:C",
+    "value": "100nF",
+    "x": 116.84,
+    "y": 162.56,
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "nets": {
+      "1": "+3V3_FC_A",
+      "2": "GND"
+    },
+    "mpn": "GRM155R71C104KA88D",
+    "ds": "",
+    "note": "",
+    "on_board": true
+  },
+  "C106": {
+    "lib": "Device:C",
+    "value": "1uF",
+    "x": 137.16,
+    "y": 162.56,
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "nets": {
+      "1": "+3V3_FC_A",
+      "2": "GND"
+    },
+    "mpn": "",
+    "ds": "",
+    "note": "MPN/DC-bias review open",
+    "on_board": true
+  },
+  "C107": {
+    "lib": "Device:C",
+    "value": "4.7uF",
+    "x": 157.48,
+    "y": 162.56,
+    "fp": "Capacitor_SMD:C_0603_1608Metric",
+    "nets": {
+      "1": "+3V3_FC",
+      "2": "GND"
+    },
+    "mpn": "",
+    "ds": "",
+    "note": "MPN/DC-bias review open",
+    "on_board": true
+  },
+  "R101": {
+    "lib": "Device:R",
+    "value": "0R",
+    "x": 177.8,
+    "y": 162.56,
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "+3V3_FC",
+      "2": "+3V3_FC_A"
+    },
+    "mpn": "RC0402JR-070RL",
+    "ds": "",
+    "note": "",
+    "on_board": true
+  },
+  "C201": {
+    "lib": "Device:C",
+    "value": "100nF",
+    "x": 213.36,
+    "y": 116.84,
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "nets": {
+      "1": "+3V3_IMU",
+      "2": "GND"
+    },
+    "mpn": "GRM155R71C104KA88D",
+    "ds": "",
+    "note": "",
+    "on_board": true
+  },
+  "C202": {
+    "lib": "Device:C",
+    "value": "2.2uF X7R",
+    "x": 238.76,
+    "y": 116.84,
+    "fp": "Capacitor_SMD:C_0603_1608Metric",
+    "nets": {
+      "1": "+3V3_IMU",
+      "2": "GND"
+    },
+    "mpn": "",
+    "ds": "",
+    "note": "MPN/DC-bias review open; TDK requires X7R",
+    "on_board": true
+  },
+  "C203": {
+    "lib": "Device:C",
+    "value": "10nF X7R",
+    "x": 264.16,
+    "y": 116.84,
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "nets": {
+      "1": "+3V3_IMU",
+      "2": "GND"
+    },
+    "mpn": "",
+    "ds": "",
+    "note": "VDDIO local bypass; exact MPN open",
+    "on_board": true
+  },
+  "R201": {
+    "lib": "Device:R",
+    "value": "47k",
+    "x": 289.56,
+    "y": 116.84,
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "+3V3_IMU",
+      "2": "GYRO_CS_N"
+    },
+    "mpn": "RC0402FR-0747KL",
+    "ds": "",
+    "note": "",
+    "on_board": true
+  },
+  "Y101": {
+    "lib": "Device:Crystal_GND24",
+    "value": "8MHz / CL18pF candidate",
+    "x": 248.92,
+    "y": 162.56,
+    "fp": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+    "nets": {
+      "1": "HSE_IN",
+      "2": "GND",
+      "3": "HSE_OUT",
+      "4": "GND"
+    },
+    "mpn": "",
+    "ds": "https://abracon.com/Resonators/abm8.pdf",
+    "note": "Exact MPN and ESR/start-up margin unresolved; do not purchase as a generic crystal",
+    "on_board": true
+  },
+  "C108": {
+    "lib": "Device:C",
+    "value": "27pF C0G TUNE",
+    "x": 218.44,
+    "y": 162.56,
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "nets": {
+      "1": "HSE_IN",
+      "2": "GND"
+    },
+    "mpn": "",
+    "ds": "",
+    "note": "Initial CL estimate only; Cload ~= 13.5pF + stray",
+    "on_board": true
+  },
+  "C109": {
+    "lib": "Device:C",
+    "value": "27pF C0G TUNE",
+    "x": 279.4,
+    "y": 162.56,
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "nets": {
+      "1": "HSE_OUT",
+      "2": "GND"
+    },
+    "mpn": "",
+    "ds": "",
+    "note": "Tune with actual crystal/PCB; 8MHz ABM8 default ESR up to400ohm needs review",
+    "on_board": true
+  },
+  "R102": {
+    "lib": "Device:R",
+    "value": "10k",
+    "x": 325.12,
+    "y": 63.5,
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "+3V3_FC",
+      "2": "FC_NRST"
+    },
+    "mpn": "RC0402FR-0710KL",
+    "ds": "",
+    "note": "",
+    "on_board": true
+  },
+  "C110": {
+    "lib": "Device:C",
+    "value": "100nF",
+    "x": 350.52,
+    "y": 63.5,
+    "fp": "Capacitor_SMD:C_0402_1005Metric",
+    "nets": {
+      "1": "FC_NRST",
+      "2": "GND"
+    },
+    "mpn": "GRM155R71C104KA88D",
+    "ds": "",
+    "note": "",
+    "on_board": true
+  },
+  "R103": {
+    "lib": "Device:R",
+    "value": "10k",
+    "x": 325.12,
+    "y": 96.52,
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "FC_BOOT0",
+      "2": "GND"
+    },
+    "mpn": "RC0402FR-0710KL",
+    "ds": "",
+    "note": "",
+    "on_board": true
+  },
+  "R104": {
+    "lib": "Device:R",
+    "value": "100k",
+    "x": 350.52,
+    "y": 96.52,
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "AI_EN",
+      "2": "GND"
+    },
+    "mpn": "RC0402FR-07100KL",
+    "ds": "",
+    "note": "",
+    "on_board": true
+  },
+  "R105": {
+    "lib": "Device:R",
+    "value": "100k",
+    "x": 375.92,
+    "y": 96.52,
+    "fp": "Resistor_SMD:R_0402_1005Metric",
+    "nets": {
+      "1": "VIDEO_EN",
+      "2": "GND"
+    },
+    "mpn": "RC0402FR-07100KL",
+    "ds": "",
+    "note": "",
+    "on_board": true
+  },
+  "TP101": {
+    "lib": "Connector:TestPoint",
+    "value": "SWDIO",
+    "x": 320.04,
+    "y": 137.16,
+    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "SWDIO"
+    },
+    "mpn": "",
+    "ds": "",
+    "note": "Bare test pad; no purchased component",
+    "on_board": true
+  },
+  "TP102": {
+    "lib": "Connector:TestPoint",
+    "value": "SWCLK",
+    "x": 340.36,
+    "y": 137.16,
+    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "SWCLK"
+    },
+    "mpn": "",
+    "ds": "",
+    "note": "Bare test pad; no purchased component",
+    "on_board": true
+  },
+  "TP103": {
+    "lib": "Connector:TestPoint",
+    "value": "FC_NRST",
+    "x": 360.68,
+    "y": 137.16,
+    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "FC_NRST"
+    },
+    "mpn": "",
+    "ds": "",
+    "note": "Bare test pad; no purchased component",
+    "on_board": true
+  },
+  "TP104": {
+    "lib": "Connector:TestPoint",
+    "value": "+3V3_FC",
+    "x": 320.04,
+    "y": 160.02,
+    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "+3V3_FC"
+    },
+    "mpn": "",
+    "ds": "",
+    "note": "Bare test pad; no purchased component",
+    "on_board": true
+  },
+  "TP105": {
+    "lib": "Connector:TestPoint",
+    "value": "GND",
+    "x": 340.36,
+    "y": 160.02,
+    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "GND"
+    },
+    "mpn": "",
+    "ds": "",
+    "note": "Bare test pad; no purchased component",
+    "on_board": true
+  },
+  "TP106": {
+    "lib": "Connector:TestPoint",
+    "value": "FC_BOOT0",
+    "x": 360.68,
+    "y": 160.02,
+    "fp": "TestPoint:TestPoint_Pad_D1.0mm",
+    "nets": {
+      "1": "FC_BOOT0"
+    },
+    "mpn": "",
+    "ds": "",
+    "note": "Bare test pad; no purchased component",
+    "on_board": true
+  },
+  "#FLG01": {
+    "lib": "power:PWR_FLAG",
+    "value": "PWR_FLAG",
+    "x": 30.48,
+    "y": 200.66,
+    "fp": "",
+    "nets": {
+      "1": "+3V3_FC"
+    },
+    "mpn": "",
+    "ds": "",
+    "note": "Declared external powered input, not a regulator",
+    "on_board": false
+  },
+  "#FLG02": {
+    "lib": "power:PWR_FLAG",
+    "value": "PWR_FLAG",
+    "x": 76.2,
+    "y": 200.66,
+    "fp": "",
+    "nets": {
+      "1": "+3V3_FC_A"
+    },
+    "mpn": "",
+    "ds": "",
+    "note": "Declared external powered input, not a regulator",
+    "on_board": false
+  },
+  "#FLG03": {
+    "lib": "power:PWR_FLAG",
+    "value": "PWR_FLAG",
+    "x": 121.92,
+    "y": 200.66,
+    "fp": "",
+    "nets": {
+      "1": "+3V3_IMU"
+    },
+    "mpn": "",
+    "ds": "",
+    "note": "Declared external powered input, not a regulator",
+    "on_board": false
+  },
+  "#FLG04": {
+    "lib": "power:PWR_FLAG",
+    "value": "PWR_FLAG",
+    "x": 167.64,
+    "y": 200.66,
+    "fp": "",
+    "nets": {
+      "1": "GND"
+    },
+    "mpn": "",
+    "ds": "",
+    "note": "Declared external powered input, not a regulator",
+    "on_board": false
+  }
+}

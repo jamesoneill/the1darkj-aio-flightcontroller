@@ -1,0 +1,18 @@
+function,net_or_bus,source,destination,status,next_gate
+Battery inlet,VBAT/GND,power-entry,power-core,SHARED NET NAME MATCH,No complete integrated schematic/routing
+1S flight supply,+3V3_FC,power-core,"flight,sensors",SHARED NET NAME MATCH,Power stages are candidate section only; not ERC-tested
+Battery ADC,BAT_ADC,power-core,flight PA0,SHARED NET NAME MATCH,At 4.2 V nominal ADC sees 1.042 V; calibration/sampling required
+CVBS buffer supply,3V3_VIDEO,power-core,vision-capture,SHARED NET NAME MATCH,Buffer is always powered; video boost controlled independently of AI
+Camera & VTX supply,+5V_VIDEO,power-core,front camera/VTX pads,OUTGOING UNROUTED,VTX camera compatibility and low-VIN load test required
+Flow & ToF,+3V3_FC,power-core,sensor LDOs,SHARED NET NAME MATCH,Independent of AI; PMW3901 direct SPI driver unimplemented
+ESC battery supply,VBAT,power-entry,four 3-phase motor bridges,OPEN HARDWARE,"Four ESC controllers,FETs, BEMF/driver system not built"
+Current sensor,CURR_ADC,flight PA1,power battery shunt,OPEN HARDWARE,No shunt/current amplifier or ADC condition circuit
+GNSS,FC_GPS_TX/FC_GPS_RX,flight,onboard GNSS,OPEN HARDWARE,GPS receiver & antenna matching and PCB integration absent
+UART ELRS,FC_ELRS_TX/FC_ELRS_RX,flight,ELRS MCU + SX1280,OPEN HARDWARE,RF matching/antenna and full circuit absent
+OSD,OSD_CS_N,flight,MAX7456-equivalent or alternative OSD,OPEN HARDWARE,OSD circuitry and power rail need closure
+3V3 power good,FC_PG_N,power-core,FC pin,UNALLOCATED INPUT,FC pin map has no spare assigned input; test pad only
+AI enable,AI_EN,flight,N6 power sequencer,OPEN HARDWARE,Proper multi-rail isolation/discharge required; no direct enable
+AI source,VBAT_FILTERED,vision-power-memory,power-entry,OPEN POWER FILTER,Existing vision candidate uses VBAT_FILTERED; not yet implemented
+AI rails,"3V3_AI_MAIN,3V3_AI_AUX,1V8_AI_AUX",vision,AI power sequencer,OPEN HARDWARE,Startup and shutdown domain constraints remain unimplemented
+Pilot analogue path,PILOT_BUFFER_OUT,vision,OSD -> VTX,CONNECTED SUBSECTION,Actual OSD/VTX output remains unconnected
+Digital capture,CAM_D0..7,vision,N6 DCMIPP,PIN-PLAN ONLY,Camera decoder/AI power-on timing not benchmarked

@@ -1,0 +1,6 @@
+{
+  "status": "PASS_CONNECTIVITY_ONLY_NOT_RF_QUALIFIED",
+  "source_and_consolidated_sheets": 8,
+  "critical_endpoints_per_copy": 58,
+  "native_netlist_checked": true
+}

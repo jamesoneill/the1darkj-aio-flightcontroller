@@ -1,0 +1,16 @@
+{
+  "version": "A5",
+  "nets": {
+    "VBAT": "upstream power-entry J601 pin2 / direct ESC supply / converters / ADC",
+    "GND": "power-entry J601 pin1 / common ground",
+    "+3V3_FC": "always-on flight MCU, ELRS, GPS and sensor LDO source",
+    "+5V_VIDEO": "analogue camera, video buffer/OSD and VTX only, video supply power budget pending",
+    "FC_PG_N": "3V3 power-good; open drain pulled up to +3V3_FC, but FC has NO FREE assigned input; test only until pin-map revision",
+    "3V3_VIDEO": "CVBS buffer power, ferrite branch from always-on +3V3_FC",
+    "BAT_ADC": "3.3V-domain ADC, divider 100k/33k and 100nF shunt",
+    "FC_VIDEO_DISABLE": "optional DNP interface; not populated by default",
+    "VIDEO_EN": "VTX 5V boost enable pulled up to VBAT; does not depend on AI",
+    "AI_SUPPLY": "NOT implemented: STM32N6 sequencing remains release gate",
+    "ESC_BRIDGES": "NOT implemented: direct VBAT power to four motor bridges remains release gate"
+  }
+}

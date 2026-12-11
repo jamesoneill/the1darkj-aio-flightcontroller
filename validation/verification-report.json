@@ -1,0 +1,112 @@
+{
+  "version": "A6",
+  "date": "2026-12-05",
+  "hardware_count_built": 0,
+  "manufacturing_release": false,
+  "checks": [
+    {
+      "name": "esc/generate_esc4.py",
+      "ok": true,
+      "stdout": "{\n  \"part_count\": 168,\n  \"fitted\": 152,\n  \"fets\": 24,\n  \"mcu\": 4,\n  \"each_esc_3_high_3_low\": true,\n  \"bridge_off_pullups_pulldowns\": true,\n  \"all_phase_nets_have_2_switches_1_pad\": true,\n  \"four_independent_dshot\": true,\n  \"no_duplicate_pin_map\": true,\n  \"balanced_parentheses\": true,\n  \"whole_board_ERC\": \"NOT RUN: KiCad executable unavailable; subsection interface model checks only\",\n  \"thermal_current_rating\": \"NOT APPROVED\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "monitor/generate_current_monitor.py",
+      "ok": true,
+      "stdout": "Generated monitor {'components': 5, 'monitor_supply': '+3V3_FC', 'battery_pre_shunt_net': 'BAT_CELL', 'battery_after_shunt_net': 'VBAT', 'adc_net': 'CURR_ADC', 'pinout_ina180_A': {'1': 'MONITOR_OUT', '2': 'GND', '3': 'BAT_CELL', '4': 'VBAT', '5': '+3V3_FC'}, 'calc_20A': {'voltage_out_v': 2.0, 'shunt_loss_w': 0.4}, 'qualification': 'NOT VALIDATED', 'native_erc': 'NOT RUN'}\n",
+      "stderr": ""
+    },
+    {
+      "name": "integrated/build_project.py",
+      "ok": true,
+      "stdout": "{\n  \"sheets\": 8,\n  \"labels\": 867,\n  \"shared_nets\": 25,\n  \"dshot_crosswalk\": {\n    \"DSHOT1\": [\n      \"03-flight-imu\",\n      \"07-four-esc\"\n    ],\n    \"DSHOT2\": [\n      \"03-flight-imu\",\n      \"07-four-esc\"\n    ],\n    \"DSHOT3\": [\n      \"03-flight-imu\",\n      \"07-four-esc\"\n    ],\n    \"DSHOT4\": [\n      \"03-flight-imu\",\n      \"07-four-esc\"\n    ]\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "integrated/prepare_libraries.py",
+      "ok": true,
+      "stdout": "Footprint references 27 bundled 18 unresolved 9\n  HOLD Inductor_SMD:L_0805_2012Metric NO_LIBRARY_TABLE_ENTRY / CUSTOM FOOTPRINT MISSING\n  HOLD Inductor_SMD:L_Coilcraft_XEL4030 NO_LIBRARY_TABLE_ENTRY / CUSTOM FOOTPRINT MISSING\n  HOLD Inductor_SMD:L_Coilcraft_XFL4015 NO_LIBRARY_TABLE_ENTRY / CUSTOM FOOTPRINT MISSING\n  HOLD Package_DFN_QFN:Texas_DLA0010A_3x2mm_P0.5mm NO_LIBRARY_TABLE_ENTRY / CUSTOM FOOTPRINT MISSING\n  HOLD Package_TO_SOT_SMD:SOT-23 REFERENCE_USES_SYSTEM_KICAD_LIB_OR_MISSING_FOOTPRINT\n  HOLD Package_TO_SOT_SMD:SOT-353_SC-70-5 REFERENCE_USES_SYSTEM_KICAD_LIB_OR_MISSING_FOOTPRINT\n  HOLD Package_TO_SOT_SMD:SOT-563 REFERENCE_USES_SYSTEM_KICAD_LIB_OR_MISSING_FOOTPRINT\n  HOLD Resistor_SMD:R_2512_6332Metric REFERENCE_USES_SYSTEM_KICAD_LIB_OR_MISSING_FOOTPRINT\n  HOLD The1DarkJ_ESC4:EFM8BB51_QFN20_EP NO_LIBRARY_TABLE_ENTRY / CUSTOM FOOTPRINT MISSING\n",
+      "stderr": ""
+    },
+    {
+      "name": "mechanical/board_fit_study.py",
+      "ok": true,
+      "stdout": "/mnt/data/the1darkj-aio-rev-a6/mechanical/rev-a6-board-envelope.png\n",
+      "stderr": ""
+    },
+    {
+      "name": "validation/esc_power_envelope.py",
+      "ok": true,
+      "stdout": "ESC/power screening complete: 7 FET points; 15 boost points. NOT a thermal rating.\n",
+      "stderr": ""
+    },
+    {
+      "name": "validation/interface_audit.py",
+      "ok": true,
+      "stdout": "Static interface audit 12 cross-sheet connections present; 15 unconnected design interfaces.\n  BLOCKED Pilot CVBS to video OSD\n  BLOCKED Analogue 5V to camera+VTX\n  BLOCKED OSD SPI select\n  BLOCKED VTX SmartAudio control\n  BLOCKED ELRS CRSF flight UART TX\n  BLOCKED ELRS CRSF flight UART RX\n  BLOCKED GNSS flight UART TX\n  BLOCKED GNSS flight UART RX\n  BLOCKED USB data\n  BLOCKED AI power request\n  BLOCKED AI power and SWD isolation\n  BLOCKED FC -> AI control UART\n  BLOCKED AI -> FC control UART\n  BLOCKED N6 flash data\n  BLOCKED N6 video sensor interface\n",
+      "stderr": ""
+    },
+    {
+      "name": "manufacturing/make_four_board_plan.py",
+      "ok": true,
+      "stdout": "Build matrix 30 lines; validation 92 blank test records\n",
+      "stderr": ""
+    },
+    {
+      "name": "gcc compiled + UBSAN host C test",
+      "ok": true,
+      "stdout": "ai_link: PASS CRC, frame roundtrip, corruption, truncated, stale, disarm, lost RC, failsafe, speed cap, rollover, future timestamp",
+      "stderr": ""
+    },
+    {
+      "name": "integrated named-net + required interface contract",
+      "ok": true,
+      "details": "8 sheets; 12 / 27 expected interfaces; 15 missing"
+    },
+    {
+      "name": "manufacturing: serial traceability created",
+      "ok": true,
+      "details": "92 tests currently NOT_RUN"
+    },
+    {
+      "name": "footprint-resolution inventory",
+      "ok": true,
+      "details": "9 unresolved references, explicitly blocking release"
+    }
+  ],
+  "static_genchecks_pass": true,
+  "schematic_sections": 8,
+  "shared_labels": 25,
+  "required_interface_groups": 27,
+  "static_connected_groups": 12,
+  "unconnected_groups": 15,
+  "unresolved_footprint_refs": 9,
+  "native_kicad_cli_available": false,
+  "native_whole_board_erc": "NOT RUN",
+  "whole_board_route": "ABSENT",
+  "pcb_drc": "NOT RUN",
+  "Gerbers": "NOT GENERATED",
+  "CPL": "NOT GENERATED",
+  "firmware": {
+    "host_protocol_tests": "PASSED",
+    "Betaflight_custom_target": "NOT BUILT",
+    "ELRS": "NOT BUILT",
+    "Bluejay_4ch": "NOT BUILT",
+    "STM32N6_AI": "NOT BUILT"
+  },
+  "units": {
+    "planned": 4,
+    "built": 0,
+    "bench_tested": 0,
+    "flown": 0
+  },
+  "fab_release_blocking": [
+    "Missing 15 interface groups",
+    "Native KiCad ERC unavailable",
+    "No fully routed PCB or DRC",
+    "No BGA/ESC thermal/antenna validation",
+    "No custom Betaflight/Bluejay/ELRS/AI binary",
+    "No hardware/propeller-free bring-up",
+    "Incomplete BOM/footprints, no four-unit quote"
+  ]
+}

@@ -1,0 +1,454 @@
+test_bom_and_pad_nets (test_ai_input_composition.InputComposition.test_bom_and_pad_nets) ... ok
+test_limit_mismatch (test_ai_input_composition.InputComposition.test_limit_mismatch) ... ok
+test_no_control_or_pilot_connections_added (test_ai_input_composition.InputComposition.test_no_control_or_pilot_connections_added) ... ok
+test_partial_placement (test_ai_input_composition.InputComposition.test_partial_placement) ... C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_ai_input_composition.py:69: ResourceWarning: unclosed file <_io.TextIOWrapper name='C:\\Users\\ginge\\AppData\\Local\\Temp\\aio-combined-20261211\\manufacturing\\b0-component-inventory-DRAFT.csv' mode='r' encoding='cp65001'>
+  d=json.loads((R/'validation/b0-placement-study.json').read_text());self.assertEqual(d['placed_electrical_footprints'],158); self.assertEqual(d['all_on_board_symbols'],sum(r['on_board']=='1' for r in csv.DictReader((R/'manufacturing/b0-component-inventory-DRAFT.csv').open()))); self.assertEqual(d['native_eda_validation'],'NOT RUN');self.assertEqual(d['skipped'],[])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_reservoir_chain (test_ai_input_composition.InputComposition.test_reservoir_chain) ... ok
+test_reservoir_default_off (test_ai_input_composition.InputComposition.test_reservoir_default_off) ... ok
+test_root_child_instances (test_ai_input_composition.InputComposition.test_root_child_instances) ... ok
+test_aon_power_source_and_default_off (test_aon_integration.AONIntegration.test_aon_power_source_and_default_off) ... ok
+test_board_aon_pdr_connection (test_aon_integration.AONIntegration.test_board_aon_pdr_connection) ... ok
+test_footprint_orientation_and_dimensions (test_aon_integration.AONIntegration.test_footprint_orientation_and_dimensions) ... ok
+test_primary_input_budget_not_qualified (test_aon_integration.AONIntegration.test_primary_input_budget_not_qualified) ... ok
+test_board_and_bom (test_aux33_integration.Aux33.test_board_and_bom) ... ok
+test_footprint (test_aux33_integration.Aux33.test_footprint) ... ok
+test_geometry (test_aux33_integration.Aux33.test_geometry) ... ok
+test_loads_and_existing_sheets_unchanged (test_aux33_integration.Aux33.test_loads_and_existing_sheets_unchanged) ... fatal: path 'hardware\rev-b0\sheets\05-camera-tap.kicad_sch' exists on disk, but not in '66a960a'
+ERROR
+test_preserved_placement (test_aux33_integration.Aux33.test_preserved_placement) ... ok
+test_switch_pins_and_default_off (test_aux33_integration.Aux33.test_switch_pins_and_default_off) ... ok
+test_typical_timing_screens (test_aux33_integration.Aux33.test_typical_timing_screens) ... ok
+test_bom_pads (test_aux_discharge032.AuxDischarge.test_bom_pads) ... ok
+test_deterministic (test_aux_discharge032.AuxDischarge.test_deterministic) ... FAIL
+test_graph (test_aux_discharge032.AuxDischarge.test_graph) ... ok
+test_no_output_receivers (test_aux_discharge032.AuxDischarge.test_no_output_receivers) ... ok
+test_preservation (test_aux_discharge032.AuxDischarge.test_preservation) ... fatal: path 'validation\b0-placement-study.json' exists on disk, but not in '228bf2f'
+ERROR
+test_real_rails (test_aux_discharge032.AuxDischarge.test_real_rails) ... ok
+test_timing_sensitivity_not_qualification (test_aux_discharge032.AuxDischarge.test_timing_sensitivity_not_qualification) ... ok
+test_bom_and_actual_board_pads (test_aux_rail_integration.AuxiliaryRail.test_bom_and_actual_board_pads) ... ok
+test_existing_buck_reused_and_isolated (test_aux_rail_integration.AuxiliaryRail.test_existing_buck_reused_and_isolated) ... ok
+test_existing_loads_and_default_off (test_aux_rail_integration.AuxiliaryRail.test_existing_loads_and_default_off) ... ok
+test_feedback_and_filter (test_aux_rail_integration.AuxiliaryRail.test_feedback_and_filter) ... ok
+test_inductor_manufacturer_dimensions (test_aux_rail_integration.AuxiliaryRail.test_inductor_manufacturer_dimensions) ... ok
+test_input_headroom_screen (test_aux_rail_integration.AuxiliaryRail.test_input_headroom_screen) ... ok
+test_overlay_and_geometry (test_aux_rail_integration.AuxiliaryRail.test_overlay_and_geometry) ... ok
+test_bom (test_control033.Control.test_bom) ... ok
+test_control_only_powers_aux_feedback (test_control033.Control.test_control_only_powers_aux_feedback) ... ok
+test_deterministic (test_control033.Control.test_deterministic) ... FAIL
+test_graph (test_control033.Control.test_graph) ... ok
+test_pad_preservation (test_control033.Control.test_pad_preservation) ... fatal: path 'hardware\rev-b0\DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb' exists on disk, but not in 'fe46b6c'
+ERROR
+test_previous_coordinates_and_sheets (test_control033.Control.test_previous_coordinates_and_sheets) ... fatal: path 'validation\b0-placement-study.json' exists on disk, but not in 'fe46b6c'
+ERROR
+test_screen_not_guarantee (test_control033.Control.test_screen_not_guarantee) ... ok
+test_bom_and_pullups (test_control_valid034.Validity.test_bom_and_pullups) ... ok
+test_connectivity (test_control_valid034.Validity.test_connectivity) ... ok
+test_deterministic (test_control_valid034.Validity.test_deterministic) ... FAIL
+test_load_sensitivity (test_control_valid034.Validity.test_load_sensitivity) ... ok
+test_no_authority (test_control_valid034.Validity.test_no_authority) ... ok
+test_preserve_pads_and_placement (test_control_valid034.Validity.test_preserve_pads_and_placement) ... fatal: path 'hardware\rev-b0\DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb' exists on disk, but not in '0c3473b'
+ERROR
+test_static_threshold_screen (test_control_valid034.Validity.test_static_threshold_screen) ... ok
+test_bom_geometry (test_discharge035.Discharge.test_bom_geometry) ... ok
+test_default_off_and_no_other_authority (test_discharge035.Discharge.test_default_off_and_no_other_authority) ... fatal: path 'hardware\rev-b0\sheets\01-battery-reservoir.kicad_sch' exists on disk, but not in '33aa0df'
+ERROR
+test_deterministic (test_discharge035.Discharge.test_deterministic) ... FAIL
+test_graph (test_discharge035.Discharge.test_graph) ... ok
+test_pads_and_positions (test_discharge035.Discharge.test_pads_and_positions) ... fatal: path 'hardware\rev-b0\DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb' exists on disk, but not in '33aa0df'
+ERROR
+test_resistor_fault_and_rc_screen (test_discharge035.Discharge.test_resistor_fault_and_rc_screen) ... ok
+test_boundary_rejects_a_fitted_host_driver (test_erc_boundary_overlay.BoundaryOverlayTests.test_boundary_rejects_a_fitted_host_driver) ... ok
+test_no_other_sheet_is_rewritten (test_erc_boundary_overlay.BoundaryOverlayTests.test_no_other_sheet_is_rewritten) ... ok
+test_nonphysical_boundary_cannot_supply_or_drive_any_net (test_erc_boundary_overlay.BoundaryOverlayTests.test_nonphysical_boundary_cannot_supply_or_drive_any_net) ... ok
+test_only_redundant_fc_flags_and_their_stubs_are_removed (test_erc_boundary_overlay.BoundaryOverlayTests.test_only_redundant_fc_flags_and_their_stubs_are_removed) ... ok
+test_conditional_fragment_requires_real_preprocessor_review (test_fc_resources.FlightResourceTests.test_conditional_fragment_requires_real_preprocessor_review) ... ok
+test_consistent_fixture_does_not_claim_target_or_hardware_release (test_fc_resources.FlightResourceTests.test_consistent_fixture_does_not_claim_target_or_hardware_release) ... ok
+test_continued_line_comment_does_not_create_a_directive (test_fc_resources.FlightResourceTests.test_continued_line_comment_does_not_create_a_directive) ... ok
+test_dma_collision_is_rejected (test_fc_resources.FlightResourceTests.test_dma_collision_is_rejected) ... ok
+test_duplicate_macro_does_not_silently_pick_a_value (test_fc_resources.FlightResourceTests.test_duplicate_macro_does_not_silently_pick_a_value) ... ok
+test_duplicated_timer_index_is_rejected (test_fc_resources.FlightResourceTests.test_duplicated_timer_index_is_rejected) ... ok
+test_missing_or_duplicate_pin_map_rows_are_rejected (test_fc_resources.FlightResourceTests.test_missing_or_duplicate_pin_map_rows_are_rejected) ... ok
+test_missing_physical_mcu_pin_is_rejected (test_fc_resources.FlightResourceTests.test_missing_physical_mcu_pin_is_rejected) ... ok
+test_motor_header_drift_is_rejected (test_fc_resources.FlightResourceTests.test_motor_header_drift_is_rejected) ... ok
+test_spaced_duplicate_directive_is_rejected (test_fc_resources.FlightResourceTests.test_spaced_duplicate_directive_is_rejected) ... ok
+test_split_duplicate_directive_is_rejected (test_fc_resources.FlightResourceTests.test_split_duplicate_directive_is_rejected) ... ok
+test_timer_points_at_wrong_motor (test_fc_resources.FlightResourceTests.test_timer_points_at_wrong_motor) ... ok
+test_uart_transmit_receive_swap_is_rejected (test_fc_resources.FlightResourceTests.test_uart_transmit_receive_swap_is_rejected) ... ok
+test_wrong_mcu_family_fragment_is_rejected (test_fc_resources.FlightResourceTests.test_wrong_mcu_family_fragment_is_rejected) ... ok
+test_wrong_package_is_rejected (test_fc_resources.FlightResourceTests.test_wrong_package_is_rejected) ... ok
+test_wrong_timer_occurrence_is_rejected (test_fc_resources.FlightResourceTests.test_wrong_timer_occurrence_is_rejected) ... ok
+test_actual_enable_and_gate_bindings (test_interlock036.Veto.test_actual_enable_and_gate_bindings) ... ok
+test_bom_and_footprint (test_interlock036.Veto.test_bom_and_footprint) ... ok
+test_deterministic (test_interlock036.Veto.test_deterministic) ... FAIL
+test_energy_cost_screen (test_interlock036.Veto.test_energy_cost_screen) ... ok
+test_graph (test_interlock036.Veto.test_graph) ... ok
+test_prior_sheets_pads_positions (test_interlock036.Veto.test_prior_sheets_pads_positions) ... fatal: path 'hardware\rev-b0\sheets\01-battery-reservoir.kicad_sch' exists on disk, but not in '38cb402'
+ERROR
+test_truth_table_from_pinmap (test_interlock036.Veto.test_truth_table_from_pinmap) ... ok
+test_142_unique_balls (test_n657_bga.STM32N657PinProof.test_142_unique_balls) ... ok
+test_boot0_has_a_physical_default_low_bias (test_n657_bga.STM32N657PinProof.test_boot0_has_a_physical_default_low_bias) ... ok
+test_camera_one_to_one_and_separate_from_quad_flash (test_n657_bga.STM32N657PinProof.test_camera_one_to_one_and_separate_from_quad_flash) ... ok
+test_critical_power_nets_are_explicit (test_n657_bga.STM32N657PinProof.test_critical_power_nets_are_explicit) ... ok
+test_footprint_142_pads_and_unique_positions (test_n657_bga.STM32N657PinProof.test_footprint_142_pads_and_unique_positions) ... ok
+test_generated_schematic_symbol_pins_match_ball_map (test_n657_bga.STM32N657PinProof.test_generated_schematic_symbol_pins_match_ball_map) ... ok
+test_geometry_no_shared_wire_collisions_or_open_pins (test_n657_bga.STM32N657PinProof.test_geometry_no_shared_wire_collisions_or_open_pins) ... ok
+test_hierarchy_and_study_not_manufacturable (test_n657_bga.STM32N657PinProof.test_hierarchy_and_study_not_manufacturable) ... ok
+test_smps_equivalent_pads_keep_one_checked_driver (test_n657_bga.STM32N657PinProof.test_smps_equivalent_pads_keep_one_checked_driver) ... ok
+test_smps_high_current_and_filtered_pmu_are_distinct (test_n657_bga.STM32N657PinProof.test_smps_high_current_and_filtered_pmu_are_distinct) ... ok
+test_circular_courtyard_is_not_copper_pad (test_placement_courtyard006.CircularCourtyard.test_circular_courtyard_is_not_copper_pad) ... ok
+test_exact_migration_rejects_stale_anchor (test_placement_courtyard006.CircularCourtyard.test_exact_migration_rejects_stale_anchor) ... ok
+test_generator_is_deterministic (test_placement_courtyard006.CircularCourtyard.test_generator_is_deterministic) ... ok
+test_only_reviewed_positions_change (test_placement_courtyard006.CircularCourtyard.test_only_reviewed_positions_change) ... ok
+test_release_status_remains_partial_unrouted (test_placement_courtyard006.CircularCourtyard.test_release_status_remains_partial_unrouted) ... ok
+test_repaired_envelopes_are_clear (test_placement_courtyard006.CircularCourtyard.test_repaired_envelopes_are_clear) ... ok
+test_exact_two_pad_migration_preserves_all_other_nets (test_power_review003.PowerMigrationTests.test_exact_two_pad_migration_preserves_all_other_nets) ... ok
+test_other_sheets_and_unknown_pad_migrations_are_not_accepted (test_power_review003.PowerMigrationTests.test_other_sheets_and_unknown_pad_migrations_are_not_accepted) ... ok
+test_reviewed_patch_matches_the_three_changed_sheets (test_power_review003.PowerMigrationTests.test_reviewed_patch_matches_the_three_changed_sheets) ... ok
+test_unreviewed_historical_change_is_rejected (test_power_review003.PowerMigrationTests.test_unreviewed_historical_change_is_rejected) ... ok
+test_integration_baseline_passes (test_release_gate.ReleaseGateTest.test_integration_baseline_passes) ... ok
+test_malicious_or_placeholder_production_manifests_are_rejected (test_release_gate.ReleaseGateTest.test_malicious_or_placeholder_production_manifests_are_rejected) ... ok
+test_production_missing_evidence_stays_blocked (test_release_gate.ReleaseGateTest.test_production_missing_evidence_stays_blocked) ... ok
+test_all_previous_sheets_unchanged (test_retention037.Retention.test_all_previous_sheets_unchanged) ... fatal: path 'hardware\rev-b0\sheets\01-battery-reservoir.kicad_sch' exists on disk, but not in '8667f0c'
+ERROR
+test_connectivity (test_retention037.Retention.test_connectivity) ... ok
+test_deterministic (test_retention037.Retention.test_deterministic) ... FAIL
+test_pads_and_placement (test_retention037.Retention.test_pads_and_placement) ... fatal: path 'hardware\rev-b0\DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb' exists on disk, but not in '8667f0c'
+ERROR
+test_polarity_and_lands (test_retention037.Retention.test_polarity_and_lands) ... ok
+test_screen (test_retention037.Retention.test_screen) ... ok
+test_ai_controlled_regulator_enable_rejected (test_rf_contract.RFContractTest.test_ai_controlled_regulator_enable_rejected) ... ok
+test_ai_switched_radio_supply_rejected (test_rf_contract.RFContractTest.test_ai_switched_radio_supply_rejected) ... ok
+test_current_source_and_assembled_hierarchy (test_rf_contract.RFContractTest.test_current_source_and_assembled_hierarchy) ... ok
+test_manufacturer_nc_pad_cannot_be_connected_or_missing (test_rf_contract.RFContractTest.test_manufacturer_nc_pad_cannot_be_connected_or_missing) ... ok
+test_native_export_does_not_accept_absent_component_values (test_rf_contract.RFContractTest.test_native_export_does_not_accept_absent_component_values) ... ok
+test_native_nc_marker_on_connected_net_rejected (test_rf_contract.RFContractTest.test_native_nc_marker_on_connected_net_rejected) ... ok
+test_native_netlist_requires_each_endpoint_once (test_rf_contract.RFContractTest.test_native_netlist_requires_each_endpoint_once) ... ok
+test_stale_silicon_identity_rejected (test_rf_contract.RFContractTest.test_stale_silicon_identity_rejected) ... ok
+test_swapped_crsf_direction_rejected (test_rf_contract.RFContractTest.test_swapped_crsf_direction_rejected) ... ok
+test_swapped_gnss_direction_rejected (test_rf_contract.RFContractTest.test_swapped_gnss_direction_rejected) ... ok
+test_wrong_spi_pin_rejected (test_rf_contract.RFContractTest.test_wrong_spi_pin_rejected) ... ok
+test_board_pad_and_bom (test_sequence_feedback_integration.Feedback.test_board_pad_and_bom) ... ok
+test_graph (test_sequence_feedback_integration.Feedback.test_graph) ... ok
+test_no_raw_output_or_enable_driver (test_sequence_feedback_integration.Feedback.test_no_raw_output_or_enable_driver) ... ok
+test_only_scoped_circuit_changes (test_sequence_feedback_integration.Feedback.test_only_scoped_circuit_changes) ... fatal: path 'hardware\rev-b0\sheets\01-battery-reservoir.kicad_sch' exists on disk, but not in 'b4f298d'
+ERROR
+test_preserved_existing_placement (test_sequence_feedback_integration.Feedback.test_preserved_existing_placement) ... ok
+test_primary_margin_and_timing_not_guaranteed (test_sequence_feedback_integration.Feedback.test_primary_margin_and_timing_not_guaranteed) ... ok
+test_real_rail_mapping (test_sequence_feedback_integration.Feedback.test_real_rail_mapping) ... ok
+test_reservoir_window_not_shutdown_guarantee (test_sequence_feedback_integration.Feedback.test_reservoir_window_not_shutdown_guarantee) ... ok
+test_board_and_inventory (test_smps_integration.SMPSIntegration.test_board_and_inventory) ... ok
+test_core_bypass (test_smps_integration.SMPSIntegration.test_core_bypass) ... ok
+test_enable_undriven (test_smps_integration.SMPSIntegration.test_enable_undriven) ... ok
+test_inductor_start_lead_and_local_placement (test_smps_integration.SMPSIntegration.test_inductor_start_lead_and_local_placement) ... ok
+test_source_and_separate_rails (test_smps_integration.SMPSIntegration.test_source_and_separate_rails) ... ok
+test_host_driver (test_standby038.Standby038.test_host_driver) ... ERROR
+test_invalid_clock (test_standby038.Standby038.test_invalid_clock) ... ok
+test_latency_exceeds_retention (test_standby038.Standby038.test_latency_exceeds_retention) ... ok
+test_bom_and_placed_pad_mapping (test_startup_permission.Startup.test_bom_and_placed_pad_mapping) ... ok
+test_brownout_held_request (test_startup_permission.Startup.test_brownout_held_request) ... ok
+test_charger_only_control (test_startup_permission.Startup.test_charger_only_control) ... ok
+test_deterministic_generator (test_startup_permission.Startup.test_deterministic_generator) ... FAIL
+test_exact_graph (test_startup_permission.Startup.test_exact_graph) ... ok
+test_exhaustive_discrete_sequences (test_startup_permission.Startup.test_exhaustive_discrete_sequences) ... ok
+test_hold_up_not_solved (test_startup_permission.Startup.test_hold_up_not_solved) ... ok
+test_land_geometry (test_startup_permission.Startup.test_land_geometry) ... ok
+test_preserve_previous_placement_and_pins (test_startup_permission.Startup.test_preserve_previous_placement_and_pins) ... fatal: path 'validation\b0-placement-study.json' exists on disk, but not in '0c10e25622c3515da05c89be7c323ef41f767216'
+ERROR
+test_stable_endpoint_screen (test_startup_permission.Startup.test_stable_endpoint_screen) ... ok
+test_geometry (test_uart_isolation.UART.test_geometry) ... ok
+test_hierarchy (test_uart_isolation.UART.test_hierarchy) ... ok
+test_no_direct_bga_uart_bypass (test_uart_isolation.UART.test_no_direct_bga_uart_bypass) ... ok
+test_pin_net_mapping (test_uart_isolation.UART.test_pin_net_mapping) ... ok
+
+======================================================================
+ERROR: test_loads_and_existing_sheets_unchanged (test_aux33_integration.Aux33.test_loads_and_existing_sheets_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_aux33_integration.py", line 19, in test_loads_and_existing_sheets_unchanged
+    self.assertEqual(p.read_bytes(),after_power003_sheet(p.name,subprocess.check_output(['git','show','66a960a:'+str(p.relative_to(R))],cwd=R)))
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '66a960a:hardware\\rev-b0\\sheets\\05-camera-tap.kicad_sch']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_preservation (test_aux_discharge032.AuxDischarge.test_preservation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_aux_discharge032.py", line 35, in test_preservation
+    p=R/'validation/b0-placement-study.json';a={x['reference']:x for x in json.loads(old(p))['placed']};b={x['reference']:x for x in json.loads(p.read_text())['placed']};self.assertEqual(after_courtyard_repairs(a),{r:b[r] for r in a});self.assertEqual(set(b)-set(a),set(E)|{'U2601','R2601','R2602','C2601','C2602','C2603'}|{'U2701','R2701','C2701'}|{'Q2801','Q2802','R2801','R2802','R2803','R2804'}|{'U2901','U2902','U2903','C2901','C2902','C2903','R2901'}|{'C3001','C3002'})
+                                                                                     ^^^^^^
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_aux_discharge032.py", line 13, in old
+    def old(p):return subprocess.check_output(['git','show',BASE+':'+str(p.relative_to(R))],cwd=R)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '228bf2f:validation\\b0-placement-study.json']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_pad_preservation (test_control033.Control.test_pad_preservation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_control033.py", line 23, in test_pad_preservation
+    p=O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb';a=after_power003_pads(pads(previous(p).decode()));b=pads(p.read_text());self.assertEqual(set(b)-set(a),set(E)|{'U2701','R2701','C2701'}|{'Q2801','Q2802','R2801','R2802','R2803','R2804'}|{'U2901','U2902','U2903','C2901','C2902','C2903','R2901'}|{'C3001','C3002'});self.assertEqual({r:b[r] for r in E},E)
+                                                                                         ^^^^^^^^^^^
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_control033.py", line 12, in previous
+    def previous(p):return subprocess.check_output(['git','show',BASE+':'+str(p.relative_to(R))],cwd=R)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'fe46b6c:hardware\\rev-b0\\DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_previous_coordinates_and_sheets (test_control033.Control.test_previous_coordinates_and_sheets)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_control033.py", line 27, in test_previous_coordinates_and_sheets
+    p=R/'validation/b0-placement-study.json';a={x['reference']:x for x in json.loads(previous(p))['placed']};b={x['reference']:x for x in json.loads(p.read_text())['placed']};
+                                                                                     ^^^^^^^^^^^
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_control033.py", line 12, in previous
+    def previous(p):return subprocess.check_output(['git','show',BASE+':'+str(p.relative_to(R))],cwd=R)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'fe46b6c:validation\\b0-placement-study.json']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_preserve_pads_and_placement (test_control_valid034.Validity.test_preserve_pads_and_placement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_control_valid034.py", line 25, in test_preserve_pads_and_placement
+    p=O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb';a=after_power003_pads(pads(old(p).decode()));b=pads(p.read_text());self.assertEqual(set(b)-set(a),set(E)|{'Q2801','Q2802','R2801','R2802','R2803','R2804'}|{'U2901','U2902','U2903','C2901','C2902','C2903','R2901'}|{'C3001','C3002'});self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(E,{r:b[r] for r in E});self.assertFalse(children(parse(p.read_text()),'segment'));self.assertFalse(children(parse(p.read_text()),'via'))
+                                                                                         ^^^^^^
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_control_valid034.py", line 11, in old
+    def old(p):return subprocess.check_output(['git','show',BASE+':'+str(p.relative_to(R))],cwd=R)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '0c3473b:hardware\\rev-b0\\DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_default_off_and_no_other_authority (test_discharge035.Discharge.test_default_off_and_no_other_authority)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_discharge035.py", line 22, in test_default_off_and_no_other_authority
+    if f.name not in (F,'28-ai-discharge-veto.kicad_sch','29-ai-main-retention.kicad_sch'):self.assertEqual(f.read_bytes(),after_power003_sheet(f.name,old(f)))
+                                                                                                                                                       ^^^^^^
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_discharge035.py", line 13, in old
+    def old(p):return subprocess.check_output(['git','show',BASE+':'+str(p.relative_to(R))],cwd=R)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '33aa0df:hardware\\rev-b0\\sheets\\01-battery-reservoir.kicad_sch']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_pads_and_positions (test_discharge035.Discharge.test_pads_and_positions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_discharge035.py", line 25, in test_pads_and_positions
+    p=O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb';a=after_power003_pads(pads(old(p).decode()));b=pads(p.read_text());self.assertEqual(set(b)-set(a),set(E)|{'U2901','U2902','U2903','C2901','C2902','C2903','R2901'}|{'C3001','C3002'});self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(E,{r:b[r] for r in E})
+                                                                                         ^^^^^^
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_discharge035.py", line 13, in old
+    def old(p):return subprocess.check_output(['git','show',BASE+':'+str(p.relative_to(R))],cwd=R)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '33aa0df:hardware\\rev-b0\\DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_prior_sheets_pads_positions (test_interlock036.Veto.test_prior_sheets_pads_positions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_interlock036.py", line 35, in test_prior_sheets_pads_positions
+    if f.name not in (F,'29-ai-main-retention.kicad_sch'):self.assertEqual(f.read_bytes(),after_power003_sheet(f.name,old(f)))
+                                                                                                                      ^^^^^^
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_interlock036.py", line 16, in old
+    def old(p):return subprocess.check_output(['git','show',BASE+':'+str(p.relative_to(R))],cwd=R)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '38cb402:hardware\\rev-b0\\sheets\\01-battery-reservoir.kicad_sch']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_all_previous_sheets_unchanged (test_retention037.Retention.test_all_previous_sheets_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_retention037.py", line 19, in test_all_previous_sheets_unchanged
+    if f.name!=F:self.assertEqual(f.read_bytes(),after_power003_sheet(f.name,old(f)))
+                                                                             ^^^^^^
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_retention037.py", line 12, in old
+    def old(p):return subprocess.check_output(['git','show',BASE+':'+str(p.relative_to(R))],cwd=R)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '8667f0c:hardware\\rev-b0\\sheets\\01-battery-reservoir.kicad_sch']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_pads_and_placement (test_retention037.Retention.test_pads_and_placement)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_retention037.py", line 21, in test_pads_and_placement
+    p=O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb';a=after_power003_pads(pads(old(p).decode()));b=pads(p.read_text());self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(set(b)-set(a),set(E));self.assertEqual(E,{r:b[r] for r in E});self.assertFalse(children(parse(p.read_text()),'segment'));self.assertFalse(children(parse(p.read_text()),'via'))
+                                                                                         ^^^^^^
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_retention037.py", line 12, in old
+    def old(p):return subprocess.check_output(['git','show',BASE+':'+str(p.relative_to(R))],cwd=R)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '8667f0c:hardware\\rev-b0\\DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_only_scoped_circuit_changes (test_sequence_feedback_integration.Feedback.test_only_scoped_circuit_changes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_sequence_feedback_integration.py", line 59, in test_only_scoped_circuit_changes
+    if f.stem not in (*NAMES,'23-ai-startup-permission','20-ai-holdup-input','24-ai-aux-discharge-monitor','25-ai-control-reservoir','26-ai-control-validity','27-ai-switched-discharge','28-ai-discharge-veto','29-ai-main-retention'):self.assertEqual(f.read_bytes(),after_power003_sheet(f.name,subprocess.check_output(['git','show','b4f298d:'+str(f.relative_to(R))],cwd=R)))
+                                                                                                                                                                                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Partial study: 158 footprints; 161 named nets; 0 rejected placements; 0 tracks
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', 'b4f298d:hardware\\rev-b0\\sheets\\01-battery-reservoir.kicad_sch']' returned non-zero exit status 128.
+
+======================================================================
+ERROR: test_host_driver (test_standby038.Standby038.test_host_driver)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_standby038.py", line 10, in test_host_driver
+    subprocess.run(['cc','-std=c11','-Wall','-Wextra','-Werror','-pedantic','-fsanitize=undefined','firmware/tvp5150_standby.c','firmware/test_tvp5150_standby.c','-o',exe],cwd=ROOT,check=True)
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [WinError 2] The system cannot find the file specified
+
+======================================================================
+ERROR: test_preserve_previous_placement_and_pins (test_startup_permission.Startup.test_preserve_previous_placement_and_pins)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_startup_permission.py", line 80, in test_preserve_previous_placement_and_pins
+    p=R/'validation/b0-placement-study.json';a={x['reference']:x for x in json.loads(previous(p))['placed']};b={x['reference']:x for x in json.loads(p.read_text())['placed']};self.assertEqual(after_courtyard_repairs(a),{r:b[r] for r in a});self.assertEqual(set(b)-set(a),NEW|{'U2501','R2501','R2502','R2503','R2504','C2501'}|{'U2601','R2601','R2602','C2601','C2602','C2603'}|{'U2701','R2701','C2701'}|{'Q2801','Q2802','R2801','R2802','R2803','R2804'}|{'U2901','U2902','U2903','C2901','C2902','C2903','R2901'}|{'C3001','C3002'})
+                                                                                     ^^^^^^^^^^^
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_startup_permission.py", line 22, in previous
+    def previous(path): return subprocess.check_output(['git','show',BASE+':'+str(path.relative_to(R))],cwd=R)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\KiCad\10.0\bin\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', 'show', '0c10e25622c3515da05c89be7c323ef41f767216:validation\\b0-placement-study.json']' returned non-zero exit status 128.
+
+======================================================================
+FAIL: test_deterministic (test_aux_discharge032.AuxDischarge.test_deterministic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_aux_discharge032.py", line 48, in test_deterministic
+    files=sorted(P.glob('24-*'));before={f:hashlib.sha256(f.read_bytes()).hexdigest() for f in files};subprocess.run([sys.executable,str(P/'generate_aux_discharge.py')],check=True);self.assertEqual(before,{f:hashlib.sha256(f.read_bytes()).hexdigest() for f in files})
+                                                                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {Wind[133 chars]'): '4658ac83c9f067d628335d23bb90d577826053585[443 chars]377'} != {Wind[133 chars]'): '33658c67c714c7e9256c1e87a1f0166a00476f2ae[443 chars]377'}
+Diff is 1068 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_deterministic (test_control033.Control.test_deterministic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_control033.py", line 44, in test_deterministic
+    files=sorted(P.glob('25-*'));before={f:hashlib.sha256(f.read_bytes()).hexdigest() for f in files};subprocess.run([sys.executable,str(P/'generate_control.py')],check=True);self.assertEqual(before,{f:hashlib.sha256(f.read_bytes()).hexdigest() for f in files})
+                                                                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {Wind[124 chars]'): '3d88447c3bc4bdd024e3a0208eb155e5790a1cd7d[425 chars]b57'} != {Wind[124 chars]'): 'c9510956634fa4fcc404935a8ee2b15a17d61f610[425 chars]b57'}
+Diff is 1023 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_deterministic (test_control_valid034.Validity.test_deterministic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_control_valid034.py", line 48, in test_deterministic
+    files=sorted(P.glob('26-*'));before={f:hashlib.sha256(f.read_bytes()).hexdigest() for f in files};subprocess.run([sys.executable,str(P/'generate_control_valid.py')],check=True);self.assertEqual(before,{f:hashlib.sha256(f.read_bytes()).hexdigest() for f in files})
+                                                                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {Wind[128 chars]'): 'd98a7e1d8e4d96a8cf2319f861cfe4ae956242754[433 chars]211'} != {Wind[128 chars]'): '896a244a79e5ed533cb96e4f68b7ba57115d2969d[433 chars]211'}
+Diff is 1043 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_deterministic (test_discharge035.Discharge.test_deterministic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_discharge035.py", line 44, in test_deterministic
+    files=sorted(P.glob('27-*'))+sorted((P/'The1DarkJ_B0_Discharge035.pretty').glob('*'));before={f:hashlib.sha256(f.read_bytes()).hexdigest() for f in files};subprocess.run([sys.executable,str(P/'generate_discharge.py')],check=True);self.assertEqual(before,{f:hashlib.sha256(f.read_bytes()).hexdigest() for f in files})
+                                                                                                                                                                                                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {Wind[127 chars]'): '19b8b7facf3bac156a07cf143fddc61bef4f9d428[896 chars]f32'} != {Wind[127 chars]'): 'f2b69e5ff65c598e7c1cfb317d51a2f4f6b0a1c19[896 chars]f32'}
+Diff is 1509 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_deterministic (test_interlock036.Veto.test_deterministic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_interlock036.py", line 51, in test_deterministic
+    files=sorted(P.glob('28-*'))+sorted(P.glob('*.pretty/*'));before={f:hashlib.sha256(f.read_bytes()).hexdigest() for f in files};subprocess.run([sys.executable,str(P/'generate_interlock.py')],check=True);self.assertEqual(before,{f:hashlib.sha256(f.read_bytes()).hexdigest() for f in files})
+                                                                                                                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {Wind[123 chars]'): '315c14df956b37edaa44432d40c50c06809a2c766[660 chars]02c'} != {Wind[123 chars]'): 'cbbb5fed9b2d59ff3dfc945125221c9e0eaca1fb3[660 chars]02c'}
+Diff is 1660 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_deterministic (test_retention037.Retention.test_deterministic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_retention037.py", line 37, in test_deterministic
+    files=sorted(P.glob('29-*'))+sorted(P.glob('*.pretty/*'));before={f:hashlib.sha256(f.read_bytes()).hexdigest() for f in files};subprocess.run([sys.executable,str(P/'generate_retention.py')],check=True);self.assertEqual(before,{f:hashlib.sha256(f.read_bytes()).hexdigest() for f in files})
+                                                                                                                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {Wind[123 chars]'): 'bdd06e7ffb8d2ed37a2bf286854326cb38f930d9c[658 chars]09b'} != {Wind[123 chars]'): '72ef39737291fb61a67cec06d6c0910d2c7e9d2dc[658 chars]09b'}
+Diff is 1658 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_deterministic_generator (test_startup_permission.Startup.test_deterministic_generator)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\ginge\AppData\Local\Temp\aio-combined-20261211\validation\test_startup_permission.py", line 89, in test_deterministic_generator
+    paths=[x for x in P.rglob('*') if x.is_file() and x.suffix!='.py' and '__pycache__' not in x.parts];before={x:hashlib.sha256(x.read_bytes()).hexdigest() for x in paths};subprocess.run([sys.executable,str(P/'generate_startup.py')],check=True);self.assertEqual(before,{x:hashlib.sha256(x.read_bytes()).hexdigest() for x in paths})
+                                                                                                                                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {Wind[125 chars]'): 'aa03ece0eedd3c8fd96d8886ef8aa2dda07bbad73[1876 chars]59d'} != {Wind[125 chars]'): 'dbde5f24c341a856ff072cc53d60853d4918c52b5[1876 chars]59d'}
+Diff is 2498 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 149 tests in 5.638s
+
+FAILED (failures=7, errors=13)

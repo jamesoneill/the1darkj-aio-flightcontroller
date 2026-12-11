@@ -1,0 +1,9 @@
+ref,kind,value,candidate_mpn,draft_footprint,qty_board,qty_four,status
+U2201,TPS2553DBV,TPS2553DBVR,TPS2553DBVR,the1darkj-B0-Holdup018:TI_DBV0006A_DRAFT,1,4,DRAFT / land pattern and procurement not approved
+U2001,LM66100DCK,LM66100DCKR,LM66100DCKR,the1darkj-B0-Holdup018:TI_DCK0006A_DRAFT,1,4,DRAFT / land pattern and procurement not approved
+C2201,C,1uF 10V X5R,GRM155R61A105KE15,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT / land pattern and procurement not approved
+C2001,C,1uF 10V X5R,GRM155R61A105KE15,Capacitor_SMD:C_0402_1005Metric,1,4,DRAFT / land pattern and procurement not approved
+C2002,C,22uF 10V X5R,GRM188R61A226ME15,Capacitor_SMD:C_0603_1608Metric,1,4,DRAFT / land pattern and procurement not approved
+C2003,C,22uF 10V X5R,GRM188R61A226ME15,Capacitor_SMD:C_0603_1608Metric,1,4,DRAFT / land pattern and procurement not approved
+R2202,R,10k 1% EN pull-down,RC0402FR-0710KL,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT / land pattern and procurement not approved
+R2201,R,49.9k 1%,RC0402FR-0749K9L,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT / land pattern and procurement not approved

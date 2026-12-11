@@ -1,0 +1,13 @@
+motor_assumed_W,camera_supply,AI_active,battery_input_assumed_W,current_at_3v0_A,caution
+8.0,5V,True,10.944,3.648,"Motor, radio, camera, AI loads and rail efficiencies not measured"
+8.0,3V3,True,10.826,3.609,"Motor, radio, camera, AI loads and rail efficiencies not measured"
+8.0,5V,False,10.011,3.337,"Motor, radio, camera, AI loads and rail efficiencies not measured"
+8.0,3V3,False,9.893,3.298,"Motor, radio, camera, AI loads and rail efficiencies not measured"
+12.0,5V,True,14.944,4.981,"Motor, radio, camera, AI loads and rail efficiencies not measured"
+12.0,3V3,True,14.826,4.942,"Motor, radio, camera, AI loads and rail efficiencies not measured"
+12.0,5V,False,14.011,4.67,"Motor, radio, camera, AI loads and rail efficiencies not measured"
+12.0,3V3,False,13.893,4.631,"Motor, radio, camera, AI loads and rail efficiencies not measured"
+20.0,5V,True,22.944,7.648,"Motor, radio, camera, AI loads and rail efficiencies not measured"
+20.0,3V3,True,22.826,7.609,"Motor, radio, camera, AI loads and rail efficiencies not measured"
+20.0,5V,False,22.011,7.337,"Motor, radio, camera, AI loads and rail efficiencies not measured"
+20.0,3V3,False,21.893,7.298,"Motor, radio, camera, AI loads and rail efficiencies not measured"

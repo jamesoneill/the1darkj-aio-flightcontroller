@@ -1,0 +1,23 @@
+Fast-forwarding to: agent/rf/006-elrs-crsf-circuit
+Trying simple merge with origin/agent/power-ai/005-n657-bga-breakout
+Trying simple merge with origin/agent/validation/003-pre-fab-gates
+Automatic merge went well; stopped before committing as requested
+test_crossed_uart_direction (__main__.TestRF.test_crossed_uart_direction) ... ok
+test_every_pad_matches_source_mapping (__main__.TestRF.test_every_pad_matches_source_mapping) ... ok
+test_geometry (__main__.TestRF.test_geometry) ... ok
+test_known_unresolved_pads_not_hidden (__main__.TestRF.test_known_unresolved_pads_not_hidden) ... ok
+test_power_hold (__main__.TestRF.test_power_hold) ... ok
+test_rf_and_clock (__main__.TestRF.test_rf_and_clock) ... ok
+test_root_and_reference_uniqueness (__main__.TestRF.test_root_and_reference_uniqueness) ... ok
+test_source_snapshot (__main__.TestRF.test_source_snapshot) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.185s
+
+OK
+46 reference components, 169 pads, 155 connected, source opens retained; 3 components removed; NO FABRICATION
+.....
+----------------------------------------------------------------------
+Ran 5 tests in 1.134s
+
+OK

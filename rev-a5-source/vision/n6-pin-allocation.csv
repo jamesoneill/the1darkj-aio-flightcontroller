@@ -1,0 +1,33 @@
+net,mcu,package,ball,gpio,function,alternate_function,io_domain,proposed_voltage_V,source,status,notes
+CAM_D0,STM32N657Z0H3Q,VFBGA142,P11,PA9,DCMIPP_D0,AF9,VDD,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,
+CAM_D1,STM32N657Z0H3Q,VFBGA142,R11,PA10,DCMIPP_D1,AF9,VDD,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,
+CAM_D2,STM32N657Z0H3Q,VFBGA142,A8,PC8,DCMIPP_D2,AF9,VDDIO4,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,
+CAM_D3,STM32N657Z0H3Q,VFBGA142,B8,PC9,DCMIPP_D3,AF9,VDDIO4,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,
+CAM_D4,STM32N657Z0H3Q,VFBGA142,C14,PB0,DCMIPP_D4,AF9,VDD,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,
+CAM_D5,STM32N657Z0H3Q,VFBGA142,G14,PN9,DCMIPP_D5,AF10,VDDIO3,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,D5 consumes XSPIM_P2_IO5: QUAD NOR ONLY.
+CAM_D6,STM32N657Z0H3Q,VFBGA142,D15,PB6,DCMIPP_D6,AF9,VDD,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,
+CAM_D7,STM32N657Z0H3Q,VFBGA142,E12,PB7,DCMIPP_D7,AF9,VDD,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,
+CAM_PCLK,STM32N657Z0H3Q,VFBGA142,P13,PA6,DCMIPP_PIXCLK,AF9,VDD,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,Also BOOT1. Default-disabled external clock buffer and pulldown mandatory.
+CAM_HSYNC,STM32N657Z0H3Q,VFBGA142,K1,PF4,DCMIPP_HSYNC,AF9,VDD,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,Route discrete sync as fallback; capture mode firmware not yet tested.
+CAM_FID_OPTION,STM32N657Z0H3Q,VFBGA142,L1,PF2,GPIO input,GPIO,VDD,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,Optional TVP odd/even field indication for discrete-sync acquisition; timing still unvalidated.
+CAM_VSYNC,STM32N657Z0H3Q,VFBGA142,L14,PB4,DCMIPP_VSYNC,AF9,VDD,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,"Consumes NJTRST; use two-wire SWD, not full JTAG."
+FLASH_nCS,STM32N657Z0H3Q,VFBGA142,D14,PN1,XSPIM_P2_NCS1,AF9,VDDIO3,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,XSPI1 mapped to port 2. BootROM uses single SPI; runtime quad after FSBL.
+FLASH_CLK,STM32N657Z0H3Q,VFBGA142,G15,PN6,XSPIM_P2_CLK,AF9,VDDIO3,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,XSPI1 mapped to port 2. BootROM uses single SPI; runtime quad after FSBL.
+FLASH_IO0,STM32N657Z0H3Q,VFBGA142,H15,PN2,XSPIM_P2_IO0,AF9,VDDIO3,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,XSPI1 mapped to port 2. BootROM uses single SPI; runtime quad after FSBL.
+FLASH_IO1,STM32N657Z0H3Q,VFBGA142,K15,PN3,XSPIM_P2_IO1,AF9,VDDIO3,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,XSPI1 mapped to port 2. BootROM uses single SPI; runtime quad after FSBL.
+FLASH_IO2,STM32N657Z0H3Q,VFBGA142,E14,PN4,XSPIM_P2_IO2,AF9,VDDIO3,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,XSPI1 mapped to port 2. BootROM uses single SPI; runtime quad after FSBL.
+FLASH_IO3,STM32N657Z0H3Q,VFBGA142,F15,PN5,XSPIM_P2_IO3,AF9,VDDIO3,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,XSPI1 mapped to port 2. BootROM uses single SPI; runtime quad after FSBL.
+DEC_SCL,STM32N657Z0H3Q,VFBGA142,A9,PC10,I2C4_SCL,AF11,VDDIO4,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,Dedicated decoder bus; keep idle until reset timing complete.
+DEC_SDA,STM32N657Z0H3Q,VFBGA142,B9,PC11,I2C4_SDA,AF11,VDDIO4,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,
+AI_UART_TX,STM32N657Z0H3Q,VFBGA142,R14,PA0,UART4_TX,AF8,VDD,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,To FC RX through power-off isolation; interface circuit still open.
+AI_UART_RX,STM32N657Z0H3Q,VFBGA142,P14,PA1,UART4_RX,AF8,VDD,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,From FC TX through power-off isolation; interface circuit still open.
+DEC_RESET_N,STM32N657Z0H3Q,VFBGA142,A14,PE0,GPIO output,GPIO,VDD,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,"10k pulldown. Wait >=20 ms from decoder rails active, >=500 ns reset pulse, >=200 us before I2C."
+DEC_PDN,STM32N657Z0H3Q,VFBGA142,B14,PE1,GPIO output,GPIO,VDD,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,"10k pullup to decoder 3V3 rail. PDN=0 AND RESET_N=0 is RESERVED, not a valid shutdown state."
+AI_TAP_DISABLE,STM32N657Z0H3Q,VFBGA142,B15,PE2,GPIO output,GPIO,VDD,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,100k pullup to 3V3_AI_AUX; high disconnects AI-only analog path.
+CAM_CLK_DISABLE,STM32N657Z0H3Q,VFBGA142,C15,PE3,GPIO output,GPIO,VDD,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,10k pullup to 3V3_AI_MAIN. High isolates PA6 until post-boot configuration.
+SWDIO,STM32N657Z0H3Q,VFBGA142,R9,PA13,SWDIO,AF0,VDD,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,Debug probe must not backpower AI-off domain.
+SWCLK,STM32N657Z0H3Q,VFBGA142,R8,PA14,SWCLK,AF0,VDD,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,Debug probe must not backpower AI-off domain.
+SWO_OPTION,STM32N657Z0H3Q,VFBGA142,M15,PB5,JTDO/TRACESWO,AF0,VDD,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,Optional pad only.
+AI_PWR_ON,STM32N657Z0H3Q,VFBGA142,D2,dedicated,PWR_ON,fixed,VDD,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,"PWR_ON drives a sequencer request, not a battery net."
+N6_RESET_N,STM32N657Z0H3Q,VFBGA142,C2,dedicated,NRST,fixed,VDD,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,
+BOOT0,STM32N657Z0H3Q,VFBGA142,B2,dedicated,BOOT0,fixed,VDD,3.3,S1 Table 18; Table 21,DATASHEET_PIN_VERIFIED; board implementation unvalidated,

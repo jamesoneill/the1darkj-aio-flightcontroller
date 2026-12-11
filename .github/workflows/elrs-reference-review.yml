@@ -1,0 +1,27 @@
+name: ELRS RF reference verification (NOT AIO integration)
+on:
+  pull_request:
+    branches: [integration]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pinned-source-and-interfaces:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out commit and upstream RF KiCad reference
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Verify upstream source, exact revision and UART wiring contract
+        run: |
+          test -f 'third_party/anyleaf-elrs/kicad files/single radio schematic.kicad_sch'
+          python3 rf/verify_reference.py
+      - name: Preserve hold on fabrication release
+        run: |
+          python3 scripts/release_gate.py --phase integration
+          if python3 scripts/release_gate.py --phase production; then
+            echo 'ERROR: Production gate unexpectedly opened' >&2
+            exit 1
+          fi

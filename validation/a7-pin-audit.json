@@ -1,0 +1,255 @@
+[
+  {
+    "sheet": "01-battery-reservoir.kicad_sch",
+    "pin_total": 10,
+    "unconnected_pin_count": 0,
+    "unconnected_sample": [],
+    "unknown_symbols": [],
+    "mirrored_skipped": [],
+    "components": 6,
+    "body": [
+      {
+        "ref": "J601",
+        "lib_id": "Whoop_PowerEntry:Conn_01x02",
+        "pin_count": 2,
+        "wired_pins": 2
+      },
+      {
+        "ref": "C601",
+        "lib_id": "Whoop_PowerEntry:C_Polarized",
+        "pin_count": 2,
+        "wired_pins": 2
+      }
+    ]
+  },
+  {
+    "sheet": "02-regulated-power.kicad_sch",
+    "pin_total": 77,
+    "unconnected_pin_count": 0,
+    "unconnected_sample": [],
+    "unknown_symbols": [],
+    "mirrored_skipped": [],
+    "components": 34,
+    "body": [
+      {
+        "ref": "U610",
+        "lib_id": "The1DarkJ_A5_Power:TPS63802DLA",
+        "pin_count": 10,
+        "wired_pins": 10
+      },
+      {
+        "ref": "L610",
+        "lib_id": "The1DarkJ_A5_Power:L",
+        "pin_count": 2,
+        "wired_pins": 2
+      }
+    ]
+  },
+  {
+    "sheet": "03-flight-imu.kicad_sch",
+    "pin_total": 115,
+    "unconnected_pin_count": 0,
+    "unconnected_sample": [],
+    "unknown_symbols": [],
+    "mirrored_skipped": [],
+    "components": 32,
+    "body": [
+      {
+        "ref": "U101",
+        "lib_id": "AIO_FC:AT32F435CGU7",
+        "pin_count": 49,
+        "wired_pins": 49
+      },
+      {
+        "ref": "U102",
+        "lib_id": "AIO_FC:ICM-42688-P",
+        "pin_count": 14,
+        "wired_pins": 14
+      }
+    ]
+  },
+  {
+    "sheet": "04-flow-tof.kicad_sch",
+    "pin_total": 114,
+    "unconnected_pin_count": 0,
+    "unconnected_sample": [],
+    "unknown_symbols": [],
+    "mirrored_skipped": [],
+    "components": 29,
+    "body": [
+      {
+        "ref": "IF1",
+        "lib_id": "Whoop_Sensors:HOST_BOUNDARY",
+        "pin_count": 12,
+        "wired_pins": 12
+      },
+      {
+        "ref": "U501",
+        "lib_id": "Whoop_Sensors:TPS7A02_DBV",
+        "pin_count": 5,
+        "wired_pins": 4
+      }
+    ]
+  },
+  {
+    "sheet": "05-camera-tap.kicad_sch",
+    "pin_total": 133,
+    "unconnected_pin_count": 0,
+    "unconnected_sample": [],
+    "unknown_symbols": [],
+    "mirrored_skipped": [],
+    "components": 42,
+    "body": [
+      {
+        "ref": "U301",
+        "lib_id": "WhoopVision:THS7314D",
+        "pin_count": 8,
+        "wired_pins": 7
+      },
+      {
+        "ref": "U302",
+        "lib_id": "WhoopVision:TMUX1072RUT",
+        "pin_count": 12,
+        "wired_pins": 7
+      }
+    ]
+  },
+  {
+    "sheet": "06-vision-memory.kicad_sch",
+    "pin_total": 44,
+    "unconnected_pin_count": 0,
+    "unconnected_sample": [],
+    "unknown_symbols": [],
+    "mirrored_skipped": [],
+    "components": 16,
+    "body": [
+      {
+        "ref": "U320",
+        "lib_id": "WhoopVision:TPS62823DLC",
+        "pin_count": 8,
+        "wired_pins": 7
+      },
+      {
+        "ref": "U321",
+        "lib_id": "WhoopVision:W25Q256JV_WSON8",
+        "pin_count": 8,
+        "wired_pins": 8
+      }
+    ]
+  },
+  {
+    "sheet": "07-four-esc.kicad_sch",
+    "pin_total": 408,
+    "unconnected_pin_count": 0,
+    "unconnected_sample": [],
+    "unknown_symbols": [],
+    "mirrored_skipped": [],
+    "components": 168,
+    "body": [
+      {
+        "ref": "U701",
+        "lib_id": "The1DarkJ_ESC4:BB51",
+        "pin_count": 21,
+        "wired_pins": 17
+      },
+      {
+        "ref": "R7160",
+        "lib_id": "The1DarkJ_ESC4:R",
+        "pin_count": 2,
+        "wired_pins": 2
+      }
+    ]
+  },
+  {
+    "sheet": "08-current-monitor.kicad_sch",
+    "pin_total": 13,
+    "unconnected_pin_count": 0,
+    "unconnected_sample": [],
+    "unknown_symbols": [],
+    "mirrored_skipped": [],
+    "components": 5,
+    "body": [
+      {
+        "ref": "R801",
+        "lib_id": "The1DarkJ_Current:R",
+        "pin_count": 2,
+        "wired_pins": 2
+      },
+      {
+        "ref": "U801",
+        "lib_id": "The1DarkJ_Current:INA180A3",
+        "pin_count": 5,
+        "wired_pins": 5
+      }
+    ]
+  },
+  {
+    "sheet": "09-analogue-video.kicad_sch",
+    "pin_total": 19,
+    "unconnected_pin_count": 0,
+    "unconnected_sample": [],
+    "unknown_symbols": [],
+    "mirrored_skipped": [],
+    "components": 8,
+    "body": [
+      {
+        "ref": "J901",
+        "lib_id": "the1darkj-A7-IO:PAD3",
+        "pin_count": 3,
+        "wired_pins": 3
+      },
+      {
+        "ref": "R905",
+        "lib_id": "the1darkj-A7-IO:R",
+        "pin_count": 2,
+        "wired_pins": 2
+      }
+    ]
+  },
+  {
+    "sheet": "11-gnss.kicad_sch",
+    "pin_total": 66,
+    "unconnected_pin_count": 0,
+    "unconnected_sample": [],
+    "unknown_symbols": [],
+    "mirrored_skipped": [],
+    "components": 7,
+    "body": [
+      {
+        "ref": "U1101",
+        "lib_id": "the1darkj-A7-IO:MIA_M10Q",
+        "pin_count": 53,
+        "wired_pins": 29
+      },
+      {
+        "ref": "FB1101",
+        "lib_id": "the1darkj-A7-IO:FB",
+        "pin_count": 2,
+        "wired_pins": 2
+      }
+    ]
+  },
+  {
+    "sheet": "12-usb-swd.kicad_sch",
+    "pin_total": 9,
+    "unconnected_pin_count": 0,
+    "unconnected_sample": [],
+    "unknown_symbols": [],
+    "mirrored_skipped": [],
+    "components": 2,
+    "body": [
+      {
+        "ref": "J1201",
+        "lib_id": "the1darkj-A7-IO:PAD4_USB",
+        "pin_count": 4,
+        "wired_pins": 3
+      },
+      {
+        "ref": "J1202",
+        "lib_id": "the1darkj-A7-IO:PAD5",
+        "pin_count": 5,
+        "wired_pins": 5
+      }
+    ]
+  }
+]

@@ -1,0 +1,28 @@
+Reference,Value,MPN,Footprint,Qty per AIO,Qty for four,Release status
+U501,TPS7A0220PDBVR,TPS7A0220PDBVR,Package_TO_SOT_SMD:SOT-23-5,1,4,"Candidate, untested"
+U502,TPS7A0228PDBVR,TPS7A0228PDBVR,Package_TO_SOT_SMD:SOT-23-5,1,4,"Candidate, untested"
+U503,PMW3901MB-TXQT + L214-ZSZ,PMW3901MB-TXQT,Whoop_Sensors:PMW3901MB_LGA28_EP_6x6mm,1,4,"Candidate, untested"
+U504,VL53L1CXV0FY/1,VL53L1CXV0FY/1,Sensor_Distance:ST_VL53L1x,1,4,"Candidate, untested"
+C501,2.2uF / 10V,,Capacitor_SMD:C_0603_1608Metric,1,4,Exact passive MPN / effective capacitance open
+C502,2.2uF / 10V,,Capacitor_SMD:C_0603_1608Metric,1,4,Exact passive MPN / effective capacitance open
+C503,2.2uF / 10V,,Capacitor_SMD:C_0603_1608Metric,1,4,Exact passive MPN / effective capacitance open
+C504,2.2uF / 10V,,Capacitor_SMD:C_0603_1608Metric,1,4,Exact passive MPN / effective capacitance open
+R501,3R / 1%,,Resistor_SMD:R_0402_1005Metric,1,4,Exact passive MPN / effective capacitance open
+C505,22uF / 10V,,Capacitor_SMD:C_0805_2012Metric,1,4,Exact passive MPN / effective capacitance open
+C506,22uF / 10V,,Capacitor_SMD:C_0805_2012Metric,1,4,Exact passive MPN / effective capacitance open
+C507,100nF / 10V,,Capacitor_SMD:C_0402_1005Metric,1,4,Exact passive MPN / effective capacitance open
+C508,10uF / 10V,,Capacitor_SMD:C_0603_1608Metric,1,4,Exact passive MPN / effective capacitance open
+C509,100nF / 10V,,Capacitor_SMD:C_0402_1005Metric,1,4,Exact passive MPN / effective capacitance open
+C510,4.7uF / 10V,,Capacitor_SMD:C_0603_1608Metric,1,4,Exact passive MPN / effective capacitance open
+C511,100nF / 10V,,Capacitor_SMD:C_0402_1005Metric,1,4,Exact passive MPN / effective capacitance open
+R502,10k,,Resistor_SMD:R_0402_1005Metric,1,4,Exact passive MPN / effective capacitance open
+R503,10k,,Resistor_SMD:R_0402_1005Metric,1,4,Exact passive MPN / effective capacitance open
+R504,10k,,Resistor_SMD:R_0402_1005Metric,1,4,Exact passive MPN / effective capacitance open
+R505,10k,,Resistor_SMD:R_0402_1005Metric,1,4,Exact passive MPN / effective capacitance open
+R506,3.6k / initial,,Resistor_SMD:R_0402_1005Metric,1,4,Exact passive MPN / effective capacitance open
+R507,3.6k / initial,,Resistor_SMD:R_0402_1005Metric,1,4,Exact passive MPN / effective capacitance open
+R508,10k,,Resistor_SMD:R_0402_1005Metric,1,4,Exact passive MPN / effective capacitance open
+R509,10k,,Resistor_SMD:R_0402_1005Metric,1,4,Exact passive MPN / effective capacitance open
+C512,100nF / 10V,,Capacitor_SMD:C_0402_1005Metric,1,4,Exact passive MPN / effective capacitance open
+C513,4.7uF / 10V,,Capacitor_SMD:C_0603_1608Metric,1,4,Exact passive MPN / effective capacitance open
+LENS503,Matched optical assembly,L214-ZSZ,Mechanical assembly on U503,1,4,Supplier / lens assembly process open

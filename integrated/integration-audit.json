@@ -1,0 +1,203 @@
+{
+  "subsections": 8,
+  "global_labels_total": 867,
+  "cross_section_nets": 25,
+  "shared_nets": {
+    "GND": [
+      "01-battery-reservoir",
+      "02-regulated-power",
+      "03-flight-imu",
+      "04-flow-tof",
+      "05-camera-tap",
+      "06-vision-memory",
+      "07-four-esc",
+      "08-current-monitor"
+    ],
+    "BAT_CELL": [
+      "01-battery-reservoir",
+      "08-current-monitor"
+    ],
+    "VBAT": [
+      "01-battery-reservoir",
+      "02-regulated-power",
+      "07-four-esc",
+      "08-current-monitor"
+    ],
+    "+3V3_FC": [
+      "02-regulated-power",
+      "03-flight-imu",
+      "04-flow-tof",
+      "08-current-monitor"
+    ],
+    "VIDEO_EN": [
+      "02-regulated-power",
+      "03-flight-imu"
+    ],
+    "3V3_VIDEO": [
+      "02-regulated-power",
+      "05-camera-tap"
+    ],
+    "BAT_ADC": [
+      "02-regulated-power",
+      "03-flight-imu"
+    ],
+    "TOF_DOWN_XSHUT": [
+      "03-flight-imu",
+      "04-flow-tof"
+    ],
+    "TOF_FRONT_XSHUT": [
+      "03-flight-imu",
+      "04-flow-tof"
+    ],
+    "CURR_ADC": [
+      "03-flight-imu",
+      "08-current-monitor"
+    ],
+    "DSHOT3": [
+      "03-flight-imu",
+      "07-four-esc"
+    ],
+    "DSHOT4": [
+      "03-flight-imu",
+      "07-four-esc"
+    ],
+    "I2C2_SDA": [
+      "03-flight-imu",
+      "04-flow-tof"
+    ],
+    "SPI2_SCK": [
+      "03-flight-imu",
+      "04-flow-tof"
+    ],
+    "SPI2_MISO": [
+      "03-flight-imu",
+      "04-flow-tof"
+    ],
+    "SPI2_MOSI": [
+      "03-flight-imu",
+      "04-flow-tof"
+    ],
+    "PMW_CS_N": [
+      "03-flight-imu",
+      "04-flow-tof"
+    ],
+    "I2C2_SCL": [
+      "03-flight-imu",
+      "04-flow-tof"
+    ],
+    "PMW_MOTION_N": [
+      "03-flight-imu",
+      "04-flow-tof"
+    ],
+    "DSHOT1": [
+      "03-flight-imu",
+      "07-four-esc"
+    ],
+    "DSHOT2": [
+      "03-flight-imu",
+      "07-four-esc"
+    ],
+    "PMW_RESET_N": [
+      "03-flight-imu",
+      "04-flow-tof"
+    ],
+    "3V3_AI_AUX": [
+      "05-camera-tap",
+      "06-vision-memory"
+    ],
+    "1V8_AI_AUX": [
+      "05-camera-tap",
+      "06-vision-memory"
+    ],
+    "3V3_AI_MAIN": [
+      "05-camera-tap",
+      "06-vision-memory"
+    ]
+  },
+  "sections": {
+    "01-battery-reservoir": {
+      "local_labels_converted": 10,
+      "global_label_count": 10,
+      "unique_net_names": 3,
+      "bytes": 20699
+    },
+    "02-regulated-power": {
+      "local_labels_converted": 77,
+      "global_label_count": 77,
+      "unique_net_names": 16,
+      "bytes": 62178
+    },
+    "03-flight-imu": {
+      "local_labels_converted": 114,
+      "global_label_count": 114,
+      "unique_net_names": 45,
+      "bytes": 95004
+    },
+    "04-flow-tof": {
+      "local_labels_converted": 92,
+      "global_label_count": 92,
+      "unique_net_names": 16,
+      "bytes": 76022
+    },
+    "05-camera-tap": {
+      "local_labels_converted": 126,
+      "global_label_count": 126,
+      "unique_net_names": 42,
+      "bytes": 85838
+    },
+    "06-vision-memory": {
+      "local_labels_converted": 43,
+      "global_label_count": 43,
+      "unique_net_names": 15,
+      "bytes": 32426
+    },
+    "07-four-esc": {
+      "local_labels_converted": 392,
+      "global_label_count": 392,
+      "unique_net_names": 98,
+      "bytes": 263997
+    },
+    "08-current-monitor": {
+      "local_labels_converted": 0,
+      "global_label_count": 13,
+      "unique_net_names": 6,
+      "bytes": 12487
+    }
+  },
+  "sanity_checks": {
+    "balanced": true,
+    "hardcode_esc_map": true,
+    "fc_esc_dshot_crosswalk": {
+      "DSHOT1": [
+        "03-flight-imu",
+        "07-four-esc"
+      ],
+      "DSHOT2": [
+        "03-flight-imu",
+        "07-four-esc"
+      ],
+      "DSHOT3": [
+        "03-flight-imu",
+        "07-four-esc"
+      ],
+      "DSHOT4": [
+        "03-flight-imu",
+        "07-four-esc"
+      ]
+    },
+    "battery_shunt_path": true,
+    "current_measurement_connected": true,
+    "fc_gyro_SPI_dedicated": true,
+    "production_ECR_DRCR": "NOT RUN"
+  },
+  "known_blockers": [
+    "Unqualified MOSFET current and high-side switching",
+    "No integrated PCB / routed copper",
+    "No current-sense circuit",
+    "Integrated GNSS/ELRS RF sections not included",
+    "AI power sequencing external multi-rail design incomplete",
+    "OSD and USB sections incomplete",
+    "No KiCad CLI ERC/DRC",
+    "No flashed/bench-tested firmware or flight samples"
+  ]
+}

@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Compose all recovered schematic sources into one editable engineering draft.
+No native ERC or native netlist is claimed. Re-run after any lane changes.
+"""
+from pathlib import Path
+import csv, json, re, sys, uuid, os, collections
+R=Path(__file__).resolve().parents[1]; I=R/'integrated'; O=R/'hardware/rev-b0'; O.mkdir(exist_ok=True); (O/'sheets').mkdir(exist_ok=True); (O/'libraries').mkdir(exist_ok=True)
+sys.path.insert(0,str(I)); from sexpr_audit import parse,children,one,audit
+from pin_connect_audit import audit as pins
+from revb0.aux_rail_overlay import apply as aux_overlay
+from revb0.erc_boundary_overlay import apply as erc_boundary_overlay
+Q=lambda s:json.dumps(str(s),ensure_ascii=False)
+uid=lambda s:str(uuid.uuid5(uuid.NAMESPACE_URL,'the1darkj/rev-b0/assembly/'+s))
+PROJECT='the1darkj-whoop-aio'; ROOT_ID=uid('root')
+# Raw child extraction preserves KiCad string quoting and numeric formatting.
+TOK=re.compile(r'"(?:\\.|[^"\\])*"|\(|\)|[^()\s]+')
+def blocks(s):
+ depth=0; begin=None
+ for t in TOK.finditer(s):
+  if t.group()=='(':
+   depth+=1
+   if depth==2:begin=t.start()
+  elif t.group()==')':
+   if depth==2:yield s[begin:t.end()]
+   depth-=1
+ if depth:raise ValueError('unbalanced source')
+def prop(n):return {p[1]:p[2] for p in children(n,'property')}
+def libtable(src):
+ return {one(l,'name')[1]:one(l,'uri')[1].replace('${KIPRJMOD}/','') for l in children(parse(src.read_text()),'lib')}
+def write_table(name,entries):
+ rows=[f' (lib (name {Q(k)}) (type "KiCad") (uri {Q("${KIPRJMOD}/"+v)}) (options "") (descr "Rev B0 engineering candidate"))' for k,v in sorted(entries.items())]
+ (O/name).write_text('('+('sym_lib_table' if name=='sym-lib-table' else 'fp_lib_table')+' (version 7)\n'+'\n'.join(rows)+'\n)\n')
+base=parse((I/'the1darkj-whoop-aio-a7.kicad_sch').read_text())
+files=[prop(x)['Sheetfile'] for x in children(base,'sheet')]+['revb0/02b-elrs-supply.kicad_sch','revb0/10-elrs-rf.kicad_sch','revb0/13-ai-n657-bga.kicad_sch','revb0/14-ai-uart-isolation.kicad_sch']
+files += ['revb0/primary011/16-ai-main-supply.kicad_sch','revb0/holdup018/20-ai-holdup-input.kicad_sch','revb0/brownout019/21-ai-battery-monitor.kicad_sch','revb0/aon013/17-ai-aon-supply.kicad_sch','revb0/15-ai-smps-supply.kicad_sch']
+files += ['revb0/aux33027/22-ai-aux33-supply.kicad_sch']
+files += ['revb0/discharge014/18-ai-discharge-monitor.kicad_sch','revb0/valid015/19-ai-primary-monitor.kicad_sch']
+files += ['revb0/startup030/23-ai-startup-permission.kicad_sch']
+files += ['revb0/auxdischarge032/24-ai-aux-discharge-monitor.kicad_sch']
+files += ['revb0/control033/25-ai-control-reservoir.kicad_sch']
+files += ['revb0/controlvalid034/26-ai-control-validity.kicad_sch']
+files += ['revb0/discharge035/27-ai-switched-discharge.kicad_sch']
+files += ['revb0/interlock036/28-ai-discharge-veto.kicad_sch']
+files += ['revb0/retention037/29-ai-main-retention.kicad_sch']
+files.sort(key=lambda f:Path(f).name)
+assert len(files)==30 and len(set(files))==30
+# Preserve all original source sheets. Rebind each generated child to its actual parent sheet UUID.
+root=[f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {ROOT_ID}) (paper "A1")','(title_block (title "the1darkj WHOOP AIO Rev B0 - consolidated electrical draft") (rev "B0 / NOT FOR FABRICATION") (comment 1 "30 recovered circuit sheets; power sequencer and routing unfinished"))','(lib_symbols)']
+refs={}; labels=collections.defaultdict(set); missinglibs=collections.defaultdict(dict); reports=[]
+sym_paths=libtable(I/'sym-lib-table'); fp_paths=libtable(I/'fp-lib-table')
+# Preserve the existing RF symbol path even after the legacy A8 regenerator drops its table entry.
+sym_paths.setdefault('the1darkj_RevB0_RF','revb0/the1darkj_RevB0_RF.kicad_sym')
+fp_paths['The1DarkJ_B0_Retention037']='revb0/retention037/The1DarkJ_B0_Retention037.pretty'
+fp_paths['The1DarkJ_B0_Interlock036']='revb0/interlock036/The1DarkJ_B0_Interlock036.pretty'
+fp_paths['The1DarkJ_B0_Discharge035']='revb0/discharge035/The1DarkJ_B0_Discharge035.pretty'
+fp_paths['the1darkj-B0-Power010']='revb0/the1darkj-B0-Power010.pretty'
+fp_paths['the1darkj-RevB0-AI']='the1darkj-RevB0-AI.pretty'
+for sub in ('primary011','holdup018','brownout019','aon013','discharge014','valid015','startup030'):
+ for k,v in libtable(I/'revb0'/sub/'fp-lib-table').items():
+  assert k not in fp_paths
+  fp_paths[k]='revb0/'+sub+'/'+v
+ for k,v in libtable(I/'revb0'/sub/'sym-lib-table').items():
+  assert k not in sym_paths
+  sym_paths[k]='revb0/'+sub+'/'+v
+# Register real bundled geometry where original library table omitted it; no guessed land patterns.
+for k,v in {'Inductor_SMD':'../rev-a5-source/power-core-a5/Inductor_SMD.pretty'}.items():
+ if (I/v).is_dir():fp_paths[k]=v
+for idx,f in enumerate(files):
+ source=I/f; raw=source.read_text(); name=source.name
+ if name=='06-vision-memory.kicad_sch':raw=aux_overlay(raw)
+ raw=erc_boundary_overlay(raw,name)
+ d=parse(raw); sid=uid('sheet/'+f); path=f'/{ROOT_ID}/{sid}'
+ # Existing sheets use global labels rather than hierarchy ports; no new connections invented.
+ raw,n=re.subn(r'\(project\s+"[^"\n]+"\s+\(path\s+"[^"\n]+"\s+\(reference\s+',f'(project "{PROJECT}" (path "{path}" (reference ',raw)
+ assert n==len(children(d,'symbol')),(name,n,len(children(d,'symbol')))
+ dest=O/'sheets'/name; dest.write_text(raw)
+ x=20+(idx%3)*100;y=30+(idx//3)*46
+ root.append(f'''(sheet (at {x} {y}) (size 83 32) (fields_autoplaced) (stroke (width 0.1524) (type default)) (fill (color 0 0 0 0)) (uuid {sid})
+ (property "Sheetname" {Q(name[:-10].upper())} (at {x+1.27} {y-1.27} 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+ (property "Sheetfile" {Q('sheets/'+name)} (at {x+1.27} {y+33.27} 0) (effects (font (size 1.27 1.27)) (justify left top)))
+ (instances (project "{PROJECT}" (path "/{ROOT_ID}" (page "{idx+2}")))))''')
+ for label in children(d,'global_label'):labels[label[1]].add(name)
+ for inst in children(d,'symbol'):
+  p=prop(inst); ref=p['Reference']; assert ref not in refs,('duplicate reference',ref)
+  refs[ref]=(name,p,inst,path)
+ # Make missing custom symbol libraries available by extracting exact embedded symbols.
+ libraw=next(b for b in blocks(raw) if b.startswith('(lib_symbols'))
+ for block in blocks(libraw):
+  parsed=parse(block)
+  if parsed[0]!='symbol' or ':' not in parsed[1]:continue
+  prefix,symbol=parsed[1].split(':',1)
+  if prefix in sym_paths:continue
+  text=re.sub(r'^\(symbol\s+"(?:\\.|[^"\\])*"',f'(symbol {Q(symbol)}',block,count=1)
+  previous=missinglibs[prefix].get(symbol)
+  if previous and parse(previous)!=parse(text):raise ValueError(f'Conflicting cached symbol {prefix}:{symbol}')
+  missinglibs[prefix][symbol]=text
+ reports.append({'sheet':name,'symbol_instances':n,'pins':pins(dest)['pin_total'],'geometry_conflicts':audit(dest)['copper_short_conflicts']})
+# The root page uses sheet_instances. Only child sheets use project instance records.
+root.extend(['(sheet_instances (path "/" (page "1")))','(embedded_fonts no))'])
+(O/(PROJECT+'.kicad_sch')).write_text('\n'.join(root)+'\n')
+(O/(PROJECT+'.kicad_pro')).write_text(json.dumps({'meta':{'filename':PROJECT+'.kicad_pro','version':1}},indent=2)+'\n')
+for prefix,defs in missinglibs.items():
+ assert re.fullmatch(r'[A-Za-z0-9_-]+',prefix)
+ (O/'libraries'/f'{prefix}.kicad_sym').write_text('(kicad_symbol_lib (version 20231120) (generator "kicad_symbol_editor")\n'+'\n'.join(defs.values())+'\n)\n')
+syms={k:Path(os.path.relpath(I/v,O)).as_posix() for k,v in sym_paths.items()}
+syms.update({k:'libraries/'+k+'.kicad_sym' for k in missinglibs})
+write_table('sym-lib-table',syms); write_table('fp-lib-table',{k:Path(os.path.relpath(I/v,O)).as_posix() for k,v in fp_paths.items()})
+rows=[]
+for ref,(name,p,inst,path) in sorted(refs.items()):
+ on_board=one(inst,'on_board')!=['on_board','no']; in_bom=one(inst,'in_bom')!=['in_bom','no']; dnp=one(inst,'dnp')==['dnp','yes']; fp=p.get('Footprint',''); prefix,_,short=fp.partition(':'); footprint_file=(I/fp_paths[prefix]/(short+'.kicad_mod')) if prefix in fp_paths and short else None
+ status='NOT_APPLICABLE' if not on_board else 'MISSING_FOOTPRINT' if not fp else 'DRAFT_LAND_PATTERN' if 'DRAFT' in fp.upper() else 'BUNDLED_GEOMETRY_UNAPPROVED' if footprint_file and footprint_file.is_file() else 'MISSING_BUNDLED_GEOMETRY'
+ rows.append({'sheet':name,'reference':ref,'value':p['Value'],'footprint':fp,'on_board':int(on_board),'fitted_per_board':int(on_board and in_bom and not dnp),'quantity_four_boards':4*int(on_board and in_bom and not dnp),'dnp':int(dnp),'footprint_check':status,'footprint_path':footprint_file.relative_to(R).as_posix() if footprint_file and footprint_file.is_file() and footprint_file.is_relative_to(R) else (Path(os.path.relpath(footprint_file,R)).as_posix() if footprint_file and footprint_file.is_file() else ''),'candidate_mpn':p.get('MPN',''),'production_approved':'NO'})
+with (R/'manufacturing/b0-component-inventory-DRAFT.csv').open('w',newline='') as f:
+ w=csv.DictWriter(f,fieldnames=rows[0].keys());w.writeheader();w.writerows(rows)
+report={'status':'ENGINEERING ONLY; native ERC not run','root':(O/(PROJECT+'.kicad_sch')).relative_to(R).as_posix(),'sheets':reports,'symbol_instances':len(refs),'unique_references':len(refs),'on_board':sum(r['on_board'] for r in rows),'fitted_bom':sum(r['fitted_per_board'] for r in rows),'footprint_status':dict(collections.Counter(r['footprint_check'] for r in rows if r['on_board'])),'cross_sheet_global_labels':{k:sorted(v) for k,v in sorted(labels.items()) if len(v)>1},'single_sheet_labels':{k:next(iter(v)) for k,v in sorted(labels.items()) if len(v)==1},'missing_physical_power_sequencer':True}
+(R/'validation/b0-assembly-static.json').write_text(json.dumps(report,indent=2)+'\n')
+assert not any(x['geometry_conflicts'] for x in reports)
+print('Consolidated',len(files),'sheets;',len(refs),'unique symbol references;',report['on_board'],'on-board symbols;',report['fitted_bom'],'fitted BOM entries;',report['footprint_status'])
