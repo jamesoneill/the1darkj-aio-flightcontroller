@@ -55,7 +55,8 @@ FUNC = {
 }
 
 # All fixed-supply balls allocated. Unused GPIO = intentionally NC.
-# VDDCSI unqualified because the MIPI-CSI PHY is not used; review mandatory.
+# MIPI-CSI PHY is unused: AN5967 Rev 7, section 3.4/Table 5 permits
+# VDDCSI=VSS and requires unused VDDA18CSI=VSS; all CSI signals are NC.
 # VDDA18AON and main rail sequencing must be validated together; not derived from a late rail.
 FIXED = {
     'PDR_ON':'1V8_AI_AON', 'BOOT0':'AI_BOOT0', 'NRST':'AI_NRST',
@@ -70,8 +71,8 @@ FIXED = {
     'VDDSMPS':'AI_1V8_SMPS_INPUT', 'VSS':'GND',
     'VDDCORE':'AI_CORE', 'VSSA':'GND',
     'VREF+':'AI_1V8_ANALOG','VREF-':'GND',
-    'VDDA18ADC':'AI_1V8_ANALOG','VDDA18CSI':'AI_1V8_ANALOG',
-    'VDDCSI':'AI_CSI_SUPPLY_REVIEW',
+    'VDDA18ADC':'AI_1V8_ANALOG','VDDA18CSI':'GND',
+    'VDDCSI':'GND',
 }
 
 NETS = {ball: (FUNC[ball][1] if ball in FUNC else FIXED.get(name)) for ball,name in BALLS.items()}

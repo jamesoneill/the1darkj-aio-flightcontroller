@@ -54,4 +54,24 @@ bool ai_link_encode(const ai_link_frame_t *in, uint8_t *out, size_t capacity, si
 bool ai_link_decode(const uint8_t *buf, size_t size, ai_link_frame_t *out);
 bool ai_link_accept_advisory(const ai_link_frame_t *frame, uint32_t now_us,
                              const ai_link_safety_t *safety, ai_link_advisory_t *advice);
+
+/* Host-only stateful receive boundary. The FC must poll this every control loop.
+ * All functions clear the caller's advice on rejection; no motor authority is
+ * granted. Timestamp input remains in the FC's microsecond clock domain.
+ * Reset replay state only at initialization or a deliberate pilot session reset,
+ * never on packet errors, a companion reboot, or an advisory timeout.
+ */
+typedef struct {
+    ai_link_sequence_tracker_t sequence;
+    ai_link_frame_t accepted_frame;
+    uint32_t received_at_us;
+    bool active;
+} ai_link_receiver_t;
+
+void ai_link_receiver_reset(ai_link_receiver_t *state);
+bool ai_link_receive_advisory(ai_link_receiver_t *state,
+                              const uint8_t *bytes, size_t size, uint32_t now_us,
+                              const ai_link_safety_t *safety, ai_link_advisory_t *advice);
+bool ai_link_current_advisory(ai_link_receiver_t *state, uint32_t now_us,
+                              const ai_link_safety_t *safety, ai_link_advisory_t *advice);
 #endif

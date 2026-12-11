@@ -1,5 +1,8 @@
 """Isolated fail-closed regression fixtures; independent of actual PCB readiness."""
 import importlib.util
+import json
+from types import SimpleNamespace
+from unittest.mock import patch
 from pathlib import Path
 import tempfile
 import unittest
@@ -44,9 +47,161 @@ class PreFabTests(unittest.TestCase):
             self.assertNotEqual(initial, child)
             (root/'manufacturing/handoff/approved-bom.csv').write_text('changed')
             self.assertNotEqual(child, pre_fab.manifest_hash(pre_fab.manifest(root)))
+    def test_actual_consolidated_sheets_are_required_and_linked(self):
+        result = pre_fab.audit(run_native=False)
+        self.assertEqual(result['checks']['required_sheets']['missing'], [])
+        self.assertFalse(result['safe_to_export_fab_files'])
+
+    def test_missing_power_sheet_blocks_even_if_root_links_it(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            schematic = root / pre_fab.DEFAULT_SCHEMATIC.relative_to(ROOT)
+            schematic.parent.mkdir(parents=True, exist_ok=True)
+            links = []
+            for relative in pre_fab.EXTRA_SCHEMATICS:
+                child = root / relative
+                child.parent.mkdir(parents=True, exist_ok=True)
+                child.write_text('(kicad_sch)')
+                link = child.relative_to(schematic.parent).as_posix()
+                links.append(f'(sheet (property "Sheetfile" "{link}"))')
+            schematic.write_text('(kicad_sch ' + ' '.join(links) + ')')
+            before = pre_fab.audit(root=root, run_native=False)
+            self.assertEqual(before['checks']['required_sheets']['missing'], [])
+            missing = 'hardware/rev-b0/sheets/17-ai-aon-supply.kicad_sch'
+            (root / missing).unlink()
+            after = pre_fab.audit(root=root, run_native=False)
+            self.assertIn(missing, after['checks']['required_sheets']['missing'])
+            self.assertFalse(after['safe_to_export_fab_files'])
+
     def test_duplicate_references_rejected(self):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td)/'bad.kicad_pcb'
             p.write_text('(kicad_pcb (footprint "A" (property "Reference" "U1")) (footprint "B" (property "Reference" "U1")))')
             with self.assertRaises(ValueError): pre_fab.inspect_board(p)
+class NativeReportTests(unittest.TestCase):
+    def fixture(self, kind='erc'):
+        doc = {'$schema': f'https://schemas.kicad.org/{kind}.v1.json',
+               'source': 'design.kicad_sch' if kind == 'erc' else 'design.kicad_pcb',
+               'kicad_version': '10.0.8', 'included_severities': ['error', 'warning', 'exclusion'],
+               'ignored_checks': []}
+        if kind == 'erc':
+            doc['sheets'] = [{'path': '/', 'violations': []}]
+        else:
+            doc.update(violations=[], unconnected_items=[], schematic_parity=[])
+        return doc
+
+    def run_check(self, doc, *, kind='erc', exit_code=0, raw=None):
+        with tempfile.TemporaryDirectory(dir=ROOT / 'validation') as td:
+            report = Path(td) / 'native.json'
+            def native(*args, **kwargs):
+                report.write_text(raw if raw is not None else json.dumps(doc), encoding='utf-8')
+                return SimpleNamespace(returncode=exit_code, stdout='', stderr='')
+            suffix = 'sch' if kind == 'erc' else 'pcb'
+            command = ['kicad-cli', suffix, kind, '--exit-code-violations',
+                       '--format', 'json', '-o', str(report), f'design.kicad_{suffix}']
+            with patch.object(pre_fab.subprocess, 'run', side_effect=native):
+                return pre_fab._cli_check(command, report)
+
+    def test_clean_native_erc_and_drc_can_pass(self):
+        for kind in ('erc', 'drc'):
+            with self.subTest(kind=kind):
+                result = self.run_check(self.fixture(kind), kind=kind)
+                self.assertTrue(result['passed'])
+                self.assertRegex(result['report_sha256'], r'^[0-9a-f]{64}$')
+
+    def test_invalid_json_and_empty_object_never_pass_exit_zero(self):
+        for raw in ('nonempty diagnostic output', '{}', '[]'):
+            with self.subTest(raw=raw):
+                self.assertFalse(self.run_check(None, raw=raw)['passed'])
+
+    def test_stale_report_is_removed_and_cannot_replace_missing_output(self):
+        with tempfile.TemporaryDirectory(dir=ROOT / 'validation') as td:
+            report = Path(td) / 'native.json'
+            report.write_text(json.dumps(self.fixture()), encoding='utf-8')
+            process = SimpleNamespace(returncode=0, stdout='', stderr='')
+            with patch.object(pre_fab.subprocess, 'run', return_value=process):
+                result = pre_fab._cli_check(['kicad-cli', 'sch', 'erc', 'design.kicad_sch'], report)
+            self.assertFalse(result['passed'])
+            self.assertFalse(report.exists())
+
+    def test_report_errors_block_even_with_exit_zero(self):
+        doc = self.fixture()
+        doc['sheets'][0]['violations'] = [{'severity': 'error', 'type': 'undriven_power'}]
+        result = self.run_check(doc)
+        self.assertFalse(result['passed'])
+        self.assertEqual(result['summary']['errors'], 1)
+
+    def test_native_failure_cannot_be_overridden_by_clean_report(self):
+        self.assertFalse(self.run_check(self.fixture(), exit_code=5)['passed'])
+
+    def test_omitted_error_severity_and_unknown_schema_block(self):
+        doc = self.fixture()
+        doc['included_severities'] = ['warning']
+        self.assertFalse(self.run_check(doc)['passed'])
+        doc = self.fixture()
+        doc['$schema'] = 'https://schemas.kicad.org/erc.v2.json'
+        self.assertFalse(self.run_check(doc)['passed'])
+
+    def test_wrong_source_and_missing_sections_block(self):
+        doc = self.fixture()
+        doc['source'] = 'other.kicad_sch'
+        self.assertFalse(self.run_check(doc)['passed'])
+        doc = self.fixture('drc')
+        del doc['unconnected_items']
+        self.assertFalse(self.run_check(doc, kind='drc')['passed'])
+        doc = self.fixture()
+        doc['sheets'] = []
+        self.assertFalse(self.run_check(doc)['passed'])
+
+    def test_unconnected_parity_and_excluded_items_block(self):
+        for section in ('unconnected_items', 'schematic_parity', 'violations'):
+            with self.subTest(section=section):
+                doc = self.fixture('drc')
+                doc[section] = [{'severity': 'warning', 'excluded': section == 'violations'}]
+                self.assertFalse(self.run_check(doc, kind='drc')['passed'])
+
+    def test_disabled_checks_block_even_when_native_reports_no_violations(self):
+        for kind in ('erc', 'drc'):
+            with self.subTest(kind=kind):
+                doc = self.fixture(kind)
+                doc['ignored_checks'] = [{'key': 'clearance', 'description': 'Ignored critical check'}]
+                result = self.run_check(doc, kind=kind)
+                self.assertFalse(result['passed'])
+                self.assertEqual(result['summary']['ignored_checks'], 1)
+                self.assertEqual(result['summary']['ignored_check_keys'], ['clearance'])
+
+    def test_missing_or_malformed_ignored_checks_metadata_blocks(self):
+        for ignored in (None, {}, ['clearance'], [{'key': '', 'description': 'Ignored'}]):
+            with self.subTest(ignored=ignored):
+                doc = self.fixture()
+                doc['ignored_checks'] = ignored
+                self.assertFalse(self.run_check(doc)['passed'])
+
+    def test_hidden_error_warning_or_exclusion_coverage_blocks(self):
+        for hidden in ('error', 'warning', 'exclusion'):
+            with self.subTest(hidden=hidden):
+                doc = self.fixture()
+                doc['included_severities'].remove(hidden)
+                self.assertFalse(self.run_check(doc)['passed'])
+
+    def test_malformed_severity_coverage_and_excluded_flag_block(self):
+        doc = self.fixture()
+        doc['included_severities'] = ['error', 'warning', {'exclusion': True}]
+        self.assertFalse(self.run_check(doc)['passed'])
+        doc = self.fixture()
+        doc['sheets'][0]['violations'] = [{'severity': 'warning', 'excluded': 'true'}]
+        self.assertFalse(self.run_check(doc)['passed'])
+
+    def test_unknown_violation_severity_blocks(self):
+        doc = self.fixture()
+        doc['sheets'][0]['violations'] = [{'severity': 'ignore'}]
+        self.assertFalse(self.run_check(doc)['passed'])
+
+    def test_warnings_remain_visible_for_independent_review(self):
+        doc = self.fixture()
+        doc['sheets'][0]['violations'] = [{'severity': 'warning'}]
+        result = self.run_check(doc)
+        self.assertTrue(result['passed'])
+        self.assertEqual(result['summary']['warnings'], 1)
+
 if __name__ == '__main__': unittest.main()

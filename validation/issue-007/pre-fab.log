@@ -1,0 +1,14 @@
+Prototype fabrication: BLOCKED
+Fitted BOM references: 500
+Board placed/connected: 0 signal footprints, 0 tracks, 0 nets
+BLOCK: Missing authoritative electrical PCB: hardware/rev-b0/the1darkj-whoop-aio.kicad_pcb
+BLOCK: Fitted BOM has missing/draft/unvalidated footprints
+BLOCK: Missing reviewed orderable BOM with manufacturer part numbers and supplier sourcing
+BLOCK: PCB lacks placement matching the fitted BOM
+BLOCK: PCB is a mechanical drawing without routed electrical nets
+BLOCK: Missing pinned and compiled Betaflight target configuration for actual MCU resources
+BLOCK: Native Betaflight, ELRS, ESC and AI firmware build evidence is incomplete
+BLOCK: Missing pinned native firmware provenance and artifact-hash manifest
+BLOCK: Fresh native KiCad ERC and/or PCB DRC failed
+BLOCK: No independent review approval for complete design manifest
+Report: validation\issue-007\pre-fab-status.json

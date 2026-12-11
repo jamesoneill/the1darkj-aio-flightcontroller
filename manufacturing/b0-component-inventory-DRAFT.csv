@@ -1,8 +1,6 @@
 sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,dnp,footprint_check,footprint_path,candidate_mpn,production_approved
-03-flight-imu.kicad_sch,#FLG01,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
 03-flight-imu.kicad_sch,#FLG02,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
 03-flight-imu.kicad_sch,#FLG03,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
-03-flight-imu.kicad_sch,#FLG04,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
 04-flow-tof.kicad_sch,#FLG501,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
 01-battery-reservoir.kicad_sch,#FLG601,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
 01-battery-reservoir.kicad_sch,#FLG602,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
@@ -269,6 +267,7 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 03-flight-imu.kicad_sch,R105,100k,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,,NO
 11-gnss.kicad_sch,R1101,10k RESET_N pullup,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,,NO
 11-gnss.kicad_sch,R1102,0R GNSS RF serial,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,,NO
+13-ai-n657-bga.kicad_sch,R1301,10k 1% / BOOT0 default low,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,RC0402FR-0710KL,NO
 14-ai-uart-isolation.kicad_sch,R1401,47k,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,,NO
 14-ai-uart-isolation.kicad_sch,R1402,47k,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,,NO
 14-ai-uart-isolation.kicad_sch,R1403,47k,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,,NO
