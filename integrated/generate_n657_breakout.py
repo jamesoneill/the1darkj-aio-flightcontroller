@@ -49,7 +49,11 @@ part('C1328','100nF / VDDA18PMU','AI_1V8_PMU_FILTERED','GND','Capacitor_SMD:C_04
 # AN5967 Table 6: one local 1uF per VDDCORE ball, distinct from 4x15uF bulk.
 for idx in range(5):
     part(f'C{1329+idx}','1uF / VDDCORE / X5R 6.3V', 'AI_CORE','GND','Capacitor_SMD:C_0402_1005Metric')
+# AN5967 Rev 7 section 10: BOOT0=0 selects flash boot when BOOT1=0.
+# Bias only: PA6/BOOT1 camera-clock reuse and ROM/OTP boot mapping remain open.
+part('R1301','10k 1% / BOOT0 default low','AI_BOOT0','GND','Resistor_SMD:R_0402_1005Metric')
 MPNS={f'C{i}':'CL05A105MQ5NNNC' for i in range(1329,1334)}
+MPNS['R1301']='RC0402FR-0710KL'
 assert len({p[0] for p in PASSIVES}) == len(PASSIVES)
 
 # Exact manufacturer ball numbering - local two-column KiCad symbol.
@@ -72,6 +76,10 @@ for i,ball in enumerate(keys):
     if BALLS[ball]=='NC':typ='no_connect'
     if BALLS[ball].startswith('VSS') or BALLS[ball] in ('VSSA','VSSAON','VSSAPMU','VREF-'):typ='passive'
     if BALLS[ball] in ('V08CAP','VLXSMPS'):typ='power_out'
+    # H1/H2/H3 are pads of the same internal switch node (DS14791 Rev 11,
+    # Table 18). One representative output preserves driver checking; the
+    # duplicate pads are passive, and all three remain on AI_SMPS_SW.
+    if BALLS[ball]=='VLXSMPS' and ball!='H1':typ='passive'
     if BALLS[ball]=='VDDCORE':typ='power_in'
     if BALLS[ball]=='PWR_ON':typ='output'
     if BALLS[ball] in ('PDR_ON','BOOT0','VFBSMPS'):typ='input'
@@ -80,10 +88,10 @@ for i,ball in enumerate(keys):
 symbol.extend(['))'])
 
 # A generic 2-pin simple passive symbol with geometric/copper contact ends.
-for typ in ('CAP','INDUCTOR','BEAD'):
+for typ in ('CAP','INDUCTOR','BEAD','RESISTOR'):
     symbol.extend([
         f'(symbol {Q(LIB+":"+typ)} (pin_names (offset 0.508)) (in_bom yes) (on_board yes)',
-        f'(property "Reference" "C" (at 0 8 0) (effects (font (size 1.27 1.27))))',
+        f'(property "Reference" {Q("R" if typ=="RESISTOR" else "C")} (at 0 8 0) (effects (font (size 1.27 1.27))))',
         f'(property "Value" {Q(typ)} (at 0 5 0) (effects (font (size 1.27 1.27))))',
         f'(symbol {Q(typ+"_0_1")} (rectangle (start -2.54 2.54) (end 2.54 -2.54) (stroke (width 0.254) (type default)) (fill (type background))))',
         f'(symbol {Q(typ+"_1_1")}',
@@ -121,7 +129,7 @@ for b,(px,py,right) in PIN_LOC.items():
 
 for i,(ref,value,n1,n2,fp) in enumerate(PASSIVES):
     x=410+(i//17)*75;y=45+(i%17)*18
-    typ='INDUCTOR' if ref.startswith('L') else 'BEAD' if ref.startswith('FB') else 'CAP'
+    typ='INDUCTOR' if ref.startswith('L') else 'BEAD' if ref.startswith('FB') else 'RESISTOR' if ref.startswith('R') else 'CAP'
     lines += [f'(symbol (lib_id {Q(LIB+":"+typ)}) (at {x} {y} 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid {U(ref)})',
     f'(property "Reference" {Q(ref)} (at {x} {y-5} 0) (effects (font (size 1 1))))',
     f'(property "Value" {Q(value)} (at {x} {y-2.6} 0) (effects (font (size 0.75 0.75))))',
@@ -138,7 +146,7 @@ for i,note in enumerate([
     'EXTERNAL AI POWER SEQUENCER IS STILL REQUIRED. COORDINATE AON AND VDD RAMPS PER AN5967.',
     'FPGA BALL/ALT MUX: CAMERA PARALLEL D0..D7; XSPIM P2 QUAD NOR at 3V3_AI_AUX.',
     'PWM/DShot + ELRS remain solely on FC. AI must never commandeer motor outputs directly.',
-    'DRAFT: VDDCSI power, PDR_ON, BOOT0, SMPS passive ratings and memory boot compatibility.',
+    'BOOT0: R1301 defaults low. PA6/BOOT1 also carries CAM_PCLK: reset-time level and boot mapping UNQUALIFIED.',
     'ST AN5967/DS14791 must be validated in native KiCad ERC; no assembly authorisation.',
 ]):lines.append(f'(text {Q(note)} (at 20 {340+i*7} 0) (effects (font (size 1 1)) (justify left)) (uuid {U("note"+str(i))}))')
 lines.append('(embedded_fonts no))')
@@ -148,7 +156,7 @@ report={'source':'LibrePCB stm-db 6f8736f / STM32N657Z0HxQ.json; licensed MIT',
  'explicit_nc_pin_count':sum(v is None for v in NETS.values()),
  'selected_interfaces':[{'ball':b,'gpio':BALLS[b],'function':func,'net':net} for b,(func,net) in FUNC.items()],
  'passives':len(PASSIVES),'missing_native_check':True,
- 'open_gates':['power sequencing','VDDCSI power requirements','PDR_ON behaviour','BOOT configuration','power rail stability','inductor and bead ratings','footprint land pattern','native KiCad ERC/DRC','firmware build','physical validation']}
+ 'open_gates':['power sequencing','unused CSI grounding layout verification','PDR_ON behaviour','BOOT configuration','power rail stability','inductor and bead ratings','footprint land pattern','native KiCad ERC/DRC','firmware build','physical validation']}
 (OUT/'13-ai-n657-bga-pin-audit.json').write_text(json.dumps(report,indent=2)+'\n')
 with (OUT/'13-ai-n657-pinmap.csv').open('w',newline='') as f:
     wr=csv.writer(f)

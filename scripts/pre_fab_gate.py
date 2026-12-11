@@ -33,11 +33,41 @@ MECHANICAL_BOARD = ROOT / 'mechanical/the1darkj-rev-a8-40mm-frame.kicad_pcb'
 FINAL_BOARD = ROOT / 'hardware/rev-b0/the1darkj-whoop-aio.kicad_pcb'
 REPORT = ROOT / 'manufacturing/handoff/pre-fab-status.json'
 INVENTORY = ROOT / 'manufacturing/b0-component-inventory-DRAFT.csv'
+# All 30 consolidated B0 sheets are required and must be linked in the root.
+# Historical placeholder names are not evidence of the actual N657/power chain.
 EXTRA_SCHEMATICS = (
+    'hardware/rev-b0/sheets/01-battery-reservoir.kicad_sch',
+    'hardware/rev-b0/sheets/02-regulated-power.kicad_sch',
+    'hardware/rev-b0/sheets/02b-elrs-supply.kicad_sch',
+    'hardware/rev-b0/sheets/03-flight-imu.kicad_sch',
+    'hardware/rev-b0/sheets/04-flow-tof.kicad_sch',
+    'hardware/rev-b0/sheets/05-camera-tap.kicad_sch',
+    'hardware/rev-b0/sheets/06-vision-memory.kicad_sch',
+    'hardware/rev-b0/sheets/07-four-esc.kicad_sch',
+    'hardware/rev-b0/sheets/08-current-monitor.kicad_sch',
+    'hardware/rev-b0/sheets/09-analogue-video.kicad_sch',
     'hardware/rev-b0/sheets/10-elrs-rf.kicad_sch',
-    'hardware/rev-b0/sheets/13-ai-power-sequencer.kicad_sch',
-    'hardware/rev-b0/sheets/14-ai-host-interface.kicad_sch',
+    'hardware/rev-b0/sheets/11-gnss.kicad_sch',
+    'hardware/rev-b0/sheets/12-usb-swd.kicad_sch',
+    'hardware/rev-b0/sheets/13-ai-n657-bga.kicad_sch',
+    'hardware/rev-b0/sheets/14-ai-uart-isolation.kicad_sch',
+    'hardware/rev-b0/sheets/15-ai-smps-supply.kicad_sch',
+    'hardware/rev-b0/sheets/16-ai-main-supply.kicad_sch',
+    'hardware/rev-b0/sheets/17-ai-aon-supply.kicad_sch',
+    'hardware/rev-b0/sheets/18-ai-discharge-monitor.kicad_sch',
+    'hardware/rev-b0/sheets/19-ai-primary-monitor.kicad_sch',
+    'hardware/rev-b0/sheets/20-ai-holdup-input.kicad_sch',
+    'hardware/rev-b0/sheets/21-ai-battery-monitor.kicad_sch',
+    'hardware/rev-b0/sheets/22-ai-aux33-supply.kicad_sch',
+    'hardware/rev-b0/sheets/23-ai-startup-permission.kicad_sch',
+    'hardware/rev-b0/sheets/24-ai-aux-discharge-monitor.kicad_sch',
+    'hardware/rev-b0/sheets/25-ai-control-reservoir.kicad_sch',
+    'hardware/rev-b0/sheets/26-ai-control-validity.kicad_sch',
+    'hardware/rev-b0/sheets/27-ai-switched-discharge.kicad_sch',
+    'hardware/rev-b0/sheets/28-ai-discharge-veto.kicad_sch',
+    'hardware/rev-b0/sheets/29-ai-main-retention.kicad_sch',
 )
+
 # These are final target binaries, NOT host tests or firmware source code.
 FIRMWARE_ARTIFACTS = (
     'firmware/build/betaflight-the1darkj.hex',
@@ -81,18 +111,80 @@ def inspect_board(path: Path) -> dict:
             'reference_ids': sorted(refs)}
 
 
+def native_report_summary(path: Path, kind: str, source: Path) -> dict:
+    """Validate the native report, not only the CLI process exit status.
+
+    KiCad JSON v1 is required. Unknown/missing sections or omitted error
+    severity cannot establish a clean check. All ignored checks block without
+    exception. Warnings remain visible for independent engineering review;
+    unconnected/parity items and excluded violations always block.
+    """
+    report = json.loads(path.read_text(encoding='utf-8'))
+    if not isinstance(report, dict) or kind not in ('erc', 'drc'):
+        raise ValueError('invalid native report or check kind')
+    if report.get('$schema') != f'https://schemas.kicad.org/{kind}.v1.json':
+        raise ValueError('unsupported or missing KiCad JSON schema')
+    if report.get('source') != source.name:
+        raise ValueError('native report does not identify the checked source')
+    if not isinstance(report.get('kicad_version'), str) or not report['kicad_version'].strip():
+        raise ValueError('native report lacks KiCad version')
+    severities = report.get('included_severities')
+    if (not isinstance(severities, list) or any(not isinstance(value, str) for value in severities)
+            or set(severities) != {'error', 'warning', 'exclusion'}):
+        raise ValueError('native report must include error, warning and exclusion severities')
+    def section(doc, name):
+        value = doc.get(name)
+        if not isinstance(value, list) or any(not isinstance(item, dict) for item in value):
+            raise ValueError(f'native report lacks valid {name} section')
+        return value
+    ignored = section(report, 'ignored_checks')
+    if any(not isinstance(item.get('key'), str) or not item['key'].strip() or
+           not isinstance(item.get('description'), str) for item in ignored):
+        raise ValueError('native report contains invalid ignored-check metadata')
+    if kind == 'erc':
+        sheets = section(report, 'sheets')
+        if not sheets:
+            raise ValueError('ERC report has no sheets')
+        violations = [v for sheet in sheets for v in section(sheet, 'violations')]
+        unconnected = parity = []
+    else:
+        violations = section(report, 'violations')
+        unconnected = section(report, 'unconnected_items')
+        parity = section(report, 'schematic_parity')
+    all_items = violations + unconnected + parity
+    if any('excluded' in v and not isinstance(v['excluded'], bool) for v in all_items):
+        raise ValueError('native report contains non-boolean excluded flag')
+    if any(v.get('severity') not in ('error', 'warning') for v in all_items):
+        raise ValueError('native report contains unsupported or missing severity')
+    counts = {'errors': sum(v['severity'] == 'error' for v in violations),
+              'warnings': sum(v['severity'] == 'warning' for v in violations),
+              'unconnected_items': len(unconnected), 'schematic_parity_items': len(parity),
+              'excluded_items': sum(v.get('excluded') is True for v in all_items),
+              'ignored_checks': len(ignored)}
+    return {'schema': report['$schema'], 'kicad_version': report['kicad_version'],
+            **counts, 'ignored_check_keys': [item['key'] for item in ignored],
+            'clean': not any(counts[k] for k in
+                                    ('errors', 'unconnected_items', 'schematic_parity_items', 'excluded_items', 'ignored_checks'))}
+
+
 def _cli_check(cmd: list[str], path: Path) -> dict:
-    """Run a fresh native command; old JSON alone never counts as a pass."""
+    """Run and validate a fresh native check; stale/non-JSON output cannot pass."""
+    result = {'passed': False, 'command': cmd}
     try:
         path.unlink(missing_ok=True)
-        result = subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True,
-                                timeout=180)
-    except (OSError, subprocess.TimeoutExpired) as exc:
-        return {'passed': False, 'error': str(exc), 'command': cmd}
-    return {'passed': result.returncode == 0 and path.exists() and path.stat().st_size > 10,
-            'exit_code': result.returncode, 'stdout': result.stdout[-1200:],
-            'stderr': result.stderr[-1200:], 'command': cmd,
-            'artifact': str(path.relative_to(ROOT)) if path.exists() else None}
+        process = subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True,
+                                 timeout=180)
+        result.update({'exit_code': process.returncode, 'stdout': process.stdout[-1200:],
+                       'stderr': process.stderr[-1200:],
+                       'artifact': str(path.relative_to(ROOT)) if path.exists() else None})
+        # Even an exit-zero command must produce a structurally valid, clean
+        # report for this exact source; report contents cannot override failure.
+        summary = native_report_summary(path, cmd[2], Path(cmd[-1]))
+        result.update({'summary': summary, 'report_sha256': digest(path),
+                       'passed': process.returncode == 0 and summary['clean']})
+    except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
+        result['error'] = str(exc)
+    return result
 
 
 def audit(root: Path = ROOT, *, run_native: bool = True) -> dict:
@@ -203,9 +295,9 @@ def audit(root: Path = ROOT, *, run_native: bool = True) -> dict:
         drc_report = report_dir / 'whole-board-drc.json'
         out['checks']['native_kicad']['version'] = subprocess.run(
             [tool, 'version'], capture_output=True, text=True, timeout=10).stdout.strip()
-        erc = _cli_check([tool, 'sch', 'erc', '--format', 'json', '--exit-code-violations',
+        erc = _cli_check([tool, 'sch', 'erc', '--format', 'json', '--severity-all', '--exit-code-violations',
                           '-o', str(erc_report), str(sch_path)], erc_report)
-        drc = _cli_check([tool, 'pcb', 'drc', '--schematic-parity', '--format', 'json',
+        drc = _cli_check([tool, 'pcb', 'drc', '--schematic-parity', '--format', 'json', '--severity-all',
                           '--exit-code-violations', '-o', str(drc_report), str(board_path)], drc_report)
         out['checks']['native_kicad'].update({'erc': erc, 'drc': drc})
         if not erc['passed'] or not drc['passed']:

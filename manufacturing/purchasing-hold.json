@@ -1,13 +1,13 @@
 {
-  "revision": "A7",
-  "date": "2026-12-05",
+  "revision": "B0",
+  "date": "2026-12-11",
   "approved_for_orders": false,
   "planned_quantity": 4,
   "produced_quantity": 0,
   "cost_quote": null,
-  "current_status": "SCHEMATIC DEVELOPMENT - HOLD",
+  "current_status": "UNFINISHED ENGINEERING PROTOTYPE - HOLD",
   "mandatory_pre_order_checks": [
-    "Complete all missing radio, AI, power and interconnect schematics",
+    "Resolve electrical, power, interconnect and firmware-resource defects in the consolidated Rev B0 schematics",
     "Qualify actual component availability, footprint, and full approved BOM",
     "Pass native KiCad whole-project ERC",
     "Complete PCB placement and routing, and pass native DRC",

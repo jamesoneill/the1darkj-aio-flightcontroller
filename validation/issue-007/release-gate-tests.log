@@ -1,0 +1,8 @@
+test_integration_baseline_passes (test_release_gate.ReleaseGateTest.test_integration_baseline_passes) ... ok
+test_malicious_or_placeholder_production_manifests_are_rejected (test_release_gate.ReleaseGateTest.test_malicious_or_placeholder_production_manifests_are_rejected) ... ok
+test_production_missing_evidence_stays_blocked (test_release_gate.ReleaseGateTest.test_production_missing_evidence_stays_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.660s
+
+OK

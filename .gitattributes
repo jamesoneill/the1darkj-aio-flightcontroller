@@ -1,0 +1,3 @@
+# Preserve captured native evidence bytes for exact SHA-256 verification.
+validation/issue-007/* -text
+validation/combined-20261211/* -text

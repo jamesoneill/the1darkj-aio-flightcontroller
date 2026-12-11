@@ -25,7 +25,8 @@ def blocks(s):
  assert depth==0
 
 def props(x):return {p[1]:p[2] for p in children(x,'property')}
-rows={r['reference']:r for r in csv.DictReader((R/'manufacturing/b0-component-inventory-DRAFT.csv').open())}
+with (R/'manufacturing/b0-component-inventory-DRAFT.csv').open() as inventory_file:
+ rows={r['reference']:r for r in csv.DictReader(inventory_file)}
 # Fixed placement anchors; actual footprint geometry, not assumed body boxes.
 # Motor and RF sections deliberately left free for native routing.
 loc={'U1301':(113.25,118,'F'),'U101':(126.75,118,'F'),'U102':(121.0,115,'F'),
@@ -49,7 +50,8 @@ for i in range(1301,1334):
  r='C'+str(i)
  if r in rows:
   k=i-1301;loc[r]=(108.5+(k%7)*1.5,124.5+(k//7)*1.9,'F')
-# Conservative rectangular envelope using the actual bundled courtyard, or pad extents.
+# Initial historical packing envelope. The final courtyard repair/audit below also
+# includes circular courtyards; these legacy envelopes preserve unrelated placements.
 @lru_cache(maxsize=None)
 def bbox(ref):
  d=parse((R/rows[ref]['footprint_path']).read_text()); pts=[]
@@ -230,6 +232,52 @@ for ref in ('C3001','C3002'):
   if inside(a) and all(disjoint(a,b) for b in occupied['B']):
    occupied['B'].append(a);loc[ref]=(x,y,'B');break
  else:raise ValueError('No conservative study position for '+ref)
+# Issue #6: the imported testpoint land uses fp_circle for its 2 mm courtyard.
+# Earlier packing fell back to the 1 mm copper pad and silently overlapped it.
+# Repair only these two testpoints after packing so other reviewed coordinates do
+# not move. This remains an unrouted placement study, not native DRC approval.
+@lru_cache(maxsize=None)
+def courtyard_bbox(ref):
+ a,b,c,d=bbox(ref)
+ footprint=parse((R/rows[ref]['footprint_path']).read_text())
+ for tag in ('fp_arc','fp_poly'):
+  if any(one(shape,'layer')[1]=='F.CrtYd' for shape in children(footprint,tag)):
+   raise ValueError('Unsupported courtyard geometry for '+ref+': '+tag)
+ for circle in children(footprint,'fp_circle'):
+  if one(circle,'layer')[1]!='F.CrtYd':continue
+  center=tuple(map(float,one(circle,'center')[1:3]))
+  end=tuple(map(float,one(circle,'end')[1:3]))
+  radius=math.dist(center,end)
+  # Include the courtyard stroke, conservatively, in this static screen.
+  stroke=one(circle,'stroke');width=float(one(stroke,'width')[1]) if stroke else 0
+  radius+=width/2
+  a,b,c,d=min(a,center[0]-radius),min(b,center[1]-radius),max(c,center[0]+radius),max(d,center[1]+radius)
+ return a,b,c,d
+
+def courtyard_rect(ref,x,y,side):
+ a,b,c,d=courtyard_bbox(ref)
+ if side=='B':a,c=-c,-a
+ return x+a,y+b,x+c,y+d
+
+relocations={}
+for ref in ('TP1501','TP1601'):
+ old_x,old_y,side=loc[ref]
+ obstacles=list(mounts)+[courtyard_rect(other,*position) for other,position in loc.items() if other!=ref and position[2]==side]
+ candidates=sorted(((x/4,y/4) for x in range(404,553) for y in range(404,553)),key=lambda p:((p[0]-old_x)**2+(p[1]-old_y)**2,p))
+ for x,y in candidates:
+  candidate=courtyard_rect(ref,x,y,side)
+  if inside(candidate) and all(disjoint(candidate,other) for other in obstacles):
+   loc[ref]=(x,y,side)
+   relocations[ref]={'from_mm':[old_x,old_y],'to_mm':[x,y],'side':side,'reason':'issue #6: include circular testpoint courtyard instead of copper-pad bounds'}
+   break
+ else:raise ValueError('No circular courtyard repair position for '+ref)
+# Audit every final envelope, including every circular courtyard, after repair.
+# A future curved courtyard cannot silently fall back to copper-pad bounds.
+for ref,position in loc.items():
+ a=courtyard_rect(ref,*position)
+ assert inside(a) and all(disjoint(a,hole) for hole in mounts),ref
+ assert all(disjoint(a,courtyard_rect(other,*other_position)) for other,other_position in loc.items() if other!=ref and other_position[2]==position[2]),ref
+
 # The full circuit inventory remains authoritative; no other parts are silently deemed placed.
 def sheet_info(name):
  d=parse((O/'sheets'/name).read_text()); lib={s[1]:s for s in children(one(d,'lib_symbols'),'symbol')}; uf=UF()
@@ -313,5 +361,5 @@ for ref,r,x,y,side,raw,ns,instance in selected:
 board=base+'\n'+'\n'.join(embedded)+'\n(gr_text "PARTIAL / UNROUTED - NOT FOR FAB" (at 120 135 0) (layer "Dwgs.User") (effects (font (size 0.7 0.7) (thickness 0.1))))\n)\n'
 board_path=O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb';board_path.write_text(board)
 d=parse(board);assert len(children(d,'footprint'))==4+len(selected);assert len(children(d,'segment'))==0
-report={'status':'PARTIAL / UNROUTED / NOT FOR FABRICATION','placed_electrical_footprints':len(selected),'named_nets':len(netids),'tracks':0,'vias':0,'all_on_board_symbols':sum(r['on_board']=='1' for r in rows.values()),'placed':summary,'skipped':skipped,'native_eda_validation':'NOT RUN','static_rectangular_fit':'PASS for selected courtyard/pad envelopes only; 0.15 mm gap; mounting square keepouts; not DRC','note':'Coordinates are an initial mechanical study; no courtyard, optical clearance, BGA escape, electrical rule, DRC or manufacturing approval.'}
+report={'status':'PARTIAL / UNROUTED / NOT FOR FABRICATION','placed_electrical_footprints':len(selected),'named_nets':len(netids),'tracks':0,'vias':0,'all_on_board_symbols':sum(r['on_board']=='1' for r in rows.values()),'placed':summary,'skipped':skipped,'native_eda_validation':'NOT RUN','static_rectangular_fit':'PASS for all selected line/rectangle/circle courtyard or pad envelopes after repair; 0.15 mm gap; mounting square keepouts; not DRC','reviewed_relocations':relocations,'note':'Coordinates are an initial mechanical study; no courtyard, optical clearance, BGA escape, electrical rule, DRC or manufacturing approval.'}
 (R/'validation/b0-placement-study.json').write_text(json.dumps(report,indent=2)+'\n');print('Partial study:',len(selected),'footprints;',len(netids),'named nets;',len(skipped),'rejected placements;',0,'tracks')

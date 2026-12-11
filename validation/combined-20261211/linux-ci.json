@@ -1,0 +1,28 @@
+{
+  "tested_remote_commit": "a76d68212464682a41c03b9c527ba5bb54fb3141",
+  "validation_tests": 149,
+  "validation_result": "PASS",
+  "combined_offline_regression": "PASS including required run_a8 and GCC sanitizers",
+  "fabrication_interlock_tests": 21,
+  "production_evidence_tests": 3,
+  "runs": {
+    "engineering": {
+      "id": 48862007169,
+      "conclusion": "success",
+      "url": "https://github.com/jamesoneill/the1darkj-aio-flightcontroller/actions/runs/48862007169"
+    },
+    "rf_reference": {
+      "id": 48862007027,
+      "conclusion": "success",
+      "url": "https://github.com/jamesoneill/the1darkj-aio-flightcontroller/actions/runs/48862007027"
+    },
+    "fabrication_reporting": {
+      "id": 48862008737,
+      "conclusion": "success",
+      "url": "https://github.com/jamesoneill/the1darkj-aio-flightcontroller/actions/runs/48862008737"
+    }
+  },
+  "physical_validation": false,
+  "fabrication_approved": false,
+  "production_approved": false
+}

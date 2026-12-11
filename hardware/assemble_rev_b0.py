@@ -8,6 +8,7 @@ R=Path(__file__).resolve().parents[1]; I=R/'integrated'; O=R/'hardware/rev-b0'; 
 sys.path.insert(0,str(I)); from sexpr_audit import parse,children,one,audit
 from pin_connect_audit import audit as pins
 from revb0.aux_rail_overlay import apply as aux_overlay
+from revb0.erc_boundary_overlay import apply as erc_boundary_overlay
 Q=lambda s:json.dumps(str(s),ensure_ascii=False)
 uid=lambda s:str(uuid.uuid5(uuid.NAMESPACE_URL,'the1darkj/rev-b0/assembly/'+s))
 PROJECT='the1darkj-whoop-aio'; ROOT_ID=uid('root')
@@ -67,6 +68,7 @@ for k,v in {'Inductor_SMD':'../rev-a5-source/power-core-a5/Inductor_SMD.pretty'}
 for idx,f in enumerate(files):
  source=I/f; raw=source.read_text(); name=source.name
  if name=='06-vision-memory.kicad_sch':raw=aux_overlay(raw)
+ raw=erc_boundary_overlay(raw,name)
  d=parse(raw); sid=uid('sheet/'+f); path=f'/{ROOT_ID}/{sid}'
  # Existing sheets use global labels rather than hierarchy ports; no new connections invented.
  raw,n=re.subn(r'\(project\s+"[^"\n]+"\s+\(path\s+"[^"\n]+"\s+\(reference\s+',f'(project "{PROJECT}" (path "{path}" (reference ',raw)
@@ -100,17 +102,17 @@ root.extend(['(sheet_instances (path "/" (page "1")))','(embedded_fonts no))'])
 for prefix,defs in missinglibs.items():
  assert re.fullmatch(r'[A-Za-z0-9_-]+',prefix)
  (O/'libraries'/f'{prefix}.kicad_sym').write_text('(kicad_symbol_lib (version 20231120) (generator "kicad_symbol_editor")\n'+'\n'.join(defs.values())+'\n)\n')
-syms={k:os.path.relpath(I/v,O) for k,v in sym_paths.items()}
+syms={k:Path(os.path.relpath(I/v,O)).as_posix() for k,v in sym_paths.items()}
 syms.update({k:'libraries/'+k+'.kicad_sym' for k in missinglibs})
-write_table('sym-lib-table',syms); write_table('fp-lib-table',{k:os.path.relpath(I/v,O) for k,v in fp_paths.items()})
+write_table('sym-lib-table',syms); write_table('fp-lib-table',{k:Path(os.path.relpath(I/v,O)).as_posix() for k,v in fp_paths.items()})
 rows=[]
 for ref,(name,p,inst,path) in sorted(refs.items()):
  on_board=one(inst,'on_board')!=['on_board','no']; in_bom=one(inst,'in_bom')!=['in_bom','no']; dnp=one(inst,'dnp')==['dnp','yes']; fp=p.get('Footprint',''); prefix,_,short=fp.partition(':'); footprint_file=(I/fp_paths[prefix]/(short+'.kicad_mod')) if prefix in fp_paths and short else None
  status='NOT_APPLICABLE' if not on_board else 'MISSING_FOOTPRINT' if not fp else 'DRAFT_LAND_PATTERN' if 'DRAFT' in fp.upper() else 'BUNDLED_GEOMETRY_UNAPPROVED' if footprint_file and footprint_file.is_file() else 'MISSING_BUNDLED_GEOMETRY'
- rows.append({'sheet':name,'reference':ref,'value':p['Value'],'footprint':fp,'on_board':int(on_board),'fitted_per_board':int(on_board and in_bom and not dnp),'quantity_four_boards':4*int(on_board and in_bom and not dnp),'dnp':int(dnp),'footprint_check':status,'footprint_path':str(footprint_file.relative_to(R)) if footprint_file and footprint_file.is_file() and footprint_file.is_relative_to(R) else (os.path.relpath(footprint_file,R) if footprint_file and footprint_file.is_file() else ''),'candidate_mpn':p.get('MPN',''),'production_approved':'NO'})
+ rows.append({'sheet':name,'reference':ref,'value':p['Value'],'footprint':fp,'on_board':int(on_board),'fitted_per_board':int(on_board and in_bom and not dnp),'quantity_four_boards':4*int(on_board and in_bom and not dnp),'dnp':int(dnp),'footprint_check':status,'footprint_path':footprint_file.relative_to(R).as_posix() if footprint_file and footprint_file.is_file() and footprint_file.is_relative_to(R) else (Path(os.path.relpath(footprint_file,R)).as_posix() if footprint_file and footprint_file.is_file() else ''),'candidate_mpn':p.get('MPN',''),'production_approved':'NO'})
 with (R/'manufacturing/b0-component-inventory-DRAFT.csv').open('w',newline='') as f:
  w=csv.DictWriter(f,fieldnames=rows[0].keys());w.writeheader();w.writerows(rows)
-report={'status':'ENGINEERING ONLY; native ERC not run','root':str((O/(PROJECT+'.kicad_sch')).relative_to(R)),'sheets':reports,'symbol_instances':len(refs),'unique_references':len(refs),'on_board':sum(r['on_board'] for r in rows),'fitted_bom':sum(r['fitted_per_board'] for r in rows),'footprint_status':dict(collections.Counter(r['footprint_check'] for r in rows if r['on_board'])),'cross_sheet_global_labels':{k:sorted(v) for k,v in sorted(labels.items()) if len(v)>1},'single_sheet_labels':{k:next(iter(v)) for k,v in sorted(labels.items()) if len(v)==1},'missing_physical_power_sequencer':True}
+report={'status':'ENGINEERING ONLY; native ERC not run','root':(O/(PROJECT+'.kicad_sch')).relative_to(R).as_posix(),'sheets':reports,'symbol_instances':len(refs),'unique_references':len(refs),'on_board':sum(r['on_board'] for r in rows),'fitted_bom':sum(r['fitted_per_board'] for r in rows),'footprint_status':dict(collections.Counter(r['footprint_check'] for r in rows if r['on_board'])),'cross_sheet_global_labels':{k:sorted(v) for k,v in sorted(labels.items()) if len(v)>1},'single_sheet_labels':{k:next(iter(v)) for k,v in sorted(labels.items()) if len(v)==1},'missing_physical_power_sequencer':True}
 (R/'validation/b0-assembly-static.json').write_text(json.dumps(report,indent=2)+'\n')
 assert not any(x['geometry_conflicts'] for x in reports)
 print('Consolidated',len(files),'sheets;',len(refs),'unique symbol references;',report['on_board'],'on-board symbols;',report['fitted_bom'],'fitted BOM entries;',report['footprint_status'])
