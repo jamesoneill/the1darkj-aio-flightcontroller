@@ -39,6 +39,7 @@ bool ai_link_decode(const uint8_t*b,size_t len,ai_link_frame_t*out){
 }
 static int16_t readi16(const uint8_t*p){return (int16_t)rd16(p);}
 bool ai_link_accept_advisory(const ai_link_frame_t*f,uint32_t now,const ai_link_safety_t*s,ai_link_advisory_t*o){
+    if(o)memset(o,0,sizeof(*o));
     if(!f||!s||!o||f->type!=AI_LINK_ADVISORY_TYPE||f->payload_size!=7)return false;
     if(!s->rc_link_present||!s->pilot_assist_mode||!s->armed_by_pilot||!s->down_range_valid||!s->optical_flow_valid||!s->battery_ok||s->fc_failsafe_active)return false;
     /* Unsigned subtraction handles 32-bit timestamp rollover. Future timestamps also reject. */
@@ -48,4 +49,44 @@ bool ai_link_accept_advisory(const ai_link_frame_t*f,uint32_t now,const ai_link_
        a.desired_vy_mmps<-AI_LINK_LIMIT_MMPS||a.desired_vy_mmps>AI_LINK_LIMIT_MMPS||
        a.desired_yaw_mradps<-AI_LINK_LIMIT_YAW_MRADPS||a.desired_yaw_mradps>AI_LINK_LIMIT_YAW_MRADPS||a.confidence_pct>100u||a.confidence_pct<60u)return false;
     *o=a;return true;
+}
+
+void ai_link_receiver_reset(ai_link_receiver_t *state){
+    if(state)memset(state,0,sizeof(*state));
+}
+
+bool ai_link_receive_advisory(ai_link_receiver_t *state,
+                              const uint8_t *bytes,size_t size,uint32_t now,
+                              const ai_link_safety_t *safety,ai_link_advisory_t *advice){
+    ai_link_frame_t frame;
+    ai_link_advisory_t candidate;
+    if(advice)memset(advice,0,sizeof(*advice));
+    if(!state)return false;
+    /* A rejected packet revokes cached advice but must not erase replay history. */
+    state->active=false;
+    if(!advice || !ai_link_decode(bytes,size,&frame) ||
+       !ai_link_accept_advisory(&frame,now,safety,&candidate) ||
+       !ai_link_new_sequence(&state->sequence,frame.seq))return false;
+    state->accepted_frame=frame;
+    state->received_at_us=now;
+    state->active=true;
+    *advice=candidate;
+    return true;
+}
+
+bool ai_link_current_advisory(ai_link_receiver_t *state,uint32_t now,
+                              const ai_link_safety_t *safety,ai_link_advisory_t *advice){
+    if(advice)memset(advice,0,sizeof(*advice));
+    if(!state)return false;
+    /* Poll both clock age and safety again: UART silence must expire authority.
+     * The local receipt limit also prevents a future integration from retaining
+     * an advisory longer than one window if timestamp conversion is changed.
+     */
+    if(!advice || !state->active ||
+       (uint32_t)(now-state->received_at_us)>AI_LINK_MAX_AGE_US ||
+       !ai_link_accept_advisory(&state->accepted_frame,now,safety,advice)){
+        state->active=false;
+        return false;
+    }
+    return true;
 }
