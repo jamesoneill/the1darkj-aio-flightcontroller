@@ -4,15 +4,15 @@ Snapshot: 11 December 2026. Coordination issue: [#8](https://github.com/jamesone
 
 The current project is **unfinished Rev B0 milestone-038 prototype source**, derived from the Rev A8 baseline. Existing circuitry and host tests are substantial, but the PCB is partial and unrouted. No working flight controller or manufactured units are established. See [the dated status and evidence](PROJECT-STATUS-2026-12-11.md) and [the coordination boundaries](COORDINATION-2026-12-11.md).
 
-The following assignments describe work in progress. They do not claim that an issue, target build, electrical design or release gate has passed.
+The current assignments have produced bounded lane implementations and draft PRs. Combined native verification and Linux CI remain pending. The [dated results register](PROJECT-STATUS-2026-12-11.md#current-wave-results-register) records exact test counts, initial published heads and open blockers; no assignment closes an entire hardware issue.
 
 | Lane | Issue | Existing source and evidence | Current assignment |
 |---|---|---|---|
-| Power and AI | [#3](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/3) | Sequenced-supply candidate circuits, N657 pin mapping and host power/decoder helpers | Implement a source-backed BOOT0 pull resistor and correct synthetic IF1 electrical semantics; retain and report genuine rail/control defects |
-| RF and GNSS | [#4](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/4) | AnyLeaf-derived SX1281 receiver circuit, separate ELRS supply and GNSS candidate | Reconcile stale reference metadata with actual source; verify receiver, UART, source and antenna constraints |
-| Flight and sensing | [#5](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/5) | AT32 flight schematic and host advisory/flow helpers; no demonstrated target build | Implement a stateful advisory receive API that enforces rejection, replay protection and expiry; retain exact target-build/resource blockers |
-| ESC and PCB | [#6](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/6) | Four ESC candidates and a 158-footprint placement study with no routing | Move TP1501 and TP1601 to resolve the three recorded courtyard overlaps; retain unqualified footprint clearances and full-board placement/routing blockers |
-| Independent validation | [#7](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/7) | Offline regression, native import ERC/DRC evidence and fail-closed release gates | Implement fail-closed native JSON validation and reproduce available checks; retain actual ERC/DRC violations as failures |
+| Power and AI | [#3](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/3) | Sequenced-supply candidate circuits, N657 pin mapping and host power/decoder helpers | BOOT0/unused-CSI/symbol corrections implemented; 16 ERC errors remain. Reconcile combined source, then close actual power/boot/isolation blockers |
+| RF and GNSS | [#4](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/4) | AnyLeaf-derived SX1281 receiver circuit, separate ELRS supply and GNSS candidate | SX1281/supply metadata and 58-endpoint source/native checks implemented; 11 contract tests pass. Target build and RF qualification remain open |
+| Flight and sensing | [#5](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/5) | AT32 flight schematic and host advisory/flow helpers; no demonstrated target build | Stateful advisory API and resource checker implemented; 16 resource tests and host C/fuzz checks pass. Linux sanitizers and real target build remain open |
+| ESC and PCB | [#6](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/6) | Four ESC candidates and a 158-footprint placement study with no routing | Both testpoints moved; six tests pass and native courtyard overlaps are zero. Qualify 57 remaining clearance errors, then complete placement/routing |
+| Independent validation | [#7](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/7) | Offline regression, native import ERC/DRC evidence and fail-closed release gates | Native JSON gate hardened; 21 interlock tests pass and holds remain active. Record combined native/Linux results and retain unresolved defects |
 | PR integration | [#8](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/8) | Imported history and owner-controlled integration policy | Maintain current status and scope; review lane changes, conflicts, evidence and remaining blockers before preparing PRs |
 
 Work on a scoped `agent/<lane>/<issue-number>-<short-name>` branch from verified `integration`. Submit worker PRs to `integration`, with exact commands/results, source citations, schematic/PCB evidence when applicable, mass/power impact and unresolved risks. A blocked feature remains a draft PR with a specific follow-up issue. No agent merges to `main`.
@@ -26,16 +26,16 @@ Production requires the fully routed board, accepted native checks, sourced and 
 
 ## Current wave: implementation and review handoff
 
-The agent owners below refer to the assigned workstream agents. Their implementation branches remain independently reviewable. A status of IN PROGRESS means an assignment exists; it does not assert a completed code change, test result or engineering acceptance.
+The agent owners below refer to assigned workstream agents. Their independently reviewable lane candidates are implemented, while hardware issue closure and combined verification remain open. All published PRs are drafts to `integration`.
 
-| Issue | Agent owner | Status | Expected review evidence | Result and PR field |
+| Issue | Agent owner | Current status | Lane evidence | PR / next action |
 |---|---|---|---|---|
-| #3 | Power/AI agent | IN PROGRESS | BOOT0 resistor net/pin proof and source citation; generator reproducibility; fresh native ERC showing both resolved and remaining defects | Pending lane handoff and independent review |
-| #4 | RF/GNSS agent | IN PROGRESS | Actual SX1281/supply contract checks against the pinned AnyLeaf source, current net bindings and existing RF regression | Pending lane handoff and independent review |
-| #5 | Flight/sensing agent | IN PROGRESS | Stateful receiver tests for stale frames, replay/ordering, invalid frames, timeout and pilot/failsafe rejection; explicit target-build status | Pending lane handoff and independent review |
-| #6 | ESC/layout agent | IN PROGRESS | Deterministic placement diff restricted to TP1501/TP1601; fresh DRC demonstrating the courtyard result without suppressing the 57 baseline clearance faults | Pending lane handoff and independent review |
-| #7 | Validation agent | IN PROGRESS | Native JSON parser tests that reject malformed, incomplete or violating reports; current commands/tool versions and unmodified release holds | Pending lane handoff and independent review |
-| #8 | Integration agent | IN PROGRESS | Dated baseline and coordinated scopes; review records and exact combined branch check results | Pending final combined handoff; no main merge |
+| #3 | Power/AI agent | DRAFT PR; COMBINED NATIVE CHECKS PENDING | 10 N657 + 4 boundary + 4 migration tests; 16 ERC errors remain | [PR #14](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/14); retain 14 undriven rails and two ST conflicts |
+| #4 | RF/GNSS agent | DRAFT PR; FOLLOW-UP/COMBINED CHECKS PENDING | 11 contract tests; 58 critical endpoints; 8 RF and 7 supply regressions | [PR #13](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/13); no RF/firmware qualification |
+| #5 | Flight/sensing agent | DRAFT PR; COMBINED LINUX CHECKS PENDING | 16 resource mutations; MSVC stateful protocol tests; 100,000 fuzz mutations | [PR #10](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/10); no target build or motor authority |
+| #6 | ESC/layout agent | DRAFT PR; COMBINED GENERATOR/NATIVE CHECKS PENDING | 6 tests; 57 DRC errors, zero courtyard overlaps; 711 warnings/400 unconnected | [PR #12](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/12); full board remains unplaced/unrouted |
+| #7 | Validation agent | DRAFT PR; COMBINED CHECKS PENDING | 21 interlock + 3 production tests; all ignored native rules explicitly block | [PR #11](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/11); baseline full discovery failed locally, Linux CI required |
+| #8 | Integration agent | DRAFT PR; RESULTS UPDATE/COMBINED REVIEW IN PROGRESS | Detailed plans, lane handoffs and independent focused reruns recorded | [PR #9](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/9); record exact final combined head and CI, no main merge |
 
 These are bounded improvements to the existing prototype. They do not complete the missing PCB routing, exact firmware targets or physical verification.
 
@@ -43,10 +43,10 @@ These are bounded improvements to the existing prototype. They do not complete t
 
 | Milestone | Owner and dependencies | Acceptance evidence | Current blocker |
 |---|---|---|---|
-| M1: trusted source and reviewable changes | All lanes; independent validation and integrator review each issue | Exact commits, changed paths, commands, source references and draft/ready PR state recorded | Lane handoffs and combined verification pending |
-| M2: complete electrical and resource contracts | Power, RF, flight and ESC agents; follows relevant M1 changes | Manufacturer-backed power/reset/isolation, receiver, GNSS, ESC and exact MCU resource maps; native schematic export and accepted ERC review | Real rail/control, receiver/ESC and pin/package qualification gaps |
-| M3: complete physical board | ESC/layout agent with power/RF/flight reviews; depends on M2 | Every required footprint placed and qualified, full routing, BGA escape, optical/RF clearances, schematic parity and native DRC accepted within a demonstrated envelope | Partial placement, unqualified land patterns, zero routing and unproven fit |
-| M4: reproducible target firmware | Flight agent plus RF, ESC and AI specialists; depends on the relevant M2 resource/power contracts and can run alongside M3 | Pinned source/toolchains, exact Betaflight/ELRS/Bluejay/AI target builds, binary hashes and motor-free bring-up images | No demonstrated target binaries; host helpers alone are insufficient |
+| M1: trusted source and reviewable changes | All lanes; independent validation and integrator review each issue | Exact commits, changed paths, commands, source references and draft/ready PR state recorded | All six draft PRs published; combined XML consistency passed at `35c004e`, while fresh native checks, Linux CI and final review remain pending |
+| M2: complete electrical and resource contracts | Power, RF, flight and ESC agents; follows relevant M1 changes | Manufacturer-backed power/reset/isolation, receiver, GNSS, ESC and exact MCU resource maps; native schematic export and accepted ERC review | [#15 electrical/boot/decoder](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/15) and [#19 RF sourcing/layout](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/19) remain open |
+| M3: complete physical board | ESC/layout agent with power/RF/flight reviews; depends on M2 | Every required footprint placed and qualified, full routing, BGA escape, optical/RF clearances, schematic parity and native DRC accepted within a demonstrated envelope | 533 on-board symbols, 158 placed/375 unplaced; [#16 qualified lands/process](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/16) and [#17 full placement/routing](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/17) remain open |
+| M4: reproducible target firmware | Flight agent plus RF, ESC and AI specialists; depends on the relevant M2 resource/power contracts and can run alongside M3 | Pinned source/toolchains, exact Betaflight/ELRS/Bluejay/AI target builds, binary hashes and motor-free bring-up images | [#18 real target firmware artifacts](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/18) remains open; host helpers are insufficient |
 | M5: independent pre-fabrication acceptance | Validation agent and owner; depends on M2-M4 | Full BOM and component/package sourcing, accepted native reports, reviewed manufacturing candidate, test access and explicit owner decision | All-board design, routing, build and review evidence incomplete |
 | M6: first-article and remaining-unit acceptance | Qualified physical test/review with owner; only after separately authorised manufacture following M5 | P1-001 motor-off electrical/RF/video/failsafe/thermal evidence, controlled motor/flight acceptance, measured mass/energy and signed release evidence before P1-002-004 | No manufactured boards or physical measurements |
 
@@ -72,8 +72,19 @@ Native commands, run separately:
 
 ```bash
 kicad-cli sch export netlist --format kicadxml -o /tmp/b0-netlist.xml hardware/rev-b0/the1darkj-whoop-aio.kicad_sch
-kicad-cli sch erc --exit-code-violations --format json -o /tmp/b0-erc.json hardware/rev-b0/the1darkj-whoop-aio.kicad_sch
-kicad-cli pcb drc --exit-code-violations --format json -o /tmp/b0-drc.json hardware/rev-b0/DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb
+kicad-cli sch erc --severity-all --exit-code-violations --format json -o /tmp/b0-erc.json hardware/rev-b0/the1darkj-whoop-aio.kicad_sch
+kicad-cli pcb drc --severity-all --exit-code-violations --format json -o /tmp/b0-drc.json hardware/rev-b0/DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb
 ```
 
 Use an existing writable temporary directory for native outputs on other platforms. Do not replace committed historical reports with new results without retaining their tested revision and provenance. Baseline native reports return nonzero because violations remain; a fresh run must report its own counts and exit statuses.
+
+## Immediate integration checklist
+
+1. Apply each independently reviewed lane commit to the combined candidate and record exact remote PR heads; keep every PR draft while its remaining blockers are present.
+2. Regenerate from the source generators. Preserve the power lane's two reviewed CSI pad-net changes and additional unplaced resistor together with the layout lane's two exact testpoint moves. Confirm inventory counts (533/158/375), 161 candidate named nets and zero tracks/vias from actual combined output; do not assume independent lane counts prove combined consistency.
+3. Rerun focused feature tests, the combined Linux regression and GCC sanitizers. Preserve the Windows baseline failure record separately; a working MSVC host run does not replace sanitizer evidence.
+4. Retain the successful combined XML/FC/RF consistency checkpoint at `35c004e`, then run complete-severity native ERC/DRC and repeat the XML checks if further source changes affect connectivity. Record exact checked hashes and genuine remaining errors/ignored checks; no error or default ignored rule may silently become a pass.
+5. Update the dated results register with exact combined commits, CI links, native counts and unresolved risks. A software-reviewed combined candidate still requires M2-M6 evidence before physical release.
+
+
+Combined checkpoint: at `35c004e`, the integrator's regeneration left committed source/board artifacts unchanged, fresh XML export succeeded, FC consistency passed 49 pins/33 resources/four motor timers and RF consistency passed 58 critical endpoints. Complete-severity combined ERC/DRC and Linux CI remain pending. Track the unfinished electrical/boot/decoder, land/process, full routing, real firmware and RF work explicitly in follow-ups #15 through #19; the dated status links each issue and its closure evidence.
