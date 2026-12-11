@@ -62,6 +62,23 @@ class RFContractTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "expected ELRS_SCK"):
             rf.verify_model(model, "radio", "wrong SPI clock")
 
+    def test_manufacturer_nc_pad_cannot_be_connected_or_missing(self):
+        model = rf.sheet_model(ROOT / "integrated" / rf.SHEETS["radio"])
+        model["nets"]["U1006", "3"] = "GND"
+        with self.assertRaisesRegex(ValueError, "expected None"):
+            rf.verify_model(model, "radio", "NC pad grounded")
+        del model["nets"]["U1006", "3"]
+        with self.assertRaisesRegex(ValueError, "missing endpoint"):
+            rf.verify_model(model, "radio", "NC pad omitted")
+
+    def test_native_nc_marker_on_connected_net_rejected(self):
+        xml = '<export><components/><nets><net name="GND"><node ref="U1006" pin="3" pintype="passive+no_connect"/><node ref="U670" pin="3"/></net></nets></export>'
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "shorted-nc.xml"
+            path.write_text(xml, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "NC endpoint on a connected net"):
+                rf.native_model(path)
+
     def test_native_netlist_requires_each_endpoint_once(self):
         xml = '<export><components/><nets><net name="a"><node ref="U670" pin="1"/></net><net name="b"><node ref="U670" pin="1"/></net></nets></export>'
         with tempfile.TemporaryDirectory() as folder:

@@ -45,6 +45,9 @@ FIRMWARE_PINS = {
     "button": (0, "15", "ELRS_BOOT"),
     "led": (16, "8", "ELRS_ELRS_LED"),
 }
+# Skyworks SE2431L datasheet 202410L Figure 2 / Table 1. These source-open
+# pins are now identified; this does not qualify the remaining pad library.
+FRONTEND_NC_PADS = ("3", "4", "5", "7", "8", "17")
 # Existing connected design and source register. Enforce orientation and the
 # absence of an intentional AI enable path in source AND assembled sheets.
 ENDPOINTS = {
@@ -59,7 +62,8 @@ ENDPOINTS = {
                   "3": "ELRS_RST", "7": "ELRS_BUSY", "8": "ELRS_DIO",
                   "16": "ELRS_MISO", "17": "ELRS_MOSI",
                   "18": "ELRS_SCK", "19": "ELRS_CS"}.items()},
-              ("U1006", "16"): "ELRS_ANT_SEL", ("U1006", "24"): "ELRS_PWR_TXEN"},
+              ("U1006", "16"): "ELRS_ANT_SEL", ("U1006", "24"): "ELRS_PWR_TXEN",
+              **{("U1006", pin): None for pin in FRONTEND_NC_PADS}},
     "supply": {("U670", "10"): "VBAT", ("U670", "1"): "VBAT",
                ("U670", "2"): "GND", ("U670", "6"): "+3V3_ELRS",
                ("R670", "1"): "+3V3_ELRS", ("R671", "2"): "GND"},
@@ -128,6 +132,7 @@ def sheet_model(path):
 
 def verify_model(model, role, context, whole_board=False):
     for endpoint, expected in ENDPOINTS[role].items():
+        require(endpoint in model["nets"], f"{context}: missing endpoint {endpoint}")
         actual = model["nets"].get(endpoint)
         require(actual == expected,
                 f"{context}: {endpoint} expected {expected}, got {actual}")
@@ -149,10 +154,15 @@ def native_model(path):
     values = {c.get("ref"): c.findtext("value") for c in root.findall("components/comp")}
     nets, functions = {}, {}
     for net in root.findall("nets/net"):
-        for node in net.findall("node"):
+        nodes = net.findall("node")
+        for node in nodes:
             key = node.get("ref"), node.get("pin")
             require(key not in nets, f"native netlist: duplicate endpoint {key}")
-            nets[key] = net.get("name")
+            marked_nc = "no_connect" in node.get("pintype", "").split("+")
+            if marked_nc:
+                require(len(nodes) == 1 and net.get("name", "").startswith("unconnected-"),
+                        f"native netlist: NC endpoint on a connected net {key}")
+            nets[key] = None if marked_nc else net.get("name")
             functions[key] = node.get("pinfunction")
     return {"nets": nets, "values": values, "functions": functions}
 
@@ -160,6 +170,8 @@ def native_model(path):
 def check(root=ROOT, native_netlist=None):
     contract = json.loads((root / "rf/elrs_reference_contract.json").read_text(encoding="utf-8"))
     require(contract["radio"]["radio_ic"] == VALUES["U1002"], "RF contract has stale silicon")
+    require(contract["radio"]["frontend_nc_pads"] == list(FRONTEND_NC_PADS),
+            "frontend NC contract differs from manufacturer pin list")
     require(contract["power"]["radio_power_net"] == "+3V3_ELRS", "RF supply contract mismatch")
     require(contract["power"]["enable_net"] == "VBAT", "RF enable must stay battery-tied")
     require(contract["firmware"]["candidate_gpio"] == {

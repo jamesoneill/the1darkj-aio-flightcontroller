@@ -21,11 +21,11 @@ Supply007 nominal divider calculation is 0.5 × (1 + 511/91) = **3.3077 V**. Thi
 
 ## Implemented verification
 
-`rf/verify_integrated.py` reads actual pin-wire-label connectivity in four source sheets and their four generated copies, and verifies their presence in the consolidated hierarchy. It checks 52 critical endpoints: crossed CRSF/GNSS UARTs, RF SPI/control pairs, ESP package-pin/GPIO crosswalk, all selected receiver supply pins, battery-tied regulator enable and the GNSS supply path. The optional `--native-netlist` checks the same requirements against an independently exported KiCad XML netlist. The check does not regenerate files, substitute for native ERC, or qualify unexamined RF pins.
+`rf/verify_integrated.py` reads actual pin-wire-label connectivity in four source sheets and their four generated copies, and verifies their presence in the consolidated hierarchy. It checks 58 critical endpoints: crossed CRSF/GNSS UARTs, RF SPI/control pairs, ESP package-pin/GPIO crosswalk, all selected receiver supply pins, battery-tied regulator enable, the GNSS supply path and six manufacturer-identified frontend NC pads. Skyworks 202410L Figure 2/Table 1 identifies U1006 pads 3, 4, 5, 7, 8 and 17 as NC/DNC, matching RF006's existing opens. The optional `--native-netlist` checks the same requirements against an independently exported KiCad XML netlist. The check does not regenerate files, substitute for native ERC, or qualify unexamined RF pins.
 
 `rf/verify_reference.py` retains the pinned Git submodule/license check and now invokes current connectivity checks instead of requiring the receiver to be absent. If the upstream checkout is populated, exact original CAD Git blob hashes and the reproduced pad map are verified. With an empty submodule it explicitly reports the missing source; this local run did not replay upstream extraction.
 
-Nine tests at `validation/test_rf_contract.py` are reached by existing CI discovery. They reject swapped CRSF or GNSS UARTs, AI-powered receiver rails, an AI-controlled regulator enable, wrong SPI clock, stale silicon identity, duplicated native-netlist endpoints and missing native component values, while accepting the current source/assembled hierarchy. No extra network dependency was added to CI.
+Eleven tests at `validation/test_rf_contract.py` are reached by existing CI discovery. They reject swapped CRSF or GNSS UARTs, AI-powered receiver rails, an AI-controlled regulator enable, wrong SPI clock, stale silicon identity, duplicated native-netlist endpoints, missing native component values and absent/connected NC pads, while accepting the current source/assembled hierarchy. No extra network dependency was added to CI.
 
 ## Firmware crosswalk and build blockers
 
@@ -60,7 +60,7 @@ Executed on Windows with KiCad CLI 10.0.8 and its Python 3.11.5. Substitute `pyt
 & 'C:\Program Files\KiCad\10.0\bin\python.exe' rf/verify_integrated.py --native-netlist rf/revb0-netlist-local.xml
 ```
 
-Observed results: source provenance metadata/current connectivity check passed (upstream checkout absent); all nine tests passed; native XML export passed and its 52 critical endpoints agreed. Export succeeds even though whole-board ERC has open faults. The XML is a local check input, not a manufacturing output or release artifact.
+Observed results: source provenance metadata/current connectivity check passed (upstream checkout absent); all eleven new tests passed; native XML export passed and its 58 critical endpoints agreed. The eight existing `rf/test_elrs_sheet.py` tests and seven `integrated/revb0/test_elrs_supply.py` tests also passed. Export succeeds even though whole-board ERC has open faults. The XML is a local check input, not a manufacturing output or release artifact.
 
 The required commands were also attempted with the same Python executable:
 
@@ -74,7 +74,7 @@ Final combined results remain the integrator/validation lane's responsibility. A
 
 ## Remaining implementation sequence
 
-1. Qualify the manufacturer symbols, source-open ESP/SE2431L pads and filter pin/land-pattern mismatch; settle exact orderable MPNs and ESP flash variant. Then rerun whole-board native ERC without masking faults.
+1. Qualify the manufacturer symbols, remaining source-open ESP pads and filter pin/land-pattern mismatch; settle exact orderable MPNs and ESP flash variant. The six SE2431L NC pads are now identified, while their source symbol names still say `UNVERIFIED_PAD`; full symbol electrical types and physical land patterns remain unqualified. Then rerun whole-board native ERC without masking faults.
 2. Qualify U670/L670 and supply tolerances, effective capacitors and low-cell/load-step behaviour. Keep EN physically battery-tied; characterize direct UART back-power and shared-battery faults. Preserve FC/ELRS/pilot video during AI hangs and shutdown.
 3. Freeze a reviewed exact-version ELRS target from the verified GPIO crosswalk, with justified frontend/DC-DC configuration and power calibration plan; compile reproducibly and record source/toolchain/image hashes. This does not authorize flashing unreviewed hardware.
 4. Coordinate 40 mm placement, supplier stack-up and 50-ohm feeds/antenna keep-outs with the PCB lane. Both receiver antenna candidates and the GNSS antenna/carrier/coax count toward total installed mass and energy. Finish routing and native parity/DRC before any fabrication candidate.
@@ -84,6 +84,7 @@ Final combined results remain the integrator/validation lane's responsibility. A
 
 - [Pinned AnyLeaf hardware](https://github.com/AnyLeaf/elrs-hardware/tree/7302cdf9603394e0e5582ab852437479b31553e1), adapted pad snapshot in `rf/anyleaf-single-radio-padmap.tsv`; MIT attribution retained. Its original receiver is physically independent of this AIO.
 - [Semtech SX1281](https://www.semtech.com/products/wireless-rf/lora-connect/sx1281): actual silicon candidate, 2.4 GHz device without ranging. Pin/value verification does not establish RF qualification.
+- [Skyworks SE2431L datasheet 202410L](https://www.skyworksinc.com/-/media/skyworks/documents/products/1801-1900/se2431l_202410l.pdf), Figure 2/Table 1 and reference schematic: pads 3/4/5/7/8/17 are NC/DNC. Their existing opens match the manufacturer; no schematic topology or physical geometry was changed by this verification.
 - [TI TPS63802 datasheet SLVSEU9D](https://www.ti.com/lit/ds/symlink/tps63802.pdf), Tables 7-1 and 8-3 and application/layout guidance; detailed existing screening assumptions remain in [supply007 review](../docs/REV-B0-007-ELRS-SUPPLY.md).
 - [Espressif ESP8285 datasheet](https://documentation.espressif.com/0a-esp8285_datasheet_en.pdf), pin list and NRND revision history. The schematic's ESP8266-style source pin names require the exact ESP8285 package/variant review.
 - [Artery AT32F435/437 reference manual Rev 2.09](https://www.arterychip.com/download/RM/RM_AT32F435_437_V2.09_EN.pdf), Tables 6-1/6-2, pp129–131: PA2 MUX7 USART2_TX and PB0 MUX6 USART2_RX. Independently corroborated by [Betaflight's pinned AT32 UART table](https://github.com/betaflight/betaflight/blob/f788303e009a5d3b5f151345db622bd756b0b7e0/src/platform/AT32/serial_uart_at32f43x.c). Neither source establishes a successful build/runtime test of this board.

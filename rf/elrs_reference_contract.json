@@ -15,6 +15,9 @@
     "front_end": "SE2431L",
     "frequency_band_MHz": [2400, 2483.5],
     "reference_antenna_count": 2,
+    "frontend_nc_pads": ["3", "4", "5", "7", "8", "17"],
+    "frontend_nc_reference": "https://www.skyworksinc.com/-/media/skyworks/documents/products/1801-1900/se2431l_202410l.pdf",
+    "frontend_nc_note": "Skyworks 202410L Figure 2/Table 1 identify these as NC/DNC. Existing RF006 opens match; other pin types, land patterns and RF operation remain unqualified.",
     "requires_review": [
       "RF front-end component sourcing and telemetry range versus energy",
       "52MHz clock, oscillator load and pin matching",
