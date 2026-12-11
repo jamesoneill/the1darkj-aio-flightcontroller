@@ -68,3 +68,9 @@ The captured Windows commands were equivalent invocations using `C:\Program File
 ## Native report format sources
 
 Implementation follows the [KiCad 10.0.8 CLI manual](https://docs.kicad.org/10.0/en/cli/cli.html) and [official DRC JSON v1 schema](https://schemas.kicad.org/drc.v1.json). The CLI documents `--severity-all`; the schema distinguishes included severities, excluded violations and ignored check settings. Independent review found and closed missing exclusion coverage and ignored-check handling before this handoff.
+
+## Lossless evidence storage
+
+The original Windows native reports and logs use CRLF line endings. Git initially normalized their committed copies, so those copies did not reproduce the captured-byte SHA256 values. The original files were retained locally and match the recorded hashes. The narrowly scoped `.gitattributes` rule `validation/issue-007/* -text` now preserves their exact bytes on commit and checkout. This correction changes no test run, report finding, gate result or recorded hash value.
+
+Native input CAD hashes identify the precise Windows working files checked at execution; source checkout/generation line endings can differ across platforms. They are separate from native report artifact hashes. The independent-review hashes of scratch-only native artifacts remain provenance identifiers for those reviewed scratch files; they do not assert that a separate raw copy is archived in this directory.

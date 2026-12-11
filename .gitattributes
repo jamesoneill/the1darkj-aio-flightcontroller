@@ -1,0 +1,2 @@
+# Preserve exact captured evidence bytes and their declared SHA256 hashes.
+validation/issue-007/* -text
