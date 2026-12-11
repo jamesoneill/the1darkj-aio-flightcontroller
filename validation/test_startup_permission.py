@@ -1,4 +1,5 @@
 """031 restart-inhibit topology and ideal logic model; not physical timing qualification."""
+from placement_review006 import after_courtyard_repairs
 import csv, hashlib, json, subprocess, sys, unittest
 from itertools import product
 from test_ai_input_composition import O,I,R,graph,props,parse,children,one
@@ -75,7 +76,7 @@ class Startup(unittest.TestCase):
    self.assertEqual({abs(float(one(p,'at')[1])) for p in pads},{pad_x});self.assertEqual(sorted(float(one(p,'at')[2]) for p in pads if float(one(p,'at')[1])<0),ys)
    self.assertEqual({float(one(p,'size')[1]) for p in pads},{.75});self.assertEqual(one(pads[0],'solder_mask_margin')[1],'0.05')
  def test_preserve_previous_placement_and_pins(self):
-  p=R/'validation/b0-placement-study.json';a={x['reference']:x for x in json.loads(previous(p))['placed']};b={x['reference']:x for x in json.loads(p.read_text())['placed']};self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(set(b)-set(a),NEW|{'U2501','R2501','R2502','R2503','R2504','C2501'}|{'U2601','R2601','R2602','C2601','C2602','C2603'}|{'U2701','R2701','C2701'}|{'Q2801','Q2802','R2801','R2802','R2803','R2804'}|{'U2901','U2902','U2903','C2901','C2902','C2903','R2901'}|{'C3001','C3002'})
+  p=R/'validation/b0-placement-study.json';a={x['reference']:x for x in json.loads(previous(p))['placed']};b={x['reference']:x for x in json.loads(p.read_text())['placed']};self.assertEqual(after_courtyard_repairs(a),{r:b[r] for r in a});self.assertEqual(set(b)-set(a),NEW|{'U2501','R2501','R2502','R2503','R2504','C2501'}|{'U2601','R2601','R2602','C2601','C2602','C2603'}|{'U2701','R2701','C2701'}|{'Q2801','Q2802','R2801','R2802','R2803','R2804'}|{'U2901','U2902','U2903','C2901','C2902','C2903','R2901'}|{'C3001','C3002'})
   def pads(t):return {props(p)['Reference']:{x[1]:one(x,'net')[2] if one(x,'net') else None for x in children(p,'pad')} for p in children(parse(t),'footprint')}
   pcb=O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb';old=pads(previous(pcb).decode());new=pads(pcb.read_text());self.assertEqual({r:old[r] for r in old if r not in {'U2401','R2403'}},{r:new[r] for r in old if r not in {'U2401','R2403'}})
   for f in S.glob('*.kicad_sch'):

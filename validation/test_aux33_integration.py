@@ -1,4 +1,5 @@
 """Static checks for the switched auxiliary supply. Not native EDA or timing verification."""
+from placement_review006 import after_courtyard_repairs
 import csv, json, math, subprocess, unittest
 from test_ai_input_composition import O,I,R,graph,props,parse,children,one
 from pin_connect_audit import audit as pin_audit
@@ -40,5 +41,5 @@ class Aux33(unittest.TestCase):
   self.assertAlmostEqual(10e-6*.8*3.3/850e-6,.0310588235294)
  def test_preserved_placement(self):
   p='validation/b0-placement-study.json'; old=json.loads(subprocess.check_output(['git','show','66a960a:'+p],cwd=R));new=json.loads((R/p).read_text());a={x['reference']:x for x in old['placed']};b={x['reference']:x for x in new['placed']}
-  self.assertEqual(a,{r:b[r] for r in a});self.assertTrue({'U2301','C2301','C2302','R2301'} <= set(b)-set(a))
+  self.assertEqual(after_courtyard_repairs(a),{r:b[r] for r in a});self.assertTrue({'U2301','C2301','C2302','R2301'} <= set(b)-set(a))
 if __name__=='__main__':unittest.main(verbosity=2)

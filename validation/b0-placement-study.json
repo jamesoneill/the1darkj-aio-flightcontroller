@@ -191,7 +191,7 @@
       "value": "PG TEST ONLY",
       "side": "B",
       "x_mm": 106.5,
-      "y_mm": 119.5,
+      "y_mm": 120.0,
       "pin_count": 1,
       "connected_named_pads": 1,
       "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/TestPoint.pretty/TestPoint_Pad_D1.0mm.kicad_mod"
@@ -740,8 +740,8 @@
       "reference": "TP1601",
       "value": "AI_MAIN_PG_TEST",
       "side": "F",
-      "x_mm": 128.75,
-      "y_mm": 130.25,
+      "x_mm": 128.5,
+      "y_mm": 133.25,
       "pin_count": 1,
       "connected_named_pads": 1,
       "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/TestPoint.pretty/TestPoint_Pad_D1.0mm.kicad_mod"
@@ -1589,6 +1589,32 @@
   ],
   "skipped": [],
   "native_eda_validation": "NOT RUN",
-  "static_rectangular_fit": "PASS for selected courtyard/pad envelopes only; 0.15 mm gap; mounting square keepouts; not DRC",
+  "static_rectangular_fit": "PASS for all selected line/rectangle/circle courtyard or pad envelopes after repair; 0.15 mm gap; mounting square keepouts; not DRC",
+  "reviewed_relocations": {
+    "TP1501": {
+      "from_mm": [
+        106.5,
+        119.5
+      ],
+      "to_mm": [
+        106.5,
+        120.0
+      ],
+      "side": "B",
+      "reason": "issue #6: include circular testpoint courtyard instead of copper-pad bounds"
+    },
+    "TP1601": {
+      "from_mm": [
+        128.75,
+        130.25
+      ],
+      "to_mm": [
+        128.5,
+        133.25
+      ],
+      "side": "F",
+      "reason": "issue #6: include circular testpoint courtyard instead of copper-pad bounds"
+    }
+  },
   "note": "Coordinates are an initial mechanical study; no courtyard, optical clearance, BGA escape, electrical rule, DRC or manufacturing approval."
 }

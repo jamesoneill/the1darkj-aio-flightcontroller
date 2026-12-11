@@ -2736,7 +2736,7 @@
 	 (net 6 "/15-ai-smps-supply/AI_SMPS_PG_TEST"))
 (embedded_fonts no)
 )
-(footprint "TestPoint:TestPoint_Pad_D1.0mm" (layer "B.Cu") (at 106.5 119.5) (uuid d4d458b0-ef12-537a-a27d-ccf5d8ab04b4) (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6/021f65bf-fdc4-589e-80f3-83275ce05030/72b18df2-4a73-5763-9596-97bc15385f7b")
+(footprint "TestPoint:TestPoint_Pad_D1.0mm" (layer "B.Cu") (at 106.5 120.0) (uuid d4d458b0-ef12-537a-a27d-ccf5d8ab04b4) (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6/021f65bf-fdc4-589e-80f3-83275ce05030/72b18df2-4a73-5763-9596-97bc15385f7b")
 (descr "SMD pad as test Point, diameter 1.0mm")
 (tags "test point SMD pad")
 (property "Reference" "TP1501"
@@ -6913,7 +6913,7 @@
 	 (net 130 "GND"))
 (embedded_fonts no)
 )
-(footprint "TestPoint:TestPoint_Pad_D1.0mm" (layer "F.Cu") (at 128.75 130.25) (uuid 3b79b862-d809-5d16-ba08-2da937b52108) (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6/2c55cd6a-82f8-5bb0-9b13-e1ad6604f51c/4e933da8-1307-5523-97d8-993f349fe3ac")
+(footprint "TestPoint:TestPoint_Pad_D1.0mm" (layer "F.Cu") (at 128.5 133.25) (uuid 3b79b862-d809-5d16-ba08-2da937b52108) (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6/2c55cd6a-82f8-5bb0-9b13-e1ad6604f51c/4e933da8-1307-5523-97d8-993f349fe3ac")
 (descr "SMD pad as test Point, diameter 1.0mm")
 (tags "test point SMD pad")
 (property "Reference" "TP1601"

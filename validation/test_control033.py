@@ -1,4 +1,5 @@
 """Static connectivity, isolation and explicit illustrative energy screen; not hardware qualification."""
+from placement_review006 import after_courtyard_repairs
 import csv,hashlib,json,subprocess,sys,unittest
 from test_ai_input_composition import O,I,R,graph,props,parse,children,one
 from pin_connect_audit import audit as pin_audit
@@ -24,7 +25,7 @@ class Control(unittest.TestCase):
  def test_previous_coordinates_and_sheets(self):
   p=R/'validation/b0-placement-study.json';a={x['reference']:x for x in json.loads(previous(p))['placed']};b={x['reference']:x for x in json.loads(p.read_text())['placed']};
   for ref in ('R2503','R2504'):a[ref]['value']='100k 1%'
-  self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(set(b)-set(a),set(E)|{'U2701','R2701','C2701'}|{'Q2801','Q2802','R2801','R2802','R2803','R2804'}|{'U2901','U2902','U2903','C2901','C2902','C2903','R2901'}|{'C3001','C3002'})
+  self.assertEqual(after_courtyard_repairs(a),{r:b[r] for r in a});self.assertEqual(set(b)-set(a),set(E)|{'U2701','R2701','C2701'}|{'Q2801','Q2802','R2801','R2802','R2803','R2804'}|{'U2901','U2902','U2903','C2901','C2902','C2903','R2901'}|{'C3001','C3002'})
   for f in S.glob('*.kicad_sch'):
    if f.name not in (A,F,'26-ai-control-validity.kicad_sch','27-ai-switched-discharge.kicad_sch','28-ai-discharge-veto.kicad_sch','29-ai-main-retention.kicad_sch'):self.assertEqual(f.read_bytes(),previous(f))
  def test_bom(self):
