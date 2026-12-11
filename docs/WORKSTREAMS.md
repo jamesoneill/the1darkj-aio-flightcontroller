@@ -88,3 +88,8 @@ Use an existing writable temporary directory for native outputs on other platfor
 
 
 Combined checkpoint: at `35c004e`, the integrator's regeneration left committed source/board artifacts unchanged, fresh XML export succeeded, FC consistency passed 49 pins/33 resources/four motor timers and RF consistency passed 58 critical endpoints. Complete-severity combined ERC/DRC and Linux CI remain pending. Track the unfinished electrical/boot/decoder, land/process, full routing, real firmware and RF work explicitly in follow-ups #15 through #19; the dated status links each issue and its closure evidence.
+
+
+## Combined software checkpoint
+
+The reviewed fixes are collected in [draft PR #20](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/20). [Combined Linux CI](../validation/combined-20261211/linux-ci.json) passes 149 validation tests and the required A8/B0 host regression, with RF and fabrication-reporting workflows also successful. [Fresh combined native evidence](../validation/combined-20261211/README.md) remains blocked at 16 schematic errors, 57 clearance errors and 401 unrouted obligations. M1 has reviewable bounded code/evidence; M2-M6 remain open under the linked follow-up issues. Neither owner-only main nor integration has been merged.

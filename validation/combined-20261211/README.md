@@ -20,9 +20,9 @@ Native checks ran against local combined source `80dab4074600699485d999712f7e2da
 | Fabrication interlock regression | 21 tests passed | [pre-fab-tests.log](pre-fab-tests.log) |
 | Integration policy | Exit 0; holds intact | [integration-gate.log](integration-gate.log) |
 | Production gate | Exit 2; missing approved production manifest | [production-gate.log](production-gate.log) |
-| Combined Linux CI | Pending publication and current-head run | Record the exact run before treating this row as passed |
+| Combined Linux CI | **PASS: 149 tests, combined A8/B0 regression, GCC sanitizer runs, 21 interlock tests and RF verification** | [linux-ci.json](linux-ci.json), [engineering run](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/actions/runs/48862007169) |
 
-The Windows discovery failures have the same seven newline comparison failures and thirteen Git-object-path/compiler errors as the unchanged Windows baseline. They are retained in full; they do not establish Linux success. The individual feature branches have passed Linux engineering, RF and fabrication-reporting jobs. The combined source still requires its own Linux run.
+The Windows discovery failures have the same seven newline comparison failures and thirteen Git-object-path/compiler errors as the unchanged Windows baseline. They are retained in full; they do not establish Linux success. The individual feature branches have passed Linux engineering, RF and fabrication-reporting jobs. The combined source subsequently passed its own Linux run at `a76d68212464682a41c03b9c527ba5bb54fb3141`; the raw Windows failures remain as historical platform evidence.
 
 The current study contains **158 placed footprints of 533 on-board symbols, 375 unplaced, 161 named nets, zero tracks and zero vias**. It does not prove 40 x 40 mm fit or schematic/PCB parity. The new BOOT0 resistor is in the inventory but remains unplaced.
 
@@ -52,3 +52,5 @@ See the [independent source and native review](../issue-007/INDEPENDENT-REVIEW.m
 One provisional 0402 BOOT0 resistor was added. Exact added mass and whole-aircraft energy remain unmeasured; no endurance or energy-saving claim follows from these changes. The owner retains all merges to `main`.
 
 Evidence provenance: narrow Git attributes preserve captured report/log bytes so downloadable artifacts match their recorded SHA-256 values. The summary separately records exact checked Windows CAD bytes and committed Git CAD bytes; any difference was verified to be line endings only. No native finding or source connection was changed by this preservation step.
+
+Final software checkpoint: all three combined workflows completed successfully. The production-release job is skipped on integration-target PRs; the explicit local production gate remains exit 2. Successful fabrication reporting means the blocked audit was generated, not that export is permitted. Final publication updates documentation/evidence only; native CAD, firmware and gate code are unchanged from the tested source.

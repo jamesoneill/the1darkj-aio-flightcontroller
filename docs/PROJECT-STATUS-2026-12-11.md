@@ -125,3 +125,10 @@ Passing combined software checks can advance the review of current draft PRs. It
 The [combined evidence and completion plan](../validation/combined-20261211/README.md) supersedes earlier pending native fields for the combined candidate. Fresh full-severity ERC has **16 errors / 1,083 warnings / four ignored checks**. Placement DRC has **57 clearance errors / zero courtyard overlaps / 711 warnings / 401 unconnected items / five ignored checks**. The extra unrouted item versus the layout-only 400 is traced to the intended CSI supply-to-ground changes; it remains a routing blocker.
 
 Fresh combined native XML passes the 49-pin / 33-definition / four-timer flight check and 58-endpoint RF check. Twenty-one fabrication-interlock tests pass; integration policy exits 0 and production exits 2. Local Windows discovery runs 149 tests but retains seven baseline newline failures and thirteen baseline Git-path/compiler errors. Combined Linux CI is pending publication; no hardware gate is passed by those software results.
+
+
+## Final software checkpoint for this wave
+
+[Combined draft PR #20](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/20) now passes Linux engineering CI: **149 validation tests**, the combined A8/B0 regression with GCC sanitizers, 21 fabrication-interlock tests and RF reference verification. [Exact run links and tested commit](../validation/combined-20261211/linux-ci.json) supersede earlier pending CI fields. The final publication changes Markdown/evidence only.
+
+The source remains an unfinished prototype: **16 ERC errors, 57 DRC clearance errors, 401 unconnected items, 375 unplaced symbols and zero routing**. Follow-up issues #15-#19 are open. Main and integration have not been merged, no parts have been ordered, and production/fabrication holds remain active.

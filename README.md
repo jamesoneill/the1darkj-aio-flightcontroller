@@ -8,7 +8,7 @@
 ![CAD](https://img.shields.io/badge/KiCad-10.0.8-155794)
 ![Layout](https://img.shields.io/badge/layout-partial%20%E2%80%A2%20unrouted-c17a11)
 
-[KiCad project](hardware/rev-b0/) · [Firmware](firmware/) · [Test results](validation/import-038/) · [Contributing](docs/SETUP-QUICKSTART.md)
+[KiCad project](hardware/rev-b0/) · [Firmware](firmware/) · [Test results](validation/combined-20261211/) · [Contributing](docs/SETUP-QUICKSTART.md)
 
 </div>
 
@@ -23,11 +23,15 @@ This project brings flight control, four ESCs, radio, navigation and a vision co
 
 | Open | What it contains |
 |---|---|
-| [Root schematic](hardware/rev-b0/the1darkj-whoop-aio.kicad_sch) | 30 child sheets and 540 symbol instances, including seven power flags |
-| [Placement study](hardware/rev-b0/DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb) | 158 of 532 on-board symbols placed, 162 named nets and no routing |
-| [Candidate inventory](manufacturing/b0-component-inventory-DRAFT.csv) | 500 provisional fitted entries. The inventory carries no purchasing approval. |
+| [Root schematic](hardware/rev-b0/the1darkj-whoop-aio.kicad_sch) | 30 child sheets and 539 symbol instances, including five power flags |
+| [Placement study](hardware/rev-b0/DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb) | 158 of 533 on-board symbols placed, 161 named nets and no routing |
+| [Candidate inventory](manufacturing/b0-component-inventory-DRAFT.csv) | 501 provisional fitted entries. The inventory carries no purchasing approval. |
 | [Companion power and standby](docs/AI-DECODER-STANDBY-038.md) | Decoder standby latency, missing controls and shutdown limits |
 | [Import and native checks](validation/import-038/) | Source provenance, regression logs, ERC and placement DRC failures |
+
+## Current plan and review candidate
+
+The [dated project status](docs/PROJECT-STATUS-2026-12-11.md) and [workstream plan](docs/WORKSTREAMS.md) record completed fixes, agent ownership, acceptance criteria and remaining work. [Draft PR #20](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/20) combines the reviewed changes. [Fresh combined native evidence](validation/combined-20261211/README.md) records 16 schematic errors and 57 placement clearance errors; fabrication remains blocked. The next implementation issues are [#15 through #19](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues?q=is%3Aissue+is%3Aopen).
 
 ## Design targets
 

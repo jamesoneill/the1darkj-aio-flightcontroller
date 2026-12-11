@@ -96,7 +96,34 @@
     "errors": 13,
     "limitation": "Pre-existing Windows newline/Git object path issues and absent GCC/cc; see raw log. Linux CI required."
   },
-  "linux_combined_ci": "PENDING_PUBLICATION",
+  "linux_combined_ci": {
+    "tested_remote_commit": "a76d68212464682a41c03b9c527ba5bb54fb3141",
+    "validation_tests": 149,
+    "validation_result": "PASS",
+    "combined_offline_regression": "PASS including required run_a8 and GCC sanitizers",
+    "fabrication_interlock_tests": 21,
+    "production_evidence_tests": 3,
+    "runs": {
+      "engineering": {
+        "id": 48862007169,
+        "conclusion": "success",
+        "url": "https://github.com/jamesoneill/the1darkj-aio-flightcontroller/actions/runs/48862007169"
+      },
+      "rf_reference": {
+        "id": 48862007027,
+        "conclusion": "success",
+        "url": "https://github.com/jamesoneill/the1darkj-aio-flightcontroller/actions/runs/48862007027"
+      },
+      "fabrication_reporting": {
+        "id": 48862008737,
+        "conclusion": "success",
+        "url": "https://github.com/jamesoneill/the1darkj-aio-flightcontroller/actions/runs/48862008737"
+      }
+    },
+    "physical_validation": false,
+    "fabrication_approved": false,
+    "production_approved": false
+  },
   "artifact_sha256": {
     "drc.json": "9e3f084bd659ed69618ebc90d791a8dbc8bd36c808c52bbb7b17eeaea8a1a12c",
     "drc.log": "82e5417fc408adc061b9ab81becf47d9b83d4a0897b47523acde574fae941768",
@@ -109,7 +136,8 @@
     "production-gate.log": "1ba46650a7fb92a678a18a9aae66e932eb28e18ff5edf4999fc1f1af105b964e",
     "rf-connectivity.json": "5b8a22b3b668faefc74213ff754c4af61c49338f281624b67062d51d83e8b28e",
     "run-a8.log": "a2405b7cff1ee11d1decaea08ddd96bb77755e5c40879478f175e2e66b0f5180",
-    "windows-discovery.log": "f46733d2e62cb0ccc8f40f74210ca13337589518dadcb6dfcb53c9ac9b4079bf"
+    "windows-discovery.log": "f46733d2e62cb0ccc8f40f74210ca13337589518dadcb6dfcb53c9ac9b4079bf",
+    "linux-ci.json": "3949adaa5183c3c9498f034f89e86ccf62c5220bdeb92ab1b4676c77e4b10b33"
   },
   "cad_sha256": {
     "hardware/rev-b0/DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb": "b1a9cd7d732801d552978c49116f1fe0fca11b9c1216e4e400e155dc899e180d",
