@@ -22,8 +22,8 @@
     },
     {
       "sheet": "03-flight-imu.kicad_sch",
-      "symbol_instances": 32,
-      "pins": 115,
+      "symbol_instances": 30,
+      "pins": 113,
       "geometry_conflicts": {}
     },
     {
@@ -82,8 +82,8 @@
     },
     {
       "sheet": "13-ai-n657-bga.kicad_sch",
-      "symbol_instances": 37,
-      "pins": 214,
+      "symbol_instances": 38,
+      "pins": 216,
       "geometry_conflicts": {}
     },
     {
@@ -183,12 +183,12 @@
       "geometry_conflicts": {}
     }
   ],
-  "symbol_instances": 540,
-  "unique_references": 540,
-  "on_board": 532,
-  "fitted_bom": 500,
+  "symbol_instances": 539,
+  "unique_references": 539,
+  "on_board": 533,
+  "fitted_bom": 501,
   "footprint_status": {
-    "BUNDLED_GEOMETRY_UNAPPROVED": 426,
+    "BUNDLED_GEOMETRY_UNAPPROVED": 427,
     "DRAFT_LAND_PATTERN": 38,
     "MISSING_FOOTPRINT": 9,
     "MISSING_BUNDLED_GEOMETRY": 59
@@ -570,7 +570,6 @@
     "AI_CHARGE_REQUEST": "23-ai-startup-permission.kicad_sch",
     "AI_CORE_ABOVE_RAW": "18-ai-discharge-monitor.kicad_sch",
     "AI_CORE_SENSE": "18-ai-discharge-monitor.kicad_sch",
-    "AI_CSI_SUPPLY_REVIEW": "13-ai-n657-bga.kicad_sch",
     "AI_CVBS_CONNECTED": "05-camera-tap.kicad_sch",
     "AI_CVBS_DIV": "05-camera-tap.kicad_sch",
     "AI_DISCHARGE_REQUEST": "28-ai-discharge-veto.kicad_sch",

@@ -1,4 +1,5 @@
 """Auxiliary discharge observation only; no native EDA or physical timing claim."""
+from power_review003 import after_power003_pads, after_power003_sheet
 import csv, json, math, subprocess, unittest, hashlib, sys
 from test_ai_input_composition import O,I,R,graph,props,parse,children,one
 from pin_connect_audit import audit as pin_audit
@@ -32,9 +33,9 @@ class AuxDischarge(unittest.TestCase):
  def test_preservation(self):
   p=R/'validation/b0-placement-study.json';a={x['reference']:x for x in json.loads(old(p))['placed']};b={x['reference']:x for x in json.loads(p.read_text())['placed']};self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(set(b)-set(a),set(E)|{'U2601','R2601','R2602','C2601','C2602','C2603'}|{'U2701','R2701','C2701'}|{'Q2801','Q2802','R2801','R2802','R2803','R2804'}|{'U2901','U2902','U2903','C2901','C2902','C2903','R2901'}|{'C3001','C3002'})
   for f in S.glob('*.kicad_sch'):
-   if f.name not in (F,'25-ai-control-reservoir.kicad_sch','26-ai-control-validity.kicad_sch','27-ai-switched-discharge.kicad_sch','28-ai-discharge-veto.kicad_sch','29-ai-main-retention.kicad_sch'):self.assertEqual(f.read_bytes(),old(f))
+   if f.name not in (F,'25-ai-control-reservoir.kicad_sch','26-ai-control-validity.kicad_sch','27-ai-switched-discharge.kicad_sch','28-ai-discharge-veto.kicad_sch','29-ai-main-retention.kicad_sch'):self.assertEqual(f.read_bytes(),after_power003_sheet(f.name,old(f)))
   def padmap(s):return {props(p)['Reference']:{x[1]:one(x,'net')[2] if one(x,'net') else None for x in children(p,'pad')} for p in children(parse(s),'footprint')}
-  p=O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb';a=padmap(old(p).decode());b=padmap(p.read_text());self.assertEqual(a,{r:b[r] for r in a})
+  p=O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb';a=after_power003_pads(padmap(old(p).decode()));b=padmap(p.read_text());self.assertEqual(a,{r:b[r] for r in a})
  def test_timing_sensitivity_not_qualification(self):
   # Illustrative constant-power reservoir and nominal auxiliary RC screen only.
   hi=3.07*1.015; t=duration_s(17.6e-6,3.28,hi,.5)

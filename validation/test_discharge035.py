@@ -1,4 +1,5 @@
 """Static pin/pad and RC sensitivity tests; no switching or native EDA qualification."""
+from power_review003 import after_power003_pads, after_power003_sheet
 import csv,hashlib,json,math,subprocess,sys,unittest
 from test_ai_input_composition import O,I,R,graph,props,parse,children,one
 from pin_connect_audit import audit as pin_audit
@@ -17,10 +18,10 @@ class Discharge(unittest.TestCase):
    labels={l[1] for l in children(parse(f.read_text()),'global_label')}
    for n in ('18','33'):
     for tail in ('EN','DRAIN'):self.assertEqual(f'AI_AUX{n}_DISCHARGE_{tail}' in labels,f.name==F or (tail=='EN' and f.name=='28-ai-discharge-veto.kicad_sch'))
-   if f.name not in (F,'28-ai-discharge-veto.kicad_sch','29-ai-main-retention.kicad_sch'):self.assertEqual(f.read_bytes(),old(f))
+   if f.name not in (F,'28-ai-discharge-veto.kicad_sch','29-ai-main-retention.kicad_sch'):self.assertEqual(f.read_bytes(),after_power003_sheet(f.name,old(f)))
   self.assertEqual({n for d in E.values() for n in d.values()},{'GND','1V8_AI_AUX','3V3_AI_AUX','AI_AUX18_DISCHARGE_EN','AI_AUX33_DISCHARGE_EN','AI_AUX18_DISCHARGE_DRAIN','AI_AUX33_DISCHARGE_DRAIN'})
  def test_pads_and_positions(self):
-  p=O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb';a=pads(old(p).decode());b=pads(p.read_text());self.assertEqual(set(b)-set(a),set(E)|{'U2901','U2902','U2903','C2901','C2902','C2903','R2901'}|{'C3001','C3002'});self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(E,{r:b[r] for r in E})
+  p=O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb';a=after_power003_pads(pads(old(p).decode()));b=pads(p.read_text());self.assertEqual(set(b)-set(a),set(E)|{'U2901','U2902','U2903','C2901','C2902','C2903','R2901'}|{'C3001','C3002'});self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(E,{r:b[r] for r in E})
   self.assertFalse(children(parse(p.read_text()),'segment'));self.assertFalse(children(parse(p.read_text()),'via'))
   p=R/'validation/b0-placement-study.json';a={x['reference']:x for x in json.loads(old(p))['placed']};b={x['reference']:x for x in json.loads(p.read_text())['placed']};self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(set(b)-set(a),set(E)|{'U2901','U2902','U2903','C2901','C2902','C2903','R2901'}|{'C3001','C3002'});self.assertTrue(all(b[r]['side']=='B' for r in E))
  def test_bom_geometry(self):

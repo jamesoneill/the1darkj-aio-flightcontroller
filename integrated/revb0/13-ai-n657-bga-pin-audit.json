@@ -131,11 +131,11 @@
       "net": "AI_SWDIO"
     }
   ],
-  "passives": 36,
+  "passives": 37,
   "missing_native_check": true,
   "open_gates": [
     "power sequencing",
-    "VDDCSI power requirements",
+    "unused CSI grounding layout verification",
     "PDR_ON behaviour",
     "BOOT configuration",
     "power rail stability",

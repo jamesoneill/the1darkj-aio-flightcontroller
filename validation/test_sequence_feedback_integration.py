@@ -1,4 +1,5 @@
 """Rev B0 029: actual raw feedback connectivity, not a hardware sequencer."""
+from power_review003 import after_power003_pads, after_power003_sheet
 import csv, json, subprocess, unittest, sys
 from test_ai_input_composition import O,I,R,graph,props,parse,children,one
 from pin_connect_audit import audit as pin_audit
@@ -54,10 +55,10 @@ class Feedback(unittest.TestCase):
   p='validation/b0-placement-study.json';old=json.loads(subprocess.check_output(['git','show','b4f298d:'+p],cwd=R));new=json.loads((R/p).read_text());a={x['reference']:x for x in old['placed']};b={x['reference']:x for x in new['placed']}
   self.assertEqual(a,{r:b[r] for r in a});self.assertEqual(set(b)-set(a),{'U1902','R1902','C1902'}|STARTUP|AUX032|{'U2601','R2601','R2602','C2601','C2602','C2603'}|{'U2701','R2701','C2701'}|{'Q2801','Q2802','R2801','R2802','R2803','R2804'}|{'U2901','U2902','U2903','C2901','C2902','C2903','R2901'}|{'C3001','C3002'})
   for f in S.glob('*.kicad_sch'):
-   if f.stem not in (*NAMES,'23-ai-startup-permission','20-ai-holdup-input','24-ai-aux-discharge-monitor','25-ai-control-reservoir','26-ai-control-validity','27-ai-switched-discharge','28-ai-discharge-veto','29-ai-main-retention'):self.assertEqual(f.read_bytes(),subprocess.check_output(['git','show','b4f298d:'+str(f.relative_to(R))],cwd=R))
+   if f.stem not in (*NAMES,'23-ai-startup-permission','20-ai-holdup-input','24-ai-aux-discharge-monitor','25-ai-control-reservoir','26-ai-control-validity','27-ai-switched-discharge','28-ai-discharge-veto','29-ai-main-retention'):self.assertEqual(f.read_bytes(),after_power003_sheet(f.name,subprocess.check_output(['git','show','b4f298d:'+str(f.relative_to(R))],cwd=R)))
   # Compare logical pad net names, not regenerated numeric net IDs.
   def boardmap(t):
    return {props(p)['Reference']:{x[1]:one(x,'net')[2] if one(x,'net') else None for x in children(p,'pad')} for p in children(parse(t),'footprint')}
-  pcb=O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb';old=boardmap(subprocess.check_output(['git','show','b4f298d:'+str(pcb.relative_to(R))],cwd=R,text=True));new=boardmap(pcb.read_text())
+  pcb=O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb';old=after_power003_pads(boardmap(subprocess.check_output(['git','show','b4f298d:'+str(pcb.relative_to(R))],cwd=R,text=True)));new=boardmap(pcb.read_text())
   self.assertEqual({r:p for r,p in old.items() if r not in NEW},{r:new[r] for r in old if r not in NEW})
 if __name__=='__main__':unittest.main(verbosity=2)

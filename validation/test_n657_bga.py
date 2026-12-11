@@ -32,7 +32,10 @@ class STM32N657PinProof(unittest.TestCase):
         self.assertEqual('1V8_AI_AON',NETS['E4'])
         self.assertEqual('AI_CORE',NETS['M5'])
         self.assertEqual('AI_SMPS_SW',NETS['H1'])
-        self.assertEqual('AI_CSI_SUPPLY_REVIEW',NETS['P8']) # IMPORTANT block
+        # Unused CSI supplies follow AN5967 Rev 7 section 3.4/Table 5.
+        self.assertEqual('GND',NETS['P8']);self.assertEqual('GND',NETS['R7'])
+        for ball in ('P4','P5','P6','P7','R4','R5','R6'):
+            self.assertIsNone(NETS[ball])
         self.assertEqual('1V8_AI_AON',NETS['A1'])
 
     def test_smps_high_current_and_filtered_pmu_are_distinct(self):
@@ -59,7 +62,39 @@ class STM32N657PinProof(unittest.TestCase):
         geo=geom_audit(AI);pins=pin_audit(AI)
         self.assertEqual({},geo['copper_short_conflicts']);self.assertEqual(0,geo['labels_not_on_wires'])
         self.assertEqual(0,pins['unconnected_pin_count']);self.assertEqual([],pins['unknown_symbols'])
-        self.assertEqual(214,pins['pin_total'])
+        self.assertEqual(216,pins['pin_total']) # 142 chip + 37 two-pin passives
+
+    def test_boot0_has_a_physical_default_low_bias(self):
+        from pin_connect_audit import pincoord, on
+        from sexpr_audit import pt
+        d=parse(AI.read_text())
+        resistor=next(s for s in children(d,'symbol')
+                      if any(p[1:3]==['Reference','R1301'] for p in children(s,'property')))
+        self.assertEqual(['on_board','yes'],one(resistor,'on_board'))
+        self.assertEqual(['in_bom','yes'],one(resistor,'in_bom'))
+        self.assertEqual('10k 1% / BOOT0 default low',
+                         next(p[2] for p in children(resistor,'property') if p[1]=='Value'))
+        symbol=next(s for s in children(one(d,'lib_symbols'),'symbol')
+                    if s[1]==one(resistor,'lib_id')[1])
+        at=one(resistor,'at');pos=tuple(float(v) for v in at[1:4])
+        wires=[tuple(pt(x) for x in children(one(w,'pts'),'xy')) for w in children(d,'wire')]
+        labels={pt(one(l,'at')):l[1] for l in children(d,'global_label')}
+        connections={}
+        for sub in children(symbol,'symbol'):
+            for pin in children(sub,'pin'):
+                q=pincoord(pin,pos)
+                endpoints=[end for a,b in wires if on(q,a,b) for end in (a,b)]
+                connections[one(pin,'number')[1]]={labels[e] for e in endpoints if e in labels}
+        self.assertEqual({'1':{'AI_BOOT0'},'2':{'GND'}},connections)
+
+    def test_smps_equivalent_pads_keep_one_checked_driver(self):
+        d=parse(AI.read_text())
+        chip=next(s for s in children(one(d,'lib_symbols'),'symbol')
+                  if s[1]=='the1darkj-RevB0-AI:STM32N657Z0H3Q')
+        types={one(p,'number')[1]:p[1] for s in children(chip,'symbol') for p in children(s,'pin')}
+        self.assertEqual('power_out',types['H1'])
+        self.assertEqual('passive',types['H2']);self.assertEqual('passive',types['H3'])
+        self.assertTrue(all(NETS[b]=='AI_SMPS_SW' for b in ('H1','H2','H3')))
 
     def test_footprint_142_pads_and_unique_positions(self):
         d=parse(FP.read_text())

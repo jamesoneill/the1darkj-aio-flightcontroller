@@ -1,4 +1,5 @@
 """Static checks for the switched auxiliary supply. Not native EDA or timing verification."""
+from power_review003 import after_power003_pads, after_power003_sheet
 import csv, json, math, subprocess, unittest
 from test_ai_input_composition import O,I,R,graph,props,parse,children,one
 from pin_connect_audit import audit as pin_audit
@@ -14,7 +15,7 @@ class Aux33(unittest.TestCase):
   for name in ('05-camera-tap','06-vision-memory','13-ai-n657-bga','02-regulated-power','09-analogue-video','03-flight-imu'):
    p=O/'sheets'/(name+'.kicad_sch')
    # Original root/sheet UUIDs are stable. This feature must not alter these circuits.
-   self.assertEqual(p.read_bytes(),subprocess.check_output(['git','show','66a960a:'+str(p.relative_to(R))],cwd=R))
+   self.assertEqual(p.read_bytes(),after_power003_sheet(p.name,subprocess.check_output(['git','show','66a960a:'+str(p.relative_to(R))],cwd=R)))
   self.assertEqual(graph(O/'sheets/06-vision-memory.kicad_sch')['U321']['8'],'3V3_AI_AUX')
   self.assertEqual(graph(O/'sheets/05-camera-tap.kicad_sch')['U303']['10'],'3V3_AI_AUX')
   self.assertEqual(graph(O/'sheets/13-ai-n657-bga.kicad_sch')['U1301']['K12'],'3V3_AI_AUX')

@@ -1,0 +1,402 @@
+{
+  "issue": 3,
+  "status": "ENGINEERING PROTOTYPE / NATIVE ERC STILL FAILS",
+  "baseline_commit": "532f879f7d58da1a831ba4c8ba548c7789764eaf",
+  "host": "Windows",
+  "kicad_version": "10.0.8",
+  "native_command": [
+    "kicad-cli",
+    "sch",
+    "erc",
+    "--exit-code-violations",
+    "--format",
+    "json",
+    "-o",
+    "REPORT.json",
+    "hardware/rev-b0/the1darkj-whoop-aio.kicad_sch"
+  ],
+  "raw_reports_committed": false,
+  "before": {
+    "exit_code": 5,
+    "report_sha256": "a2fbbcb6c70a69965ab629b6050fe6b04458693839984e891285d624b4b480f2",
+    "counts": {
+      "warning": 1069,
+      "error": 24
+    },
+    "errors": [
+      {
+        "sheet": "/01-BATTERY-RESERVOIR/",
+        "type": "pin_to_pin",
+        "description": "Pins of type Power output and Power output are connected",
+        "items": [
+          "Symbol #FLG602 Pin 1 [Power output, Line]",
+          "Symbol IF1 Pin 2 [GND, Power output, Line]"
+        ]
+      },
+      {
+        "sheet": "/03-FLIGHT-IMU/",
+        "type": "pin_to_pin",
+        "description": "Pins of type Power output and Power output are connected",
+        "items": [
+          "Symbol #FLG01 Pin 1 [Power output, Line]",
+          "Symbol U610 Pin 6 [VOUT, Power output, Line]"
+        ]
+      },
+      {
+        "sheet": "/03-FLIGHT-IMU/",
+        "type": "pin_to_pin",
+        "description": "Pins of type Power output and Power output are connected",
+        "items": [
+          "Symbol #FLG04 Pin 1 [Power output, Line]",
+          "Symbol IF1 Pin 2 [GND, Power output, Line]"
+        ]
+      },
+      {
+        "sheet": "/04-FLOW-TOF/",
+        "type": "pin_to_pin",
+        "description": "Pins of type Power output and Power output are connected",
+        "items": [
+          "Symbol IF1 Pin 1 [+3V3_FC, Power output, Line]",
+          "Symbol U610 Pin 6 [VOUT, Power output, Line]"
+        ]
+      },
+      {
+        "sheet": "/05-CAMERA-TAP/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U301 Pin 4 [VS+, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/05-CAMERA-TAP/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U303 Pin 4 [PLL_AVDD, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/05-CAMERA-TAP/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U303 Pin 32 [CH_AVDD, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/05-CAMERA-TAP/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U303 Pin 20 [DVDD, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/07-FOUR-ESC/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U701 Pin 4 [VDD, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/07-FOUR-ESC/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U702 Pin 4 [VDD, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/07-FOUR-ESC/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U703 Pin 4 [VDD, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/07-FOUR-ESC/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U704 Pin 4 [VDD, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/11-GNSS/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U1101 Pin B1 [VCC, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/13-AI-N657-BGA/",
+        "type": "pin_not_driven",
+        "description": "Input pin not driven by any Output pins",
+        "items": [
+          "Symbol U1301 Pin B2 [BOOT0, Input, Line]"
+        ]
+      },
+      {
+        "sheet": "/13-AI-N657-BGA/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U1301 Pin F1 [VDDA18PMU, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/13-AI-N657-BGA/",
+        "type": "pin_to_pin",
+        "description": "Pins of type Power output and Power output are connected",
+        "items": [
+          "Symbol U1301 Pin H1 [VLXSMPS, Power output, Line]",
+          "Symbol U1301 Pin H2 [VLXSMPS, Power output, Line]"
+        ]
+      },
+      {
+        "sheet": "/13-AI-N657-BGA/",
+        "type": "pin_to_pin",
+        "description": "Pins of type Power output and Power output are connected",
+        "items": [
+          "Symbol U1301 Pin H2 [VLXSMPS, Power output, Line]",
+          "Symbol U1301 Pin H3 [VLXSMPS, Power output, Line]"
+        ]
+      },
+      {
+        "sheet": "/13-AI-N657-BGA/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U1301 Pin J1 [VDDSMPS, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/13-AI-N657-BGA/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U1301 Pin K4 [VDDA18PLL, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/13-AI-N657-BGA/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U1301 Pin M5 [VDDCORE, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/13-AI-N657-BGA/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U1301 Pin P8 [VDDCSI, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/20-AI-HOLDUP-INPUT/",
+        "type": "pin_to_pin",
+        "description": "Pins of type Open collector and Power output are connected",
+        "items": [
+          "Symbol U2001 Pin 5 [ST, Open collector, Line]",
+          "Symbol IF1 Pin 2 [GND, Power output, Line]"
+        ]
+      },
+      {
+        "sheet": "/25-AI-CONTROL-RESERVOIR/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U2601 Pin 1 [VIN, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/25-AI-CONTROL-RESERVOIR/",
+        "type": "pin_to_pin",
+        "description": "Pins of type Open collector and Power output are connected",
+        "items": [
+          "Symbol U2601 Pin 5 [ST, Open collector, Line]",
+          "Symbol IF1 Pin 2 [GND, Power output, Line]"
+        ]
+      }
+    ]
+  },
+  "after": {
+    "exit_code": 5,
+    "report_sha256": "a2b29affc73b678388f8a89a02d2de144edf8fd5c8cb22abf13d94ef436da936",
+    "counts": {
+      "warning": 1070,
+      "error": 16
+    },
+    "errors": [
+      {
+        "sheet": "/05-CAMERA-TAP/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U301 Pin 4 [VS+, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/05-CAMERA-TAP/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U303 Pin 4 [PLL_AVDD, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/05-CAMERA-TAP/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U303 Pin 32 [CH_AVDD, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/05-CAMERA-TAP/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U303 Pin 20 [DVDD, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/07-FOUR-ESC/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U701 Pin 4 [VDD, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/07-FOUR-ESC/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U702 Pin 4 [VDD, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/07-FOUR-ESC/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U703 Pin 4 [VDD, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/07-FOUR-ESC/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U704 Pin 4 [VDD, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/11-GNSS/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U1101 Pin B1 [VCC, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/13-AI-N657-BGA/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U1301 Pin F1 [VDDA18PMU, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/13-AI-N657-BGA/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U1301 Pin J1 [VDDSMPS, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/13-AI-N657-BGA/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U1301 Pin K4 [VDDA18PLL, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/13-AI-N657-BGA/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U1301 Pin M5 [VDDCORE, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/20-AI-HOLDUP-INPUT/",
+        "type": "pin_to_pin",
+        "description": "Pins of type Open collector and Power output are connected",
+        "items": [
+          "Symbol U2001 Pin 5 [ST, Open collector, Line]",
+          "Symbol #FLG602 Pin 1 [Power output, Line]"
+        ]
+      },
+      {
+        "sheet": "/25-AI-CONTROL-RESERVOIR/",
+        "type": "power_pin_not_driven",
+        "description": "Input Power pin not driven by any Output Power pins",
+        "items": [
+          "Symbol U2601 Pin 1 [VIN, Power input, Line]"
+        ]
+      },
+      {
+        "sheet": "/25-AI-CONTROL-RESERVOIR/",
+        "type": "pin_to_pin",
+        "description": "Pins of type Open collector and Power output are connected",
+        "items": [
+          "Symbol U2601 Pin 5 [ST, Open collector, Line]",
+          "Symbol #FLG602 Pin 1 [Power output, Line]"
+        ]
+      }
+    ],
+    "schematic_sha256": {
+      "hardware/rev-b0/sheets/01-battery-reservoir.kicad_sch": "d0caf924de98230d46afc5eca7e4b0d7d233b46a9c892f9597b0dbf6bc7a8208",
+      "hardware/rev-b0/sheets/02-regulated-power.kicad_sch": "5e0b862a419174bb424b288b39a1c426ad053b0560924e9dc1a8e4c2ed150cbf",
+      "hardware/rev-b0/sheets/02b-elrs-supply.kicad_sch": "2702b45ab18ddd9b04d0f50aba333d45b7e3d4b5fdaca2f2f60d0af712a20ed6",
+      "hardware/rev-b0/sheets/03-flight-imu.kicad_sch": "5baca92ad31800b2adde7db3d6cf8c765ae241d46db46e8114dd959c3168c4f3",
+      "hardware/rev-b0/sheets/04-flow-tof.kicad_sch": "a4d0986dc15ff19f8274bec83a61095dcee37afae6a0f740181984cd82d74863",
+      "hardware/rev-b0/sheets/05-camera-tap.kicad_sch": "b7723793e7a3191838e8d558a8a048d2ce889503f3e06c016d3082fca0fec27d",
+      "hardware/rev-b0/sheets/06-vision-memory.kicad_sch": "6a60606e215f35e4505cc484aaff817341cfe19868551599571f674d05384270",
+      "hardware/rev-b0/sheets/07-four-esc.kicad_sch": "9709c0d4e416040ba7af3a8cb366fffc1c45c8fca2576fb585004b7ae4f76b4a",
+      "hardware/rev-b0/sheets/08-current-monitor.kicad_sch": "a7b55f6462f523b12ef8320aab66493ce0ab535abf797cb0bb3a35d06356f26e",
+      "hardware/rev-b0/sheets/09-analogue-video.kicad_sch": "323657469914b28af77abcb49baadfb94797df69607d00c3ad2ea28c2b892774",
+      "hardware/rev-b0/sheets/10-elrs-rf.kicad_sch": "f5fa29083ade3060c762f800881cc667960937cb3abce855a96ebee15354a88f",
+      "hardware/rev-b0/sheets/11-gnss.kicad_sch": "47f79f651be7f946ce05a0ae0294776a28c1824fb0420985ed0dded62256f191",
+      "hardware/rev-b0/sheets/12-usb-swd.kicad_sch": "0a82dea37784d5438f93108027044225faafe95a06a8cd34f0bbd91fb50cb464",
+      "hardware/rev-b0/sheets/13-ai-n657-bga.kicad_sch": "d1f806ac52eb84999153e484c3c053b8d265f164b433d5f81d0563ce49447651",
+      "hardware/rev-b0/sheets/14-ai-uart-isolation.kicad_sch": "6778ef53a4c2b62d37a640623b080ac5d1f24735f981818076bb29fd0ecc2142",
+      "hardware/rev-b0/sheets/15-ai-smps-supply.kicad_sch": "a43037203a0d359a7c2f7691d4aa7ea43cbb5a83e085964e69d087e4d262d410",
+      "hardware/rev-b0/sheets/16-ai-main-supply.kicad_sch": "33b5b4eaa44dca747ca308fb85d56820190ac60b553de847179c393d4b316633",
+      "hardware/rev-b0/sheets/17-ai-aon-supply.kicad_sch": "b63c7a7aeb0997f21fcd0aad55eeae3f1bf84a7353d2b92fd46ac116e320bc9a",
+      "hardware/rev-b0/sheets/18-ai-discharge-monitor.kicad_sch": "ec51522301c6965e0df84ff2252c3e49a2a607a0d1e9dc3c25cc6f594168aa38",
+      "hardware/rev-b0/sheets/19-ai-primary-monitor.kicad_sch": "4aa1a2b96bcd95e503c7bc116b0181b224abfffa42c99d5d114dfd3a8fb456c5",
+      "hardware/rev-b0/sheets/20-ai-holdup-input.kicad_sch": "90006f805b008af89089ff6b145fc581a4277b8941b74c74de0e0d637aa69177",
+      "hardware/rev-b0/sheets/21-ai-battery-monitor.kicad_sch": "813e4a83e087167a8eec0ec76439796de9bfd873d464a43eeb0fc15f728f92e9",
+      "hardware/rev-b0/sheets/22-ai-aux33-supply.kicad_sch": "7687615813431c6c84b202962597d5bfa43963de524dcc62682fdb963982ab18",
+      "hardware/rev-b0/sheets/23-ai-startup-permission.kicad_sch": "aeeaf771657463d77fc85f87a55a4292dfb313bc646877673bd40de6ceda4b79",
+      "hardware/rev-b0/sheets/24-ai-aux-discharge-monitor.kicad_sch": "a1fc67fdb494df223faff36807269abbc507f38e115f7de22d20e9861db020f0",
+      "hardware/rev-b0/sheets/25-ai-control-reservoir.kicad_sch": "32a1d760daec4b387931f6420a5f61845b9c12adb451073fd26cd4573c4a6c43",
+      "hardware/rev-b0/sheets/26-ai-control-validity.kicad_sch": "7ee69a17ce7f8f60cce315337f458eb71c9f650978f75dba42d25077b8b2b53c",
+      "hardware/rev-b0/sheets/27-ai-switched-discharge.kicad_sch": "cc360dd751ab1a2086d9ab6eeafaaad4aebecf8b370434dc9a7772920c19664f",
+      "hardware/rev-b0/sheets/28-ai-discharge-veto.kicad_sch": "ed011cc6aeb8b453767ee0002ab0fffaa9b710d3711b0803902d3e6af969511d",
+      "hardware/rev-b0/sheets/29-ai-main-retention.kicad_sch": "34907454a292c8e584f42617fe3f6a66e9ac43f54074a498a47225a8507fbe66",
+      "hardware/rev-b0/the1darkj-whoop-aio.kicad_sch": "36cefe45cb1a6335d3e79232290a78402cad13da1598ef3949d6bec66c3fbff1"
+    }
+  }
+}

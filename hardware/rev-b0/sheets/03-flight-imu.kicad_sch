@@ -1448,17 +1448,9 @@
 (instances (project "the1darkj-whoop-aio" (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6/9f0932d4-b766-584f-ad92-b7e95c54e820" (reference "TP106") (unit 1)))) )
 (wire (pts (xy 360.68 160.02) (xy 360.68 165.1)) (stroke (width 0) (type default)) (uuid 9cef7b69-1dda-5764-894e-58dde2c54bb2))
 (global_label "FC_BOOT0" (shape passive) (at 360.68 165.1 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid 25b63ed8-e9a4-5ec3-bb69-15a51b4965fc))
-(symbol (lib_id "power:PWR_FLAG") (at 30.48 200.66 0) (unit 1) (in_bom no) (on_board no) (dnp no) (uuid 144072ff-ac61-5697-8efb-4712b0161d88)
-(property "Reference" "#FLG01" (at 34.29 199.39 0) (effects (font (size 1.016 1.016)) (hide yes)))
-(property "Value" "PWR_FLAG" (at 34.29 201.92999999999998 0) (effects (font (size 1.016 1.016)) (hide yes)))
-(property "Footprint" "" (at 34.29 199.39 0) (effects (font (size 1.016 1.016)) (hide yes)))
-(property "Datasheet" "" (at 34.29 199.39 0) (effects (font (size 1.016 1.016)) (hide yes)))
-(property "Manufacturer Part Number" "" (at 34.29 199.39 0) (effects (font (size 1.016 1.016)) (hide yes)))
-(property "Engineering note" "Declared external powered input, not a regulator" (at 34.29 199.39 0) (effects (font (size 1.016 1.016)) (hide yes)))
-(pin "1" (uuid 952f2ade-3e13-548c-a460-aeebd46701a9))
-(instances (project "the1darkj-whoop-aio" (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6/9f0932d4-b766-584f-ad92-b7e95c54e820" (reference "#FLG01") (unit 1)))) )
-(wire (pts (xy 30.48 200.66) (xy 30.48 205.74)) (stroke (width 0) (type default)) (uuid 9a5faf35-2fb0-5c00-a652-96ba3255316d))
-(global_label "+3V3_FC" (shape passive) (at 30.48 205.74 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid fc91f56f-a4cd-56f3-8651-204eee5da088))
+
+
+
 (symbol (lib_id "power:PWR_FLAG") (at 76.2 200.66 0) (unit 1) (in_bom no) (on_board no) (dnp no) (uuid 7cfa1cea-7463-54db-a85a-a62e49efc088)
 (property "Reference" "#FLG02" (at 80.01 199.39 0) (effects (font (size 1.016 1.016)) (hide yes)))
 (property "Value" "PWR_FLAG" (at 80.01 201.92999999999998 0) (effects (font (size 1.016 1.016)) (hide yes)))
@@ -1481,17 +1473,9 @@
 (instances (project "the1darkj-whoop-aio" (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6/9f0932d4-b766-584f-ad92-b7e95c54e820" (reference "#FLG03") (unit 1)))) )
 (wire (pts (xy 121.92 200.66) (xy 121.92 205.74)) (stroke (width 0) (type default)) (uuid eca5595d-c836-5734-9a3f-1ed1ca6c6da5))
 (global_label "+3V3_IMU" (shape passive) (at 121.92 205.74 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid 50315877-dcf6-5575-a781-a29d7413c0ba))
-(symbol (lib_id "power:PWR_FLAG") (at 167.64 200.66 0) (unit 1) (in_bom no) (on_board no) (dnp no) (uuid ba3f1743-d6a0-500e-9863-175528c69127)
-(property "Reference" "#FLG04" (at 171.45 199.39 0) (effects (font (size 1.016 1.016)) (hide yes)))
-(property "Value" "PWR_FLAG" (at 171.45 201.92999999999998 0) (effects (font (size 1.016 1.016)) (hide yes)))
-(property "Footprint" "" (at 171.45 199.39 0) (effects (font (size 1.016 1.016)) (hide yes)))
-(property "Datasheet" "" (at 171.45 199.39 0) (effects (font (size 1.016 1.016)) (hide yes)))
-(property "Manufacturer Part Number" "" (at 171.45 199.39 0) (effects (font (size 1.016 1.016)) (hide yes)))
-(property "Engineering note" "Declared external powered input, not a regulator" (at 171.45 199.39 0) (effects (font (size 1.016 1.016)) (hide yes)))
-(pin "1" (uuid 5d3e2577-feb4-5742-b55a-f4d4dc8f3248))
-(instances (project "the1darkj-whoop-aio" (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6/9f0932d4-b766-584f-ad92-b7e95c54e820" (reference "#FLG04") (unit 1)))) )
-(wire (pts (xy 167.64 200.66) (xy 167.64 205.74)) (stroke (width 0) (type default)) (uuid b393acb3-4b44-544d-8a2b-fcd9cb82f09b))
-(global_label "GND" (shape passive) (at 167.64 205.74 0) (effects (font (size 0.95 0.95)) (justify left bottom)) (uuid 2e652d5a-db7d-5058-b99a-ccc21628a8ef))
+
+
+
 (text "SCOPE: connected AT32 MCU + IMU + bypass + reset/boot + candidate clock + debug pads. Other AIO sections connect by the named nets." (at 20.32 218.44 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid 41a990af-6966-59d0-8f47-339f8059114e))
 (text "EXTERNAL INPUTS: regulated +3V3_FC / +3V3_IMU and scaled BAT_ADC / CURR_ADC. Power flags declare these inputs; no regulators or current sensor are present here." (at 20.32 222.504 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid fce132b0-5196-592f-b82d-451097b0c797))
 (text "SPI1 belongs to the gyro. SPI2 is shared by optical flow / OSD / optional blackbox: use individual CS, correct modes/divisors and bounded scheduling." (at 20.32 226.56799999999998 0) (effects (font (size 1.016 1.016)) (justify left)) (uuid f43876b4-c702-5940-947b-5f0517129dfb))
