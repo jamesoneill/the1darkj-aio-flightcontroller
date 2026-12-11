@@ -2,7 +2,7 @@
 
 Tracking issue: [#8](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/8). **Unfinished Rev B0 prototype: fabrication, purchases, production and flight remain blocked.**
 
-This candidate combines the independently reviewed fixes from draft PRs [#10](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/10), [#11](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/11), [#12](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/12), [#13](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/13) and [#14](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/14), plus the Markdown plan in [#9](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/9). This is a review candidate; no merge into `integration` or `main` has occurred.
+This candidate combines the independently reviewed fixes from draft PRs [#10](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/10), [#11](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/11), [#12](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/12), [#13](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/13) and [#14](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/14), plus the Markdown plan in [#9](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/9). The source has now merged into `integration` via PR #20 at `61f02db1c9a7f5ba1a9aacb782b28159f817244f`; no merge into `main` has occurred.
 
 ## Exact checked source and results
 
@@ -54,3 +54,10 @@ One provisional 0402 BOOT0 resistor was added. Exact added mass and whole-aircra
 Evidence provenance: narrow Git attributes preserve captured report/log bytes so downloadable artifacts match their recorded SHA-256 values. The summary separately records exact checked Windows CAD bytes and committed Git CAD bytes; any difference was verified to be line endings only. No native finding or source connection was changed by this preservation step.
 
 Final software checkpoint: all three combined workflows completed successfully. The production-release job is skipped on integration-target PRs; the explicit local production gate remains exit 2. Successful fabrication reporting means the blocked audit was generated, not that export is permitted. Final publication updates documentation/evidence only; native CAD, firmware and gate code are unchanged from the tested source.
+
+
+## Source integration completed
+
+[PR #20](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/20) was merged into `integration` at `61f02db1c9a7f5ba1a9aacb782b28159f817244f` on 11 December 2026, preserving all feature and historical ancestry. Worker PRs #9–#14 are also marked merged. The exact pre-merge head `4d516462865cc31bbeae509fac603015b570e703` passed all three workflows, including 149 validation tests. Independent pre-merge review confirmed the reviewed tree and no unresolved high-severity blocker for these bounded source changes. `main` remains owner-controlled and unchanged; [owner PR #2](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/2) stays draft. Hardware fabrication, purchasing, production and flight remain blocked. Follow-up issues #15–#19 remain open.
+
+This merge is engineering-source integration only. Native findings remain 16 ERC errors, 57 DRC clearance errors, 401 unconnected items, 375 unplaced symbols and zero routing. The existing evidence and detailed completion plan remain in force.

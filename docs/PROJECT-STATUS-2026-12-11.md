@@ -129,6 +129,13 @@ Fresh combined native XML passes the 49-pin / 33-definition / four-timer flight 
 
 ## Final software checkpoint for this wave
 
-[Combined draft PR #20](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/20) now passes Linux engineering CI: **149 validation tests**, the combined A8/B0 regression with GCC sanitizers, 21 fabrication-interlock tests and RF reference verification. [Exact run links and tested commit](../validation/combined-20261211/linux-ci.json) supersede earlier pending CI fields. The final publication changes Markdown/evidence only.
+[Combined merged PR #20](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/20) now passes Linux engineering CI: **149 validation tests**, the combined A8/B0 regression with GCC sanitizers, 21 fabrication-interlock tests and RF reference verification. [Exact run links and tested commit](../validation/combined-20261211/linux-ci.json) supersede earlier pending CI fields. The final publication changes Markdown/evidence only.
 
-The source remains an unfinished prototype: **16 ERC errors, 57 DRC clearance errors, 401 unconnected items, 375 unplaced symbols and zero routing**. Follow-up issues #15-#19 are open. Main and integration have not been merged, no parts have been ordered, and production/fabrication holds remain active.
+The source remains an unfinished prototype: **16 ERC errors, 57 DRC clearance errors, 401 unconnected items, 375 unplaced symbols and zero routing**. Follow-up issues #15-#19 are open. The reviewed source has merged into integration via PR #20; main remains unchanged and no parts have been ordered, and production/fabrication holds remain active.
+
+
+## Source integration completed
+
+[PR #20](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/20) was merged into `integration` at `61f02db1c9a7f5ba1a9aacb782b28159f817244f` on 11 December 2026, preserving all feature and historical ancestry. Worker PRs #9–#14 are also marked merged. The exact pre-merge head `4d516462865cc31bbeae509fac603015b570e703` passed all three workflows, including 149 validation tests. Independent pre-merge review confirmed the reviewed tree and no unresolved high-severity blocker for these bounded source changes. `main` remains owner-controlled and unchanged; [owner PR #2](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/2) stays draft. Hardware fabrication, purchasing, production and flight remain blocked. Follow-up issues #15–#19 remain open.
+
+This merge is engineering-source integration only. Native findings remain 16 ERC errors, 57 DRC clearance errors, 401 unconnected items, 375 unplaced symbols and zero routing. The existing evidence and detailed completion plan remain in force.
