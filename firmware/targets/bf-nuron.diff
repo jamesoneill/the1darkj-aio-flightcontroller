@@ -1,0 +1,149 @@
+diff --git a/src/main/fc/tasks.c b/src/main/fc/tasks.c
+index 51107e3cb..7713e4df8 100644
+--- a/src/main/fc/tasks.c
++++ b/src/main/fc/tasks.c
+@@ -397,12 +397,25 @@ static void taskCameraControl(timeUs_t currentTimeUs)
+     .staticPriority = staticPriorityParam \
+ }
+
++// Diagnostic-only consumer. This does not feed the PID, mixer or position system.
++#include "drivers/io.h"
++_Static_assert(DEFIO_TAG_E(PB8) == 0, "PB8 is reserved");
++_Static_assert(DEFIO_TAG_E(PC12) == 0 && DEFIO_TAG_E(PD2) == 0 &&
++               DEFIO_TAG_E(PH4) == 0, "Only bonded ports");
++_Static_assert(DEFIO_TAG_E(PH2) && DEFIO_TAG_E(PH3) && DEFIO_TAG_E(PB9), "Sensor pins");
++extern void nuronDownTask(uint32_t nowUs, bool armed);
++static void taskNuronDown(timeUs_t now)
++{
++    nuronDownTask((uint32_t)now, ARMING_FLAG(ARMED) != 0);
++}
++
+ // Task info in .bss (unitialised data)
+ task_t tasks[TASK_COUNT];
+
+ // Task ID data in .data (initialised data)
+ task_attribute_t task_attributes[TASK_COUNT] = {
+
++    [TASK_NURON_DOWN] = DEFINE_TASK("NURON_DOWN", "DIAG", NULL, taskNuronDown, TASK_PERIOD_HZ(100), TASK_PRIORITY_LOWEST),
+     [TASK_SYSTEM] = DEFINE_TASK("SYSTEM", "LOAD", NULL, taskSystemLoad, TASK_PERIOD_HZ(10), TASK_PRIORITY_MEDIUM_HIGH),
+     [TASK_MAIN] = DEFINE_TASK("SYSTEM", "UPDATE", NULL, taskMain, TASK_PERIOD_HZ(1000), TASK_PRIORITY_MEDIUM_HIGH),
+     [TASK_SERIAL] = DEFINE_TASK("SERIAL", NULL, NULL, taskHandleSerial, TASK_PERIOD_HZ(100), TASK_PRIORITY_LOW), // 100 Hz should be enough to flush up to 115 bytes @ 115200 baud
+@@ -573,6 +586,7 @@ void tasksUpdateModeGatedEnables(void)
+ void tasksInit(void)
+ {
+     schedulerInit();
++    setTaskEnabled(TASK_NURON_DOWN, true);
+
+     setTaskEnabled(TASK_MAIN, true);
+
+diff --git a/src/main/scheduler/scheduler.h b/src/main/scheduler/scheduler.h
+index 9c3376a26..8a796bad2 100644
+--- a/src/main/scheduler/scheduler.h
++++ b/src/main/scheduler/scheduler.h
+@@ -107,6 +107,7 @@ typedef struct {
+ typedef enum {
+     /* Actual tasks */
+     TASK_SYSTEM = 0,
++    TASK_NURON_DOWN,
+     TASK_MAIN,
+     TASK_GYRO,
+     TASK_FILTER,
+diff --git a/src/platform/AT32/target/AT32F435G/target.h b/src/platform/AT32/target/AT32F435G/target.h
+index 36f43466e..3eea87315 100644
+--- a/src/platform/AT32/target/AT32F435G/target.h
++++ b/src/platform/AT32/target/AT32F435G/target.h
+@@ -40,36 +40,31 @@
+ #define USE_UART1
+ #define USE_UART2
+ #define USE_UART3
+-#define USE_UART4
+-#define USE_UART5
+-#define USE_UART6
++// USART4/5/6 unavailable on this board
+ #define USE_UART7
+ #ifndef WHOOP_B0_LOCAL
+ #define USE_UART8
+ #endif
+
+ #define TARGET_IO_PORTA         0xffff
+-#define TARGET_IO_PORTB         0xffff
+-#define TARGET_IO_PORTC         0xffff
+-#define TARGET_IO_PORTD         0xffff
+-#define TARGET_IO_PORTH         0xffff
++#define TARGET_IO_PORTB         0xfeff  // PB8 reserved, absent from tag table
++#define TARGET_IO_PORTC         0xe000
++#define TARGET_IO_PORTD         0x0000
++#define TARGET_IO_PORTH         0x000c
+
+ #define USE_SPI
+ #define USE_SPI_DEVICE_1
+ #define USE_SPI_DEVICE_2
+-#define USE_SPI_DEVICE_3
+-#define USE_SPI_DEVICE_4
++// SPI1 and SPI2 only
+ #define USE_SPI_DMA_ENABLE_LATE
+
+ #define USE_EXTI
+ #define USE_GYRO_EXTI
+
+ #define USE_I2C
+-#define USE_I2C_DEVICE_1
+ #define USE_I2C_DEVICE_2
+-#define USE_I2C_DEVICE_3
+
+-#define USE_USB_DETECT
++// PA9 is ELRS TX. No USB detect input.
+ #define USE_PERSISTENT_MSC_RTC
+
+ #define USE_ADC
+diff --git a/src/platform/STM32/link/STM32N657XX_RAM.ld b/src/platform/STM32/link/STM32N657XX_RAM.ld
+index cc37ecce8..852ea7f83 100644
+--- a/src/platform/STM32/link/STM32N657XX_RAM.ld
++++ b/src/platform/STM32/link/STM32N657XX_RAM.ld
+@@ -49,6 +49,11 @@ _Min_Heap_Size = 0;
+ _Min_Stack_Size = 0x800;
+ _sstack = _estack - _Min_Stack_Size;
+
++PHDRS
++{
++    program PT_LOAD FLAGS(5);
++    state PT_LOAD FLAGS(6);
++}
+ SECTIONS
+ {
+   /*
+@@ -64,7 +69,7 @@ SECTIONS
+     *(.text.Reset_Handler)
+     *(.text.Default_Handler)
+     . = ALIGN(4);
+-  } >RAM
++  } >RAM :program
+
+   /*
+    * Firmware code and read-only data. VMA == LMA (both in RAM), so the
+@@ -123,6 +128,7 @@ SECTIONS
+     . = ALIGN(4);
+   } >RAM
+
++  ASSERT(SIZEOF(.data) == 0, "This RAM diagnostic must have no writable initialisers")
+   ram_code = LOADADDR(.ram_code);
+   .ram_code :
+   {
+@@ -136,7 +142,7 @@ SECTIONS
+   } >RAM
+
+   . = ALIGN(4);
+-  .bss (NOLOAD) :
++  .bss ALIGN(32) (NOLOAD) :
+   {
+     _sbss = .;
+     __bss_start__ = _sbss;
+@@ -146,7 +152,7 @@ SECTIONS
+     . = ALIGN(4);
+     _ebss = .;
+     __bss_end__ = _ebss;
+-  } >RAM
++  } >RAM :state
+
+   . = ALIGN(4);
+   .sram2 (NOLOAD) :
