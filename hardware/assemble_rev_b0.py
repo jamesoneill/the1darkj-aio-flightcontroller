@@ -94,7 +94,8 @@ for idx,f in enumerate(files):
   previous=missinglibs[prefix].get(symbol)
   if previous and parse(previous)!=parse(text):raise ValueError(f'Conflicting cached symbol {prefix}:{symbol}')
   missinglibs[prefix][symbol]=text
- reports.append({'sheet':name,'symbol_instances':n,'pins':pins(dest)['pin_total'],'geometry_conflicts':audit(dest)['copper_short_conflicts']})
+ geometry=audit(dest); pin_report=pins(dest)
+ reports.append({'sheet':name,'symbol_instances':n,'pins':pin_report['pin_total'],'geometry_conflicts':geometry['copper_short_conflicts'],'no_connect_conflicts':geometry['no_connect_conflicts'],'unconnected_pins':pin_report['unconnected_pin_count'],'unknown_symbols':pin_report['unknown_symbols'],'mirrored_skipped':pin_report['mirrored_skipped']})
 # The root page uses sheet_instances. Only child sheets use project instance records.
 root.extend(['(sheet_instances (path "/" (page "1")))','(embedded_fonts no))'])
 (O/(PROJECT+'.kicad_sch')).write_text('\n'.join(root)+'\n')
@@ -114,5 +115,6 @@ with (R/'manufacturing/b0-component-inventory-DRAFT.csv').open('w',newline='') a
  w=csv.DictWriter(f,fieldnames=rows[0].keys());w.writeheader();w.writerows(rows)
 report={'status':'ENGINEERING ONLY; native ERC not run','root':(O/(PROJECT+'.kicad_sch')).relative_to(R).as_posix(),'sheets':reports,'symbol_instances':len(refs),'unique_references':len(refs),'on_board':sum(r['on_board'] for r in rows),'fitted_bom':sum(r['fitted_per_board'] for r in rows),'footprint_status':dict(collections.Counter(r['footprint_check'] for r in rows if r['on_board'])),'cross_sheet_global_labels':{k:sorted(v) for k,v in sorted(labels.items()) if len(v)>1},'single_sheet_labels':{k:next(iter(v)) for k,v in sorted(labels.items()) if len(v)==1},'missing_physical_power_sequencer':True}
 (R/'validation/b0-assembly-static.json').write_text(json.dumps(report,indent=2)+'\n')
-assert not any(x['geometry_conflicts'] for x in reports)
+if any(x[k] for x in reports for k in ('geometry_conflicts','no_connect_conflicts','unconnected_pins','unknown_symbols','mirrored_skipped')):
+ raise SystemExit('Static schematic audit failed; inspect validation/b0-assembly-static.json')
 print('Consolidated',len(files),'sheets;',len(refs),'unique symbol references;',report['on_board'],'on-board symbols;',report['fitted_bom'],'fitted BOM entries;',report['footprint_status'])

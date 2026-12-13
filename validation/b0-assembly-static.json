@@ -6,181 +6,301 @@
       "sheet": "01-battery-reservoir.kicad_sch",
       "symbol_instances": 6,
       "pins": 10,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "02-regulated-power.kicad_sch",
       "symbol_instances": 34,
       "pins": 77,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "02b-elrs-supply.kicad_sch",
       "symbol_instances": 9,
       "pins": 25,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "03-flight-imu.kicad_sch",
       "symbol_instances": 30,
       "pins": 113,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "04-flow-tof.kicad_sch",
       "symbol_instances": 29,
       "pins": 114,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "05-camera-tap.kicad_sch",
       "symbol_instances": 42,
       "pins": 133,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "06-vision-memory.kicad_sch",
       "symbol_instances": 16,
       "pins": 44,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "07-four-esc.kicad_sch",
       "symbol_instances": 168,
       "pins": 408,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "08-current-monitor.kicad_sch",
       "symbol_instances": 5,
       "pins": 13,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "09-analogue-video.kicad_sch",
       "symbol_instances": 8,
       "pins": 19,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "10-elrs-rf.kicad_sch",
       "symbol_instances": 46,
       "pins": 169,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "11-gnss.kicad_sch",
       "symbol_instances": 7,
       "pins": 66,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "12-usb-swd.kicad_sch",
       "symbol_instances": 2,
       "pins": 9,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "13-ai-n657-bga.kicad_sch",
       "symbol_instances": 38,
       "pins": 216,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "14-ai-uart-isolation.kicad_sch",
       "symbol_instances": 6,
       "pins": 18,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "15-ai-smps-supply.kicad_sch",
       "symbol_instances": 8,
       "pins": 19,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "16-ai-main-supply.kicad_sch",
       "symbol_instances": 10,
       "pins": 27,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "17-ai-aon-supply.kicad_sch",
       "symbol_instances": 4,
       "pins": 11,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "18-ai-discharge-monitor.kicad_sch",
       "symbol_instances": 6,
       "pins": 16,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "19-ai-primary-monitor.kicad_sch",
       "symbol_instances": 6,
       "pins": 20,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "20-ai-holdup-input.kicad_sch",
       "symbol_instances": 8,
       "pins": 24,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "21-ai-battery-monitor.kicad_sch",
       "symbol_instances": 6,
       "pins": 16,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "22-ai-aux33-supply.kicad_sch",
       "symbol_instances": 4,
       "pins": 12,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "23-ai-startup-permission.kicad_sch",
       "symbol_instances": 11,
       "pins": 35,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "24-ai-aux-discharge-monitor.kicad_sch",
       "symbol_instances": 6,
       "pins": 16,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "25-ai-control-reservoir.kicad_sch",
       "symbol_instances": 6,
       "pins": 16,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "26-ai-control-validity.kicad_sch",
       "symbol_instances": 3,
       "pins": 10,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "27-ai-switched-discharge.kicad_sch",
       "symbol_instances": 6,
       "pins": 14,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "28-ai-discharge-veto.kicad_sch",
       "symbol_instances": 7,
       "pins": 26,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     },
     {
       "sheet": "29-ai-main-retention.kicad_sch",
       "symbol_instances": 2,
       "pins": 4,
-      "geometry_conflicts": {}
+      "geometry_conflicts": {},
+      "no_connect_conflicts": [],
+      "unconnected_pins": 0,
+      "unknown_symbols": [],
+      "mirrored_skipped": []
     }
   ],
   "symbol_instances": 539,
