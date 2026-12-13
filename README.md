@@ -1,21 +1,25 @@
 <div align="center">
 
-# the1darkj // WHOOP AIO
+# the1DarkJ Nuron
 
-**1S Li-ion FPV flight controller · Rev B0 · Engineering prototype**
+**AIO Whoop · 1S2P Li-ion · Rev B0 · Engineering prototype**
 
 ![Status](https://img.shields.io/badge/fabrication-blocked-b42318)
 ![CAD](https://img.shields.io/badge/KiCad-10.0.8-155794)
-![Layout](https://img.shields.io/badge/layout-partial%20%E2%80%A2%20unrouted-c17a11)
+![Layout](https://img.shields.io/badge/layout-experimental-c17a11)
 
 [KiCad project](hardware/rev-b0/) · [Firmware](firmware/) · [Test results](validation/combined-20261211/) · [Contributing](docs/SETUP-QUICKSTART.md)
 
 </div>
 
+## What happens when the AI freezes?
+
+Open **Nuron Studio** and try the pilot takeover exercise. Run `python3 simulator/build.py Nuron-Studio.html` and open the resulting page locally. Select **Out and back**, **Compile & run**, then **Freeze AI**. Watch the pilot regain authority in the simulation. [Programming guide](simulator/README.md) · [Engineering evidence and decisions](docs/NURON-B0.md)
+
 This project brings flight control, four ESCs, radio, navigation and a vision companion onto a single board for a custom indoor whoop. The design goal is to keep manual control, failsafe and pilot video available even when the companion loses power.
 
 > [!WARNING]
-> **Do not fabricate, assemble or fly this revision.** The schematic opens in KiCad, but electrical checks fail. The board is a partial placement study with zero routed tracks. The 40 × 40 mm fit, weight, endurance and power-off isolation remain unproven.
+> **Do not fabricate, assemble or fly this revision.** The schematic opens in KiCad, but electrical checks fail. The original repository board is a partial placement study with zero tracks. The 40 × 40 mm fit, weight, endurance and power-off isolation remain unproven.
 
 ![Top and bottom views generated from the partial Rev B0 placement study](renders/Rev-B0-actual-CAD-partial-placement.png)
 
@@ -31,7 +35,8 @@ This project brings flight control, four ESCs, radio, navigation and a vision co
 
 ## Current plan and review candidate
 
-The [dated project status](docs/PROJECT-STATUS-2026-12-11.md) and [workstream plan](docs/WORKSTREAMS.md) record completed fixes, agent ownership, acceptance criteria and remaining work. [Merged PR #20](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/20) merged the reviewed changes into `integration`. [Fresh combined native evidence](validation/combined-20261211/README.md) records 16 schematic errors and 57 placement clearance errors; fabrication remains blocked. The next implementation issues are [#15 through #19](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues?q=is%3Aissue+is%3Aopen).
+
+The [dated project status](docs/PROJECT-STATUS-2026-12-11.md) and [workstream plan](docs/WORKSTREAMS.md) record completed fixes, agent ownership, acceptance criteria and remaining work. [Merged PR #20](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/20) merged the reviewed changes into `integration`. [Fresh combined native evidence](validation/combined-20261211/README.md) records 16 schematic errors and 57 placement clearance errors; fabrication remains blocked. [PR #2](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/2) subsequently brought that baseline to main. The next implementation issues are [#15 through #19](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues?q=is%3Aissue+is%3Aopen).
 
 ## Design targets
 
@@ -66,8 +71,6 @@ All 40 original branch tips are recorded in the [source manifest](history/refs-0
 The [MIT licence](LICENSE) covers original project contributions. The [AnyLeaf receiver](rf/LICENSE-AnyLeaf.txt), [LibrePCB database](integrated/LICENSE-STMDB.txt) and [KiCad libraries](rev-a5-source/flight/subsection/vendor/NOTICE.md) retain their respective licences and attribution. Upstream firmware projects retain their own terms.
 
 
-## Source integration completed
+## Review status
 
-[PR #20](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/20) was merged into `integration` at `61f02db1c9a7f5ba1a9aacb782b28159f817244f` on 11 December 2026, preserving all feature and historical ancestry. Worker PRs #9–#14 are also marked merged. The exact pre-merge head `4d516462865cc31bbeae509fac603015b570e703` passed all three workflows, including 149 validation tests. Independent pre-merge review confirmed the reviewed tree and no unresolved high-severity blocker for these bounded source changes. `main` remains owner-controlled and unchanged; [owner PR #2](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/2) stays draft. Hardware fabrication, purchasing, production and flight remain blocked. Follow-up issues #15–#19 remain open.
-
-This merge is engineering-source integration only. Native findings remain 16 ERC errors, 57 DRC clearance errors, 401 unconnected items, 375 unplaced symbols and zero routing. The existing evidence and detailed completion plan remain in force.
+[PR 20](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/20) entered integration and [PR 2](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/2) reached main before this work. The owner controls merges to main. Studio runs entirely offline. See [the current decision log](docs/NURON-B0.md) for exact evidence and outstanding holds.
