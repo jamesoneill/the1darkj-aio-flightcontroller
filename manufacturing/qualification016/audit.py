@@ -157,6 +157,36 @@ def trace(row, comp, pins, table, ic):
             "disposition": "UNQUALIFIED"}
 
 
+# The exposed pads are additional to the nominal lead counts. Require the
+# ordinary ground pins on the very same native net as both exposed pads.
+RETURNS = {("U101", "47"): ("VSS_47", "power_in"),
+           ("U101", "49"): ("EPAD_49", "power_in"),
+           ("U1701", "2"): ("GND_2", "power_in"),
+           ("U1701", "5"): ("EP_GND_5", "passive")}
+
+
+def ground_returns(native, sites):
+    found = {}
+    if len(native.findall("./nets/net[@name='GND']")) != 1:
+        raise ValueError("missing or ambiguous native GND")
+    for net in native.findall("./nets/net"):
+        for node in net.findall("node"):
+            key = ref, pin = node.get("ref"), node.get("pin")
+            if key not in RETURNS:
+                continue
+            role = node.get("pinfunction"), node.get("pintype")
+            if key in found or net.get("name") != "GND" or role != RETURNS[key]:
+                raise ValueError(f"invalid ground return {key} {role} on {net.get('name')}")
+            row = sites.get(ref)
+            if (not row or population(row) != "fitted" or not row["footprint_path"] or
+                    pin not in geometry(row["footprint_path"])[0]):
+                raise ValueError(f"missing fitted return land {key}")
+            found[key] = {"function": role[0], "type": role[1], "net": net.get("name")}
+    if found.keys() != RETURNS.keys():
+        raise ValueError(f"missing native returns {RETURNS.keys() - found.keys()}")
+    return {f"{ref}.{pin}": found[ref, pin] for ref, pin in sorted(found)}
+
+
 def audit(xml):
     table_list = HERE / "tables.txt"
     tables = [ROOT / name for name in table_list.read_text().splitlines() if name]
@@ -192,6 +222,7 @@ def audit(xml):
                    input_sha256={str(p.relative_to(ROOT)): digest(p)
                                  for p in [BOM, ic_file, table_list, *tables]},
                    native_sha256=digest(xml), native_tool=native.findtext("./design/tool"),
+                   ground_returns=ground_returns(native, sites),
                    populations=by_state, board_sites=len(rows), qualified=0,
                    production_approved=False, physical_test_performed=False,
                    excluded_off_board=sorted(inventory.keys()-sites.keys()),

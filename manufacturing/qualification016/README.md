@@ -16,6 +16,12 @@ python3 -B manufacturing/qualification016/audit.py "$out/native.xml" "$out"
 
 Read `summary.json` with `review.csv` and the source XML. The summary records commit, tree and input hashes. The CSV carries the original design fields, native values and DNP state, numbered library pad differences, library hashes, subsystem evidence, candidate categories and review notes. The six excluded symbols are the five power flags and IF1. The eight zero-quantity sites without a DNP flag are J501, J601 and TP101–106. Other pad-like rows carry a fitted quantity. Reconcile their procurement status individually before preparing any parts count. Fitted sites must remain in the native BOM. The eight unfitted sites must remain excluded. Preserve all 24 explicit DNPs. Their BOM exclusion status is recorded independently, since an exclusion alone cannot establish DNP.
 
+## Exposed ground pads
+
+[Artery AT32F435/437 V2.12, QFN48 pinout](https://www.arterychip.com/download/DS/DS_AT32F435_437_V2.12_EN.pdf) identifies the centre pad as pin 49. The [flight sheet](../../hardware/rev-b0/sheets/03-flight-imu.kicad_sch) assigns it to ground with VSS pin 47. [ST LD39020 DS9956, page 3, Table 1](https://www.st.com/resource/en/datasheet/ld39020.pdf#page=3) requires its thermal pad on PCB ground. The [AON sheet](../../hardware/rev-b0/sheets/17-ai-aon-supply.kicad_sch) numbers that pad 5 in addition to GND pin 2.
+
+The report requires U101.47, U101.49, U1701.2 and U1701.5 on the single native GND net with matching functions, electrical types and local numbered lands. The nominal 48 versus 49 and four versus five differences remain visible for assembly review. Native XML and library numbers establish the intended connections only. Check actual ground copper, return continuity, exposed-pad geometry, mask registration, stencil apertures, solder coverage and thermal performance independently on the final board.
+
 ## Review order
 
 1. Resolve every native conflict first. The program rejects disagreement with the [current draft inventory](../b0-component-inventory-DRAFT.csv), unknown native references, invalid population arithmetic and missing numbered pads in an assigned local library. A missing path or blank footprint remains an explicit gap. An extra pad can be an exposed pad, a mount or a mismatch. Check its required connection, dimensions, orientation, mask and stencil against the package drawing. Matching numbers cannot prove these properties.
