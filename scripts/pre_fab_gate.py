@@ -81,13 +81,26 @@ def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def read_inventory(path: Path) -> list[dict[str, str]]:
+def inventory_rows(path: Path) -> list[dict[str, str]]:
     with path.open(encoding='utf-8-sig', newline='') as handle:
         rows = list(csv.DictReader(handle))
-    required = {'reference', 'footprint', 'fitted_per_board', 'footprint_check'}
+    required = {'reference', 'footprint', 'fitted_per_board', 'on_board', 'dnp', 'footprint_check'}
     if not rows or not required.issubset(rows[0]):
         raise ValueError('manufacturing BOM inventory is missing required columns or rows')
-    return [r for r in rows if r['fitted_per_board'].strip() == '1']
+    refs = [(r['reference'] or '').strip() for r in rows]
+    if not all(refs) or len(set(refs)) != len(rows) or any(
+            r['reference'] != ref or r['fitted_per_board'] not in ('0', '1')
+            or r['on_board'] not in ('0', '1') or r['dnp'] not in ('0', '1')
+            or (r['fitted_per_board'] == '1' and (r['on_board'] != '1' or r['dnp'] == '1'))
+            or r['footprint'] is None or not (r['footprint_check'] or '').strip()
+            or None in r
+            for ref, r in zip(refs, rows)):
+        raise ValueError('duplicate, blank or malformed BOM inventory entry')
+    return rows
+
+
+def read_inventory(path: Path) -> list[dict[str, str]]:
+    return [r for r in inventory_rows(path) if r['fitted_per_board'] == '1']
 
 
 def inspect_board(path: Path) -> dict:
@@ -100,7 +113,10 @@ def inspect_board(path: Path) -> dict:
     footprints = children(board, 'footprint')
     refs = [p[2] for f in footprints for p in children(f, 'property')
             if len(p) >= 3 and p[1] == 'Reference']
-    if len(refs) != len(footprints) or len(set(refs)) != len(refs):
+    if (len(refs) != len(footprints) or len(set(refs)) != len(refs)
+            or any(not ref.strip() or ref.strip() != ref for ref in refs)
+            or any(sum(len(p) >= 3 and p[1] == 'Reference' for p in children(f, 'property')) != 1
+                   for f in footprints)):
         raise ValueError('missing or duplicate PCB references')
     signals = [x for x in refs if not re.fullmatch(r'H\d+', x)]
     return {'exists': True, 'footprints': len(footprints),
@@ -126,8 +142,8 @@ def native_report_summary(path: Path, kind: str, source: Path) -> dict:
         raise ValueError('unsupported or missing KiCad JSON schema')
     if report.get('source') != source.name:
         raise ValueError('native report does not identify the checked source')
-    if not isinstance(report.get('kicad_version'), str) or not report['kicad_version'].strip():
-        raise ValueError('native report lacks KiCad version')
+    if report.get('kicad_version') != '10.0.8':
+        raise ValueError('native report requires KiCad 10.0.8')
     severities = report.get('included_severities')
     if (not isinstance(severities, list) or any(not isinstance(value, str) for value in severities)
             or set(severities) != {'error', 'warning', 'exclusion'}):
@@ -180,6 +196,19 @@ def _cli_check(cmd: list[str], path: Path) -> dict:
         # Even an exit-zero command must produce a structurally valid, clean
         # report for this exact source; report contents cannot override failure.
         summary = native_report_summary(path, cmd[2], Path(cmd[-1]))
+        if cmd[2] == 'drc':
+            # KiCad can emit a valid, empty parity array when netlist extraction fails.
+            # Inspect both complete streams before truncating the captured diagnostics.
+            diagnostics = (process.stdout + '\n' + process.stderr).casefold()
+            requested = '--schematic-parity' in cmd
+            unavailable = (not requested or bool(process.stderr.strip()) or
+                           any(s in diagnostics for s in ('failed', 'cannot', 'could not',
+                               'unable to', 'require a fully annotated', 'skipped', 'not run')))
+            result['parity_status'] = ('unavailable' if unavailable else
+                                       'differences' if summary['schematic_parity_items'] else
+                                       'no differences reported')
+            if unavailable:
+                summary['clean'] = False
         result.update({'summary': summary, 'report_sha256': digest(path),
                        'passed': process.returncode == 0 and summary['clean']})
     except (OSError, ValueError, subprocess.TimeoutExpired) as exc:
@@ -208,9 +237,10 @@ def audit(root: Path = ROOT, *, run_native: bool = True) -> dict:
     if missing or not sch_path.is_file():
         blocks.append('Missing essential flight radio and/or AI processor/power schematic sections')
     try:
-        items = read_inventory(inv_path)
-    except (ValueError, OSError) as exc:
-        items = []
+        inventory = inventory_rows(inv_path)
+        items = [r for r in inventory if r['fitted_per_board'] == '1']
+    except (ValueError, OSError, csv.Error) as exc:
+        inventory, items = [], []
         blocks.append(f'Fitted inventory unavailable: {exc}')
     footprint_empty = sorted(r['reference'] for r in items if not r['footprint'].strip())
     footprint_draft = sorted(r['reference'] for r in items if 'DRAFT' in r['footprint'].upper())
@@ -235,8 +265,10 @@ def audit(root: Path = ROOT, *, run_native: bool = True) -> dict:
         try:
             with approved_bom.open(encoding='utf-8-sig', newline='') as handle:
                 reviewed = list(csv.DictReader(handle))
-            if (not reviewed or {r.get('reference') for r in reviewed} != {r['reference'] for r in items}
-                    or any(not r.get('manufacturer_part_number') or not r.get('manufacturer') for r in reviewed)):
+            if (not reviewed or len(reviewed) != len(items)
+                    or {r.get('reference') for r in reviewed} != {r['reference'] for r in items}
+                    or any(not (r.get(k) or '').strip() for r in reviewed
+                           for k in ('manufacturer_part_number', 'manufacturer'))):
                 blocks.append('Approved BOM not complete or missing manufacturer part numbers')
         except (OSError, ValueError):
             blocks.append('Approved BOM cannot be read')
@@ -245,14 +277,18 @@ def audit(root: Path = ROOT, *, run_native: bool = True) -> dict:
     except (ValueError, OSError) as exc:
         blocks.append(f"Invalid electrical PCB: {exc}")
         b = inspect_board(root / "__missing_invalid_board__")
-    inv_refs = {r['reference'] for r in items}
-    if inv_path.is_file():
-        with inv_path.open(encoding='utf-8-sig', newline='') as handle:
-            inv_refs.update(r['reference'] for r in csv.DictReader(handle) if r.get('on_board') == '1')
+    inv_refs = {r['reference'] for r in inventory if r['on_board'] == '1'}
     board_refs = set(b['reference_ids'])
+    b['source'] = board_path.relative_to(root).as_posix()
+    b['unexpected_reference_ids'] = sorted(board_refs - inv_refs)
+    if board_path == final_board and b['unexpected_reference_ids']:
+        blocks.append('Electrical PCB contains references missing from inventory')
     not_placed = sorted(inv_refs - board_refs)
-    b['missing_fitted_reference_count'] = len(not_placed)
-    b['missing_fitted_reference_examples'] = not_placed[:30]
+    fitted_missing = sorted({r['reference'] for r in items} - board_refs)
+    b['missing_fitted_reference_count'] = len(fitted_missing)
+    b['missing_fitted_reference_examples'] = fitted_missing[:30]
+    b['missing_on_board_reference_count'] = len(not_placed)
+    b['missing_on_board_reference_examples'] = not_placed[:30]
     out['checks']['board'] = b
     if not b['exists'] or b['signal_footprints'] < len(items) or not_placed:
         blocks.append('PCB lacks placement matching the fitted BOM')
@@ -277,7 +313,7 @@ def audit(root: Path = ROOT, *, run_native: bool = True) -> dict:
     else:
         try:
             m = json.loads(build_manifest.read_text(encoding='utf-8'))
-            if not isinstance(m.get('artifacts'), dict) or any(
+            if not isinstance(m, dict) or not isinstance(m.get('artifacts'), dict) or any(
                     m['artifacts'].get(k) != v['sha256'] for k, v in firmware.items()):
                 blocks.append('Firmware build-manifest hash mismatch or missing artifacts')
         except (OSError, ValueError):
@@ -293,12 +329,24 @@ def audit(root: Path = ROOT, *, run_native: bool = True) -> dict:
         report_dir.mkdir(parents=True, exist_ok=True)
         erc_report = report_dir / 'whole-board-erc.json'
         drc_report = report_dir / 'whole-board-drc.json'
-        out['checks']['native_kicad']['version'] = subprocess.run(
-            [tool, 'version'], capture_output=True, text=True, timeout=10).stdout.strip()
+        try:
+            version = subprocess.run([tool, 'version'], capture_output=True, text=True,
+                                     check=True, timeout=10).stdout.strip()
+        except (OSError, subprocess.SubprocessError) as exc:
+            version = None
+            out['checks']['native_kicad']['version_error'] = str(exc)
+        out['checks']['native_kicad']['version'] = version
+        if version != '10.0.8':
+            blocks.append('Native audit requires the pinned KiCad 10.0.8 CLI')
         erc = _cli_check([tool, 'sch', 'erc', '--format', 'json', '--severity-all', '--exit-code-violations',
                           '-o', str(erc_report), str(sch_path)], erc_report)
         drc = _cli_check([tool, 'pcb', 'drc', '--schematic-parity', '--format', 'json', '--severity-all',
                           '--exit-code-violations', '-o', str(drc_report), str(board_path)], drc_report)
+        drc['authoritative_board'] = board_path == final_board
+        if not drc['authoritative_board'] or board_path.with_suffix('.kicad_sch') != sch_path:
+            if 'summary' in drc:
+                drc['summary']['clean'] = False
+            drc.update(passed=False, parity_status='unavailable')
         out['checks']['native_kicad'].update({'erc': erc, 'drc': drc})
         if not erc['passed'] or not drc['passed']:
             blocks.append('Fresh native KiCad ERC and/or PCB DRC failed')
@@ -311,8 +359,9 @@ def audit(root: Path = ROOT, *, run_native: bool = True) -> dict:
     if qa.is_file():
         try:
             details = json.loads(qa.read_text(encoding='utf-8'))
-            if (details.get('approved_for_prototype_fabrication') is True
-                    and details.get('reviewer') and details.get('design_manifest_sha256') == manifest_hash(design)):
+            if (isinstance(details, dict) and details.get('approved_for_prototype_fabrication') is True
+                    and isinstance(details.get('reviewer'), str) and details['reviewer'].strip()
+                    and details.get('design_manifest_sha256') == manifest_hash(design)):
                 out['checks']['independent_review'] = 'reviewed complete design manifest SHA-256'
             else:
                 out['checks']['independent_review'] = 'approval is missing or hashes differ'

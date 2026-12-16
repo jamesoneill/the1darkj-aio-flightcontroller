@@ -78,6 +78,61 @@ class PreFabTests(unittest.TestCase):
             p = Path(td)/'bad.kicad_pcb'
             p.write_text('(kicad_pcb (footprint "A" (property "Reference" "U1")) (footprint "B" (property "Reference" "U1")))')
             with self.assertRaises(ValueError): pre_fab.inspect_board(p)
+
+    def test_bad_inventory_and_duplicate_approved_rows(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            p = root / pre_fab.INVENTORY.relative_to(ROOT)
+            p.parent.mkdir(parents=True)
+            header = 'reference,footprint,fitted_per_board,footprint_check,on_board,dnp\n'
+            for rows in ('R1,X,1,X,1,0\nR1,X,0,X,1,1\n', ' ,X,1,X,1,0\n',
+                         'R2,X,,X,1,0\n', 'R2,X,1\n', 'R1,X,1,X,1,1\n', 'R1,X,1,X,0,0\n'):
+                p.write_text(header + rows)
+                with self.assertRaises(ValueError):
+                    pre_fab.read_inventory(p)
+            p.write_text(header + 'R1,X,1,X,1,0\n')
+            approved = root / 'manufacturing/handoff/approved-bom.csv'
+            approved.parent.mkdir(parents=True)
+            for rows in ('R1,MPN,V\nR1,MPN,V\n', 'R1, ,V\n'):
+                approved.write_text('reference,manufacturer_part_number,manufacturer\n' + rows)
+                result = pre_fab.audit(root=root, run_native=False)
+                self.assertTrue(any('Approved BOM' in x for x in result['blockers']))
+
+    def test_bad_inventory_header_and_separate_dnp_counts(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            p = root / pre_fab.INVENTORY.relative_to(ROOT)
+            p.parent.mkdir(parents=True)
+            p.write_text('on_board\n1\n')
+            result = pre_fab.audit(root=root, run_native=False)
+            self.assertTrue(any('inventory unavailable' in s for s in result['blockers']))
+            p.write_text('reference,footprint,fitted_per_board,footprint_check,on_board,dnp\n'
+                         'R1,X,1,X,1,0\nR2,X,0,X,1,1\n')
+            board = pre_fab.audit(root=root, run_native=False)['checks']['board']
+            self.assertEqual(board['missing_fitted_reference_count'], 1)
+            self.assertEqual(board['missing_on_board_reference_count'], 2)
+
+    def test_non_object_manifest_and_review_cannot_crash_audit(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            for name in ('firmware/build/build-manifest.json',
+                         'manufacturing/handoff/independent_pre_fab_review.json'):
+                p = root / name
+                p.parent.mkdir(parents=True)
+                p.write_text('[]')
+            blocks = pre_fab.audit(root=root, run_native=False)['blockers']
+            self.assertTrue(any('build-manifest' in x for x in blocks))
+            self.assertTrue(any('independent review' in x for x in blocks))
+
+    def test_references_belong_to_exactly_one_footprint(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / 'invalid.kicad_pcb'
+            p.write_text('(kicad_pcb (footprint "A" (property "Reference" "R1") '
+                         '(property "Reference" "R2")) (footprint "B"))')
+            with self.assertRaises(ValueError):
+                pre_fab.inspect_board(p)
+
+
 class NativeReportTests(unittest.TestCase):
     def fixture(self, kind='erc'):
         doc = {'$schema': f'https://schemas.kicad.org/{kind}.v1.json',
@@ -90,17 +145,34 @@ class NativeReportTests(unittest.TestCase):
             doc.update(violations=[], unconnected_items=[], schematic_parity=[])
         return doc
 
-    def run_check(self, doc, *, kind='erc', exit_code=0, raw=None):
+    def run_check(self, doc, *, kind='erc', exit_code=0, raw=None,
+                  stdout='', stderr='', parity=True):
         with tempfile.TemporaryDirectory(dir=ROOT / 'validation') as td:
             report = Path(td) / 'native.json'
             def native(*args, **kwargs):
                 report.write_text(raw if raw is not None else json.dumps(doc), encoding='utf-8')
-                return SimpleNamespace(returncode=exit_code, stdout='', stderr='')
+                return SimpleNamespace(returncode=exit_code, stdout=stdout, stderr=stderr)
             suffix = 'sch' if kind == 'erc' else 'pcb'
             command = ['kicad-cli', suffix, kind, '--exit-code-violations',
                        '--format', 'json', '-o', str(report), f'design.kicad_{suffix}']
+            if kind == 'drc' and parity:
+                command.insert(3, '--schematic-parity')
             with patch.object(pre_fab.subprocess, 'run', side_effect=native):
                 return pre_fab._cli_check(command, report)
+
+    def test_empty_parity_with_skipped_check_never_passes(self):
+        for kwargs in ({'stderr': 'Failed to fetch schematic netlist for parity tests.'},
+                       {'stdout': 'Schematic parity tests require a fully annotated schematic.'
+                                  + ' ' * 1500}, {'parity': False}):
+            with self.subTest(kwargs=kwargs):
+                result = self.run_check(self.fixture('drc'), kind='drc', **kwargs)
+                self.assertEqual(result['parity_status'], 'unavailable')
+                self.assertFalse(result['passed'])
+
+    def test_reporting_version_must_match_the_pin(self):
+        doc = self.fixture()
+        doc['kicad_version'] = '10.0.7'
+        self.assertFalse(self.run_check(doc)['passed'])
 
     def test_clean_native_erc_and_drc_can_pass(self):
         for kind in ('erc', 'drc'):

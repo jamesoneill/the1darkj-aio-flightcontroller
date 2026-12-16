@@ -13,6 +13,46 @@ on:
 permissions:
   contents: read
 jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: true
+      - name: Record command, tools, return code and skips on one checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(git status --porcelain)"
+          python3 -m pip install --user Pillow
+          mkdir -p "$RUNNER_TEMP/regression"
+          exec > >(tee "$RUNNER_TEMP/regression/checks.log") 2>&1
+          git log -1 --format='%H %T'
+          git submodule status
+          python3 --version
+          python3 -m pip show Pillow
+          gcc --version
+          record_check() {
+            local rc=0
+            printf 'RUN %s\n' "$*"
+            "$@" || rc=$?
+            printf 'RC %d %s\n' "$rc" "$*"
+            return "$rc"
+          }
+          record_check python3 validation/run_a8.py
+          record_check python3 validation/run_b0_combined.py
+          record_check python3 -m unittest discover -s validation -v
+          record_check python3 -B mechanical/corner017/test_frame.py -v
+          record_check python3 scripts/release_gate.py --phase integration
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regression-${{ github.sha }}
+          path: ${{ runner.temp }}/regression/
+          if-no-files-found: error
   native-review:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -47,9 +87,11 @@ jobs:
       - name: Collect native evidence without exporting manufacturing files
         run: |
           set -euo pipefail
-          python3 -B -m unittest discover -v -s validation/tests -p 'test_pre_fab_gate.py'
-          python3 -B scripts/pre_fab_gate.py --report manufacturing/handoff/pre-fab-status.json
           mkdir -p review
+          python3 -m unittest discover -v -s validation/tests -p 'test_pre_fab_gate.py' 2>&1 | tee review/pre-fab-tests.log
+          echo 'RC 0 pre-fab gate tests'
+          python3 scripts/pre_fab_gate.py --report manufacturing/handoff/pre-fab-status.json | tee review/audit.log
+          echo 'RC 0 generated report only'
           kicad-cli sch export netlist --format kicadxml -o review/board.xml hardware/rev-b0/the1darkj-whoop-aio.kicad_sch
           python3 -B validation/review_revision.py
       - name: Verify FC, RF and inhibited power paths against the same export
@@ -57,8 +99,34 @@ jobs:
           set -euo pipefail
           python3 -B firmware/check_fc_resources.py --netlist review/board.xml | tee review/fc.json
           python3 -B rf/verify_integrated.py --native-netlist review/board.xml | tee review/rf.json
+          python3 -B integrated/revb0/rails015/test_paths.py review/board.xml manufacturing/handoff/native-checks/whole-board-erc.json
           python3 -B integrated/revb0/rails015/trace.py review/board.xml manufacturing/handoff/native-checks/whole-board-erc.json > review/rails.json
           python3 -c "import json; r=json.load(open('review/rails.json')); print('Retained errors', r['errors_retained'], 'pin checks', r['pin_checks'], 'missing drivers', r['missing_control_drivers'])"
+      - name: Re-run the three native XML cases skipped on the compiler runner
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$GITHUB_WORKSPACE/validation"
+          python3 -B -m unittest -v validation.test_decoder015.Decoder.test_native_netlist \
+            validation.test_pilot015.Pilot.test_export_and_mutations \
+            validation.test_rf019_replay.Replay.test_native_rejections 2>&1 | tee review/native-tests.log
+          if grep -iq skipped review/native-tests.log; then exit 1; fi
+      - name: Check the separate 40 mm HDI experiment and compare original rules
+        run: |
+          set -euo pipefail
+          d=integrated/revb0/hdi016
+          a=hardware/rev-b0/DRAFT-clock-route-NOT-FOR-FABRICATION.kicad_pcb
+          b=hardware/rev-b0/DRAFT-hdi-escape-NOT-FOR-FABRICATION.kicad_pcb
+          {
+            sha256sum "$a" "$b"
+            python3 -B hardware/route_rev_b0_hdi.py --check
+            python3 -B validation/test_nuron_hdi016.py -v
+            /usr/bin/python3 -B "$d/test_escape_native.py" "$a" "$b"
+            /usr/bin/python3 -B "$d/check_land.py" . --board "$b" --local-microvias 3
+            /usr/bin/python3 -B "$d/check_lasers.py" "$b"
+            python3 -B "$d/compare_rules.py" "$RUNNER_TEMP/controls"
+          } 2>&1 | tee review/hdi.log
+          mkdir review/hdi-controls
+          (cd "$RUNNER_TEMP/controls" && find . -name '*.json' -exec cp --parents {} "$GITHUB_WORKSPACE/review/hdi-controls" \;)
       - name: Run the isolated retained-reset study outside the checkout
         run: |
           set -euo pipefail
@@ -71,12 +139,16 @@ jobs:
           python3 scripts/release_gate.py --phase production >review/production.log 2>&1 || rc=$?
           cat review/production.log
           echo "Production exit code $rc"
-          if test -e manufacturing/production-evidence.json; then
-            test "$rc" = 0
+          if grep -Fq 'Traceback' review/production.log; then exit 1; fi
+          if test "$rc" = 2; then
+            grep -q '^BLOCK: ' review/production.log
+            if ! test -e manufacturing/production-evidence.json; then
+              grep -Fq 'BLOCK: production-evidence.json: missing/invalid JSON:' review/production.log
+            fi
           else
-            test "$rc" = 2
-            grep -Fq 'BLOCK: production-evidence.json: missing/invalid JSON:' review/production.log
-            ! grep -Fq 'Traceback' review/production.log
+            test "$rc" = 0
+            test -s manufacturing/production-evidence.json
+            grep -q '^PASS: evidence files' review/production.log
           fi
       - uses: actions/upload-artifact@v4
         if: always()
