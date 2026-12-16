@@ -71,12 +71,16 @@ jobs:
           python3 scripts/release_gate.py --phase production >review/production.log 2>&1 || rc=$?
           cat review/production.log
           echo "Production exit code $rc"
-          if test -e manufacturing/production-evidence.json; then
-            test "$rc" = 0
+          if grep -Fq 'Traceback' review/production.log; then exit 1; fi
+          if test "$rc" = 2; then
+            grep -q '^BLOCK: ' review/production.log
+            if ! test -e manufacturing/production-evidence.json; then
+              grep -Fq 'BLOCK: production-evidence.json: missing/invalid JSON:' review/production.log
+            fi
           else
-            test "$rc" = 2
-            grep -Fq 'BLOCK: production-evidence.json: missing/invalid JSON:' review/production.log
-            ! grep -Fq 'Traceback' review/production.log
+            test "$rc" = 0
+            test -s manufacturing/production-evidence.json
+            grep -q '^PASS: evidence files' review/production.log
           fi
       - uses: actions/upload-artifact@v4
         if: always()
