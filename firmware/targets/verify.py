@@ -6,6 +6,7 @@ import json
 import re
 import struct
 import subprocess
+from at32_audit import linked_boot
 
 def require(value, error):
     if not value:
@@ -45,13 +46,14 @@ def audit(elf):
     row={'sha256':hashlib.sha256(raw).hexdigest(), 'PT_LOAD':regions}
     if elf.name=='n657-ram.elf':
         nm=subprocess.check_output(['arm-none-eabi-nm',elf],text=True)
-        for symbol in ('tvp_begin','tvp_step','tvp_stop','nv_analyse','nv_accept','vision_probe','stream_probe','tvp_inspect_line','bt656_inspect','nv_start','nv_feed','nv_poll','capture_probe'):
+        for symbol in ('tvp_begin','tvp_step','tvp_stop','nv_analyse','nv_accept','vision_probe','stream_probe','tvp_inspect_line','bt656_inspect','nv_start','nv_feed','nv_poll','nv_queue_start','nv_claim','nv_finish','nv_take','capture_probe'):
             require(len(re.findall(r'^[a-f0-9]+ [Tt] '+symbol+r'$',nm,re.M))==1,'Missing '+symbol)
         require(len(regions)==2 and [r[2] for r in regions]==[5,6] and
                 regions[0][0]==0x24000000 and regions[1][0]%32==0 and regions[1][4]==0,
                 'RAM diagnostic layout drift')
     else:
         nm=subprocess.check_output(['arm-none-eabi-nm',elf],text=True)
+        row['boot']=linked_boot(raw,regions,nm)
         row['io_mask'],at=linked_gpio(raw,regions,nm)
         damaged=bytearray(raw)
         damaged[at+3]|=1

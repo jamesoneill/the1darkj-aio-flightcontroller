@@ -92,7 +92,48 @@ static void test_receiver(void){
   ai_link_receiver_reset(NULL);
   puts("ai_link_receiver: PASS atomic replay/CRC/safety acceptance, 7 safety transitions, silence expiry, no revival, sequence/timestamp wrap, null and zero-output rejection");
 }
+/* FC receiver state survives a companion restart. A change in the
+ * companion's clock or sequence is not authority to reset that state. */
+static void test_restart_and_radio_loss(void){
+  ai_link_safety_t safety={true,true,true,true,true,true,false};
+  ai_link_receiver_t state={0};
+  ai_link_advisory_t advice;
+  uint8_t bytes[AI_LINK_MAX_FRAME];
+  ai_link_frame_t f=advisory(UINT32_MAX-7u);
+  f.seq=42;
+  size_t n=wire_frame(f,bytes);
+  assert(ai_link_receive_advisory(&state,bytes,n,UINT32_MAX-5u,&safety,&advice));
+  for(unsigned i=0;i<256;i++){
+    poison(&advice);
+    assert(!ai_link_receive_advisory(&state,bytes,n,i,&safety,&advice));
+    assert_zero(&advice);
+    assert(!ai_link_current_advisory(&state,i,&safety,&advice));
+    assert_zero(&advice);
+  }
+  f=advisory(256);
+  f.seq=0; /* companion reset, syntactically fresh timestamp */
+  n=wire_frame(f,bytes);
+  poison(&advice);
+  assert(!ai_link_receive_advisory(&state,bytes,n,256,&safety,&advice));
+  assert_zero(&advice);
+  assert(state.sequence.last_sequence==42);
+  f.seq=43;
+  n=wire_frame(f,bytes);
+  assert(ai_link_receive_advisory(&state,bytes,n,257,&safety,&advice));
+  safety.rc_link_present=false;
+  safety.fc_failsafe_active=true;
+  assert(!ai_link_current_advisory(&state,258,&safety,&advice));
+  assert_zero(&advice);
+  safety.rc_link_present=true;
+  safety.fc_failsafe_active=false;
+  assert(!ai_link_current_advisory(&state,259,&safety,&advice));
+  assert_zero(&advice);
+  assert(!ai_link_receive_advisory(&state,bytes,n,260,&safety,&advice));
+  assert_zero(&advice);
+  puts("ai_link_receiver: PASS 256 repeats across clock wrap, sequence rollback, radio loss and failsafe recovery");
+}
 int main(void){
+  test_restart_and_radio_loss();
   test_receiver();
   uint8_t b[AI_LINK_MAX_FRAME]={0}; size_t n=0;
   assert(ai_link_crc16_ccitt((const uint8_t*)"123456789",9)==0x29B1u);

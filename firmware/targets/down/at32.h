@@ -143,7 +143,8 @@ static void nuronRelease(void *p)
 static bool nuronMemory(uint16_t reg, uint8_t *bytes, uint8_t count, bool reading)
 {
     i2c_handle_type *h=&i2cDevice[I2CDEV_2].halHandle->hal;
-    if (i2cBusy(I2CDEV_2,NULL) || !count || count>2) return false;
+    if (i2cBusy(I2CDEV_2,NULL) || !bytes || !count ||
+        (count>2 && !(reading && reg==0x89 && count==NURON_RANGE_BYTES))) return false;
     /* Use the vendor 16-bit memory operation. Betaflight's i2cRead takes
        only an 8-bit index, which would silently alias the model register. */
     /* Per-flag iteration guard, not an elapsed-time guarantee. */

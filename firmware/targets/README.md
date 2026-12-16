@@ -11,6 +11,10 @@ Keep all images off hardware. The configuration is provisional. No target has be
 - The STM32N657 Cortex-M55 diagnostic links a synthetic BT.656 active-line test and CRC in the upstream RAM debug layout. The [decoder probe](../../docs/NURON-DECODER-15.md) adds simulated cold startup, two output-enable checks, timing markers, luma, field boundaries, expiry, rollover and revocation during processing. Separate RX and RW program headers describe the linked sections. Hardware protection, live camera capture, external memory boot and inference are unverified.
 - The [issue 15 flight allocation](../pilot015/betaflight-resources.h) reserves PB8 on U101.45. The target drops the reservation macro after checking it, and its linked pin lookup excludes PB8. Never drive this pin. Direct register writes could bypass the lookup. Independent video and radio operation through fault states still require physical tests.
 
+## B0.3 diagnostic changes
+
+The [AT32 startup and resource review](AT32-REVIEW.md) applies to both variants. The [two-slot N657 queue](n657/CAPTURE.md) is exercised by the synthetic RAM probe. No active sensor feeds the flight controller's navigation or pilot inputs. The [host receive helper](../ai_link.h) is a separate replay model. A companion restart from sequence 42 to zero is rejected. A restart indistinguishable from a valid wrap, a forged fresh timestamp, and missed polling across a complete 32-bit clock period need independent session and timing guarantees. A valid packet alone cannot establish those guarantees.
+
 ## Pilot video contract
 
 Keep the original Rev A5 files as historical inputs. This target uses the [Rev B0 assignment table](../pilot015/pin-resource-allocation.csv). The build records the digests of this table, the resource header, the checker and the native XML. The two allocation files replace the archived PB8 output assignment with a reservation, with updated header notes and links to the [source register](../../rev-a5-source/flight/source-register.md). The separate 10 kΩ R622 substitution is excluded.
@@ -35,7 +39,11 @@ kicad-cli sch export netlist --format kicadxml -o "$work/net.xml" hardware/rev-b
 sh firmware/targets/test.sh "$work/net.xml"
 ```
 
-The checks cover SPI failures, ULD return codes, wraparound, rejected timestamps, lost calibration, arm inhibition and re-priming. The existing FC checker compares 49 U101 pins, 33 resource definitions and four timer rows. The wiring check covers 44 complete signal groups and 57 individual rail connections. It compares all 142 N657 balls with the project pin map, checks the clock supply-bank assignments separately and records the CSV digest. AI_NRST is still a single unsupervised endpoint. It rejects 178 disconnections, 196 decoder faults and 14 pilot fault cases, including the old direct PB8 connection, duplicate or malformed endpoints, populated disable components and the historical pull-up substitution. Those XML checks cannot establish alternate-function correctness, electrical isolation or netlist provenance. Always regenerate XML from the exact checkout.
+The checks cover SPI failures, ULD return codes, wraparound, rejected timestamps, lost calibration, arm inhibition and re-priming. The existing FC checker compares 49 U101 pins, 33 resource definitions and four timer rows. The wiring check covers 50 complete signal groups and 66 individual rail connections. It compares all 142 N657 balls with the project pin map, checks the clock supply-bank assignments separately and records the CSV digest. AI_NRST is still a single unsupervised endpoint. It rejects 202 disconnections, 236 decoder and memory faults and 14 pilot fault cases, including the old direct PB8 connection, duplicate or malformed endpoints, populated disable components and the historical pull-up substitution. Those XML checks cannot establish alternate-function correctness, electrical isolation or netlist provenance. Always regenerate XML from the exact checkout.
+
+## Prototype boot-memory boundary
+
+The native export must match all six U1301 port-2 signals through to U321, the three 10 kΩ pull-ups, both local bypass capacitors and the 3V3_AI_AUX and ground connections. The [project sheet](../../hardware/rev-b0/sheets/06-vision-memory.kicad_sch) identifies U321 as W25Q256JVEIQ PROTOTYPE ONLY, with an empty footprint field. Compare the [Winbond pin assignment](https://www.winbond.com/resource-files/W25Q256JV%20SPI%20RevR%2005042026%20Plus.pdf) against the exact selected package before placement. The [ball map](../../integrated/revb0/13-ai-n657-pinmap.csv) is a connectivity reference. The provisional part, footprint, ROM boot mode, flash power-on state and VDDIO3 electrical mode remain unqualified. Resolve AI_NRST at U1301.C2 and the shared BOOT1/pixel clock at P13 before claiming persistent boot. The RAM probe has no external flash transactions.
 
 ## Cross-build and compare
 
@@ -64,7 +72,7 @@ The CUST and WHOOPB0DEV identifiers are local build values. The code does not re
 
 ## Source and licensing
 
-The standalone diagnostics and test tools use the project MIT licence. The two Betaflight diffs modify upstream source and follow [GPL-3.0-or-later](GPL-3.0.txt). The build restores unified-diff context spaces in bf-nuron.diff. Preserve all upstream notices. No vendor SDK, startup assembly, sensor firmware or linked binaries are bundled.
+The standalone diagnostics and test tools use the project MIT licence. The two Betaflight diffs modify upstream source and follow [GPL-3.0-or-later](GPL-3.0.txt). The build restores unified-diff context spaces in bf-nuron.diff. Preserve all upstream notices. No vendor SDK, startup assembly, sensor firmware or linked binaries are committed. CI retains only two diagnostic ELF files alongside build manifests and licence references. Keep the matching source checkout, pinned upstream and submodules, local patches and scripts with any review copy. Do not redistribute or install those artifacts.
 
 - [Betaflight 2026.12.1 source](https://github.com/betaflight/betaflight/tree/f788303e009a5d3b5f151345db622bd756b0b7e0) supplies the scheduler, AT32 platform and STM32N657 RAM linker and startup files. The builder checks all three required submodule commits against that tree.
 - [PixArt PMW3901MB v1.00, pp. 9–11](https://atta.szlcsc.com/upload/public/pdf/source/20250520/4D9499F68A71D8AC420C60A53D5599FD.pdf) gives transaction timing. Verify the exact burst format and startup sequence for the selected module before binding the adapter.

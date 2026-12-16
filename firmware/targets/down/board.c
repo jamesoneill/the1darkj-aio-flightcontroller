@@ -35,7 +35,7 @@ static bool service(const nuron_transport *io, uint32_t now)
 {
     const pmw_bus *b = &io->spi;
     const uint32_t elapsed = now - changed;
-    uint8_t r[2]={0};
+    uint8_t r[NURON_RANGE_BYTES]={0};
     if (phase != NPH_HELD && elapsed < wait) return true;
     if (phase != NPH_HELD && elapsed > 250000u) return false;
     switch (phase) {
@@ -106,14 +106,11 @@ static bool service(const nuron_transport *io, uint32_t now)
         break;
     }
     case NPH_STATUS:
-        if (!io->read(0x89,r,1)) return false;
+        /* VL53L1X range status through the low range byte. Do not
+           combine a previous tick's status with a new distance. */
+        if (!io->read(0x89,r,NURON_RANGE_BYTES)) return false;
         field=r[0]&31;
-        candidate=0;
-        next(field==9 ? NPH_DISTANCE : NPH_CLEAR,now,0);
-        break;
-    case NPH_DISTANCE:
-        if (!io->read(0x96,r,2)) return false;
-        candidate=(uint16_t)(256u*r[0]+r[1]);
+        candidate=(uint16_t)(256u*r[0x96-0x89]+r[0x97-0x89]);
         next(NPH_CLEAR,now,0);
         break;
     case NPH_CLEAR:

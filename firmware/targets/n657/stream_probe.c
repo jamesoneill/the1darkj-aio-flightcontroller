@@ -170,7 +170,8 @@ static void write_marker(uint8_t *p,unsigned fv,bool end)
 static unsigned pair_test(bool pal, unsigned shift, unsigned fault)
 {
     static uint8_t block[BT625_BYTES*2];
-    static nv_capture c;
+    static nv_queue queue;
+    nv_capture *c=&queue.parser;
     fixture m={.t=(uint64_t)UINT32_MAX-22205,.permit=true};
     const tvp_start_io io={&m,allow,clock_pin,tap_pin,reset_pin,sample_us,read_reg,write_reg};
     tvp_stream s={0};
@@ -181,8 +182,8 @@ static unsigned pair_test(bool pal, unsigned shift, unsigned fault)
     for (unsigned i=0;i<8;i++) tvp_step(&s.decoder);
     unsigned width=pal ? BT625_BYTES : BT525_BYTES, count=pal ? 625 : 525;
     /* Synthetic 64 us per slab, 70 us maximum interval, 50 ms pair budget. */
-    if (nv_start(&c,&s,width-1,70,50000) || nv_start(&c,&s,width,0,50000) ||
-        !nv_start(&c,&s,width,70,fault==8 ? 20000 : 50000)) return 48;
+    if (nv_queue_start(&queue,&s,width-1,70,50000) || nv_queue_start(&queue,&s,width,0,50000) ||
+        !nv_queue_start(&queue,&s,width,70,fault==8 ? 20000 : 50000)) return 48;
     for (unsigned i=0;i<shift;i++) block[i]=16;
     unsigned delivered=0;
     for (unsigned k=0;k<=count*2+2;k++) {
@@ -211,7 +212,7 @@ static unsigned pair_test(bool pal, unsigned shift, unsigned fault)
             case 4: ok=false; break;
             case 5: t++; break;
             case 6: m.t+=7; t=m.t; break;
-            case 7: m.t+=71; if (nv_poll(&c)) return 49; break;
+            case 7: m.t+=71; if (nv_poll(c)) return 49; break;
             case 9: raw[3]^=1; break;
             case 10: write_marker(raw+sav,fv^2,false); break;
             case 11: write_marker(raw,0,true);write_marker(raw+sav,0,false); break;
@@ -225,12 +226,22 @@ static unsigned pair_test(bool pal, unsigned shift, unsigned fault)
             }
         }
         nv_pair pair;
-        nv_status rc=nv_feed(&c,block,n,seq,t,ok,&pair);
+        nv_status rc;
+        if (fault) {
+            /* Keep the parser fault tests independent of the queue. */
+            rc=nv_feed(c,block,n,seq,t,ok,&pair);
+        } else {
+            nv_lease lease;
+            if (!nv_claim(&queue,&lease) || lease.capacity!=n) return 56;
+            for (unsigned i=0;i<n;i++) lease.bytes[i]=block[i];
+            if (!nv_finish(&queue,&lease,n,seq,t,ok)) return 57;
+            rc=nv_take(&queue,&pair);
+        }
         if (rc!=NV_READY && (pair.first_us || pair.end_us || pair.field[0].luma ||
             pair.field[1].luma || pair.field[0].edges_x || pair.field[1].edges_y)) return 50;
         if (rc==NV_REJECT) {
-            if (!fault || c.active || c.complete || c.crop.next ||
-                nv_feed(&c,block,width,seq+1,++m.t,true,&pair)!=NV_REJECT) return 51;
+            if (!fault || c->active || c->complete || c->crop.next ||
+                nv_feed(c,block,width,seq+1,++m.t,true,&pair)!=NV_REJECT) return 51;
             if ((fault==14 || fault==18) &&
                 (m.tap || m.clock || s.decoder.stage!=TVP_FAULT || m.transactions!=5)) return 52;
             if (fault!=8 && k<count-2) return 53;

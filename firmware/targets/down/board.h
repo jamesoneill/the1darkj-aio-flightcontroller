@@ -4,6 +4,8 @@
 #pragma once
 #include "acquire.h"
 
+enum { NURON_RANGE_BYTES = 0x97 - 0x89 + 1 };
+
 typedef struct {
     pmw_bus spi;
     bool (*reset)(bool hold);
@@ -14,7 +16,7 @@ typedef struct {
 enum boot_phase {
     NPH_HELD, NPH_RELEASE, NPH_ID, NPH_RESET, NPH_FLUSH, NPH_PROFILE, NPH_CHECK, NPH_TOF_BOOT, NPH_TOF_ID,
     NPH_TOF_CONFIG, NPH_PRIME, NPH_FIRST, NPH_ACK, NPH_STOP, NPH_VHV, NPH_TEMPERATURE, NPH_START,
-    NPH_POLL, NPH_STATUS, NPH_DISTANCE, NPH_CLEAR, NPH_BUS_FAULT, NPH_ARM_HOLD
+    NPH_POLL, NPH_STATUS, NPH_CLEAR, NPH_BUS_FAULT, NPH_ARM_HOLD
 };
 
 typedef struct {

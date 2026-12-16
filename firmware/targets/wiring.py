@@ -1,4 +1,4 @@
-"""Check the exact Rev B0 PMW, downward ToF, pilot-video and decoder signal groups in KiCad XML."""
+"""Check the exact Rev B0 PMW, downward ToF, pilot-video, decoder and prototype NOR signal groups in KiCad XML."""
 from copy import deepcopy
 import csv
 from pathlib import Path
@@ -13,6 +13,13 @@ SIGNALS = {
     # Any new supervisory driver requires a fresh hardware and firmware review.
     "AI_NRST": "U1301.C2",
     "AI_BOOT0": "R1301.1 U1301.B2",
+    # Candidate XSPIM port 2. Exact nets do not qualify the boot ROM.
+    "FLASH_nCS": "R324.1 U321.1 U1301.D14",
+    "FLASH_CLK": "U321.6 U1301.G15",
+    "FLASH_IO0": "U321.5 U1301.H15",
+    "FLASH_IO1": "U321.2 U1301.K15",
+    "FLASH_IO2": "R325.1 U321.3 U1301.E14",
+    "FLASH_IO3": "R326.1 U321.7 U1301.F15",
     "PMW_CS_N": "IF1.6 R505.2 U101.29 U503.19",
     "PMW_MOTION_N": "IF1.8 U101.39 U503.15",
     "PMW_RESET_N": "IF1.7 R504.2 U101.46 U503.7",
@@ -51,6 +58,9 @@ SIGNALS = {
 }
 RAILS = {"R622.1": "VBAT", "Q620.2": "GND", "R105.2": "GND", "R624.2": "GND"}
 RAILS.update({
+    "U321.8": "3V3_AI_AUX", "U321.4": "GND",
+    "R324.2": "3V3_AI_AUX", "R325.2": "3V3_AI_AUX", "R326.2": "3V3_AI_AUX",
+    "C324.1": "3V3_AI_AUX", "C324.2": "GND", "C325.1": "3V3_AI_AUX", "C325.2": "GND",
     "U301.3": "GND", "U301.4": "3V3_VIDEO", "U301.5": "GND",
     "FB630.1": "+3V3_FC", "FB630.2": "3V3_VIDEO", "U302.3": "GND",
     "R301.2": "GND", "R303.2": "GND", "R306.2": "GND",
@@ -67,6 +77,8 @@ RAILS.update({
     "U302.9": "3V3_AI_AUX", "U303.10": "3V3_AI_AUX", "U304.5": "3V3_AI_MAIN",
 })
 DECODER = {
+    "U321": "W25Q256JVEIQ PROTOTYPE ONLY", "C324": "100nF", "C325": "1uF",
+    "R324": "10k", "R325": "10k", "R326": "10k",
     "R1301": "10k 1% / BOOT0 default low",
     "R301": "75R 1%", "R302": "75R 1%", "R303": "75R 1%", "R304": "75R 1%",
     "R305": "37.4R 1%", "R306": "37.4R 1%", "R309": "10k BOOT1",
@@ -81,7 +93,12 @@ DECODER = {
 }
 BALLS = {"N13": "PB12", "N15": "PB10", "N14": "PB11", "A14": "PE0", "K3": "PF5", "L4": "PF3"}
 BALLS.update({"P13": "PA6", "E12": "PB7", "K1": "PF4", "L14": "PB4(NJTRST)"})
+BALLS.update({"D14": "PN1", "H15": "PN2", "K15": "PN3", "E14": "PN4", "F15": "PN5", "G15": "PN6"})
 ROLES = [
+    ("U321", "1", "CS_N_1", "input"), ("U321", "6", "CLK_6", "input"),
+    ("U321", "5", "IO0_5", "bidirectional"), ("U321", "2", "IO1_2", "bidirectional"),
+    ("U321", "3", "IO2_3", "bidirectional"), ("U321", "7", "IO3_7", "bidirectional"),
+    ("U321", "8", "VCC_8", "power_in"), ("U321", "4", "GND_4", "power_in"),
     ("U304", "3", "GND_3", "power_in"), ("U304", "5", "VCC_5", "power_in"),
     ("U1301", "B2", "BOOT0_B2", "input"), ("U1301", "C2", "NRST_C2", "bidirectional"),
     ("R1301", "1", "A_1", "passive"), ("R1301", "2", "B_2", "passive"),
@@ -213,7 +230,7 @@ def check_groups(tree):
                                        for b, gpio in BALLS.items())):
         node = tree.find(f"./nets/net/node[@ref='{ref}'][@pin='{pin}']")
         if node.get("pinfunction") != function or node.get("pintype") != kind:
-            raise ValueError("Changed function at " + ref + "." + pin)
+            raise ValueError(f"Changed function at {ref}.{pin}: {node.get('pinfunction')}, {node.get('pintype')}")
     return sum(len(group.split()) for group in SIGNALS.values()) + len(RAILS)
 
 
@@ -319,7 +336,7 @@ def test(path):
         value.text = saved
     check_groups(tree)
     print(f"PASS {count} endpoints across {len(SIGNALS)} signal groups and {len(RAILS)} rail pins")
-    print(f"PASS {count} disconnects and {pilot_count} pilot and {tested-count-pilot_count} decoder fault cases")
+    print(f"PASS {count} disconnects and {pilot_count} pilot and {tested-count-pilot_count} decoder and memory fault cases")
     print("PB8 reserved on FC_VIDEO_DISABLE. No physical isolation claim.")
 
 

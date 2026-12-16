@@ -11,6 +11,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 from wiring import PIN_MAP, check_groups
+from at32_audit import source_contract
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -146,7 +147,7 @@ def build_line_probe(bf, out):
     return inventory(out/(name+".elf"),
                      ["Reset_Handler", "bt656_inspect", "ai_link_crc16_ccitt", "self_test_code",
                       "tvp_begin", "tvp_step", "tvp_stop", "nv_analyse", "nv_accept", "vision_probe", "stream_probe", "tvp_inspect_line",
-                      "nv_start", "nv_feed", "nv_poll", "capture_probe", "eepromData"], ["motorDevInit"])
+                      "nv_start", "nv_feed", "nv_poll", "nv_queue_start", "nv_claim", "nv_finish", "nv_take", "capture_probe", "eepromData"], ["motorDevInit"])
 
 
 def main():
@@ -178,7 +179,7 @@ def main():
     result["diagnostic_source_sha256"] = {
         str(f.relative_to(ROOT)): digest(f)
         for f in sorted([*(HERE/"down").glob("*.[ch]"), *(HERE/"n657").glob("*.[ch]"),
-                         HERE/"build.py", HERE/"wiring.py", PIN_MAP, HERE/"verify.py", HERE.parent/"check_fc_resources.py",
+                         HERE/"build.py", HERE/"wiring.py", HERE/"at32_audit.py", PIN_MAP, HERE/"verify.py", HERE.parent/"check_fc_resources.py",
                          *(HERE.parent/name for name in ("ai_link.h", "ai_link.c",
                                                          "tvp5150_start.h", "tvp5150_start.c",
                                                          "flow_velocity.h", "flow_velocity.c"))])
@@ -199,6 +200,8 @@ def main():
                                  for line in (HERE/"bf-nuron.diff").read_text().splitlines()))
         call(bf, "git", "apply", "--check", str(patch))
         call(bf, "git", "apply", str(patch))
+        result["at32"] = source_contract(bf)
+        print(json.dumps(result["at32"], sort_keys=True), flush=True)
         for relative in ("firmware/targets/configs/"+BOARD+"/config.h",
                          "firmware/pilot015/betaflight-resources.h"):
             dest = root / "local" / relative

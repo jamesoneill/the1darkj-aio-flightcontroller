@@ -1,0 +1,97 @@
+name: Nuron diagnostic builds
+on:
+  pull_request:
+    branches: [integration]
+    paths: ['firmware/**', 'hardware/rev-b0/**', '.github/workflows/nuron-targets.yml']
+  push:
+    branches: [integration]
+    paths: ['firmware/**', 'hardware/rev-b0/**', '.github/workflows/nuron-targets.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
+    env:
+      KICAD: ghcr.io/kicad/kicad:10.0.8@sha256:3f4a01786dfbe803a65f345c3342b765db9add913f5e9448f8356793714ddc34
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Record checkout and run host tests
+        run: |
+          OUT="$RUNNER_TEMP/diag"
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+          mkdir -p "$OUT"
+          {
+            git show -s --format='%H %T'
+            git status --porcelain
+            gcc --version
+            python3 --version
+            make --version
+            echo "$KICAD"
+          } | tee "$OUT/source.txt"
+          gcc -std=c11 -pedantic -Wall -Wextra -Werror -O2 -fsanitize=undefined -fno-sanitize-recover=all firmware/ai_link.c firmware/test_ai_link.c -o "$RUNNER_TEMP/rx"
+          "$RUNNER_TEMP/rx" | tee "$OUT/advice.log"
+          gcc -std=c11 -pedantic -Wall -Wextra -Werror -O2 -fsanitize=undefined -fno-sanitize-recover=all firmware/ai_link.c firmware/test_ai_link_fuzz.c -o "$RUNNER_TEMP/fuzz"
+          "$RUNNER_TEMP/fuzz" | tee "$OUT/advice-fuzz.log"
+          python3 -B -m unittest discover -s validation -p test_fc_resources.py -v 2>&1 | tee "$OUT/fc-tests.log"
+          sh firmware/targets/test.sh 2>&1 | tee "$OUT/host.log"
+      - name: Bind to the native schematic
+        run: |
+          cli() {
+            docker run --rm --network none --user 0:0 -v "$GITHUB_WORKSPACE:/repo:ro" -v "$OUT:/out" --entrypoint kicad-cli "$KICAD" "$@"
+          }
+          cli version | tee "$OUT/kicad.txt"
+          test "$(cat "$OUT/kicad.txt")" = '10.0.8'
+          cli sch export netlist --format kicadxml -o /out/net.xml /repo/hardware/rev-b0/the1darkj-whoop-aio.kicad_sch
+          sh firmware/targets/test.sh "$OUT/net.xml" 2>&1 | tee "$OUT/native.log"
+      - name: Verify the Arm archive before extracting
+        run: |
+          cd "$RUNNER_TEMP"
+          name=arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi.tar.xz
+          curl -fsSL --proto '=https' --retry 2 -o "$name" "https://developer.arm.com/-/media/Files/downloads/gnu/13.3.rel1/binrel/$name"
+          echo "95c011cee430e64dd6087c75c800f04b9c49832cc1000127a92a97f9c8d83af4  $name" | tee "$OUT/arm.sha256" | sha256sum -c -
+          mkdir arm
+          tar -xf "$name" --strip-components=1 -C arm
+          echo "$RUNNER_TEMP/arm/bin" >> "$GITHUB_PATH"
+      - name: Verify upstream and perform two isolated builds
+        run: |
+          test "$(command -v arm-none-eabi-gcc)" = "$RUNNER_TEMP/arm/bin/arm-none-eabi-gcc"
+          arm-none-eabi-gcc --version | tee "$OUT/compiler.txt"
+          git clone https://github.com/bitcraze/Bitcraze_PMW3901.git "$RUNNER_TEMP/pmw"
+          git clone https://github.com/stm32duino/VL53L1X.git "$RUNNER_TEMP/vl"
+          python3 -B firmware/targets/tests/check_tables.py "$RUNNER_TEMP/pmw" "$RUNNER_TEMP/vl" | tee "$OUT/sensors.log"
+          git clone --branch 2026.12.1 --depth 1 https://github.com/betaflight/betaflight.git "$RUNNER_TEMP/bf"
+          test "$(git -C "$RUNNER_TEMP/bf" rev-parse HEAD)" = f788303e009a5d3b5f151345db622bd756b0b7e0
+          git -C "$RUNNER_TEMP/bf" submodule update --init --depth 1 -- src/config lib/modules/mavlink lib/modules/dronecan/libcanard
+          for run in b1 b2; do
+            python3 -B firmware/targets/build.py --bf "$RUNNER_TEMP/bf" --netlist "$OUT/net.xml" --out "$OUT/$run" --jobs 4 2>&1 | tee "$OUT/$run.log"
+          done
+          python3 -B firmware/targets/verify.py "$OUT/b1" "$OUT/b2" | tee "$OUT/elf-audit.json"
+          cp firmware/targets/{README.md,GPL-3.0.txt} "$OUT/"
+      - name: Preserve comparison evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nuron-reports-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/diag/
+            !${{ runner.temp }}/diag/**/*.elf
+          if-no-files-found: error
+      - name: Keep the two verified diagnostic outputs only
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostics-never-flash-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/diag/b1/fc-null.elf
+            ${{ runner.temp }}/diag/b1/n657-ram.elf
+            ${{ runner.temp }}/diag/GPL-3.0.txt
+            ${{ runner.temp }}/diag/README.md
+            ${{ runner.temp }}/diag/source.txt
+            ${{ runner.temp }}/diag/b1/manifest.json
+          if-no-files-found: error
