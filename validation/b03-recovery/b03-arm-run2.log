@@ -1,0 +1,17 @@
+warning: source repository is shallow, ignoring --local
+warning: --local is ignored
+warning: source repository is shallow, ignoring --local
+warning: --local is ignored
+warning: source repository is shallow, ignoring --local
+warning: --local is ignored
+warning: source repository is shallow, ignoring --local
+warning: --local is ignored
+text	   data	    bss	    dec	    hex	filename
+   7384	      0	  22432	  29816	   7478	n657-ram.elf 
+sha256 52ff966a58aca32405184208510eb9ae16badbffccab40db968943ea6ecc3d18
+text	   data	    bss	    dec	    hex	filename
+ 484798	   6008	  67700	 558506	  885aa	fc-null.elf 
+sha256 b19cffca837c3ff75091353be50e7faa9131228338d1b359590e2d761aa31d82
+text	   data	    bss	    dec	    hex	filename
+ 505271	   6160	  75128	 586559	  8f33f	fc-resources.elf 
+sha256 40a5589f885451ebe883d90644dda347a49fd6b99fafaf2e9a51e5ee3fb502de

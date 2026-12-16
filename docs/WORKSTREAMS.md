@@ -1,5 +1,7 @@
 # Agent workstreams - current engineering plan
 
+**15 December 2026:** Read [the current recovery and validation status](PROJECT-STATUS-2026-12-15.md) before the historical entries below. The independently reviewed source candidate preserves all five public follow-up PRs and the compatible B0.3 software changes. New power-circuit work stays on its own branch. Main and the fabrication gate require their separate approvals.
+
 **13 December 2026.** Read the [current Nuron AIO Whoop decision and evidence register](NURON-B0.md) first. PR 2 has reached main. The detailed lane history below describes the earlier integration period.
 
 Snapshot: 11 December 2026. Coordination issue: [#8](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/8). Baseline: `integration` at `532f879f7d58da1a831ba4c8ba548c7789764eaf`.

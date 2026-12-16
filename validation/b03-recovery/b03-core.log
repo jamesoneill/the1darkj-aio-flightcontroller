@@ -1,0 +1,20 @@
+PASS GCC / Wasm / JS receiver parity 5243 steps, age boundaries, wrap, safety and malformed frames
+PASS fault at t=10ms expected pilot checksum actual pilot checksum at 10000 us, pilot video true
+PASS fault at t=10ms expected pilot replay actual pilot replay at 10000 us, pilot video true
+PASS fault at t=10ms expected pilot flow invalid actual pilot flow invalid at 10000 us, pilot video true
+PASS fault at t=10ms expected pilot range invalid actual pilot range invalid at 10000 us, pilot video true
+PASS fault at t=10ms expected failsafe radio lost actual failsafe radio lost at 10000 us, pilot video true
+PASS fault at t=10ms expected failsafe battery low actual failsafe battery low at 10000 us, pilot video true
+PASS fault at t=10ms expected failsafe FC failsafe actual failsafe FC failsafe at 10000 us, pilot video true
+PASS fault at t=10ms expected pilot AI power off actual pilot AI power off at 10000 us, pilot video true
+PASS fault at t=10ms expected pilot AI power off actual pilot AI power off at 10000 us, pilot video true
+PASS fault at t=10ms expected pilot AI power off actual pilot AI power off at 10000 us, pilot video true
+PASS fault at t=10ms expected pilot AI video lost actual pilot AI video lost at 10000 us, pilot video true
+PASS fault at t=10ms expected pilot AI video lost actual pilot AI video lost at 10000 us, pilot video false
+PASS fault at t=10ms expected pilot AI video lost actual pilot AI video lost at 10000 us, pilot video true
+PASS freeze expected reject first poll after 100000 us, actual 110000 us, residual m/s 0.04548517871014286
+PASS malformed pilot inputs revoke authority with no silent reactivation
+PASS assist toggle, disarm, delayed responses, invalid policy output, pilot override, reset
+PASS 341 samples, open-loop active integrals mm and actual motion m {"plain":{"fwd":3000,"back":3000,"peak":2.8681879852193823,"cleared":1,"end":0.000017809649579933078,"sha256":"57cc6b638af07ab661b22602c4fa78ed97566b379841cb11fe73631b22fd0add"},"reduced":{"fwd":1500,"back":1500,"peak":1.436857888945458,"cleared":1,"end":0.000008477009955777336,"sha256":"80ff9703ec1964ac5cbe07d9f7d7a6184f956bce4106fbbab3fbcc05441a9cf6"},"broken":{"fwd":2640,"back":3000,"peak":2.510256536162481,"cleared":19,"end":-0.35791690541087173,"sha256":"0e14aff52e51d8ddfd6a97ba031261c69b13f6ebea84872f51315a753dd6753e"},"closed":{"fwd":3046.7000000000003,"back":3039.399999999999,"peak":2.8593488015189177,"cleared":19,"end":-0.01032679627992583,"sha256":"e4d81c525e4c52954c32c01a82cc550b6b48051e18cdd9953904446b9d12cfa9"}}
+PASS virtual pad with 2 m/s crosswind, error m 0.06753805929309678
+PASS manual control after texture loss, walls/ground, multi-rate sensors, IMU, load and 1S2P sag

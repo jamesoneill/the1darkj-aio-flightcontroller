@@ -1,5 +1,7 @@
 # the1DarkJ Nuron • AIO Whoop
 
+**Current checkpoint: 15 December 2026.** See [the recovered source, fresh builds and unresolved hardware blockers](PROJECT-STATUS-2026-12-15.md). The 13 December design and simulation description below remains historical evidence for its own source snapshot.
+
 13 December 2026 • Rev B0 • [Coordination issue 8](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/8)
 
 **Nuron Studio** lets you program the advisory side of a virtual AIO Whoop. The flight controller checks each suggestion. Move a stick to reclaim control. The training model has no physical outputs.

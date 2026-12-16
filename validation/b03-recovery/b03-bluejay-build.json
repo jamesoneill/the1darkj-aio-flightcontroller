@@ -1,0 +1,89 @@
+{
+  "assembler_sha256": "0b45d13387f5c7f5b99f79c323b999edb65282d1025081d39067154b2d013063",
+  "bluejay_src_tree": "2a7dc8bc85a735c7deddf8f827a162af1f7a894a",
+  "board": {
+    "bluejay": "0368d114b72f3939ea49c671b199bf0d13d9079d",
+    "candidate": "A/X",
+    "mapped_esc_signal_pins_per_copy": {
+      "RX": 17,
+      "VNEUT": 18,
+      "BEMF_A": 19,
+      "A_COM": 13,
+      "A_PWM": 14,
+      "BEMF_B": 1,
+      "B_COM": 10,
+      "B_PWM": 11,
+      "BEMF_C": 20,
+      "C_COM": 8,
+      "C_PWM": 9
+    },
+    "copies": 4,
+    "bridges": 12,
+    "topology_check": true,
+    "deadtime": null,
+    "pwm": null,
+    "electrical_qualification": false,
+    "board_target_built": false,
+    "physical_validation": false,
+    "fabrication_approval": false,
+    "netlist_sha256": "7460b59ede2a9e61634106aa1c3f0da9a18acf764a217aa5b23675e9d8bb7d17"
+  },
+  "comparison_only": {
+    "5_24": {
+      "entry": "0xeff",
+      "off": "0x480",
+      "populated_bytes": 5325,
+      "memory_sha256": "1cde4ed1ec80159efd627ef5dfa7b2937b5e8be319c1ba2c9650bfe60b50b911",
+      "input_files": 20,
+      "lowered_sha256": "413311072189297119d70052dff40a2f87491c860a255d6f6eba0fd489d553ea",
+      "listing_sha256": "65d4449297486d668a3f496fe6e5647ae52a2108397e80bcabddd95d8c38519d",
+      "hex_sha256": "75e78edb7542af64ea6a93d76a93f0b78372655cec7ae735a43886dd7624450c",
+      "reference_sha256": "ea861f300bdfc12bfaf3f88d82c53ba4610039b83f160f131725b573f7e0865b",
+      "identical_builds": 2,
+      "all_addresses_and_bytes_match": true
+    },
+    "10_48": {
+      "entry": "0xf04",
+      "off": "0x487",
+      "populated_bytes": 5330,
+      "memory_sha256": "0ab637a08e7c436df04db43364ccd92804fc542742e5efe7b7c135fc93b6b241",
+      "input_files": 20,
+      "lowered_sha256": "9aa2865e566663a44d04d944c2051e502b99624e122f6a90b98f688b938ecd5c",
+      "listing_sha256": "7a7cc087a28fa00a522a500f3f63f529cf2f4ce6922bdd5312990044340dae24",
+      "hex_sha256": "667f397d3dc8675da60ec9d84867106d8a4b9ecc777069b2178c5d13e2255106",
+      "reference_sha256": "d93e9be4985ed21866c4e3e802c991a825d6d724e5956e88e376912ed1e8307a",
+      "identical_builds": 2,
+      "all_addresses_and_bytes_match": true
+    },
+    "20_96": {
+      "entry": "0xee8",
+      "off": "0x470",
+      "populated_bytes": 5302,
+      "memory_sha256": "bbc255f33f61f5838f994ff673bb0fe5cb55c00c56ac2a6d630ab2dff80fd56d",
+      "input_files": 20,
+      "lowered_sha256": "9d3ba651bb630b582768ef514c51bf440a32c8df77ae53ca614ef391cc6f6b49",
+      "listing_sha256": "28730f90cd12463b2ef9c539991c7ea28053658a545ddaf5548ff270350facf4",
+      "hex_sha256": "bb8a4afae532facdf572c7f0eafc64ed3d3aa6a992072ca69d7407da5912b75b",
+      "reference_sha256": "d85d735d5472469cb9c3114a99a22946186d9a679250dd39ed51f4b5f3061c30",
+      "identical_builds": 2,
+      "all_addresses_and_bytes_match": true
+    },
+    "120_24": {
+      "entry": "0xeff",
+      "off": "0x480",
+      "populated_bytes": 5325,
+      "memory_sha256": "5ee1053236e0a38046849e5cf5a537066aab3d622e7ac4c42bd445cd1cb44b72",
+      "input_files": 20,
+      "lowered_sha256": "4d772f8c5ce3cebb70cf94f11d0e37ebd69dab01f1e67f609482683d3748af57",
+      "listing_sha256": "aa0755e6ac797d5cd766978d499849b8d01c2b2ecbc45d277ec3ee642168cce7",
+      "hex_sha256": "6970053b2a9bf51405c18c9296693cbc4ab5054a35e72841c68ec4ef31281da5",
+      "reference_sha256": "59cb26f3bf0f4c04fc25c32f6f48bebd00e7e73ec43f2485760007f884030b9e",
+      "identical_builds": 2,
+      "all_addresses_and_bytes_match": true
+    }
+  },
+  "selected_pwm": null,
+  "selected_deadtime": null,
+  "approved_for_flash": false,
+  "qualified_board_target": false
+}

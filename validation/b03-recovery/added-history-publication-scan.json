@@ -1,0 +1,1333 @@
+{
+  "base": "89fda76c41a96b7b2acd956c9f39bcdcfb1c56fb",
+  "heads": [
+    "2f184666408cb2217099d02b7d3bb993478686e3",
+    "2743a95d7f3d7543aa0ccfcd0cd2c6e43fd43db6",
+    "36e203e5d1148878fbf9eca72aea8dd63eaf10d7",
+    "ff543b6e7d2d894fdcdba56c7175abd22a74cf50",
+    "2289d70d08494bff104cb44ae0c6e21dbf97c89e",
+    "7a7a78e90f30cc20f8a93612c045e70e34803b60"
+  ],
+  "new_commits": [
+    "2f184666408cb2217099d02b7d3bb993478686e3",
+    "b99faab2e1e7938add478791e718d331715846c7",
+    "8a2fcebd480a6099a29fb2d5c9ac5f8d2cfb159d",
+    "0ffdffb0eac2de4704d13ee38b6d56b7f6360c91",
+    "df625230d8010e2b4e84268590d445334870342e",
+    "69562cb5dad23f98b1c7d0de334a6979065cc4d3",
+    "7a7a78e90f30cc20f8a93612c045e70e34803b60",
+    "2289d70d08494bff104cb44ae0c6e21dbf97c89e",
+    "6e325318d0035bb927c55fd7f08af2066986532c",
+    "2743a95d7f3d7543aa0ccfcd0cd2c6e43fd43db6",
+    "36e203e5d1148878fbf9eca72aea8dd63eaf10d7",
+    "ff543b6e7d2d894fdcdba56c7175abd22a74cf50",
+    "04f5436f4a82c4d58617fef8da74811954858482",
+    "2fee6d2d142a23f36849c6f068822e1c683ece2c",
+    "7ede4fca04c39281efc3f433bbf7eb58e811da63",
+    "1f8386ab21b173ae6534aba6b0d430ba6134bc41",
+    "9adb418c40d21e44ed96ac84cbc7689da4b3ffd6"
+  ],
+  "commit_count": 17,
+  "new_blob_count": 259,
+  "secret_pattern_hits_no_values": [],
+  "private_study_sha_hits": [],
+  "binary_blobs": [],
+  "large_blobs": [],
+  "blobs": [
+    {
+      "oid": "9e0cf3eaca9725f617e82dfafb9d3ceecb4998d3",
+      "path": "README.md",
+      "bytes": 5528
+    },
+    {
+      "oid": "35218c1d5625ae2d7e0870b767566db2cc14737a",
+      "path": "docs/ESC-SCHEMATIC-17.md",
+      "bytes": 2106
+    },
+    {
+      "oid": "a64bd9b5020fd6cee8db6948bc91c930109de8cf",
+      "path": "docs/NURON-B0.md",
+      "bytes": 2841
+    },
+    {
+      "oid": "fc3dbc69f2c3048604b12896eef9e423963e7261",
+      "path": "docs/SETUP-QUICKSTART.md",
+      "bytes": 1178
+    },
+    {
+      "oid": "5700d04c2a4d672371fa80f1a7ef8788335ed6e7",
+      "path": "docs/WORKSTREAMS.md",
+      "bytes": 14755
+    },
+    {
+      "oid": "de6f11aa8d27789b3fda6d3ee577839369904fec",
+      "path": "esc/generate_esc4.py",
+      "bytes": 14175
+    },
+    {
+      "oid": "401471dd942ce28a248fbdd3bea3a976f10211e1",
+      "path": "esc/test_grid017.py",
+      "bytes": 3091
+    },
+    {
+      "oid": "afc742113d93ec6a2013626f06b78633d6936676",
+      "path": "esc/the1darkj-esc4-rev-a6.kicad_sch",
+      "bytes": 253050
+    },
+    {
+      "oid": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "path": "firmware/targets/GPL-3.0.txt",
+      "bytes": 35149
+    },
+    {
+      "oid": "503e9736b30c68db8c6dd2f13604edc5e4cb2bfe",
+      "path": "firmware/targets/README.md",
+      "bytes": 6236
+    },
+    {
+      "oid": "bd5e78d364338c6e56e7f637fddaac970a26e19a",
+      "path": "firmware/targets/bf-local.diff",
+      "bytes": 1549
+    },
+    {
+      "oid": "fa422a3d6f1541b913809b2179dae9cc6e6cba92",
+      "path": "firmware/targets/bf-nuron.diff",
+      "bytes": 4539
+    },
+    {
+      "oid": "1c65eff7adc6a100e069f12d89b5794333c8b229",
+      "path": "firmware/targets/build.py",
+      "bytes": 9814
+    },
+    {
+      "oid": "32cad9497bb11cf215af6f48316391b572e55999",
+      "path": "firmware/targets/configs/WHOOPB0DEV/config.h",
+      "bytes": 884
+    },
+    {
+      "oid": "98e4c2d6a8a52bdff8387ef9ee9cad4f8cdcf69d",
+      "path": "firmware/targets/down/acquire.c",
+      "bytes": 3949
+    },
+    {
+      "oid": "38ffc432964075c2ba24cb49f9b652cdac46bb45",
+      "path": "firmware/targets/down/acquire.h",
+      "bytes": 1852
+    },
+    {
+      "oid": "77fe2294003cd2e8e03177f94a8372110a2fa276",
+      "path": "firmware/targets/down/down_task.c",
+      "bytes": 2144
+    },
+    {
+      "oid": "ddc0ae36123fc70f5e8ef7168d2fd9ad46b54097",
+      "path": "firmware/targets/down/down_task.h",
+      "bytes": 972
+    },
+    {
+      "oid": "d4a21c105ceb5655f5bcdd0dde1f50ebdd36a089",
+      "path": "firmware/targets/down/test.c",
+      "bytes": 3617
+    },
+    {
+      "oid": "5307dd4fffa93f38ec5baaebd97d94c3380843f9",
+      "path": "firmware/targets/down/test_task.c",
+      "bytes": 2817
+    },
+    {
+      "oid": "0cb698627e7c9c59ba630621ec6e2ee0d9cb54e2",
+      "path": "firmware/targets/n657/line.c",
+      "bytes": 1318
+    },
+    {
+      "oid": "e01ae8edcb91e3e43439da4f4e866ea7f787e108",
+      "path": "firmware/targets/n657/line.h",
+      "bytes": 659
+    },
+    {
+      "oid": "c855fdc0316b6fa3cbb9f9699bd00faf60c3b5d6",
+      "path": "firmware/targets/n657/selftest.c",
+      "bytes": 2065
+    },
+    {
+      "oid": "31cb20578ad6929613dc2ee67d33a184b15fc36f",
+      "path": "firmware/targets/test.sh",
+      "bytes": 919
+    },
+    {
+      "oid": "7cbba827239f3212a13a5c75a01040a78a30362d",
+      "path": "firmware/targets/verify.py",
+      "bytes": 4051
+    },
+    {
+      "oid": "20edfa5410ef59b46f3598c3dedd81e378b14915",
+      "path": "firmware/targets/wiring.py",
+      "bytes": 2569
+    },
+    {
+      "oid": "04dc5e7e1e5262c7172bd8551f6d567f58d30c7b",
+      "path": "hardware/assemble_rev_b0.py",
+      "bytes": 10356
+    },
+    {
+      "oid": "8e775adb1d880e54a9e9b2569e4f6cc1572ed1a1",
+      "path": "hardware/rev-b0/sheets/07-four-esc.kicad_sch",
+      "bytes": 267946
+    },
+    {
+      "oid": "0de7a125ad7ad0dc77af441267d73d3258105ab4",
+      "path": "integrated/07-four-esc.kicad_sch",
+      "bytes": 262066
+    },
+    {
+      "oid": "d07bf1816165bcbc11f8bae2b8e938a7cf18f3f8",
+      "path": "integrated/integration-audit.json",
+      "bytes": 4338
+    },
+    {
+      "oid": "5fa14f566fc0b4534a8b104afae7bf1d2c0c61bc",
+      "path": "integrated/sexpr_audit.py",
+      "bytes": 3709
+    },
+    {
+      "oid": "81544b7a9b2ba503486b9daf17db2b9b57ed4685",
+      "path": "mechanical/nuron_returns/README.md",
+      "bytes": 3262
+    },
+    {
+      "oid": "f4201edfd5c4aada2d3b5ddba6c0eba1dddf48e7",
+      "path": "mechanical/nuron_returns/return_path.py",
+      "bytes": 5960
+    },
+    {
+      "oid": "e73cc6280122dc6040930823d0f1d2ea8102f75f",
+      "path": "mechanical/nuron_returns/verify.py",
+      "bytes": 3765
+    },
+    {
+      "oid": "956bc1de7dcf0fda83b377f63e77c95a3889c147",
+      "path": "rf/NURON-RX-19.md",
+      "bytes": 4115
+    },
+    {
+      "oid": "6f7e0f9b873f0f1b4dec2da85bb48144385a9f49",
+      "path": "rf/build019-requirements.txt",
+      "bytes": 378
+    },
+    {
+      "oid": "d9e02d5decc476471e9bb78a0a8ef9f4ff25e96a",
+      "path": "rf/build019.py",
+      "bytes": 8399
+    },
+    {
+      "oid": "f4a14d97894c5195b0012facb839457f9b27ab57",
+      "path": "rf/target019.lock.json",
+      "bytes": 1343
+    },
+    {
+      "oid": "2768834d230afaf20c247ca16c585a53126700a4",
+      "path": "rf/target019.py",
+      "bytes": 8749
+    },
+    {
+      "oid": "41598b64e1436179b35871c05f10d92448cf4150",
+      "path": "simulator/README.md",
+      "bytes": 7237
+    },
+    {
+      "oid": "e8070ae234499f7d27a7682a81c7e31c3d06795a",
+      "path": "simulator/build.py",
+      "bytes": 3596
+    },
+    {
+      "oid": "50622bce8c5847c1d6e39ca92758733b4e4a0eee",
+      "path": "simulator/core/README.md",
+      "bytes": 9679
+    },
+    {
+      "oid": "384648e2245729bce35ee17cb7b7651f3a52db55",
+      "path": "simulator/core/build_receiver.py",
+      "bytes": 1834
+    },
+    {
+      "oid": "cba3902819afcdfa6fb1defb16c45acd4414ff77",
+      "path": "simulator/core/flight.js",
+      "bytes": 18059
+    },
+    {
+      "oid": "efa37f3c668b3abb13f7fed81d0818d4006584e1",
+      "path": "simulator/core/freestanding/string.h",
+      "bytes": 262
+    },
+    {
+      "oid": "fc3e719f0ba06d8511088c276a8e2b20f3b47f79",
+      "path": "simulator/core/port.c",
+      "bytes": 2510
+    },
+    {
+      "oid": "bc82b02090c2c4263dfc0489d0fce09be8b838d1",
+      "path": "simulator/core/receiver.js",
+      "bytes": 2298
+    },
+    {
+      "oid": "f3bf8889524fb8c89883907c03f63aff095fc458",
+      "path": "simulator/core/test.cjs",
+      "bytes": 12047
+    },
+    {
+      "oid": "9cc385862952a4e73189cc513e4a62cd35f932ac",
+      "path": "simulator/scene/actors.js",
+      "bytes": 11022
+    },
+    {
+      "oid": "0a21953d4591b0cba1eb8de651027f07a2170c81",
+      "path": "simulator/scene/buildings.js",
+      "bytes": 13898
+    },
+    {
+      "oid": "ac4a64b9d8ed90726d420726c43b7e028a759107",
+      "path": "simulator/scene/check.cjs",
+      "bytes": 2134
+    },
+    {
+      "oid": "fc6ad027024f1608c243f3dd1c551fae9020784a",
+      "path": "simulator/scene/renderer.js",
+      "bytes": 10193
+    },
+    {
+      "oid": "d7590b816fc0f8fb6f895f852811f65de8900873",
+      "path": "simulator/scene/street.js",
+      "bytes": 9242
+    },
+    {
+      "oid": "84ff27c1e0edf8ca6378abf2007f1714a756c8ff",
+      "path": "simulator/scene/world.js",
+      "bytes": 682
+    },
+    {
+      "oid": "5082e67be6070f66ca273dd1ac3e3e723325d3e5",
+      "path": "simulator/sdk/example.c",
+      "bytes": 293
+    },
+    {
+      "oid": "ae739012a759c77fbefad6d2f4d4a4ccd24a217d",
+      "path": "simulator/sdk/example.py",
+      "bytes": 357
+    },
+    {
+      "oid": "b94a3e843f4e4a43f03111a30e8d320d3877e898",
+      "path": "simulator/sdk/exercise.policy",
+      "bytes": 193
+    },
+    {
+      "oid": "65ab1368efdce0e3d59bdde77f2e35bf3201717e",
+      "path": "simulator/sdk/headless.cjs",
+      "bytes": 4851
+    },
+    {
+      "oid": "1dbe71b669185d431693b2f4789f2aace687ca0a",
+      "path": "simulator/sdk/out-and-back.json",
+      "bytes": 57777
+    },
+    {
+      "oid": "8c3e498281a401c15870ec997d7fca8beb1e0141",
+      "path": "simulator/sdk/policy.js",
+      "bytes": 3261
+    },
+    {
+      "oid": "edde71a904a99296ac36f30114aa7885fb4b81bf",
+      "path": "simulator/sdk/tests.cjs",
+      "bytes": 3292
+    },
+    {
+      "oid": "50efd7b18528071f89d6067ec23e4231e7efecc0",
+      "path": "simulator/sdk/whoop.h",
+      "bytes": 1126
+    },
+    {
+      "oid": "4a833df36d593c016edc63a0e43031318ad6fe6b",
+      "path": "simulator/studio/app.js",
+      "bytes": 16195
+    },
+    {
+      "oid": "5ae2b1e939167b088b9801350261486b557280f4",
+      "path": "simulator/studio/browser_smoke.py",
+      "bytes": 3479
+    },
+    {
+      "oid": "ceefb3d18dc60cb395cabd2ab48f210221c920ed",
+      "path": "simulator/studio/explorer_test.py",
+      "bytes": 1990
+    },
+    {
+      "oid": "14f47b0f59e7909aea462908b793db69d3d664ab",
+      "path": "simulator/studio/index.html",
+      "bytes": 6523
+    },
+    {
+      "oid": "f1ef4b6bb8f7fb49daccc9ff1b8c3ec99d7d40fc",
+      "path": "simulator/studio/style.css",
+      "bytes": 6293
+    },
+    {
+      "oid": "5ef960f7d7248deb0b4c14002e312396a3fa4d7d",
+      "path": "simulator/test.sh",
+      "bytes": 322
+    },
+    {
+      "oid": "28340ae5e4b80e10ee6673dffbc31fda7a2d0081",
+      "path": "validation/b0-assembly-static.json",
+      "bytes": 26979
+    },
+    {
+      "oid": "785025be65e5851b5eb8e275e659f05c4d32eba8",
+      "path": "validation/fixtures/esc-019-overlap.sexpr",
+      "bytes": 767
+    },
+    {
+      "oid": "d984ce313a09b12fe33da36084262afb3819b87e",
+      "path": "validation/fixtures/issue017-schematic.json",
+      "bytes": 397543
+    },
+    {
+      "oid": "1694e1df533aea1a8adb07d5ed5cad152313cb6c",
+      "path": "validation/power_review003.py",
+      "bytes": 2147
+    },
+    {
+      "oid": "23dd7ac40484e5bbd6e17af9e337f919c9537b62",
+      "path": "validation/run_a7.py",
+      "bytes": 6559
+    },
+    {
+      "oid": "01d33e6c7cf8ccff152443ac676fb129da18a091",
+      "path": "validation/test_rf019_replay.py",
+      "bytes": 4165
+    },
+    {
+      "oid": "285f5b11e139c0c0b176fdc12f65c57218243f20",
+      "path": "validation/test_schematic_geometry.py",
+      "bytes": 2803
+    },
+    {
+      "oid": "c359989cbd6721dab558d47b7cbfab0eb233c365",
+      "path": "docs/NURON-B0.md",
+      "bytes": 3149
+    },
+    {
+      "oid": "b1c4250bc7d39d1a2d8af2b9085b0703d43152ea",
+      "path": "docs/NURON-CLOCK-15.md",
+      "bytes": 5109
+    },
+    {
+      "oid": "a625a608784dfe54fa853c23e930d3dfe6115301",
+      "path": "docs/NURON-DECODER-15.md",
+      "bytes": 6157
+    },
+    {
+      "oid": "5e6ce78f9e09e47bea94b45350ec407f534bc89a",
+      "path": "docs/NURON-HDI-16.md",
+      "bytes": 3583
+    },
+    {
+      "oid": "a49b7e2d24bf0c7124469648c3347dcf6c320c11",
+      "path": "docs/NURON-PILOT-15.md",
+      "bytes": 3150
+    },
+    {
+      "oid": "bb91f5d9fed13a97edf5845caf2658b1c40c3670",
+      "path": "firmware/README.md",
+      "bytes": 3753
+    },
+    {
+      "oid": "e098f6e06e68dc0d88cdddd00524a204279aec75",
+      "path": "firmware/check_fc_resources.py",
+      "bytes": 7939
+    },
+    {
+      "oid": "20c147c588aab2834fd340ac31f381e59ec3f359",
+      "path": "firmware/pilot015/betaflight-resources.h",
+      "bytes": 4147
+    },
+    {
+      "oid": "b3bf13e6a1baefbb938779483acdbe0be079f48b",
+      "path": "firmware/pilot015/pin-resource-allocation.csv",
+      "bytes": 9067
+    },
+    {
+      "oid": "89cf85cb168894f1b8a1b324c73607ba00bd0825",
+      "path": "firmware/targets/README.md",
+      "bytes": 7695
+    },
+    {
+      "oid": "7094ea30776830dc109da1cb210cd33a6f1e3e63",
+      "path": "firmware/targets/build.py",
+      "bytes": 10356
+    },
+    {
+      "oid": "002db55ea514299b7d41a5205a246b585fec6a48",
+      "path": "firmware/targets/capture_tests/oracle.py",
+      "bytes": 3628
+    },
+    {
+      "oid": "a24e2555098f23cb27bea9c3d8120a1f5a91e652",
+      "path": "firmware/targets/capture_tests/replay.c",
+      "bytes": 1675
+    },
+    {
+      "oid": "e4826a893dcf99093bcdfe75e5127218c2618df6",
+      "path": "firmware/targets/capture_tests/run.sh",
+      "bytes": 358
+    },
+    {
+      "oid": "9be7746ba8ac9950b47c8e1248bbbafcb62ec237",
+      "path": "firmware/targets/configs/WHOOPB0DEV/config.h",
+      "bytes": 1022
+    },
+    {
+      "oid": "591a202cea37687d07d521e342959fc125975ffd",
+      "path": "firmware/targets/n657/CAPTURE.md",
+      "bytes": 5874
+    },
+    {
+      "oid": "771fb55e62141b515b1796048955370d22d6e45b",
+      "path": "firmware/targets/n657/VISION.md",
+      "bytes": 2503
+    },
+    {
+      "oid": "d143468263261da8e420cacbeaaab47ac88c2e6c",
+      "path": "firmware/targets/n657/capture.c",
+      "bytes": 5876
+    },
+    {
+      "oid": "b749bea60a9b576f8d6210d2d876726e4300d451",
+      "path": "firmware/targets/n657/capture.h",
+      "bytes": 1057
+    },
+    {
+      "oid": "b9f66f5bf5037b8497f5f5174606415f84393d17",
+      "path": "firmware/targets/n657/selftest.c",
+      "bytes": 2468
+    },
+    {
+      "oid": "2fcf809d89533991d220aebfc094d5c2bec26433",
+      "path": "firmware/targets/n657/stream.c",
+      "bytes": 1319
+    },
+    {
+      "oid": "f2a0ac633363f2c0c2e7138a367507cdd7696ed3",
+      "path": "firmware/targets/n657/stream.h",
+      "bytes": 642
+    },
+    {
+      "oid": "5670eb9ef9a6a981d0c0b8a74018d01cfa6909b7",
+      "path": "firmware/targets/n657/stream_probe.c",
+      "bytes": 10744
+    },
+    {
+      "oid": "9c896eb0b29dd6cf93af88cb82f21c8c7957b8dc",
+      "path": "firmware/targets/n657/vision.c",
+      "bytes": 1962
+    },
+    {
+      "oid": "8b1eabe73fc3e86eec99d487c6a72316148b0055",
+      "path": "firmware/targets/n657/vision.h",
+      "bytes": 878
+    },
+    {
+      "oid": "b3fe863fe4bcd1827c7ba2cca551ff67cf672b02",
+      "path": "firmware/targets/test.sh",
+      "bytes": 1207
+    },
+    {
+      "oid": "388419c220429d80557bc6e88e70e1a560056990",
+      "path": "firmware/targets/verify.py",
+      "bytes": 4417
+    },
+    {
+      "oid": "b6602241affe0d4b233794619d63587649ab268c",
+      "path": "firmware/targets/wiring.py",
+      "bytes": 15932
+    },
+    {
+      "oid": "de5b062ba77c8b19ab19ec586488fdad4635b687",
+      "path": "firmware/test_tvp5150_start.c",
+      "bytes": 8677
+    },
+    {
+      "oid": "e77667a7e0d995085b3143852a3db10ecf595dab",
+      "path": "firmware/tvp5150_start.c",
+      "bytes": 5314
+    },
+    {
+      "oid": "eb4984aba8d0dfa18f6509b8e7eb231c843b8eb2",
+      "path": "firmware/tvp5150_start.h",
+      "bytes": 2604
+    },
+    {
+      "oid": "b0cca67a14d9bf06264287556d62f720d6dafcc2",
+      "path": "hardware/assemble_rev_b0.py",
+      "bytes": 10595
+    },
+    {
+      "oid": "55cbf3f485e108ed445ff2475974d88eebdde9ed",
+      "path": "hardware/place_rev_b0_study.py",
+      "bytes": 23126
+    },
+    {
+      "oid": "8f28919a0e38c81a762ebcd03f05c401a9ee79b6",
+      "path": "hardware/rev-b0/DRAFT-clock-route-NOT-FOR-FABRICATION.kicad_pcb",
+      "bytes": 422532
+    },
+    {
+      "oid": "58239862e1ca978e0f89c06a0583cf267272b06e",
+      "path": "hardware/rev-b0/DRAFT-hdi-escape-NOT-FOR-FABRICATION.kicad_dru",
+      "bytes": 620
+    },
+    {
+      "oid": "74e28544fd664aee9a9f9e84225282ac642ee3a1",
+      "path": "hardware/rev-b0/DRAFT-hdi-escape-NOT-FOR-FABRICATION.kicad_pcb",
+      "bytes": 424378
+    },
+    {
+      "oid": "a903ed1caba325568d9ee0aef8c68515ad04875b",
+      "path": "hardware/rev-b0/DRAFT-hdi-escape-NOT-FOR-FABRICATION.kicad_pro",
+      "bytes": 871
+    },
+    {
+      "oid": "6fc8e0ff3b6a9c30937394296d49b2f4a82c1d1d",
+      "path": "hardware/rev-b0/DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb",
+      "bytes": 370572
+    },
+    {
+      "oid": "bdc0e725f6d59a497f5c7626ecde2640bf5a7501",
+      "path": "hardware/rev-b0/README.md",
+      "bytes": 2051
+    },
+    {
+      "oid": "c8aa427427a64e961452cb148a291d64cf237807",
+      "path": "hardware/rev-b0/fp-lib-table",
+      "bytes": 4856
+    },
+    {
+      "oid": "9e3cc0e80218f4f94e1e49bf7d7eba35f36d8ee7",
+      "path": "hardware/rev-b0/libraries/The1DarkJ_B0_Clock015.kicad_sym",
+      "bytes": 1182
+    },
+    {
+      "oid": "486710c98a5e5551e634597422077d4ca2772797",
+      "path": "hardware/rev-b0/libraries/the1darkj-RevB0-AI.kicad_sym",
+      "bytes": 24661
+    },
+    {
+      "oid": "eaee1db8d7156c0f1488512834386f7e26e1a3f9",
+      "path": "hardware/rev-b0/sheets/02-regulated-power.kicad_sch",
+      "bytes": 62905
+    },
+    {
+      "oid": "a7b28312f1bc7b0a1e20b4869c6be98d89452a2a",
+      "path": "hardware/rev-b0/sheets/03-flight-imu.kicad_sch",
+      "bytes": 93616
+    },
+    {
+      "oid": "c84e4658ffba8cb9fdfec6c4b766f347f71f3a96",
+      "path": "hardware/rev-b0/sheets/05-camera-tap.kicad_sch",
+      "bytes": 87757
+    },
+    {
+      "oid": "f9593978654c9845b7f572fbb53decf69ec9bb3a",
+      "path": "hardware/rev-b0/sheets/13-ai-n657-bga.kicad_sch",
+      "bytes": 112875
+    },
+    {
+      "oid": "e33e4d9755b366f10aea50215c5ac11f9643c39c",
+      "path": "hardware/rev-b0/sym-lib-table",
+      "bytes": 5208
+    },
+    {
+      "oid": "070489f6508ff85053d04d0b3eade370a0068bf0",
+      "path": "hardware/route_rev_b0_clock.py",
+      "bytes": 12467
+    },
+    {
+      "oid": "ce337ea078d4066a79dcbc13c14eef4a08a38d1a",
+      "path": "hardware/route_rev_b0_hdi.py",
+      "bytes": 8637
+    },
+    {
+      "oid": "6477184cd88ba2be641583415768407396d4f39b",
+      "path": "integrated/generate_n657_breakout.py",
+      "bytes": 12064
+    },
+    {
+      "oid": "7c2aa60455dfbd74d2214e2a896756de29b3269a",
+      "path": "integrated/n657_bga_data.py",
+      "bytes": 5042
+    },
+    {
+      "oid": "656e8e8726011b3a4129cff3c73a0ccc84189b13",
+      "path": "integrated/revb0/13-ai-n657-bga-pin-audit.json",
+      "bytes": 3589
+    },
+    {
+      "oid": "3987ed24ab25121286dbcca249a04a175e271da1",
+      "path": "integrated/revb0/13-ai-n657-bga.kicad_sch",
+      "bytes": 111583
+    },
+    {
+      "oid": "1dbd490dbe7eb756061bebad2e04a4b2c1715da7",
+      "path": "integrated/revb0/13-ai-n657-pinmap.csv",
+      "bytes": 4881
+    },
+    {
+      "oid": "c8565c0c67ca234a6a227bee6f652b7189c2636c",
+      "path": "integrated/revb0/clock015/CLOCK-POWER.md",
+      "bytes": 9394
+    },
+    {
+      "oid": "7732dd8cf08db6f3ee23910456f098937e766427",
+      "path": "integrated/revb0/clock015/LAND.md",
+      "bytes": 5021
+    },
+    {
+      "oid": "2542c55ed1f1457d64c859ff64c6c4805b56a972",
+      "path": "integrated/revb0/clock015/ROUTING.md",
+      "bytes": 5183
+    },
+    {
+      "oid": "9c02003e09e786f55af996050a985221f9202aa2",
+      "path": "integrated/revb0/clock015/The1DarkJ_B0_Clock015.pretty/Nexperia_SOT353-1_74AUP1G125GW_DRAFT.kicad_mod",
+      "bytes": 2766
+    },
+    {
+      "oid": "99146ed7419202172a1a366e334ca7eafbde825a",
+      "path": "integrated/revb0/clock015/audit_route.py",
+      "bytes": 10310
+    },
+    {
+      "oid": "0fb3128cccfeb635255f432d6faaed791196abcc",
+      "path": "integrated/revb0/clock015/buffer.py",
+      "bytes": 3548
+    },
+    {
+      "oid": "10b987dd446e2d4a18f504c07798961f755fdef3",
+      "path": "integrated/revb0/clock015/clock_power.py",
+      "bytes": 10126
+    },
+    {
+      "oid": "5affb263dccdc414a65934ea6235906efebe69dd",
+      "path": "integrated/revb0/clock015/generate_land.py",
+      "bytes": 3543
+    },
+    {
+      "oid": "99bab8298c467655c16dc564eed6a37254cede13",
+      "path": "integrated/revb0/clock015/routing.json",
+      "bytes": 2940
+    },
+    {
+      "oid": "2b9f980f2eecd49628526c1deb226f9030959ccf",
+      "path": "integrated/revb0/clock015/test_clock_power.py",
+      "bytes": 6468
+    },
+    {
+      "oid": "783338d26cb01164cd0bf9da17f129d28b892f85",
+      "path": "integrated/revb0/clock015/test_land.py",
+      "bytes": 7369
+    },
+    {
+      "oid": "4758794b2ef713fa49a0f268f9a8751bbb304d05",
+      "path": "integrated/revb0/clock015/test_route_native.py",
+      "bytes": 2130
+    },
+    {
+      "oid": "38f8734cd1e077ed49d81ec844e2b184f5652674",
+      "path": "integrated/revb0/erc_boundary_overlay.py",
+      "bytes": 4905
+    },
+    {
+      "oid": "dbb5726261b0bea331b2b3b5ce2be419d5e86956",
+      "path": "integrated/revb0/hdi016/LAND.md",
+      "bytes": 4774
+    },
+    {
+      "oid": "10ff06c79039574a62c45da2cdcbc27dd03d9bef",
+      "path": "integrated/revb0/hdi016/PROCESS.md",
+      "bytes": 7559
+    },
+    {
+      "oid": "e43e2d08c188a435b295caf72e2022fa61db1155",
+      "path": "integrated/revb0/hdi016/ROUTING.md",
+      "bytes": 5590
+    },
+    {
+      "oid": "e7e845f6d39f24926c741a81e57653e78efeb5b2",
+      "path": "integrated/revb0/hdi016/audit_escape.py",
+      "bytes": 8438
+    },
+    {
+      "oid": "4de121d6228108004d7063011a9e8d6ecd14cfd2",
+      "path": "integrated/revb0/hdi016/check_land.py",
+      "bytes": 10046
+    },
+    {
+      "oid": "ce2bd65689272151768726e6f92500a47289a347",
+      "path": "integrated/revb0/hdi016/check_lasers.py",
+      "bytes": 5983
+    },
+    {
+      "oid": "fa2d021d20d893e4002b0c41cebb819c62d234c8",
+      "path": "integrated/revb0/hdi016/compare_rules.py",
+      "bytes": 5664
+    },
+    {
+      "oid": "5cff26e38f984ec46de476add4962d66559268ec",
+      "path": "integrated/revb0/hdi016/escape.json",
+      "bytes": 833
+    },
+    {
+      "oid": "3d1b15cececb132f33b4b336ca0bfe4cde45430d",
+      "path": "integrated/revb0/hdi016/process.json",
+      "bytes": 961
+    },
+    {
+      "oid": "a9f2a197627e5e0e490743cd8c7e0d4e48fb2ba4",
+      "path": "integrated/revb0/hdi016/test_escape_native.py",
+      "bytes": 3050
+    },
+    {
+      "oid": "2d623d2bb901888d0ab4ab4e8fdfa31ae9d3da96",
+      "path": "integrated/revb0/hdi016/test_land_hdi.py",
+      "bytes": 3165
+    },
+    {
+      "oid": "206d96f303634d4989888268a4d4f8042aefd6ff",
+      "path": "integrated/revb0/hdi016/test_lasers.py",
+      "bytes": 2648
+    },
+    {
+      "oid": "fb4bcca51f9b11572cc91674b172863c1ea89503",
+      "path": "integrated/revb0/pilot015.py",
+      "bytes": 2134
+    },
+    {
+      "oid": "8501e9ae78e528830eec25bc9c96185e03d041d3",
+      "path": "integrated/revb0/retention037/decoder_budget015.py",
+      "bytes": 2408
+    },
+    {
+      "oid": "a5429d88ba29d95324194d3172051476262c3b5d",
+      "path": "manufacturing/b0-component-inventory-DRAFT.csv",
+      "bytes": 110226
+    },
+    {
+      "oid": "52d2da038aaa05c671aee4191abd0363402108df",
+      "path": "simulator/README.md",
+      "bytes": 10827
+    },
+    {
+      "oid": "0e518c4fe861ab1592536a45508ae28d15863f73",
+      "path": "simulator/build.py",
+      "bytes": 12769
+    },
+    {
+      "oid": "03629f9a1534b77ccf7ca36a5d7f9aebe74220ab",
+      "path": "simulator/core/build_vision.py",
+      "bytes": 1559
+    },
+    {
+      "oid": "28697ba171e2549a2671c8177ce4870cd853ff78",
+      "path": "simulator/core/vision.js",
+      "bytes": 871
+    },
+    {
+      "oid": "9a75553455af13ad4d0b5b66810f80644540d20b",
+      "path": "simulator/core/vision_port.c",
+      "bytes": 396
+    },
+    {
+      "oid": "838a853f99bf10ab7bb5b7c0ddbd2e0cefd61d8b",
+      "path": "simulator/core/vision_test.cjs",
+      "bytes": 1234
+    },
+    {
+      "oid": "3878d82b69979dba7021ed9e45bf4c40aa6190ff",
+      "path": "simulator/scene/clip_test.cjs",
+      "bytes": 1291
+    },
+    {
+      "oid": "c897abadaaaa17918fc0887288cb0d2f7d898fc7",
+      "path": "simulator/scene/renderer.js",
+      "bytes": 11669
+    },
+    {
+      "oid": "053e8b5430d9252e8021458a9f7a305650bd9f66",
+      "path": "simulator/studio/app.js",
+      "bytes": 22202
+    },
+    {
+      "oid": "216eabc4225b7a15e12943aa132dad6d1c365080",
+      "path": "simulator/studio/browser_smoke.py",
+      "bytes": 4324
+    },
+    {
+      "oid": "d27ef1f958ec22e6efcba462f07ab4d617a83280",
+      "path": "simulator/studio/explorer_test.py",
+      "bytes": 4270
+    },
+    {
+      "oid": "f16063eca9d1aa3bb05b43b475ed7189013521e0",
+      "path": "simulator/studio/index.html",
+      "bytes": 7336
+    },
+    {
+      "oid": "4885af0b3dc6ecf13ce208e9d7fee2ae24323f7b",
+      "path": "simulator/studio/style.css",
+      "bytes": 6763
+    },
+    {
+      "oid": "17792471948b34844b4a2d758cd3be726b4d6015",
+      "path": "simulator/test.sh",
+      "bytes": 373
+    },
+    {
+      "oid": "297e550aabcd00ac36df004b5f278074782333ff",
+      "path": "simulator/test_clock_view.py",
+      "bytes": 7126
+    },
+    {
+      "oid": "aebbcea41e557453578d450a4c6017c8b60d46a7",
+      "path": "validation/b0-assembly-static.json",
+      "bytes": 27267
+    },
+    {
+      "oid": "549e65557afcba376f679d9f7fbac7f1d06a6f4d",
+      "path": "validation/b0-clock-route.json",
+      "bytes": 52646
+    },
+    {
+      "oid": "ddb6b745a547714bff8254978ed64dfc7bc11633",
+      "path": "validation/b0-hdi-escape.json",
+      "bytes": 1008
+    },
+    {
+      "oid": "a55056344f66e754fbe2ebabc82363823a76fbd9",
+      "path": "validation/b0-placement-study.json",
+      "bytes": 49933
+    },
+    {
+      "oid": "6b38f9770f370c811c91c4f03bc000eba20b5d7b",
+      "path": "validation/fixtures/issue015-schematic.json",
+      "bytes": 207588
+    },
+    {
+      "oid": "26b84d3f1017d4ad5858e3714e57810bed2c7134",
+      "path": "validation/fixtures/issue015clock-schematic.json",
+      "bytes": 7835
+    },
+    {
+      "oid": "d48c8778cc58a83016ccf9680f2c2a695fd4a5cb",
+      "path": "validation/fixtures/issue015pilot-schematic.json",
+      "bytes": 5129
+    },
+    {
+      "oid": "64f936711bd186901e1f53842f2c81df5188150b",
+      "path": "validation/placement_review006.py",
+      "bytes": 1033
+    },
+    {
+      "oid": "4e9bd38b9bf9d936e400743b0e64a9d36c48f594",
+      "path": "validation/power_review003.py",
+      "bytes": 2744
+    },
+    {
+      "oid": "cbb918c1d1fc14d3924b879e702b1bdc6b954027",
+      "path": "validation/test_clock_route015.py",
+      "bytes": 3799
+    },
+    {
+      "oid": "4595aed9939f772408aa5f7f6bd19fe8bafd90f4",
+      "path": "validation/test_decoder015.py",
+      "bytes": 7927
+    },
+    {
+      "oid": "37c2ac70e2985263ee57a300ddaeb5f30e533e91",
+      "path": "validation/test_erc_boundary_overlay.py",
+      "bytes": 3310
+    },
+    {
+      "oid": "c9fc5fa91adda897623c925c5bd5939eca479060",
+      "path": "validation/test_n657_bga.py",
+      "bytes": 6720
+    },
+    {
+      "oid": "d530c4273eb8d408bcad88dc9db3882ce8915ea8",
+      "path": "validation/test_nuron_hdi016.py",
+      "bytes": 3724
+    },
+    {
+      "oid": "24f0ffcd4979cdfd3ad67d06834d21c9a8953e2d",
+      "path": "validation/test_pilot015.py",
+      "bytes": 5620
+    },
+    {
+      "oid": "df9af0df0d93c3329fd71098be56d6266b49c544",
+      "path": "validation/test_placement_courtyard006.py",
+      "bytes": 5024
+    },
+    {
+      "oid": "e9f14e33415a69dcd70499be8364babe9ad561c3",
+      "path": "validation/test_power_review003.py",
+      "bytes": 2277
+    },
+    {
+      "oid": "72bf92452221d553bb93c291a176e85ea8f2a8c9",
+      "path": ".github/workflows/nuron-workshop.yml",
+      "bytes": 774
+    },
+    {
+      "oid": "1d0c823b0046c9b93ad05e3d59f2a390826ad732",
+      "path": "firmware/targets/build.py",
+      "bytes": 10288
+    },
+    {
+      "oid": "ab49e1de695e0519426df17280eb98a0bae54019",
+      "path": "firmware/targets/n657/VISION.md",
+      "bytes": 2329
+    },
+    {
+      "oid": "965e4b3e2d83afc8619f05fc06387d394d53f589",
+      "path": "firmware/targets/n657/selftest.c",
+      "bytes": 2367
+    },
+    {
+      "oid": "12b6a2839a3292e69222bf218f4d2686338b3f8e",
+      "path": "firmware/targets/n657/stream_probe.c",
+      "bytes": 5926
+    },
+    {
+      "oid": "c1c0ae385f0cbea460241789ef92a9a642af0ec3",
+      "path": "firmware/targets/test.sh",
+      "bytes": 1065
+    },
+    {
+      "oid": "6c2fdee7235f5dcc3053e391b47322a5e18d24e2",
+      "path": "firmware/targets/verify.py",
+      "bytes": 4370
+    },
+    {
+      "oid": "0d2f2934cc7fa7bb0180e7657e492f4450034676",
+      "path": "simulator/sdk/WORKSHOP.md",
+      "bytes": 4607
+    },
+    {
+      "oid": "b88135a4060f969b1ac645baf58b33bc81c5ae0d",
+      "path": "simulator/sdk/headless.cjs",
+      "bytes": 4886
+    },
+    {
+      "oid": "4d444da147ee9dbd3e27a52542aa5f8406c598a4",
+      "path": "simulator/sdk/replay_test.py",
+      "bytes": 3243
+    },
+    {
+      "oid": "d41ccf3b976a6e9f76880a5134c1d661d5092c52",
+      "path": "simulator/sdk/workshop.cjs",
+      "bytes": 2802
+    },
+    {
+      "oid": "677558ced1598461db6b36bdbf1d4d28d8ac2e21",
+      "path": "firmware/targets/README.md",
+      "bytes": 7743
+    },
+    {
+      "oid": "a296904e15642c9e5d0f8a3b92ff9eb1819caa3f",
+      "path": "firmware/targets/bf-nuron.diff",
+      "bytes": 4685
+    },
+    {
+      "oid": "a75594e08569fcc428cff57d3ccbf4ed19d46946",
+      "path": "firmware/targets/build.py",
+      "bytes": 10955
+    },
+    {
+      "oid": "ab3a2dfdbff7134819ffd74af7026050a379868b",
+      "path": "firmware/targets/configs/WHOOPB0DEV/config.h",
+      "bytes": 1110
+    },
+    {
+      "oid": "d84284208c1919c1ad09b1e995a06e54bb953d98",
+      "path": "firmware/targets/down/README.md",
+      "bytes": 6454
+    },
+    {
+      "oid": "199f2e1cc86ecba76de7ac328baa4f81018280ec",
+      "path": "firmware/targets/down/acquire.c",
+      "bytes": 4113
+    },
+    {
+      "oid": "2a1f0827d2c949177c247c2870b44a12e114f048",
+      "path": "firmware/targets/down/acquire.h",
+      "bytes": 1911
+    },
+    {
+      "oid": "c912b181f9d56248b48e06898b5100c760ca0beb",
+      "path": "firmware/targets/down/at32.h",
+      "bytes": 6045
+    },
+    {
+      "oid": "d4263cfcfe1a85f317642172ae6840d20fd343c5",
+      "path": "firmware/targets/down/board.c",
+      "bytes": 6099
+    },
+    {
+      "oid": "fc4931729edace4e0341154ffb2a435d08d189a6",
+      "path": "firmware/targets/down/board.h",
+      "bytes": 1094
+    },
+    {
+      "oid": "feb2f1b21ff0f776793bc9af884229d0e9912bb4",
+      "path": "firmware/targets/down/sensor_tables.h",
+      "bytes": 5449
+    },
+    {
+      "oid": "750e6752b24c789ed05285640ab0fd5b662c93c2",
+      "path": "firmware/targets/n657/selftest.c",
+      "bytes": 2254
+    },
+    {
+      "oid": "23f73d1919d70cd8945950ad3de35f1c2d104d76",
+      "path": "firmware/targets/n657/stream_probe.c",
+      "bytes": 4182
+    },
+    {
+      "oid": "019955af43da80e2338f1b67364b33f30242644d",
+      "path": "firmware/targets/test.sh",
+      "bytes": 1053
+    },
+    {
+      "oid": "17d2c5104b0c84947d94aa7712acba68b41fe4e7",
+      "path": "firmware/targets/tests/check_tables.py",
+      "bytes": 1547
+    },
+    {
+      "oid": "484383fc9c1eebb2b35107e511d41a45f6142235",
+      "path": "firmware/targets/tests/test_board.c",
+      "bytes": 5311
+    },
+    {
+      "oid": "295651084141f7abbb88b8f7d738e1f5eea18145",
+      "path": "firmware/targets/tests/test_board.sh",
+      "bytes": 554
+    },
+    {
+      "oid": "69cd7608e991d64cb9c79941d6be48d17103d48a",
+      "path": "firmware/targets/verify.py",
+      "bytes": 4857
+    },
+    {
+      "oid": "52a0299984d831482fb809785beda50a9e974c7d",
+      "path": "simulator/README.md",
+      "bytes": 8553
+    },
+    {
+      "oid": "bcfa91d9876a0adea3e422753f654175b594c60e",
+      "path": "simulator/build.py",
+      "bytes": 12751
+    },
+    {
+      "oid": "14bc56726005d91fa144c50482e276ece7f8aead",
+      "path": "simulator/studio/app.js",
+      "bytes": 20252
+    },
+    {
+      "oid": "b7a5110fe55b26b165590cb9f8fc666c289e9fad",
+      "path": "simulator/studio/index.html",
+      "bytes": 6864
+    },
+    {
+      "oid": "0f1e097c57c1c63eeb8189e3187bbeec0807eef4",
+      "path": "simulator/studio/style.css",
+      "bytes": 6582
+    },
+    {
+      "oid": "b5dcd795b25481fe5f6253b0e41bd24854440d19",
+      "path": "firmware/targets/build.py",
+      "bytes": 10229
+    },
+    {
+      "oid": "f5922110d9f54817b0ceaaf97b90792a3d9afd38",
+      "path": "firmware/targets/test.sh",
+      "bytes": 1030
+    },
+    {
+      "oid": "f064f2b0012979b9467e8fe76f7260c437a82e59",
+      "path": "firmware/targets/verify.py",
+      "bytes": 4330
+    },
+    {
+      "oid": "89f2fe506e82f40e99d5942a60b96c17b30fca1e",
+      "path": "rf/NURON-RX-19.md",
+      "bytes": 5600
+    },
+    {
+      "oid": "bbe0fe2839dd22c8c1e3e9331472a3da57637a8a",
+      "path": "rf/build019.py",
+      "bytes": 9148
+    },
+    {
+      "oid": "052a4cff0978a885327289c4cab18a37fe0deb1e",
+      "path": "rf/integrity019.py",
+      "bytes": 2051
+    },
+    {
+      "oid": "036329899b59e13eeea0e75b2f250acf955f9f41",
+      "path": "rf/offline019.lock.json",
+      "bytes": 349
+    },
+    {
+      "oid": "698bba123fe0b8315c7fab5dc9620663cbd4ca3f",
+      "path": "rf/offline019.py",
+      "bytes": 2240
+    },
+    {
+      "oid": "c57df377b5dd42063559c753d68f7cccf32ecac6",
+      "path": "validation/test_integrity019.py",
+      "bytes": 1642
+    },
+    {
+      "oid": "467a89bc1715b1638900c083adb954e9eba90144",
+      "path": "esc/bluejay018/README.md",
+      "bytes": 4412
+    },
+    {
+      "oid": "9211e034a55822e977d2449e937ce2ab0ef67d34",
+      "path": "esc/bluejay018/build.py",
+      "bytes": 5959
+    },
+    {
+      "oid": "eff4a0f6bcef7afed7d7253ce1a0700c174534ea",
+      "path": "esc/bluejay018/lower.py",
+      "bytes": 9691
+    },
+    {
+      "oid": "58663f3d25939854c2feb98ce2a4eab292993e55",
+      "path": "esc/bluejay018/test_hex.py",
+      "bytes": 587
+    },
+    {
+      "oid": "0c6501a071b9d0aa929db026169b4860b08f68ea",
+      "path": "esc/bluejay018/topology.py",
+      "bytes": 5240
+    },
+    {
+      "oid": "c642995399825a4f9f2a8075fee255cef0406f66",
+      "path": "docs/NURON-B0.md",
+      "bytes": 3020
+    },
+    {
+      "oid": "c52f1b59e23c0d4dc439fa95dd87859233dbd03f",
+      "path": "hardware/rev-b0/README.md",
+      "bytes": 1570
+    },
+    {
+      "oid": "69a262a18ffc01a61dc757c20aa309b3d0905def",
+      "path": "simulator/README.md",
+      "bytes": 8282
+    },
+    {
+      "oid": "62db5e71ebeb79fe8fb4e8ec3db4370b799266b8",
+      "path": "simulator/build.py",
+      "bytes": 7914
+    },
+    {
+      "oid": "da38f657fea7f901fd86707b1c3ef8dd9ba91de4",
+      "path": "simulator/studio/app.js",
+      "bytes": 19217
+    },
+    {
+      "oid": "516ca108b37707fa38f8a3da673658f341619fa9",
+      "path": "simulator/studio/explorer_test.py",
+      "bytes": 3086
+    },
+    {
+      "oid": "2b53e7ccbc2df87fcc3b6d8ee69cd565fd26814c",
+      "path": "simulator/studio/index.html",
+      "bytes": 6793
+    },
+    {
+      "oid": "4e1bd78c312a1de45383a0ab7740f8f26f84bf86",
+      "path": "simulator/test_clock_view.py",
+      "bytes": 4134
+    },
+    {
+      "oid": "ae3aff98f4325153009c4ca952ef417d8ab5de71",
+      "path": "firmware/targets/README.md",
+      "bytes": 7509
+    },
+    {
+      "oid": "5e80c49c5947bd87af37fb49712a477fa9d69381",
+      "path": "firmware/targets/build.py",
+      "bytes": 10211
+    },
+    {
+      "oid": "da274d4acb44748945d36451e435e02fdf100e83",
+      "path": "firmware/targets/wiring.py",
+      "bytes": 11286
+    },
+    {
+      "oid": "3163ebe481ff90e00333bf255140ec5443eb8fe9",
+      "path": "hardware/assemble_rev_b0.py",
+      "bytes": 10435
+    },
+    {
+      "oid": "6f60e1f2527bb444723e541d670235c564e6681c",
+      "path": "hardware/rev-b0/sheets/05-camera-tap.kicad_sch",
+      "bytes": 87604
+    },
+    {
+      "oid": "8fe1daf39dcd29b760ca7355f8d1bc9b38f51a64",
+      "path": "validation/b0-assembly-static.json",
+      "bytes": 27267
+    },
+    {
+      "oid": "1d58edec477a68285550482bb7aa47b8faa2b769",
+      "path": "validation/power_review003.py",
+      "bytes": 2732
+    },
+    {
+      "oid": "b1c2d821f9a39fd7c7030b5d3e4c9246a6fa5415",
+      "path": "validation/test_pilot015.py",
+      "bytes": 5053
+    },
+    {
+      "oid": "8d5023c2a2ed78b1d3ca43431715e5ff30ddc616",
+      "path": "firmware/targets/README.md",
+      "bytes": 7350
+    },
+    {
+      "oid": "8a591825c0c7fde40746466311346eef2b520794",
+      "path": "firmware/targets/build.py",
+      "bytes": 9939
+    },
+    {
+      "oid": "cbd51da502f6a83c2661a996e1a84de0e7097652",
+      "path": "firmware/targets/wiring.py",
+      "bytes": 6665
+    },
+    {
+      "oid": "fadc0eca542a326d4bdd1dce32ba66da3dde7d95",
+      "path": "hardware/rev-b0/DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb",
+      "bytes": 370382
+    },
+    {
+      "oid": "59747c778f5f346c64de3843501a63003f4f4bf2",
+      "path": "validation/b0-assembly-static.json",
+      "bytes": 26979
+    },
+    {
+      "oid": "60b459b0c39766c7743c4170c2f70e2db14f1ab2",
+      "path": "validation/power_review003.py",
+      "bytes": 2327
+    }
+  ]
+}

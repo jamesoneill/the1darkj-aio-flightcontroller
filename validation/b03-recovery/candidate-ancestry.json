@@ -1,0 +1,27 @@
+{
+  "candidate": "3ebf4bc502ba97e0eb8383b0fe3476cefc4204ec",
+  "tree": "980189f9fab92d1e67c929675e14104a97fdf567",
+  "parents": [
+    "2f184666408cb2217099d02b7d3bb993478686e3",
+    "2743a95d7f3d7543aa0ccfcd0cd2c6e43fd43db6",
+    "36e203e5d1148878fbf9eca72aea8dd63eaf10d7",
+    "ff543b6e7d2d894fdcdba56c7175abd22a74cf50",
+    "2289d70d08494bff104cb44ae0c6e21dbf97c89e",
+    "7a7a78e90f30cc20f8a93612c045e70e34803b60"
+  ],
+  "required_ancestors": {
+    "69562cb5dad23f98b1c7d0de334a6979065cc4d3": true,
+    "df625230d8010e2b4e84268590d445334870342e": true,
+    "0ffdffb0eac2de4704d13ee38b6d56b7f6360c91": true,
+    "8a2fcebd480a6099a29fb2d5c9ac5f8d2cfb159d": true,
+    "b99faab2e1e7938add478791e718d331715846c7": true,
+    "04f5436f4a82c4d58617fef8da74811954858482": true,
+    "2743a95d7f3d7543aa0ccfcd0cd2c6e43fd43db6": true,
+    "6e325318d0035bb927c55fd7f08af2066986532c": true,
+    "36e203e5d1148878fbf9eca72aea8dd63eaf10d7": true,
+    "ff543b6e7d2d894fdcdba56c7175abd22a74cf50": true,
+    "2289d70d08494bff104cb44ae0c6e21dbf97c89e": true,
+    "7a7a78e90f30cc20f8a93612c045e70e34803b60": true
+  },
+  "status": "PASS exact reviewed content with public and recovered ancestry"
+}

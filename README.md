@@ -35,6 +35,8 @@ This project brings flight control, four ESCs, radio, navigation and a vision co
 
 ## Current plan and review candidate
 
+**15 December 2026:** [B0.3 source recovery and fresh reproduction](docs/PROJECT-STATUS-2026-12-15.md) preserves the five follow-up PRs and the compatible historical software work. Host, simulator, ARM diagnostic and Bluejay reference checks have been rerun. The later sequencer and PCB studies remain separate engineering candidates. B0.3 fabrication approval is still blocked.
+
 
 The [dated project status](docs/PROJECT-STATUS-2026-12-11.md) and [workstream plan](docs/WORKSTREAMS.md) record completed fixes, agent ownership, acceptance criteria and remaining work. [Merged PR #20](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/20) merged the reviewed changes into `integration`. [Fresh combined native evidence](validation/combined-20261211/README.md) records 16 schematic errors and 57 placement clearance errors; fabrication remains blocked. [PR #2](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/2) subsequently brought that baseline to main. The next implementation issues are [#15 through #19](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues?q=is%3Aissue+is%3Aopen).
 
@@ -47,7 +49,7 @@ The [dated project status](docs/PROJECT-STATUS-2026-12-11.md) and [workstream pl
 | Companion | STM32N657 with switched supplies and external memory |
 | Video | One analogue FPV camera with a separate buffered tap for the TVP5150AM1 decoder |
 
-The [host code](firmware/) exercises parts of the design. Target firmware builds, physical measurements and flight tests are outstanding.
+The [host code](firmware/) exercises parts of the design. Three ARM diagnostic images and four Bluejay reference configurations reproduce their recorded hashes; these are not qualified device images. Complete physical target firmware, measurements and flight tests are outstanding.
 
 ## Run the engineering checks
 

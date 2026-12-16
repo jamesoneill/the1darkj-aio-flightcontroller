@@ -1,0 +1,45 @@
+PASS. Scene geometry and deterministic actor samples. Static triangles 86636
+Building boxes 216 street boxes 135 actor samples 442099 at 60 Hz for 144 s.
+Sampled actor boxes do not intersect other actors, furniture or buildings. No browser, flight dynamics or hardware tested.
+PASS 12 camera poses, discarded 2470416 of 3153888 static vertex submissions
+PASS N657 vision C/Wasm, 128 crops, 608256 pixels, truncation and excess length rejected
+{"name":"Out and back","engine":"wasm","seed":42,"mode":"street","steps":2200,"hash":"8578010457e304fbe9337ac440aa152b77e1e31b6b10a3d575aadc88d2e362b4","maxZ":2.997953492087345,"endZ":-0.0007050371435468568,"peak":0.3911802893554382,"closestPedestrian":5.420431428276433,"contacts":0,"maxAccel":1.365731315082378,"changes":1,"energyWh":0.08342773696428746,"meanSyntheticWatts":{"active":13.651811503247039},"events":[{"tick":0,"age":0,"event":"assist · accepted"}],"error":null}
+{"name":"Out and back","engine":"wasm","seed":42,"mode":"street","steps":2200,"hash":"1cfbe744116d46629b66c4f71af8c20a4a0d9a8e17030e45034015e16032b6ff","maxZ":2.372225869113578,"endZ":0.0008950660100365725,"peak":0.2504449662316298,"closestPedestrian":5.420631128985958,"contacts":0,"maxAccel":1.6986937363756045,"changes":1,"energyWh":0.08342185901609235,"meanSyntheticWatts":{"active":13.650849657178789},"events":[{"tick":0,"age":0,"event":"assist · accepted"}],"error":null}
+{"name":"Out and back","engine":"wasm","seed":42,"mode":"street","steps":2200,"hash":"1862bbd6ed15fce3abc4bdf7efb33e9f3da46f24483b2681214f13d3548df55a","maxZ":2.9918229438386605,"endZ":-0.000900351256947101,"peak":0.3914789948718309,"closestPedestrian":5.420543904196161,"contacts":0,"maxAccel":1.4085899988143502,"changes":3,"energyWh":0.08344835378000325,"meanSyntheticWatts":{"active":13.653908571489081,"idle":13.687343137265056},"events":[{"tick":0,"age":0,"event":"assist · accepted"},{"tick":406,"age":110,"event":"pilot · expired"},{"tick":490,"age":0,"event":"assist · accepted"}],"error":null}
+{"name":"Stop before crossing","engine":"wasm","seed":42,"mode":"street","steps":2200,"hash":"69d6c872181baef3b05a8c68e94c50a2cd4773138adcf49100d2bfbf5c6105ab","maxZ":5.19951236966454,"endZ":5.19951236966454,"peak":0.4106223038838871,"closestPedestrian":2.79689528130114,"contacts":0,"maxAccel":1.4278207406988364,"changes":1,"energyWh":0.08341547428277357,"meanSyntheticWatts":{"active":13.649804882635749},"events":[{"tick":0,"age":0,"event":"assist · accepted"}],"error":null}
+{"name":"Hold the pad","engine":"wasm","seed":42,"mode":"quiet","steps":2200,"hash":"f39822c38d81315ba517f4ab2cf42a5c2e6f31877200b5b6688b791cd554cd23","maxZ":0.00019295690463531646,"endZ":-0.00043324674491005734,"peak":0.09906811993764508,"closestPedestrian":null,"contacts":0,"maxAccel":0.38602236097108983,"changes":3,"energyWh":0.08342718829893543,"meanSyntheticWatts":{"active":13.651694879242458,"idle":13.652257291465226},"events":[{"tick":0,"age":0,"event":"assist · accepted"},{"tick":400,"age":50,"event":"pilot · flow invalid"},{"tick":450,"age":550,"event":"pilot · pilot override"},{"tick":451,"age":560,"event":"pilot · flow invalid"},{"tick":505,"age":0,"event":"assist · accepted"}],"error":null}
+{"name":"Out and back","engine":"wasm","seed":42,"mode":"quiet","steps":2200,"hash":"1bc4b0701714d94da1389ffff0b1bcf1bb568c77cf930e24c3b5b4dc34b13803","maxZ":0,"endZ":-0.000560035204803346,"peak":0.003087176089537433,"closestPedestrian":null,"contacts":0,"maxAccel":0.010756422433091615,"changes":1,"energyWh":0.08221988649384802,"meanSyntheticWatts":{"off":12.797344686977334,"idle":13.647344686977434,"active":13.64734537567319},"events":[{"tick":0,"age":-1,"event":"pilot · assist off"},{"tick":1000,"age":0,"event":"assist · accepted"}],"error":null}
+radio [{"tick":0,"age":0,"event":"assist · accepted"},{"tick":20,"age":50,"event":"failsafe · radio lost"},{"tick":50,"age":0,"event":"assist · accepted"}]
+corrupt [{"tick":0,"age":0,"event":"assist · accepted"},{"tick":20,"age":50,"event":"pilot · checksum"},{"tick":21,"age":60,"event":"pilot · invalid packet"},{"tick":25,"age":100,"event":"pilot · checksum"},{"tick":26,"age":110,"event":"pilot · invalid packet"},{"tick":30,"age":150,"event":"pilot · checksum"},{"tick":31,"age":160,"event":"pilot · invalid packet"},{"tick":35,"age":200,"event":"pilot · checksum"},{"tick":36,"age":210,"event":"pilot · invalid packet"},{"tick":40,"age":250,"event":"pilot · checksum"},{"tick":41,"age":260,"event":"pilot · invalid packet"},{"tick":45,"age":300,"event":"pilot · checksum"},{"tick":46,"age":310,"event":"pilot · invalid packet"},{"tick":50,"age":0,"event":"assist · accepted"}]
+replay [{"tick":0,"age":0,"event":"assist · accepted"},{"tick":20,"age":50,"event":"pilot · replay"},{"tick":26,"age":110,"event":"pilot · expired"},{"tick":50,"age":0,"event":"assist · accepted"}]
+brownout [{"tick":0,"age":0,"event":"assist · accepted"},{"tick":20,"age":50,"event":"pilot · AI power off"},{"tick":50,"age":0,"event":"assist · accepted"}]
+video [{"tick":0,"age":0,"event":"assist · accepted"},{"tick":20,"age":50,"event":"pilot · AI video lost"},{"tick":50,"age":0,"event":"assist · accepted"}]
+range [{"tick":0,"age":0,"event":"assist · accepted"},{"tick":20,"age":50,"event":"pilot · range invalid"},{"tick":55,"age":0,"event":"assist · accepted"}]
+restart [{"tick":0,"age":0,"event":"assist · accepted"},{"tick":20,"age":50,"event":"pilot · AI power off"},{"tick":50,"age":0,"event":"assist · accepted"}]
+glare [{"tick":0,"age":0,"event":"assist · accepted"},{"tick":20,"age":50,"event":"pilot · AI video lost"},{"tick":50,"age":350,"event":"pilot · flow invalid"},{"tick":55,"age":0,"event":"assist · accepted"}]
+battery [{"tick":0,"age":0,"event":"assist · accepted"},{"tick":20,"age":50,"event":"failsafe · battery low"},{"tick":50,"age":0,"event":"assist · accepted"}]
+SDK /tmp/tmp.aWdrBbtMWX/policy-c 6d982ef58a0fbc7dec45da6551d59fc1a562651f11bc3155f81eb295f6423056
+SDK /tmp/tmp.aWdrBbtMWX/policy-cpp 6d982ef58a0fbc7dec45da6551d59fc1a562651f11bc3155f81eb295f6423056
+SDK python3 6d982ef58a0fbc7dec45da6551d59fc1a562651f11bc3155f81eb295f6423056
+contained policy timeout
+contained bad reply
+contained bad reply
+contained oversize or unsolicited
+PASS v24.24.0 linux x64 {
+  userCPUTime: 1503513,
+  systemCPUTime: 122540,
+  maxRSS: 110124,
+  sharedMemorySize: 0,
+  unsharedDataSize: 0,
+  unsharedStackSize: 0,
+  minorPageFault: 36535,
+  majorPageFault: 0,
+  swappedOut: 0,
+  fsRead: 0,
+  fsWrite: 8,
+  ipcSent: 0,
+  ipcReceived: 0,
+  signalsCount: 0,
+  voluntaryContextSwitches: 3358,
+  involuntaryContextSwitches: 663
+}
