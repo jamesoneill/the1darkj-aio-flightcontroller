@@ -54,6 +54,7 @@ jobs:
             curl -fsSL --retry 3 "https://github.com/bird-sanctuary/bluejay/releases/download/v0.21.1-RC1/A_X_${setting}_v0.21.1-RC1.hex" -o "$t/upstream${setting}.hex"
           done
           python3 -B "$d/topology.py" --bluejay "$t/bj" --netlist evidence/native.xml | tee evidence/topology.json
+          python3 -B "$d/neutral.py" "$t/bj" evidence/native.xml evidence/neutral.json
           python3 -B "$d/build.py" --bluejay "$t/bj" --as31 "$t/usr/bin/as31" --references "$t" --netlist evidence/native.xml | tee evidence/comparison.json
       - uses: actions/upload-artifact@v4
         if: always()

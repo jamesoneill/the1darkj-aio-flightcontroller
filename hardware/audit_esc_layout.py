@@ -125,7 +125,9 @@ def audit(xml):
         "esc_unplaced_fitted": len((esc & fitted) - sites.keys()),
         "onboard_status": status(onboard), "fitted_status": status(fitted),
         "esc_fitted_status": status(esc & fitted),
-        "problem_counts": {k: len(v) for k,v in problems.items()},
+        "problem_counts": {k: len(v) for k, v in problems.items()},
+        "study_pad_net_differences": problems.get("study_pad_net_differs", []),
+        "fitted_without_library_path": sorted(r for r in fitted if not inventory[r]["footprint_path"]),
         "tracks": len(children(board, "segment")), "vias": len(children(board, "via")),
     }
     return {"summary": summary, "discrepancies": dict(problems),
