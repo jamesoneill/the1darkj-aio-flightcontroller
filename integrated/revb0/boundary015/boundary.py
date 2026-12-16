@@ -35,6 +35,7 @@ SIGNALS = {
     'AI_SWCLK': 'U1301.R8',
     'AI_PWR_ON_OUT': 'U1301.D2',
     'AI_CHARGE_REQUEST': 'R2404.1 U2402.1 U2403.1',
+    'AI_RESERVOIR_EN': 'R2202.1 U2201.3 U2403.4',
     'AI_MAIN_EN': 'R1604.1 U1601.1',
     'AI_AUX33_EN': 'R2301.1 U2301.3 U2903.6',
     'AI_AUX_ENABLE_FROM_SEQUENCER': 'R323.1 U2902.6 U320.1',
@@ -48,6 +49,9 @@ SIGNALS = {
     'FLASH_IO2': 'U1301.E14 U321.3 R325.1',
     'FLASH_IO3': 'U1301.F15 U321.7 R326.1',
 }
+
+UNDRIVEN = ('AI_CHARGE_REQUEST', 'AI_DISCHARGE_REQUEST', 'AI_MAIN_EN', 'AI_AON_EN',
+            'AI_AUX_ENABLE_FROM_SEQUENCER', 'AI_AUX33_EN', 'AI_SMPS_EN', 'AI_UART_ISO_EN')
 
 AI_VBAT = set(('C2201.1 C2402.1 C2403.1 C2404.1 R2101.1 R2401.1 R2403.1 R2601.1 '
                'U2201.1 U2401.3 U2401.6 U2402.2 U2402.7 U2402.8 U2403.5').split())
@@ -69,7 +73,7 @@ RAILS = {
     'GND': ('U610.2 U670.2 U620.4 U101.8 U1003.33 U301.5 U302.1 U302.3 U302.5 '
             'U1401.2 U321.4 J901.2 J902.2 R103.2 R104.2 R105.2 R1401.2 C1401.2 '
             'C1402.2 R301.2 R303.2 R306.2 R309.2 R314.2 R323.2 R1301.2 R1501.2 '
-            'R1604.2 R1701.2 R2301.2 R2404.2 R2901.2'),
+            'R1604.2 R1701.2 R2202.2 R2301.2 R2404.2 R2901.2'),
 }
 
 VALUES = {
@@ -78,6 +82,10 @@ VALUES = {
     'U610': 'TPS63802DLAR', 'U670': 'TPS63802DLAR', 'U620': 'TPS61023DRLR',
     'R622': '100k EN pullup; VIDEO ON default', 'R104': '100k', 'R105': '100k',
     'U321': 'W25Q256JVEIQ PROTOTYPE ONLY', 'R324': '10k', 'R325': '10k', 'R326': '10k',
+    'U2901': '74LVC1G97GW', 'U2902': '74LVC1G97GW', 'U2903': '74LVC1G97GW',
+    'U2402': '74LVC1G74DC', 'U2403': '74LVC1G08GW', 'U2201': 'TPS2553DBVR',
+    'U1501': 'TPS6282618DMQR', 'U1601': 'TPS63802DLAR', 'U1701': 'LD39020ADTPU18R',
+    'U2301': 'TPS22918DBVR', 'U320': 'TPS62823DLCR', 'R2202': '10k 1% EN pull-down',
     'R323': '470k', 'R1604': '100k EN pull-down', 'R2301': '100k 1%', 'R1501': '100k 1%',
     'R1701': '100k 1%', 'R2404': '10k 1% request pull-down', 'R2901': '100k 1% request pull-down',
 }
@@ -153,18 +161,26 @@ def trace(tree, rows):
     need({n: set(x) for n, x in mixed.items()} == CROSSINGS,
          'review crossing set ' + str(sorted(set(mixed) ^ set(CROSSINGS))))
     need(set(mixed['VBAT']['ai']) == AI_VBAT, 'unexpected battery tap')
+    for name in UNDRIVEN:
+        for pin in groups[name]:
+            expected = 'passive' if pin.startswith('R') else 'input'
+            need(pins[pin].get('pintype') == expected, 'unexpected driver on ' + name)
+    for pin, kind in {'R2202.1': 'passive', 'U2201.3': 'input', 'U2403.4': 'output',
+                      'U101.20': 'bidirectional', 'R104.1': 'passive'}.items():
+        need(pins[pin].get('pintype') == kind, 'control role ' + pin)
     for i, (function, kind) in enumerate(zip(
             'B2 GND VCCA A2Y A1 OE VCCB B1Y'.split(),
             'input power_in power_in output input input power_in output'.split()), 1):
         p = pins[f'U1401.{i}']
         need((p.get('pinfunction'), p.get('pintype')) == (f'{function}_{i}', kind), 'translator pin role')
-    for p, expected in {'U101.30': 'PA9_30', 'U101.31': 'PA10_31', 'U101.21': 'PB10_21',
+    for p, expected in {'U101.20': 'PB2/BOOT1_20', 'U101.30': 'PA9_30', 'U101.31': 'PA10_31', 'U101.21': 'PB10_21',
                         'U101.22': 'PB11_22', 'U1003.25': 'U0RXD_25', 'U1003.26': 'U0TXD_26',
                         'U302.11': 'COM1_11', 'U302.10': 'NC1_10', 'U301.7': 'CH2_OUT_7',
                         'U301.8': 'CH1_OUT_8'}.items():
         need(pins[p].get('pinfunction') == expected, 'pin function ' + p)
     return {'component_count': len(domain), 'endpoint_count': len(pins),
-            'crossings': mixed, 'signal_groups': {k: sorted(groups[k]) for k in SIGNALS},
+            'crossings': mixed, 'undriven_controls': UNDRIVEN,
+            'signal_groups': {k: sorted(groups[k]) for k in SIGNALS},
             'supply_and_return_anchors': {k: v.split() for k, v in RAILS.items()}}
 
 

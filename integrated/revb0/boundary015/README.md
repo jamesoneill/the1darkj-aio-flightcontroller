@@ -66,8 +66,11 @@ pp. 3–5. Retain the existing population pending that decision.
 
 ## Reset, held lines and power transitions
 
-- FC PB2 AI_EN ends at R104. AI_NRST has only U1301.C2. The charge,
-  discharge, rail and bridge controls have no complete fitted sequencer.
+- FC PB2/BOOT1 shares AI_EN with R104 only. Preserve the FC boot strap.
+  AI_NRST has only U1301.C2. Eight request, rail and bridge control nets
+  contain only inputs and pull-downs. AI_RESERVOIR_EN does have an output
+  at U2403.4 driving U2201.3 with R2202 to ground, but AI_CHARGE_REQUEST
+  at U2403.1 lacks a driver. There is no complete fitted sequencer.
   Keep AI disabled. Retention, independent hardware inhibit, reset ordering
   and controlled discharge remain open in the [rail trace](../rails015/README.md).
   Optional sequencer studies provide no fitted authority.

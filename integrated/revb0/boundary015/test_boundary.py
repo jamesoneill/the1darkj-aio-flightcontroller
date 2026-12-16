@@ -61,6 +61,21 @@ class Boundary(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'battery tap'):
             trace(self.doc, self.rows)
 
+    def test_same_pin_driver_change(self):
+        for name in self.report['undriven_controls']:
+            for pin in self.report['signal_groups'][name]:
+                with self.subTest(net=name, endpoint=pin):
+                    ref, number = pin.split('.')
+                    node = self.doc.find(f"./nets/net/node[@ref='{ref}'][@pin='{number}']")
+                    original = node.get('pintype')
+                    node.set('pintype', 'output')
+                    with self.assertRaisesRegex(ValueError, 'unexpected driver'):
+                        trace(self.doc, self.rows)
+                    node.set('pintype', original)
+        self.doc.find("./nets/net/node[@ref='U2403'][@pin='4']").set('pintype', 'input')
+        with self.assertRaisesRegex(ValueError, 'control role'):
+            trace(self.doc, self.rows)
+
     def test_translator_role_and_termination(self):
         node = self.doc.find("./nets/net/node[@ref='U1401'][@pin='5']")
         node.set('pintype', 'output')
