@@ -1,0 +1,46 @@
+Nuron #17 optical courtyard-envelope correction; 15 December 2026
+Base: e0f8653de8083a116c923c7eea4571473e5adbde
+Branch: agent/pcb/17-b03-frame-fit
+Geometry comparison only; no print, fabrication or flight approval.
+
+Unit tests: python3 -B mechanical/corner017/test_frame.py -v; exit 0
+test_bad_dimensions (__main__.Geometry.test_bad_dimensions) ... ok
+test_contact (__main__.Geometry.test_contact) ... ok
+test_corruption (__main__.Geometry.test_corruption) ... ok
+test_courtyard_stroke_can_consume_aperture_margin (__main__.Geometry.test_courtyard_stroke_can_consume_aperture_margin) ... ok
+test_explicit_supported_courtyard_required (__main__.Geometry.test_explicit_supported_courtyard_required) ... ok
+test_missing_and_deformed_strokes (__main__.Geometry.test_missing_and_deformed_strokes) ... ok
+test_new_silks_and_text_position (__main__.Geometry.test_new_silks_and_text_position) ... ok
+test_studio (__main__.Geometry.test_studio) ... ok
+test_winding_and_angles (__main__.Geometry.test_winding_and_angles) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.422s
+
+OK
+
+Revised frame.py --cad on locked 40 mm return board; exit 0
+40.0 {'cadquery': '2.7.0', 'nominal_frame_volume_mm3': 4594.4963, 'solid_count': 1, 'interference_checks': 5} {'phase_pad_to_motor_axis': {'TP400': 33.470135942359114, 'TP410': 32.96209944769901, 'TP420': 32.63816784073517, 'TP200': 45.49999999999999, 'TP210': 47.81736086402091, 'TP220': 50.15226814412284, 'TP300': 51.09060579010586, 'TP310': 48.74935897014441, 'TP320': 46.424670165764226, 'TP100': 32.56148031032987, 'TP110': 32.81005943304583, 'TP120': 33.24530041975857}, 'base': 100, 'tip_gap': 1.25, 'wall': 1, 'outer': 21.3, 'board_to_prop': 10.949999999999996, 'board_to_guard': 8.699999999999996, 'guard_to_guard': 28.11067811865474, 'plan_width': 113.31067811865475, 'min_wheelbase_at_tangency': 82.6, 'central_clear_radius': 15.181222920256962, 'radial_budget_over_courtyards': {'U503': 6.063109080213069, 'U504': 2.040256441340734}, 'optical_qualification': False, 'motor_fit': False, 'pack_fit': False, 'release': False}
+
+KiCad10.0.8 native courtyard containment; exit 0
+U503 reserved_mm 6.06310908 native_bbox_margin_mm 6.06957927
+U504 reserved_mm 2.04025644 native_bbox_margin_mm 2.04619152
+PASS 10.0.8 5e407b676b13ed2c2079c311e97a550b450c2a0ccbde98acf18e273ae3b90575 8 native bbox corners plus polygon vertices enclosed
+HOLD: locked-board geometry containment only; no optical, motor, pack, strength or flight qualification
+
+Previous raw-vertex report under the same native check; EXPECTED exit 1
+Traceback (most recent call last):
+  File "/workspace/scratch/30270b5cfd63/nuron-frame-review/mechanical/corner017/check_native_optics.py", line 69, in <module>
+    verify(Path(sys.argv[1]),Path(sys.argv[2]))
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/30270b5cfd63/nuron-frame-review/mechanical/corner017/check_native_optics.py", line 52, in verify
+    require(enclosed(point,polygon),ref+' envelope omits native courtyard bounding box')
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/30270b5cfd63/nuron-frame-review/mechanical/corner017/check_native_optics.py", line 16, in require
+    if not ok:raise ValueError(message)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: U503 envelope omits native courtyard bounding box
+
+Baseline/revised JSON comparison; exit 0
+PASS all reported geometry/model fields unchanged except optical keepouts, their margins and envelope provenance.
+PASS exact unchanged solid record: {"cadquery": "2.7.0", "interference_checks": 5, "nominal_frame_volume_mm3": 4594.4963, "solid_count": 1}
