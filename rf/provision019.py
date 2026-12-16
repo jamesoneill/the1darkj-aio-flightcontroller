@@ -14,6 +14,19 @@ LIB_OWNERS = dict(NeoPixelBus="makuna", ArduinoJson="bblanchon",
                   ESPAsyncWebServer="esp32async", ESPAsyncTCP="esp32async")
 
 
+class LockedArchive:
+    """Check the actual downloaded or cached file before PlatformIO unpacks it."""
+
+    def download(self, url, checksum=None):
+        require(checksum == self.expected, "Registry mirror checksum differs from lock")
+        path = super().download(url, checksum)
+        with open(path, "rb") as stream:
+            actual = hashlib.file_digest(stream, "sha256").hexdigest()
+        require(actual == self.expected, f"Archive expected {self.expected}, got {actual}")
+        self.verified = True
+        return path
+
+
 def provision(dest):
     core = dest / "core"
     core.mkdir()
@@ -24,19 +37,30 @@ def provision(dest):
     from platformio.package.manager.platform import PlatformPackageManager
     from platformio.package.manager.tool import ToolPackageManager
 
+    class Platform(LockedArchive, PlatformPackageManager):
+        pass
+
+    class Tool(LockedArchive, ToolPackageManager):
+        pass
+
+    class Library(LockedArchive, LibraryPackageManager):
+        pass
+
     require(__version__ == "6.1.18", "Unexpected PlatformIO")
     libs = dest / "libs"
     libs.mkdir()
     locks = json.loads(Path(__file__).with_name("offline019.lock.json").read_text())
     require(set(locks) == set(LIBRARIES) == set(LIB_OWNERS), "Unexpected library list")
-    managers = {"platforms": PlatformPackageManager(), "packages": ToolPackageManager()}
+    managers = {"platforms": Platform(), "packages": Tool()}
+    records = json.loads(Path(__file__).with_name("archives019.lock.json").read_text())
+    require(len(records) == len(LIBRARIES) + len(VERSIONS), "Unexpected archive count")
     for package, version in {**VERSIONS, **LIBRARIES}.items():
         if package in LIBRARIES:
             name = package
             owner = LIB_OWNERS[name]
             directory = libs / (name + "@" + version)
             directory.mkdir()
-            manager = LibraryPackageManager(str(directory))
+            manager = Library(str(directory))
             path = directory / name
         else:
             kind, name = package.split("/")
@@ -53,8 +77,12 @@ def provision(dest):
         sha = archive["checksum"]["sha256"]
         record = dict(name=name, version=version, owner=owner, archive_sha256=sha)
         print(json.dumps(record), flush=True)
+        require(record in records, f"Unreviewed archive {record}")
+        manager.expected = sha
+        manager.verified = False
         # PlatformIO installs only the chosen registry release, without floating dependencies.
         manager.install(spec, skip_dependencies=True)
+        require(manager.verified, name + " archive not checked")
         metadata = json.loads((path / ".piopm").read_text())
         require(metadata["version"] == version, name + " package mismatch")
         if package in LIBRARIES:

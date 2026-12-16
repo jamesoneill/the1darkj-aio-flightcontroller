@@ -4,6 +4,7 @@ on:
     branches: [integration]
     paths:
       - 'rf/**'
+      - 'firmware/pilot015/pin-resource-allocation.csv'
       - 'hardware/rev-b0/**'
       - 'integrated/**'
       - '.github/workflows/nuron-rx.yml'
@@ -35,6 +36,8 @@ jobs:
             -v "$PWD:/src:ro" -v "$RUNNER_TEMP/rx019:/out" "$KICAD" \
             sch export netlist --format kicadxml -o /out/native.xml /src/hardware/rev-b0/the1darkj-whoop-aio.kicad_sch
           python3 -B rf/verify_integrated.py --native-netlist "$RUNNER_TEMP/rx019/native.xml"
+          python3 -B rf/interface019.py "$RUNNER_TEMP/rx019/native.xml" | tee "$RUNNER_TEMP/rx019/interface.json"
+          python3 -B rf/test_interface019.py "$RUNNER_TEMP/rx019/native.xml" -v
           python3 -B validation/test_rf019_replay.py -v
           python3 -B validation/test_integrity019.py -v
       - name: Check exact upstream sources and hardware profile
@@ -51,7 +54,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m venv "$RX/venv"
-          "$RX/venv/bin/python" -m pip install --disable-pip-version-check -r rf/build019-requirements.txt
+          "$RX/venv/bin/python" -m pip install --report "$RX/pip.json" --disable-pip-version-check -r rf/build019-requirements.txt
           "$RX/venv/bin/python" -B rf/provision019.py "$RX"
       - name: Compare two offline receiver builds in disposable checkouts
         run: |
@@ -61,7 +64,24 @@ jobs:
               "$RX/core" "$RX/libs" "$RX/mavlink" > "$RX/run$n.json" 2> >(tee "$RX/run$n.log" >&2)
           done
           cmp "$RX/run1.json" "$RX/run2.json"
+          git diff --exit-code --submodule=short
           cat "$RX/run1.json"
+          # Reconcile the fresh export with the FC allocation, then compare firmware
+          # against the recorded #33 build. KiCad embeds paths and a timestamp.
+          python3 - "$RX" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          out = Path(sys.argv[1])
+          live = json.loads((out / 'run1.json').read_bytes())
+          ref = json.loads(Path('rf/reference019-49896461295.json').read_bytes())
+          interface = json.loads((out / 'interface.json').read_bytes())
+          if live.pop('native_xml_sha256') != interface['native_xml_sha256']:
+              raise SystemExit('UART check and compilation used different exports')
+          ref.pop('native_xml_sha256')
+          if live != ref:
+              raise SystemExit('Receiver differs from recorded replay')
+          PY
       - name: Retain build logs and hashes without firmware
         if: always()
         uses: actions/upload-artifact@v4
@@ -70,6 +90,8 @@ jobs:
           path: |
             ${{ runner.temp }}/rx019/revision.txt
             ${{ runner.temp }}/rx019/target.json
+            ${{ runner.temp }}/rx019/interface.json
+            ${{ runner.temp }}/rx019/pip.json
             ${{ runner.temp }}/rx019/registry.jsonl
             ${{ runner.temp }}/rx019/run*.json
             ${{ runner.temp }}/rx019/run*.log

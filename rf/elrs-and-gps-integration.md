@@ -1,3 +1,5 @@
+> Historical allocation note. See [B0.3 connected schematic and open qualification items](INTERFACE019.md) and [hosted receiver replay](NURON-RX-19.md) for the current review.
+
 # Rev B0 RF/GNSS implementation and completion plan — issue #4
 
 Updated 11 December 2026 against integration `532f879f7d58da1a831ba4c8ba548c7789764eaf`.
