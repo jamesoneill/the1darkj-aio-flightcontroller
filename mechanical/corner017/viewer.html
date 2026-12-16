@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Nuron • Frame study</title>
+<style>
+*{box-sizing:border-box}body{background:#0e1216;color:#e8ecef;font:16px system-ui;margin:auto;max-width:1160px;padding:2vw}
+header,section{border:1px solid #29343e;border-radius:15px;background:#151c22;padding:20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:22px;margin:0}b,strong{color:#ffce65}small,label{font:13px ui-monospace,monospace}
+main{margin:16px 0;display:grid;grid-template-columns:1.7fr 1fr;gap:16px}
+canvas{display:block;width:100%}section:first-child{align-self:start}
+p{color:#bbc7d0;line-height:1.5;font-size:14px}
+label{display:flex;justify-content:space-between;align-items:center;margin:12px 0}
+select,button{background:#212d37;border:1px solid #34434e;border-radius:6px;color:white;padding:8px}
+input{width:100%;accent-color:#ffce65}
+dl{display:grid;grid-template-columns:1fr auto;font-size:14px;gap:10px}
+dd{font:14px ui-monospace,monospace;text-align:right;margin:0;color:#7edccf}
+.bad,#state.bad{color:#ff918b}#state{color:#7edccf}#summary{margin:0}
+@media(max-width:760px){main{display:block}section{padding:12px;margin-bottom:10px}}
+</style>
+<header><h1>the1DarkJ <b>Nuron</b> · Corner-forward frame</h1><small>REV B0 &nbsp; / &nbsp; STUDY ONLY</small></header>
+<main><section><canvas width="1440" height="1440" id="view" aria-label="Top-down projected frame and propeller study"></canvas>
+<p id="summary">Gold shows the trial frame. Blue shows the board. Green marks the underside sensor courtyards. The dashed circles show the propeller sweep. Mounting keepouts are shown at the four white holes.</p></section>
+<section><strong>Plan clearance</strong>
+<label>PCB outline <select id="board"></select></label>
+<label for="base">Motor diagonal <output id="read"></output></label><input type="range" min="70" max="115" step=".1" value="100" id="base">
+<label for="gap">Tip gap <output id="gapv"></output></label><input type="range" min=".5" max="3" step=".05" value="1.25" id="gap">
+<p id="state" role="status"></p><dl id="numbers"></dl>
+<button id="reset">Reset to CAD trial</button>
+<p id="silk"></p><p id="detail"></p>
+<p>Four 1102 motor sites and 38.1 mm propellers. Radii, guard wall and motor pads are design trials. The 6.6 mm pitch circles show a BETAFPV 1102 three-hole candidate. White points indicate provisional centres only. The CAD study tests a single assumed rotor height. The top is H1.</p>
+<p>Do not print or assemble. Motor attachment, canopy, loaded 1S2P pack, optical field, RF clearances, strength and mass remain open.</p></section></main>
+<script>
+const data=/*DATA*/, $=k=>document.getElementById(k), c=$('view').getContext('2d');
+const gold='#ffd068',teal='#72d6bf',coral='#ff918b',white='#e2ecf3';
+data.forEach(({board},i)=>$('board').add(new Option(board.width+' mm',i)));
+function path(points,col,w,fill=null){
+ c.beginPath();for(const p of points)c.lineTo(...p);
+ if(fill){c.closePath();c.fillStyle=fill;c.fill()}
+ c.strokeStyle=col;c.lineWidth=w;c.stroke();
+}
+function circle(p,r,col,w,fill=null){
+ c.beginPath();c.arc(...p,r,0,2*Math.PI);c.strokeStyle=col;c.lineWidth=w;
+ if(fill){c.fillStyle=fill;c.fill()}c.stroke();
+}
+function label(p,t,col=white,size=2.5){
+ c.textAlign='center';c.textBaseline='middle';c.font='bold '+size+'px monospace';c.fillStyle=col;c.fillText(t,...p);
+}
+const mm=v=>v.toFixed(2)+' mm';
+function redraw(){
+ const {board:b,model:m,solid} =data[+$('board').value],d=+$('base').value,g=+$('gap').value,r=19.05+g+m.wall,h=d/Math.sqrt(8);
+ const edge=(d-b.width)/2-r,between=2*h-2*r,bad=Math.min(edge,between)<=1e-9,accent=bad?coral:gold;
+ $('read').value=mm(d);$('gapv').value=mm(g);
+ $('state').textContent=bad?'Projected contact or overlap':'Positive static plan gaps only';
+ $('state').className=bad?'bad':'';
+ const rows=[['Board to prop',edge+g+m.wall],['Board to guard',edge],['Guard to guard',between],['Overall width',2*(h+r)],['Tangency diagonal',Math.max(b.width+2*r,Math.sqrt(8)*r)]];
+ $('numbers').innerHTML=rows.map(([name,x])=>'<dt>'+name+'</dt><dd class="'+(x<=1e-9?'bad':'')+'">'+mm(x)+'</dd>').join('');
+ const faces=b.arrows.map(a=>a.layer).join(' + ');
+ const angle=b.front_offset_deg;
+ $('silk').textContent=faces+' · '+(angle===0?'Arrow aligned with H1 (0°).':('Arrow '+Math.abs(angle)+'° '+(angle>0?'clockwise':'counterclockwise')+' from H1.'))+' Check physical sensor axes separately.';
+ $('detail').textContent=solid&&Math.abs(m.base-d)<1e-5&&Math.abs(m.tip_gap-g)<1e-5?'CAD volume '+(solid.nominal_frame_volume_mm3/1000).toFixed(3)+' cm³. Guard wall '+mm(m.wall)+'.':'Interactive plan only. The 3D checks have not been run for this setting.';
+ c.setTransform(10,0,0,10,720,720);
+ c.fillStyle='#10161b';c.fillRect(-72,-72,144,144);
+ for(let i=-70;i<=70;i+=10)for(const p of [[[-70,i],[70,i]],[[i,-70],[i,70]]])path(p,'#1c2931',.13);
+ const mc=p=>p.map(x=>Math.sign(x)*h);
+ for(const [a,q] of m.beams)path([a,mc(q)],'#997943',1.7);
+ circle([0,0],Math.hypot(...b.mounts.H1),gold,1.6);
+ path(b.outline,'#86b3da',.4,'#254866b2');
+ for(const [name,p] of Object.entries(b.mounts)){
+   const k=3*Math.SQRT2;
+   path([[0,k],[k,0],[0,-k],[-k,0]].map(([x,y])=>[x+p[0],y+p[1]]),white,.13,'#92c4fa22');
+   circle(p,2.2,gold,1.3,'#10161b');label([p[0]*1.26,p[1]*1.26],name,white,1.8);
+ }
+ // Draw the measured shaft direction in the common top view.
+ const {tail,tip}=b.arrows[0],dx=tip[0]-tail[0],dy=tip[1]-tail[1],l=Math.hypot(dx,dy);
+ path([tail,tip],gold,.56);
+ path([[tip[0]-(dx+dy*.65)/l,tip[1]-(dy-dx*.65)/l],tip,[tip[0]-(dx-dy*.65)/l,tip[1]-(dy+dx*.65)/l]],gold,.55);
+ for(const o of Object.values(b.optics))path(o,teal,.3,'#266b6588');
+ m.motors.forEach((q,i)=>{
+   const p=mc(q);
+   circle(p,r-m.wall/2,accent,m.wall,'#1d24296e');
+   for(let j=0;j<3;j++){
+     const a=Math.atan2(p[1],p[0])+j*2*Math.PI/3;
+     path([p,[p[0]+(r-m.wall/2)*Math.cos(a),p[1]+(r-m.wall/2)*Math.sin(a)]],'#987841',1.2)
+   }
+   c.setLineDash([1,.6]);circle(p,19.05,white,.18);c.setLineDash([]);
+   circle(p,7.3,gold,.4,'#21292e');
+   circle(p,3.3,'#997943',.14);
+   for(let k=0;k<3;k++)circle([p[0]+3.3*Math.cos(k*2*Math.PI/3),p[1]+3.3*Math.sin(k*2*Math.PI/3)],.48,white,.18,white);
+   label([p[0],p[1]-5.1],'M'+(i+1),gold,2.5);
+ });
+ label([0,-60],'FRONT',gold);path([[-2,-63],[0,-66],[2,-63]],gold,.6);
+ label([0,-5.5],'NURON',white,3.1);
+ path([[-5,61],[5,61]],white,.45);label([0,64],'10 mm',white,1.9)
+}
+function reset(){
+ const m=data[+$('board').value].model;
+ $('base').value=m.base;$('gap').value=m.tip_gap;redraw();
+}
+$('reset').onclick=reset;for(const id of ['board','base','gap'])$(id).oninput=redraw;reset();
+</script></html>

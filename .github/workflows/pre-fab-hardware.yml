@@ -12,13 +12,23 @@ on:
 jobs:
   static-audit:
     runs-on: ubuntu-24.04
+    container:
+      # Official KiCad 10.0.8 OCI index; see validation/native-ci/README.md.
+      image: ghcr.io/kicad/kicad:10.0.8@sha256:3f4a01786dfbe803a65f345c3342b765db9add913f5e9448f8356793714ddc34
+      # The image's default UID need not own GitHub's mounted workspace.
+      options: --user 0:0
     steps:
       - uses: actions/checkout@v4
-      - name: Install KiCad CLI and Python
+      - name: Verify pinned native toolchain
+        shell: bash
         run: |
-          sudo apt-get update
-          sudo apt-get install -y kicad python3
+          set -euo pipefail
           kicad-cli version
+          test "$(kicad-cli version)" = '10.0.8'
+          kicad-cli sch erc --help >/dev/null
+          kicad-cli pcb drc --help >/dev/null
+          python3 --version
+          test -w "$GITHUB_WORKSPACE"
       - name: Unit tests for fabrication interlock
         run: python3 -m unittest discover -v -s validation/tests -p 'test_pre_fab_gate.py'
       - name: Refresh current pre-fab report
@@ -37,13 +47,22 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.attempt_first_article_export
     needs: static-audit
     runs-on: ubuntu-24.04
+    container:
+      image: ghcr.io/kicad/kicad:10.0.8@sha256:3f4a01786dfbe803a65f345c3342b765db9add913f5e9448f8356793714ddc34
+      options: --user 0:0
     environment: prototype-fab  # configure required reviewers in repo settings
     steps:
       - uses: actions/checkout@v4
-      - name: Install KiCad
+      - name: Verify pinned native toolchain
+        shell: bash
         run: |
-          sudo apt-get update
-          sudo apt-get install -y kicad python3
+          set -euo pipefail
+          kicad-cli version
+          test "$(kicad-cli version)" = '10.0.8'
+          kicad-cli sch erc --help >/dev/null
+          kicad-cli pcb drc --help >/dev/null
+          python3 --version
+          test -w "$GITHUB_WORKSPACE"
       - name: Gate, verify and export only if ready
         run: python3 scripts/pre_fab_gate.py --export --report manufacturing/handoff/pre-fab-status.json
       - name: Upload prototype-only manufacturing files
