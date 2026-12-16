@@ -55,12 +55,13 @@ def audit(fn):
     def on_segment(q,a,b):
         cross=(q[0]-a[0])*(b[1]-a[1])-(q[1]-a[1])*(b[0]-a[0])
         return cross==0 and min(a[0],b[0])<=q[0]<=max(a[0],b[0]) and min(a[1],b[1])<=q[1]<=max(a[1],b[1])
-    for p in set(junc+[x[0] for x in labs]):
+    for p in set(wireend+junc+[x[0] for x in labs]):
         for a,b in edges:
             if on_segment(p,a,b):uf.u(p,a)
-    for p in junc:
-        for a,b in edges:
-            if on_segment(p,a,b):uf.u(p,a)
+    # A no-connect marker on an actual wire is contradictory, even if the
+    # legacy pin-contact checker otherwise counts the pin as touched.
+    ncs=[pt(one(e,'at')) for e in children(d,'no_connect')]
+    conflicts_nc=sorted(set(q for q in ncs if any(on_segment(q,a,b) for a,b in edges) or any(q==p for p,_,_ in labs)))
     members=defaultdict(list)
     for p,n,t in labs:members[uf.find(p)].append(n)
     collisions={str(k):sorted(set(v)) for k,v in members.items() if len(set(v))>1}
@@ -71,7 +72,8 @@ def audit(fn):
     return {'file':Path(fn).name,'wires':len(edges),'labels':len(labs),'junctions':len(junc),
       'distinct_label_names':len(set(n for p,n,t in labs)), 'copper_short_conflicts':collisions,
       'labels_not_on_wires':len(dangling),'dangling_label_sample':dangling[:30],
-      'parser':'geom-wire-v1 (not ERC)'}
+      'no_connect_markers':len(ncs), 'no_connect_conflicts':conflicts_nc,
+      'parser':'geom-wire-v2 (not ERC)'}
 if __name__=='__main__':
   r=[audit(f) for f in glob.glob(sys.argv[1])]
   print(json.dumps(r,indent=2))

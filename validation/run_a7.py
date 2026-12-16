@@ -34,7 +34,7 @@ sheets=sorted(I.glob('[0-9][0-9]-*.kicad_sch'))
 assert len(sheets)==11,len(sheets)
 wire=[wire_audit(f) for f in sheets]
 pins=[pin_audit(f) for f in sheets]
-errors=[x for x in wire if x['copper_short_conflicts'] or x['labels_not_on_wires']]
+errors=[x for x in wire if x['copper_short_conflicts'] or x['labels_not_on_wires'] or x['no_connect_conflicts']]
 pin_issues=[x for x in pins if x['unconnected_pin_count'] or x['unknown_symbols'] or x['mirrored_skipped']]
 assert not errors,('geometry',errors)
 assert not pin_issues,('pins',pin_issues)

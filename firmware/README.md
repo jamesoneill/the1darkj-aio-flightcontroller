@@ -8,7 +8,7 @@ A frame is **rejected** if it fails version/CRC/buffer checks, if older than 100
 
 The firmware that ultimately calls these helpers must gate the command physically, maintain a hard maximum roll/pitch/thrust authorization limit, apply independent authority/failsafe policy, choose a safe handover mode, validate transport direction, handle 50/100 ms stale receive bursts and calibrate coordinate systems. Automatic hover is not guaranteed by optical flow alone.
 
-Host test: `gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic ai_link.c test_ai_link.c -o test_ai_link && ./test_ai_link`. Hardware testing **not performed**; no firmware uploaded to AT32/STM32/ESC, no real Betaflight target or NPU binaries compiled.
+Host test: `gcc -std=c11 -O2 -Wall -Wextra -Werror -pedantic ai_link.c test_ai_link.c -o test_ai_link && ./test_ai_link`. Hardware testing remains pending. See [offline Betaflight and N657 diagnostics](targets/README.md) for the separate cross-builds and the PB8 reservation. No image is approved for installation.
 
 STM32N6 companion still needs its bootloader, 32 MiB flash memory code/memory layout, core and analog rail sequencing, CVBS BT.656 field handling, actual low-power models, NPU compiler and UART electrical isolation.
 

@@ -42,6 +42,14 @@ FUNC = {
     'K1': ('DCMIPP_HSYNC', 'CAM_HSYNC'),
     'L14': ('DCMIPP_VSYNC', 'CAM_VSYNC'),
     'P13': ('DCMIPP_PIXCLK', 'CAM_PCLK'),
+    # DS14791 rev 11, tables 18/20. VDD bank, open drain only.
+    # PC11 and PE1 from the A5 proposal are now in use by USART3.
+    'N15': ('I2C2_SCL_AF4', 'DEC_SCL'),
+    'N14': ('I2C2_SDA_AF4', 'DEC_SDA'),
+    'N13': ('GPIO_OD', 'DEC_RESET_N'),
+    'A14': ('GPIO_OD', 'DEC_PDN'),
+    'L4': ('GPIO_OD', 'AI_TAP_DISABLE'),
+    'K3': ('GPIO_OD', 'CAM_CLK_DISABLE'),
     'G15': ('XSPIM_P2_CLK', 'FLASH_CLK'),
     'D14': ('XSPIM_P2_NCS1', 'FLASH_nCS'),
     'H15': ('XSPIM_P2_IO0', 'FLASH_IO0'),

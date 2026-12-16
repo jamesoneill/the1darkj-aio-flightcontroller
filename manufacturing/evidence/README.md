@@ -4,6 +4,16 @@
 placeholder for reports produced by qualified human-controlled measurement and
 manufacturing tools. Never create fake test files to make CI green.
 
+Pull requests and branch pushes to `integration` and `main` run the engineering
+checks, including the integration hold and negative tests for missing or invalid
+evidence. They require no physical measurements to merge source.
+
+[Production readiness](../../.github/workflows/production-readiness.yml) checks
+the selected revision on manual dispatch and on tag creation or update. Run
+`python3 scripts/release_gate.py --phase production` to check it locally.
+The job reports readiness only. It cannot publish a release, approve an order
+or export fabrication files. The pre-fabrication review remains separate.
+
 The release manifest is `manufacturing/production-evidence.json`, intentionally
 **absent** from this unfinished AIO repository. The fail-closed production gate
 requires schema version `1` and the first prototype serial `P1-001`.

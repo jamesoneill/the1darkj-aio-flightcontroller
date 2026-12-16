@@ -21,7 +21,7 @@ class STM32N657PinProof(unittest.TestCase):
 
     def test_camera_one_to_one_and_separate_from_quad_flash(self):
         f=[(k,v[0],v[1]) for k,v in FUNC.items()]
-        self.assertEqual(21,len(f));self.assertEqual(21,len({k for k,_,_ in f}));self.assertEqual(21,len({v for _,_,v in f}))
+        self.assertEqual(27,len(f));self.assertEqual(27,len({k for k,_,_ in f}));self.assertEqual(27,len({v for _,_,v in f}))
         self.assertEqual({f'CAM_D{i}' for i in range(8)}, {v for _,_,v in f if re.fullmatch('CAM_D[0-7]',v)})
         self.assertEqual({f'FLASH_IO{i}' for i in range(4)}, {v for _,_,v in f if re.fullmatch('FLASH_IO[0-3]',v)})
         cam_ball={k for k,_,v in f if v.startswith('CAM_')};nor_ball={k for k,_,v in f if v.startswith('FLASH_')}

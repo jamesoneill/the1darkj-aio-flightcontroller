@@ -1,0 +1,74 @@
+{
+  "checked_source_commit": "3ebf4bc502ba97e0eb8383b0fe3476cefc4204ec",
+  "checked_source_tree": "980189f9fab92d1e67c929675e14104a97fdf567",
+  "files": [
+    {
+      "file": "SOURCE-REVIEW.md",
+      "sha256": "3ed865a149b500a357d773cc94579fe4e00afe0c6d03cafd3b334b76085a101d"
+    },
+    {
+      "file": "added-history-publication-scan.json",
+      "sha256": "bbc431a1e842938a5e03b97d5e8d900757b29e7789bfdcfeb5de7244f26fb1a4"
+    },
+    {
+      "file": "candidate-ancestry.json",
+      "sha256": "b5bf774d7710e28fdba2178c0ce351bcfaa693b7323b0fb849d4932cc3820475"
+    },
+    {
+      "file": "SOFTWARE-REPRODUCTION.md",
+      "sha256": "8654276db8494ea1830b759bc06885b6a00880fccefbb412a68f4b170612b44a"
+    },
+    {
+      "file": "software-replay-summary.json",
+      "sha256": "05b202780f6e8e4bc94e29dafd3d01787e425d880f0976deee5d8158855bc188"
+    },
+    {
+      "file": "b03-elf-audit.json",
+      "sha256": "3f561326b37f27af8e3120b32b2a412d2446e03514e899d01ed0099fd3450bb1"
+    },
+    {
+      "file": "b03-bluejay-build.json",
+      "sha256": "cbdf5c8cfd1b39aa141ac7c1fd7cc824fa6457e5646e31a5841edccaf36423ca"
+    },
+    {
+      "file": "b03-bluejay-topology.json",
+      "sha256": "46a5204511c95d1c54114855e2f34de7e59b9d53fcafc0ee9fbe5c77582a8c5b"
+    },
+    {
+      "file": "b03-unittest.log",
+      "sha256": "27d5cdd6ea9058aebc95d75ec47b0533482b7312697965b0a5118a68c307224d"
+    },
+    {
+      "file": "b03-a8.log",
+      "sha256": "4dc7ddcd0e040560edb07b77db81b2176abf3e8eee4158d27305876bd67a8cfc"
+    },
+    {
+      "file": "b03-a8-host-no-lsan.log",
+      "sha256": "4d98df44e137776277fe63e7e7635f999ccfc360d764c45c0c44749825b00f25"
+    },
+    {
+      "file": "b03-core.log",
+      "sha256": "098c830eb285e83c3f9eb9672912babf39a209a1a5ed58d03e9d6b777cbb83aa"
+    },
+    {
+      "file": "b03-sdk.log",
+      "sha256": "14f90cff7a169ddc594a396ea0248497912a39957c8ea7bb0d8bb1a2ba33b69e"
+    },
+    {
+      "file": "b03-target-host.log",
+      "sha256": "8ef90cea4a02de9cae5e1185cf9e5cd0505e33f869cce2d740007b97960509bd"
+    },
+    {
+      "file": "b03-arm-run1.log",
+      "sha256": "18ecc9e112e66764d5861e08d71817164fefa51e209b2f8667f98869555696fb"
+    },
+    {
+      "file": "b03-arm-run2.log",
+      "sha256": "18ecc9e112e66764d5861e08d71817164fefa51e209b2f8667f98869555696fb"
+    },
+    {
+      "file": "native-equivalence.json",
+      "sha256": "3d5626dd7b612c3aae1ada6b335ba382aa43f8ab2abe9f8870ed304ca81c2263"
+    }
+  ]
+}

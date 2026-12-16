@@ -1,0 +1,9 @@
+{
+  "source_publication_commit": "dcba28d37d486547fbcd9234771b78dae051bbac",
+  "approved_delta_commit": "9522021fb8f36a07cc94756513d4b66139063295",
+  "endpoint_count": 2071,
+  "component_count": 634,
+  "exact_native_endpoint_and_component_match": true,
+  "canonical_cad_changed": false,
+  "fabrication_approval": false
+}

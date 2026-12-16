@@ -1,4 +1,4 @@
-"""Keep historical regressions strict around the exact issue #3 migration."""
+"""Keep historical regressions strict around the exact issue #3 and #15 migrations."""
 from copy import deepcopy
 from pathlib import Path
 import subprocess
@@ -12,8 +12,8 @@ BASE = '532f879f7d58da1a831ba4c8ba548c7789764eaf'
 
 
 class PowerMigrationTests(unittest.TestCase):
-    def test_reviewed_patch_matches_the_three_changed_sheets(self):
-        for name in ('03-flight-imu.kicad_sch', '04-flow-tof.kicad_sch', '13-ai-n657-bga.kicad_sch'):
+    def test_patches_match_the_four_changed_sheets(self):
+        for name in ('03-flight-imu.kicad_sch', '04-flow-tof.kicad_sch', '05-camera-tap.kicad_sch', '13-ai-n657-bga.kicad_sch'):
             path = 'hardware/rev-b0/sheets/' + name
             old = subprocess.check_output(['git', 'show', BASE + ':' + path], cwd=ROOT)
             # Git fixtures use LF; native Windows checkouts can use CRLF.
@@ -25,7 +25,7 @@ class PowerMigrationTests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             after_power003_sheet(Path(path).name, old.replace(b'VLXSMPS', b'OTHER_NODE'))
 
-    def test_exact_two_pad_migration_preserves_all_other_nets(self):
+    def test_exact_nine_pad_migration_preserves_all_other_nets(self):
         path = 'hardware/rev-b0/DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb'
         def padmap(raw):
             return {props(f)['Reference']: {p[1]:one(p,'net')[2] if one(p,'net') else None

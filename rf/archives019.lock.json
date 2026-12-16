@@ -1,0 +1,62 @@
+[
+  {
+    "name": "espressif8266",
+    "version": "4.2.1",
+    "owner": "platformio",
+    "archive_sha256": "7128049e91c0f679fa0c0a8628ba888228b8a3b801a208625febc7ce986915da"
+  },
+  {
+    "name": "toolchain-xtensa",
+    "version": "2.100300.220621",
+    "owner": "platformio",
+    "archive_sha256": "a3d51bebcfaa2f5cca154956fee3e9270b6d0e9c5d51de6034a86aaa606ea8a5"
+  },
+  {
+    "name": "tool-scons",
+    "version": "4.40801.0",
+    "owner": "platformio",
+    "archive_sha256": "289b1abf389b730ab5a1018ed9fc84e22d301e0d16c64548eb9db5bf8ba59d06"
+  },
+  {
+    "name": "tool-esptool",
+    "version": "1.413.0",
+    "owner": "platformio",
+    "archive_sha256": "a915a1186a7ff636d6531c44cd871c473bcd6962c27e4acdec0e590bcd3b3725"
+  },
+  {
+    "name": "tool-esptoolpy",
+    "version": "1.30000.201119",
+    "owner": "platformio",
+    "archive_sha256": "4fe835c9c657bb83398d56617d64520261d2077f6740554a6f93f38dae86faac"
+  },
+  {
+    "name": "framework-arduinoespressif8266",
+    "version": "3.30102.0",
+    "owner": "platformio",
+    "archive_sha256": "40d782c013987ec2660a7172eeeb66d19ea486d1eeef00847ea3747365de94b7"
+  },
+  {
+    "name": "NeoPixelBus",
+    "version": "2.8.4",
+    "owner": "makuna",
+    "archive_sha256": "347c55cf8502062d82d0d83de302809b380c225ee55ed70932e2e3b35e3ca15b"
+  },
+  {
+    "name": "ArduinoJson",
+    "version": "7.4.2",
+    "owner": "bblanchon",
+    "archive_sha256": "64fcea6e0e19a049054d47cae5b69baedbe1dcd44d46fab7f7415559127b7f34"
+  },
+  {
+    "name": "ESPAsyncTCP",
+    "version": "2.0.0",
+    "owner": "esp32async",
+    "archive_sha256": "70236af0bbe9aaaa64712043533d57158b7ca7131e9e1b01c3fc0c6d2307b9f1"
+  },
+  {
+    "name": "ESPAsyncWebServer",
+    "version": "3.8.1",
+    "owner": "esp32async",
+    "archive_sha256": "3f8b1a23cdd80fb75db311bbc51482f76b55cba825f97801380b9d6e913055c2"
+  }
+]

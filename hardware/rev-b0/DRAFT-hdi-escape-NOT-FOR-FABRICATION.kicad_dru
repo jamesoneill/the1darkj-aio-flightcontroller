@@ -1,0 +1,9 @@
+(version 1)
+(rule "P13 to vacant N12"
+    (layer "F.Cu")
+    (condition "A.Type == 'Track' && A.NetName == 'CAM_PCLK' && A.Start_X == 115.75mm && A.Start_Y == 121mm && A.End_X == 115.25mm && A.End_Y == 120.5mm")
+    (constraint track_width (min 0.12mm) (max 0.12mm)))
+(rule "P13 lead past N13 and P12"
+    (layer "F.Cu")
+    (condition "A.Type == 'Track' && A.NetName == 'CAM_PCLK' && A.Start_X == 115.75mm && A.Start_Y == 121mm && A.End_X == 115.25mm && A.End_Y == 120.5mm && B.Type == 'Pad' && B.memberOfFootprint('U1301') && (B.Pad_Number == 'P12' || B.Pad_Number == 'N13')")
+    (constraint clearance (min 0.16mm)))

@@ -1,0 +1,54 @@
+name: Nuron Studio offline workshop
+on:
+  push:
+    branches: [integration]
+    paths: ['docs/NURON-B03-REVIEW.md']
+  pull_request:
+    branches: [integration, main]
+    paths: ['simulator/**', 'firmware/ai_link.*', 'firmware/targets/n657/**', 'hardware/rev-b0/**', 'integrated/**', 'validation/**', '.github/workflows/nuron-workshop.yml']
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Compare C and offline receivers, SDK and seeded scenarios
+        run: |
+          node simulator/core/test.cjs
+          sh simulator/test.sh
+          node simulator/sdk/workshop.cjs "$RUNNER_TEMP/recordings"
+          python3 simulator/build.py "$RUNNER_TEMP/Nuron-Studio.html"
+      - name: Select the runner's installed browser
+        run: |
+          mkdir -p "$RUNNER_TEMP/browser"
+          browser_path=$(command -v google-chrome-stable || command -v google-chrome || command -v chromium)
+          test -n "$browser_path" && test -x "$browser_path"
+          echo "CHROMIUM=$browser_path" >> "$GITHUB_ENV"
+          "$browser_path" --version | tee "$RUNNER_TEMP/browser/environment.log"
+          python3 -m pip install 'playwright==1.62.0'
+          python3 -c 'import importlib.metadata; print("Playwright", importlib.metadata.version("playwright"))' | tee -a "$RUNNER_TEMP/browser/environment.log"
+      - name: Exercise offline browser playback and pilot takeover
+        working-directory: ${{ runner.temp }}/browser
+        run: |
+          python3 "$GITHUB_WORKSPACE/simulator/sdk/replay_test.py" "$RUNNER_TEMP/Nuron-Studio.html" "$RUNNER_TEMP/recordings" 2>&1 | tee playback.log
+          python3 "$GITHUB_WORKSPACE/simulator/studio/explorer_test.py" "$RUNNER_TEMP/Nuron-Studio.html" "$RUNNER_TEMP/browser/explorer" 2>&1 | tee explorer.log
+          python3 "$GITHUB_WORKSPACE/simulator/studio/browser_smoke.py" "$RUNNER_TEMP/Nuron-Studio.html" 2>&1 | tee controls.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nuron-studio-browser-evidence
+          path: |
+            ${{ runner.temp }}/browser
+            ${{ runner.temp }}/recordings/report.json
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,31 @@
+{
+  "status": "HDI STUDY / DO NOT FABRICATE",
+  "release": false,
+  "base_sha256": "ec412a7997a08d77c1fa073a832ea27338bd514ec76f2ba3371f5a5864b8db90",
+  "board_sha256": "3d22df03ade1cc7263f4bfe402a04162ab33cb59e630c2250a7f90bc7c1ec571",
+  "plan_sha256": "c9344d3985cd04d504aaaa2650a45f61b4f0453e3bb8fb2d793d702bc0be60b9",
+  "profile_sha256": "56b18fea8ee865613eaa99fb393d6d14688ae5e1064f29ceff3558eed10bdf06",
+  "project_sha256": "264c3c3ad8e8fc209963e7e247ae2d7ed8710fdf031aea1cceddffa19b8a23c7",
+  "rules_sha256": "c4922bb21220e89aea8c87c9ce01848d45a19ad2d7e2b77d0f9083837946307f",
+  "tracks": 53,
+  "vias": 4,
+  "layer_tracks": {
+    "F.Cu": 48,
+    "In1.Cu": 5
+  },
+  "length_mm": {
+    "3V3_AI_MAIN": 10.133387,
+    "CAM_CLK_DISABLE": 16.938347,
+    "CAM_PCLK": 9.013473,
+    "DEC_SCLK": 16.790633,
+    "GND": 8.163194
+  },
+  "laser_span": [
+    "F.Cu",
+    "In1.Cu"
+  ],
+  "placed_electrical_footprints": 162,
+  "reference_plane_verified": false,
+  "stack_verified": false,
+  "physical_tests": false
+}

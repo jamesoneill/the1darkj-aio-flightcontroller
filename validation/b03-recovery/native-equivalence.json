@@ -1,0 +1,32 @@
+{
+  "source_before": "89fda76c41a96b7b2acd956c9f39bcdcfb1c56fb",
+  "source_after": "9adb418c40d21e44ed96ac84cbc7689da4b3ffd6",
+  "kicad": "10.0.8",
+  "net_equivalence": true,
+  "component_value_footprint_equivalence": true,
+  "nets": 469,
+  "pin_records": 1695,
+  "erc_counts": {
+    "warning": 607,
+    "error": 16
+  },
+  "erc_exit": 5,
+  "erc_ignored_checks": [
+    {
+      "description": "Global label only appears once in the schematic",
+      "key": "single_global_label"
+    },
+    {
+      "description": "Four connection points are joined together",
+      "key": "four_way_junction"
+    },
+    {
+      "description": "SPICE model issue",
+      "key": "simulation_model_issue"
+    },
+    {
+      "description": "Assigned footprint doesn't match footprint filters",
+      "key": "footprint_filter"
+    }
+  ]
+}
