@@ -96,18 +96,29 @@ def trace(row, comp, pins, table, ic):
                 flags.append("candidate_mpn_differs")
     if re.search(r"testpoint|pad|pogo", expected, re.I) or ref.startswith("TP"):
         flags.append("check_bare_copper_vs_bom")
-    native_value = native_fp = native_doc = native_dnp = ""
+    native_value = native_fp = native_doc = native_dnp = native_excluded = ""
     if comp is None:
         errors.append("missing_native_reference")
     else:
         native_value = comp.findtext("value", "")
         native_fp = comp.findtext("footprint", "")
         native_doc = comp.findtext("datasheet", "")
-        native_dnp = int(comp.find("property[@name='dnp']") is not None)
+        def flag(key):
+            tags = comp.findall(f"property[@name='{key}']")
+            if len(tags) > 1 or any(t.get("value") is not None for t in tags):
+                errors.append("malformed_" + key)
+            return int(bool(tags))
+
+        native_dnp = flag("dnp")
+        native_excluded = flag("exclude_from_bom")
+        # KiCad keeps a separate DNP bit. For explicit options report both
+        # bits without using the exclusion bit as a substitute for DNP.
+        if pop != "dnp" and native_excluded != int(pop == "unfitted_other"):
+            errors.append("native_bom_exclusion_differs")
         for key, val in (("value", native_value), ("footprint", native_fp), ("dnp", str(native_dnp))):
             if row[key] != val:
                 errors.append("native_" + key + "_differs")
-        if comp.find("property[@name='exclude_from_board']") is not None:
+        if flag("exclude_from_board"):
             errors.append("native_off_board")
     if not pins:
         errors.append("no_native_endpoints")
@@ -137,7 +148,8 @@ def trace(row, comp, pins, table, ic):
     return {**row, "population": pop, "candidate_kind": kind,
             "table_candidate_kind": table_kind, **table, **ic,
             "native_value": native_value, "native_footprint": native_fp,
-            "native_dnp": native_dnp, "native_datasheet_as_written": native_doc,
+            "native_dnp": native_dnp, "native_exclude_from_bom": native_excluded,
+            "native_datasheet_as_written": native_doc,
             "native_pin_count": len(pins), "numbered_pad_count": len(pads) if sha else "",
             "missing_pad_numbers": " ".join(sorted(pins - pads)) if sha else "",
             "extra_pad_numbers": " ".join(sorted(pads - pins)) if sha else "",

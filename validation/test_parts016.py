@@ -58,6 +58,26 @@ class Parts(unittest.TestCase):
         self.assertEqual(result["missing_pad_numbers"], "99")
         self.assertEqual(result["disposition"], "UNQUALIFIED")
 
+    def test_bom_exclusion_is_separate_from_dnp(self):
+        for ref, excluded in (("U304", False), ("TP101", True), ("Q620", True)):
+            row = self.inv[ref]
+            part = ET.Element("comp")
+            ET.SubElement(part, "value").text = row["value"]
+            ET.SubElement(part, "footprint").text = row["footprint"]
+            if row["dnp"] == "1":
+                ET.SubElement(part, "property", name="dnp")
+            for present in (False, True):
+                if present:
+                    ET.SubElement(part, "property", name="exclude_from_bom")
+                result = a.trace(row, part, {"1"}, {}, {})
+                self.assertEqual(result["native_exclude_from_bom"], int(present))
+                self.assertEqual("native_bom_exclusion_differs" in result["conflicts"],
+                                 ref != "Q620" and present != excluded)
+                self.assertNotIn("native_dnp_differs", result["conflicts"])
+            ET.SubElement(part, "property", name="exclude_from_bom")
+            result = a.trace(row, part, {"1"}, {}, {})
+            self.assertIn("malformed_exclude_from_bom", result["conflicts"])
+
     def test_historical_code_does_not_fill_inventory(self):
         result = a.trace(self.inv["U101"], None, set(), self.tables["U101"], {})
         self.assertEqual(result["candidate_mpn"], "")
