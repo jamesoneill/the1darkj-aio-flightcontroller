@@ -104,10 +104,28 @@ jobs:
       - name: Re-run the three native XML cases skipped on the compiler runner
         run: |
           set -euo pipefail
+          export PYTHONPATH="$GITHUB_WORKSPACE/validation"
           python3 -B -m unittest -v validation.test_decoder015.Decoder.test_native_netlist \
             validation.test_pilot015.Pilot.test_export_and_mutations \
             validation.test_rf019_replay.Replay.test_native_rejections 2>&1 | tee review/native-tests.log
           if grep -iq skipped review/native-tests.log; then exit 1; fi
+      - name: Check the separate 40 mm HDI experiment and compare original rules
+        run: |
+          set -euo pipefail
+          d=integrated/revb0/hdi016
+          a=hardware/rev-b0/DRAFT-clock-route-NOT-FOR-FABRICATION.kicad_pcb
+          b=hardware/rev-b0/DRAFT-hdi-escape-NOT-FOR-FABRICATION.kicad_pcb
+          {
+            sha256sum "$a" "$b"
+            python3 -B hardware/route_rev_b0_hdi.py --check
+            python3 -B validation/test_nuron_hdi016.py -v
+            /usr/bin/python3 -B "$d/test_escape_native.py" "$a" "$b"
+            /usr/bin/python3 -B "$d/check_land.py" . --board "$b" --local-microvias 3
+            /usr/bin/python3 -B "$d/check_lasers.py" "$b"
+            python3 -B "$d/compare_rules.py" "$RUNNER_TEMP/controls"
+          } 2>&1 | tee review/hdi.log
+          mkdir review/hdi-controls
+          (cd "$RUNNER_TEMP/controls" && find . -name '*.json' -exec cp --parents {} "$GITHUB_WORKSPACE/review/hdi-controls" \;)
       - name: Run the isolated retained-reset study outside the checkout
         run: |
           set -euo pipefail
