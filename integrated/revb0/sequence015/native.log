@@ -1,0 +1,23 @@
+10.0.8
+Nuron #15 inhibited study 72 additional sites, R3101 DNP
+Found 440 violations
+Saved ERC Report to ../b03-power-proof/proof/pre.json
+pre ERC status 5
+Found 438 violations
+Saved ERC Report to ../b03-power-proof/proof/study.json
+study ERC status 5
+Preserved 1694 old assignments. Reassigned C15. Total 1959 endpoints
+Rejected 265 endpoint substitutions and fitting the inhibited link
+ERC {'warning': 424, 'error': 16} 4 ignored
+ERC {'warning': 422, 'error': 16} 4 ignored
+65536 combinational states incl. both arbitrary DFF states
+Cold start, boot permission, nine loss paths, blanking and 12 residual-rail cases passed.
+BLOCK: CTRL depletion can remove MAIN early. High but stalled PE3 is not a heartbeat.
+Three transient rebound cases remained inhibited in the digital model only.
+Conditional primary window 0.8551 ms and AUX18 time 2.2542 ms to 0.387 V
+BLOCK: no worst-case closure for this load scenario, even before control delay
+Reset low 0.5222 V trial screen, maximum initial pulse 3.636 mA
+Draft study only. Keep R3101 DNP. No power, fabrication or approval.
+6f1e3c1bdd3c40cf3e9d33a82272793a9f736174020a758a4f210152d1033b45  ../b03-power-proof/proof/study/sheets/30-ai-sequencer.kicad_sch
+d51ce21c4b8d23bbf86767882a79ee791b9f2868af9d7bc539bfafa390bb7ffc  ../b03-power-proof/proof/study/sheets/13-ai-n657-bga.kicad_sch
+3d4fc2df30a7ec8dbda58022a7dfbdc9c3dff0d7fefb20136d33d128c5f66e22  ../b03-power-proof/proof/study/sequencer-bom-delta.csv
