@@ -1,0 +1,25 @@
+# Nuron B0.3 component review · issues 16 and 7
+
+This unfinished prototype has no qualified production BOM. The audit never edits the inventory. It emits one row for every on-board site, including options and non-fitted pads. All rows remain unqualified. No purchasing, fabrication, assembly, installation or test authority follows from a successful comparison.
+
+## Reproduce
+
+Use the [pinned read-only workflow](../../.github/workflows/nuron-parts.yml) or run from a clean checkout with KiCad 10.0.8.
+
+```sh
+set -eu
+out=$(mktemp -d)
+python3 -B -m unittest discover -s validation -p 'test_parts016.py' -v
+kicad-cli sch export netlist --format kicadxml -o "$out/native.xml" hardware/rev-b0/the1darkj-whoop-aio.kicad_sch
+python3 -B manufacturing/qualification016/audit.py "$out/native.xml" "$out"
+```
+
+Read `summary.json` with `review.csv` and the source XML. The summary records commit, tree and input hashes. The CSV carries the original design fields, native values and DNP state, numbered library pad differences, library hashes, subsystem evidence, candidate categories and review notes. The six excluded symbols are the five power flags and IF1. The eight zero-quantity sites without a DNP flag are J501, J601 and TP101–106. Other pad-like rows carry a fitted quantity. Reconcile their procurement status individually before preparing any parts count. Preserve all 24 explicit DNPs.
+
+## Review order
+
+1. Resolve every native conflict first. The program rejects disagreement with the [current draft inventory](../b0-component-inventory-DRAFT.csv), unknown native references, invalid population arithmetic and missing numbered pads in an assigned local library. A missing path or blank footprint remains an explicit gap. An extra pad can be an exposed pad, a mount or a mismatch. Check its required connection, dimensions, orientation, mask and stencil against the package drawing. Matching numbers cannot prove these properties.
+2. Compare historical values as written. The [25 source tables](tables.txt) use different column names. The AIO reference takes precedence over the original radio identifier. Mixed value/MPN columns are preserved as values. The [old vision table](../../rev-a5-source/vision/vision-bom.csv) lists SN74LVC1G125DCKR at U304. Keep the [current Nexperia clock study](../../integrated/revb0/clock015/LAND.md) separate. The [sensor table](../../rev-a5-source/sensors/sensor-bom.csv) includes LENS503, an additional optical assembly for U503. No automatic additions or substitutions are permitted.
+3. A code-shaped field may be a family, incomplete suffix or placeholder. Blank, SELECT, value strings and pad labels are separate cases. Historical candidates such as U101 and U102 do not fill a blank current MPN. Use the manufacturer ordering table to verify full suffix, electrical grade, package, lifecycle, availability and supplier traceability. Resolve passives for tolerance, DC bias, temperature, power, pulse and ageing where applicable. Keep supplier lot, price, stock and mass unknown until verified.
+4. [Manufacturer references](manufacturer.csv) cover all U-designators. The package column is a comparison aid. Pin counts are nominal leads or balls and can exclude exposed pads. Datasheet links from the XML are copied as supplied. The PixArt drawing remains open. See also the [flight register](../../rev-a5-source/flight/source-register.md), [vision register](../../rev-a5-source/vision/source-register.csv), [STM32N6 datasheet](https://www.st.com/resource/en/datasheet/stm32n657z0.pdf), [RF lifecycle review](../../rf/INTERFACE019.md) and [BB51 land review](../../esc/bluejay018/README.md). U321 is an NRND prototype. Its blank footprint and production choice need resolution. No production substitute is selected.
+5. Review placement, copper, antenna clearance, assembly and fit on the authoritative PCB after the package review. This report adds no hardware. It supplies no measured mass or energy per flight.
