@@ -58,7 +58,8 @@ class TestShutdown(unittest.TestCase):
                 decay_us(1, 10, math.e, 1, current)
 
     def test_shortfall(self):
-        self.assertAlmostEqual(self.report["hold_us"], 421, delta=1)
+        self.assertAlmostEqual(self.report["hold_us"], 421.27155, places=4)
+        self.assertAlmostEqual(self.report["separate_6R8_example_us"], 478.03117, places=4)
         margin = self.report["historical_478us_margin_us_by_delay_us"]
         self.assertLess(margin["0"], 0)
         self.assertAlmostEqual(margin["50"], margin["0"] - 50)

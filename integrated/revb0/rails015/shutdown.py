@@ -143,7 +143,11 @@ def evaluate(banks):
             fall = max(0, v - 2.36495) * 44 * 0.8 * 1000 / mA
             control.append(dict(vbat_V=vbat, mA=mA, best_start_V=v,
                                 rise_margin_V=v-2.42407375, to_early_fall_us=fall))
+    # Arithmetic reconstruction only. The derivative's 6.8 ohm resistor is absent
+    # from canonical R2801. Do not combine this sensitivity with the direct banks.
+    trial = decay_us(44, 6.8 * 1.01 + 0.2, 1.8, 0.387, 0)
     return dict(hold_us=hold, historical_478us_margin_us_by_delay_us=margins(hold, 478),
+                separate_6R8_example_us=trial, separate_6R8_margin_us=margins(hold, trial),
                 direct_RC=rc, CTRL=control, banks=banks, signals=SIGNALS, bias_and_supply=POWER,
                 release=False, power_authorized=False)
 

@@ -67,7 +67,7 @@ def structural(before,actual,components):
 def logic(actual):
     # Read MUX pin order from the exported circuit. Evaluate stable rails only.
     def n(i,k):return actual[f'U{3100+i}.{k}'][0].split('/')[-1]
-    gates=[(n(i,4),n(i,6),n(i,3),n(i,1)) for i in range(2,43) if i not in (9,14,23,30,32)]
+    gates=[(n(i,4),n(i,6),n(i,3),n(i,1)) for i in range(2,45 if 'U3143.4' in actual else 43) if i not in (9,14,23,30,32)]
     levels=['AI_AUX18_ABOVE_RAW','AI_AUX33_BELOW_RAW','AI_CORE_ABOVE_RAW','AI_SMPS_BELOW_RAW',
             'AI_RESERVOIR_EN','AI_CONTROL_VALID_RAW','AI_RESERVOIR_VALID_RAW','AI_BATTERY_OK_RAW',
             'AI_MAIN_VALID_RAW','AI_PWR_ON_OUT','LAG_LOCAL','AI_BOOT_READY','AI_NRST','AI_1V8_PG']

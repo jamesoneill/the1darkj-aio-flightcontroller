@@ -32,14 +32,10 @@ jobs:
           python3 --version
           test "$(kicad-cli version)" = 10.0.8
           out=$(mktemp -d)/review
-          sh integrated/revb0/sequence015/run.sh "$out"
-          cp "$out"/{pre,study}.{xml,json} power-evidence/
-          d=integrated/revb0/rails015
-          python3 -B "$d/trace.py" "$out/pre.xml" "$out/pre.json" > power-evidence/paths.json
-          python3 -B "$d/test_paths.py" "$out/pre.xml" "$out/pre.json"
-          python3 -B firmware/targets/wiring.py "$out/pre.xml"
-          python3 -B "$d/shutdown.py" "$out/pre.xml" > power-evidence/shutdown.json
-          python3 -B "$d/test_shutdown.py" "$out/pre.xml" -v
+          trap 'if [ -d "$out" ]; then cp "$out"/*.{xml,json} power-evidence/ || true; fi' EXIT
+          sh -x integrated/revb0/rails015/run.sh "$out"
+          cp "$out"/*.{xml,json} power-evidence/
+          cp "$out"/buffered/{sheets/30-ai-sequencer.kicad_sch,sequencer-bom-delta.csv} power-evidence/
           python3 -c 'import json
           r=json.load(open("power-evidence/shutdown.json"))
           print("hold us", r["hold_us"], "vs 478 us", r["historical_478us_margin_us_by_delay_us"])
@@ -48,7 +44,7 @@ jobs:
               if x["scale"]==1 and not x["injection_mA"] and x["stop_V"]==0.6:
                   print(x)
           print("release",r["release"])'
-          sha256sum power-evidence/*.{json,xml} > power-evidence/SHA256SUMS
+          sha256sum power-evidence/*.{json,xml,csv,kicad_sch} > power-evidence/SHA256SUMS
       - uses: actions/upload-artifact@v4
         if: always()
         with:
