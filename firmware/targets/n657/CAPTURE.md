@@ -12,6 +12,17 @@ Call nv_poll even during silence. The interval also bounds time from nv_start to
 
 Only NV_READY publishes one pair of field metrics. NV_COLLECT and NV_REJECT zero the output. Never reuse an old output. A data fault stops accumulation and needs explicit resynchronisation with nv_start, a new transfer epoch and cleared producer buffers. Continue the separate decoder health polling after capture failure. Permission loss or a nonmonotonic decoder clock can latch TVP_FAULT and require a qualified cold start. No control path has been added.
 
+## Two-slot diagnostic handoff
+
+The synthetic M55 probe uses a zeroed `nv_queue`. Each slot has 1,728 bytes and begins on a 32-byte boundary. The shorter format leaves 12 bytes unused. The two slots consume 3,456 bytes plus metadata and padding in the debug RAM image. No external-memory placement is assumed.
+
+1. Quiesce the producer before starting or restarting. Use `nv_queue_start` with a qualified width, interval and pair budget. Keep the counter across restarts.
+2. `nv_claim` supplies the only writer with a slot, exact capacity and unique ticket. A second claim while writing or a full queue stops capture. Never retain the pointer beyond completion.
+3. The platform must stop writes, check hardware status and make the data visible before `nv_finish`. Supply the original lease, actual byte count, transfer serial and first-byte timestamp. A stale ticket, modified address, discontinuity or partial transfer discards the queue. A stopped queue cannot revoke a hardware writer.
+4. `nv_take` consumes the oldest completed slot and polls during silence. It can consume the previous slot while a writer holds the other. Only NV_READY publishes results. Finish draining within the declared interval, including queueing and parsing.
+
+All calls are serialized. The tests demonstrate ownership bookkeeping and rejection, with synthetic transfers. They do not establish DMA reachability, cache line size or maintenance, interrupt scheduling, physical transfer length, source lock or sustained bandwidth. An integration still needs a hardware abort and quiescence handshake, memory barriers and a bounded service schedule. Do not drive a camera or configure peripheral registers with this probe.
+
 ## Timing and wiring
 
 [ITU-R BT.656-5, December 2007, table 1 and §2.4, pp. 3–5](https://www.itu.int/dms_pubrec/itu-r/rec/bt/R-REC-BT.656-5-200712-I%21%21PDF-E.pdf) defines the digital line numbering and timing reference codes. The parser checks the current EAV against the following SAV. The next EAV may legitimately change field or blanking. It finds the second-to-first field transition within one cycle, verifies every subsequent row, and requires another such transition before returning metrics. The 54-row crops cover lines 115–168 and 377–430 in a 525-line cycle and lines 140–193 and 453–506 in a 625-line cycle. Each active row uses the existing [vision crop](VISION.md). No inter-field blending or inference occurs.
@@ -39,4 +50,4 @@ kicad-cli sch export netlist --format kicadxml -o /tmp/nuron-n6.xml hardware/rev
 sh firmware/targets/test.sh /tmp/nuron-n6.xml
 ```
 
-Two local Arm GNU 13.3.Rel1 builds gave identical n657-ram ELF SHA-256 52ff966a58aca32405184208510eb9ae16badbffccab40db968943ea6ecc3d18. Linked text rose from 5,136 to 7,384 bytes and BSS from 12,384 to 22,432 bytes, including synthetic test buffers. No mass change. No hardware execution. The host probe passed 24 complete pairs across 12 initial alignments and rejected 36 injected faults. The second host test used varying pixel and row content at 16 starting offsets across both standards and rejected ten invalid streams. Both Arm builds include the positive probe and parser. Fault injection and the file replay harness run on the host only.
+Historical comparison before the queue change. Two local Arm GNU 13.3.Rel1 builds gave identical n657-ram ELF SHA-256 52ff966a58aca32405184208510eb9ae16badbffccab40db968943ea6ecc3d18. Linked text rose from 5,136 to 7,384 bytes and BSS from 12,384 to 22,432 bytes, including synthetic test buffers. No mass change. No hardware execution. The host probe passed 24 complete pairs across 12 initial alignments and rejected 36 injected faults. The second host test used varying pixel and row content at 16 starting offsets across both standards and rejected ten invalid streams. Both Arm builds include the positive probe and parser. Fault injection and the file replay harness run on the host only.

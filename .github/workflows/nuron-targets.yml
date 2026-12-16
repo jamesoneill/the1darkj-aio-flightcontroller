@@ -37,6 +37,8 @@ jobs:
           } | tee "$OUT/source.txt"
           gcc -std=c11 -pedantic -Wall -Wextra -Werror -O2 -fsanitize=undefined -fno-sanitize-recover=all firmware/ai_link.c firmware/test_ai_link.c -o "$RUNNER_TEMP/rx"
           "$RUNNER_TEMP/rx" | tee "$OUT/advice.log"
+          gcc -std=c11 -pedantic -Wall -Wextra -Werror -O2 -fsanitize=undefined -fno-sanitize-recover=all firmware/ai_link.c firmware/test_ai_link_fuzz.c -o "$RUNNER_TEMP/fuzz"
+          "$RUNNER_TEMP/fuzz" | tee "$OUT/advice-fuzz.log"
           python3 -B -m unittest discover -s validation -p test_fc_resources.py -v 2>&1 | tee "$OUT/fc-tests.log"
           sh firmware/targets/test.sh 2>&1 | tee "$OUT/host.log"
       - name: Bind to the native schematic
@@ -61,6 +63,9 @@ jobs:
         run: |
           test "$(command -v arm-none-eabi-gcc)" = "$RUNNER_TEMP/arm/bin/arm-none-eabi-gcc"
           arm-none-eabi-gcc --version | tee "$OUT/compiler.txt"
+          git clone https://github.com/bitcraze/Bitcraze_PMW3901.git "$RUNNER_TEMP/pmw"
+          git clone https://github.com/stm32duino/VL53L1X.git "$RUNNER_TEMP/vl"
+          python3 -B firmware/targets/tests/check_tables.py "$RUNNER_TEMP/pmw" "$RUNNER_TEMP/vl" | tee "$OUT/sensors.log"
           git clone --branch 2026.12.1 --depth 1 https://github.com/betaflight/betaflight.git "$RUNNER_TEMP/bf"
           test "$(git -C "$RUNNER_TEMP/bf" rev-parse HEAD)" = f788303e009a5d3b5f151345db622bd756b0b7e0
           git -C "$RUNNER_TEMP/bf" submodule update --init --depth 1 -- src/config lib/modules/mavlink lib/modules/dronecan/libcanard

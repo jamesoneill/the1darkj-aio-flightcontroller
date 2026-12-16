@@ -146,7 +146,7 @@ def build_line_probe(bf, out):
     return inventory(out/(name+".elf"),
                      ["Reset_Handler", "bt656_inspect", "ai_link_crc16_ccitt", "self_test_code",
                       "tvp_begin", "tvp_step", "tvp_stop", "nv_analyse", "nv_accept", "vision_probe", "stream_probe", "tvp_inspect_line",
-                      "nv_start", "nv_feed", "nv_poll", "capture_probe", "eepromData"], ["motorDevInit"])
+                      "nv_start", "nv_feed", "nv_poll", "nv_queue_start", "nv_claim", "nv_finish", "nv_take", "capture_probe", "eepromData"], ["motorDevInit"])
 
 
 def main():

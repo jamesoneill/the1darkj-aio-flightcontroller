@@ -176,3 +176,78 @@ fault:
     stop(c);
     return NV_REJECT;
 }
+
+/* A 525-line transfer also occupies a whole 1728-byte slot. Never use
+ * those twelve padding bytes as part of a video sample. */
+_Static_assert(BT625_BYTES%32==0 && BT625_BYTES>=BT525_BYTES,"slot stride");
+
+static bool discard(nv_queue *q)
+{
+    if (q) {
+        q->count=q->head=0;
+        q->writing=false;
+        stop(&q->parser);
+    }
+    return false;
+}
+
+bool nv_queue_start(nv_queue *q, tvp_stream *s, unsigned width,
+                    uint32_t max_interval_us, uint32_t budget_us)
+{
+    if (!q || q->writing) return discard(q);
+    discard(q);
+    /* Preserve the ticket counter across starts. A delayed completion
+       must never identify the new writer, even when the slot is reused. */
+    return nv_start(&q->parser,s,width,max_interval_us,budget_us);
+}
+
+bool nv_claim(nv_queue *q, nv_lease *lease)
+{
+    if (lease) *lease=(nv_lease){0};
+    if (!q || !lease || q->writing || q->count>=2 || q->issued==UINT64_MAX ||
+        !nv_poll(&q->parser)) return discard(q);
+    q->writing=true;
+    lease->bytes=q->slab[(q->head+q->count)&1u];
+    lease->capacity=q->parser.width;
+    lease->ticket=++q->issued;
+    return true;
+}
+
+bool nv_finish(nv_queue *q, const nv_lease *lease, size_t n,
+               uint32_t serial, uint64_t first_us, bool transfer_ok)
+{
+    if (!q || !nv_poll(&q->parser) || !lease || !q->writing || q->count>=2 ||
+        !transfer_ok || n!=q->parser.width || lease->capacity!=n ||
+        lease->ticket!=q->issued || first_us>q->parser.stream->decoder.last_us)
+        return discard(q);
+    const unsigned tail=(q->head+q->count)&1u;
+    const uint64_t previous=q->count ? q->first_us[q->head] : q->parser.last_us;
+    const uint32_t last=q->count ? q->serial[q->head] : q->parser.serial;
+    if (lease->bytes!=q->slab[tail] || first_us<=previous ||
+        first_us-previous>q->parser.max_interval_us ||
+        ((q->count || q->parser.seen) && serial!=last+1u)) return discard(q);
+    q->first_us[tail]=first_us;
+    q->serial[tail]=serial;
+    q->writing=false;
+    ++q->count;
+    return true;
+}
+
+nv_status nv_take(nv_queue *q, nv_pair *out)
+{
+    if (out) *out=(nv_pair){0};
+    if (!q || !out || !nv_poll(&q->parser)) {
+        discard(q);
+        return NV_REJECT;
+    }
+    if (!q->count) return NV_COLLECT;
+    const unsigned slot=q->head;
+    nv_status result=nv_feed(&q->parser,q->slab[slot],q->parser.width,
+                             q->serial[slot],q->first_us[slot],true,out);
+    if (result==NV_REJECT) discard(q);
+    else {
+        q->head=slot^1u;
+        --q->count;
+    }
+    return result;
+}
