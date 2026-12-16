@@ -1,0 +1,57 @@
+name: Nuron shutdown study
+on:
+  pull_request:
+    branches: [integration]
+    paths:
+      - 'hardware/rev-b0/**'
+      - 'integrated/revb0/**'
+      - 'firmware/targets/wiring.py'
+      - 'manufacturing/b0-component-inventory-DRAFT.csv'
+      - '.github/workflows/nuron-power.yml'
+permissions:
+  contents: read
+jobs:
+  counterexamples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container:
+      image: ghcr.io/kicad/kicad:10.0.8@sha256:3f4a01786dfbe803a65f345c3342b765db9add913f5e9448f8356793714ddc34
+      options: --user 0:0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check native paths, canonical shutdown and the isolated inhibited trial
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir power-evidence
+          exec > >(tee power-evidence/run.log) 2>&1
+          set -x
+          echo "$GITHUB_SHA"
+          python3 --version
+          test "$(kicad-cli version)" = 10.0.8
+          out=$(mktemp -d)/review
+          sh integrated/revb0/sequence015/run.sh "$out"
+          cp "$out"/{pre,study}.{xml,json} power-evidence/
+          d=integrated/revb0/rails015
+          python3 -B "$d/trace.py" "$out/pre.xml" "$out/pre.json" > power-evidence/paths.json
+          python3 -B "$d/test_paths.py" "$out/pre.xml" "$out/pre.json"
+          python3 -B firmware/targets/wiring.py "$out/pre.xml"
+          python3 -B "$d/shutdown.py" "$out/pre.xml" > power-evidence/shutdown.json
+          python3 -B "$d/test_shutdown.py" "$out/pre.xml" -v
+          python3 -c 'import json
+          r=json.load(open("power-evidence/shutdown.json"))
+          print("hold us", r["hold_us"], "vs 478 us", r["historical_478us_margin_us_by_delay_us"])
+          print("nominal direct uF", {k:v["nominal_uF"] for k,v in r["banks"].items()})
+          for x in r["direct_RC"]:
+              if x["scale"]==1 and not x["injection_mA"] and x["stop_V"]==0.6:
+                  print(x)
+          print("release",r["release"])'
+          sha256sum power-evidence/*.{json,xml} > power-evidence/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nuron-power
+          path: power-evidence/
+          if-no-files-found: error
