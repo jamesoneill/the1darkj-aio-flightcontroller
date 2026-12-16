@@ -40,6 +40,11 @@ jobs:
           python3 -c 'import json
           r=json.load(open("power-evidence/shutdown.json"))
           print("hold us", r["hold_us"], "vs 478 us", r["historical_478us_margin_us_by_delay_us"])
+          print("6R8 sensitivity us", r["separate_6R8_example_us"], r["separate_6R8_margin_us"])
+          boot=json.load(open("power-evidence/boot.json"))
+          print("Mapping changes rejected",boot["rejected_mutations"],boot["conditional_ROM"])
+          print("Unqualified sites",boot["unqualified"])
+          print("CTRL at 3V", [x for x in r["CTRL"] if x["vbat_V"]==3])
           print("nominal direct uF", {k:v["nominal_uF"] for k,v in r["banks"].items()})
           for x in r["direct_RC"]:
               if x["scale"]==1 and not x["injection_mA"] and x["stop_V"]==0.6:

@@ -16,6 +16,8 @@ from retention_screen import screen
 
 # Complete memberships. Hidden extra drivers or loads change the result.
 SIGNALS = {
+    "DEC_XTAL1": "C318.1 R318.1 U303.5 Y301.1",
+    "DEC_XTAL2": "C319.1 R318.2 U303.6 Y301.2",
     "AI_BOOT0": "R1301.1 U1301.B2", "AI_NRST": "U1301.C2",
     "AI_SWCLK": "U1301.R8", "AI_SWDIO": "U1301.R9", "AI_PWR_ON_OUT": "U1301.D2",
     "AI_UART_ISO_EN": "R1401.1 U1401.6",
@@ -30,12 +32,14 @@ SIGNALS = {
     "AI_AUX33_DISCHARGE_EN": "Q2802.1 R2804.1 U2903.4",
 }
 POWER = {
-    "GND": "U1401.2 R1401.2 R1301.2 U321.4 Q2801.2 Q2802.2 R2803.2 R2804.2",
+    "GND": "C318.2 C319.2 U1401.2 R1401.2 R1301.2 U321.4 Q2801.2 Q2802.2 R2803.2 R2804.2",
     "+3V3_FC": "R1402.2 U1401.3", "3V3_AI_MAIN": "R1403.2 U1401.7",
     "1V8_AI_AUX": "R2801.1",
     "3V3_AI_AUX": "R2802.1 R324.2 R325.2 R326.2 U321.8 U1301.K12 U1301.L12",
 }
 VALUES = {
+    "Y301": "14.31818MHz TOTAL +/-50ppm", "R318": "100k",
+    "C318": "LOAD_C1 TBD", "C319": "LOAD_C2 TBD",
     "U321": "W25Q256JVEIQ PROTOTYPE ONLY", "U1401": "TXU0202DCUR",
     "U1301": "STM32N657Z0H3Q", "R1301": "10k 1% / BOOT0 default low",
     "R2801": "33R 1% 0.25W", "R2802": "68R 1% 0.25W",
@@ -56,6 +60,15 @@ BANKS = {
 }
 
 
+def indexed(items, reference):
+    rows = {}
+    for item in items:
+        ref = reference(item)
+        need(ref and ref not in rows, f"missing or duplicate reference {ref}")
+        rows[ref] = item
+    return rows
+
+
 def audit(root, inventory):
     nets = {}
     pins = {}
@@ -72,12 +85,14 @@ def audit(root, inventory):
         need(nets.get(name) == set(expected.split()), f"{name} changed: {nets.get(name)}")
     for name, members in POWER.items():
         need(set(members.split()) <= nets.get(name, set()), f"{name} supply or bias")
-    comps = {c.get("ref"): c for c in root.findall("./components/comp")}
+    comps = indexed(root.findall("./components/comp"), lambda c: c.get("ref"))
 
     def fitted(ref):
         need(ref in inventory and ref in comps, ref)
         part, row = comps[ref], inventory[ref]
-        need(part.find("property[@name='dnp']") is None and row["dnp"] == "0"
+        excluded = {"dnp", "exclude_from_board", "exclude_from_bom"}
+        need(not any(p.get("name") in excluded for p in part.findall("property"))
+             and row["dnp"] == "0"
              and row["fitted_per_board"] == "1" and row["on_board"] == "1", f"{ref} fit")
         need(part.findtext("value") == row["value"] == VALUES.get(ref, row["value"]),
              f"{ref} value")
@@ -94,7 +109,9 @@ def audit(root, inventory):
             if not re.fullmatch(r"C\d+", ref):
                 continue
             need(pad in ("1", "2"), pin)
-            if pins.get(ref + (".2" if pad == "1" else ".1")) != "GND":
+            other = ref + (".2" if pad == "1" else ".1")
+            need(other in pins, f"unassigned return {other}")
+            if pins[other] != "GND":
                 continue  # feedback and coupling capacitors are not bulk decoupling
             match = re.match(r"(\d+(?:\.\d+)?)([pnu])F\b", fitted(ref))
             need(match, f"{ref} capacitance")
@@ -157,7 +174,7 @@ if __name__ == "__main__":
     args.add_argument("xml", type=Path)
     xml = args.parse_args().xml
     with INVENTORY.open(newline="") as fp:
-        rows = {row["reference"]: row for row in csv.DictReader(fp)}
+        rows = indexed(csv.DictReader(fp), lambda row: row["reference"])
     report = evaluate(audit(ET.parse(xml).getroot(), rows))
     report["sha256"] = {p.name: sha256(p.read_bytes()).hexdigest() for p in (xml, INVENTORY)}
     report["unreachable"] = "null decay and margin mean no finite time in the stated model"

@@ -6,7 +6,7 @@ import sys
 import unittest
 from xml.etree import ElementTree as ET
 
-from shutdown import INVENTORY, audit, decay_us, evaluate, margins
+from shutdown import INVENTORY, audit, decay_us, evaluate, indexed, margins
 
 XML = Path(sys.argv.pop(1))
 
@@ -27,7 +27,7 @@ class TestShutdown(unittest.TestCase):
 
     def test_removed_or_swapped_terminal(self):
         for pin in ("R1402.2", "R1403.2", "R1401.2", "R324.2", "U321.3", "U1301.B2",
-                    "C321.2", "C2603.1", "C3002.2", "Q2801.2", "Q2802.1"):
+                    "Y301.1", "R318.2", "C318.2", "C319.1", "C321.2", "C2603.1", "C3002.2", "Q2801.2", "Q2802.1"):
             with self.subTest(pin=pin):
                 ref, pad = pin.split(".")
                 node = self.root.find(f"./nets/net/node[@ref='{ref}'][@pin='{pad}']")
@@ -37,6 +37,20 @@ class TestShutdown(unittest.TestCase):
                         audit(self.root, self.inventory)
                 finally:
                     node.set("pin", pad)
+
+    def test_population(self):
+        part = self.root.find("./components/comp[@ref='U321']")
+        for key in ("dnp", "exclude_from_board", "exclude_from_bom"):
+            marker = ET.SubElement(part, "property", name=key)
+            try:
+                with self.assertRaises(ValueError):
+                    audit(self.root, self.inventory)
+            finally:
+                part.remove(marker)
+        with self.assertRaises(ValueError):
+            indexed([part, part], lambda c: c.get("ref"))
+        with self.assertRaises(ValueError):
+            indexed([self.inventory["U321"]]*2, lambda row: row["reference"])
 
     def test_unreviewed_driver(self):
         for name in ("AI_NRST", "AI_UART_ISO_EN", "FLASH_CLK", "AI_SWCLK"):
