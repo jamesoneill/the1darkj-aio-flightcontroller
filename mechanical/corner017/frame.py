@@ -83,7 +83,7 @@ def optical_extent(fp):
     # treating a line's centre as the occupied boundary. Native KiCad 10.0.8
     # containment is verified separately for the locked 40 mm return study.
     shapes=[v for v in fp[1:] if isinstance(v,list) and
-            v[0] in ('fp_rect','fp_line','fp_arc','fp_circle','fp_poly') and
+            v and v[0].startswith('fp_') and one(v,'layer') and
             one(v,'layer')[1]=='B.CrtYd']
     check(shapes and all(v[0] in ('fp_rect','fp_line') for v in shapes),
           'unsupported optical courtyard geometry')
@@ -119,6 +119,8 @@ def extract(path):
     for fp in children(r,'footprint'):
         ref=next(p[2] for p in children(fp,'property') if p[1]=='Reference')
         p=local(one(fp,'at'))
+        check(ref not in leads and ref not in mounts and ref not in optics,
+              'duplicate mechanical reference '+ref)
         if ref in {f'TP{m}{i}0' for m in range(1,5) for i in range(3)}:
             check(len(children(fp,'pad'))==1 and xy(one(one(fp,'pad'),'at'))==(0,0),'phase pad centre')
             leads[ref]=orient(p)
