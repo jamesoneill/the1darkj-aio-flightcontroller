@@ -84,18 +84,33 @@ class PreFabTests(unittest.TestCase):
             root = Path(td)
             p = root / pre_fab.INVENTORY.relative_to(ROOT)
             p.parent.mkdir(parents=True)
-            header = 'reference,footprint,fitted_per_board,footprint_check\n'
-            for rows in ('R1,X,1,X\nR1,X,0,X\n', ' ,X,1,X\n', 'R2,X,,X\n', 'R2,X,1\n'):
+            header = 'reference,footprint,fitted_per_board,footprint_check,on_board,dnp\n'
+            for rows in ('R1,X,1,X,1,0\nR1,X,0,X,1,1\n', ' ,X,1,X,1,0\n',
+                         'R2,X,,X,1,0\n', 'R2,X,1\n', 'R1,X,1,X,1,1\n', 'R1,X,1,X,0,0\n'):
                 p.write_text(header + rows)
                 with self.assertRaises(ValueError):
                     pre_fab.read_inventory(p)
-            p.write_text(header + 'R1,X,1,X\n')
+            p.write_text(header + 'R1,X,1,X,1,0\n')
             approved = root / 'manufacturing/handoff/approved-bom.csv'
             approved.parent.mkdir(parents=True)
             for rows in ('R1,MPN,V\nR1,MPN,V\n', 'R1, ,V\n'):
                 approved.write_text('reference,manufacturer_part_number,manufacturer\n' + rows)
                 result = pre_fab.audit(root=root, run_native=False)
                 self.assertTrue(any('Approved BOM' in x for x in result['blockers']))
+
+    def test_bad_inventory_header_and_separate_dnp_counts(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            p = root / pre_fab.INVENTORY.relative_to(ROOT)
+            p.parent.mkdir(parents=True)
+            p.write_text('on_board\n1\n')
+            result = pre_fab.audit(root=root, run_native=False)
+            self.assertTrue(any('inventory unavailable' in s for s in result['blockers']))
+            p.write_text('reference,footprint,fitted_per_board,footprint_check,on_board,dnp\n'
+                         'R1,X,1,X,1,0\nR2,X,0,X,1,1\n')
+            board = pre_fab.audit(root=root, run_native=False)['checks']['board']
+            self.assertEqual(board['missing_fitted_reference_count'], 1)
+            self.assertEqual(board['missing_on_board_reference_count'], 2)
 
     def test_non_object_manifest_and_review_cannot_crash_audit(self):
         with tempfile.TemporaryDirectory() as td:

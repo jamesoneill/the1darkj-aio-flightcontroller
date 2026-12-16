@@ -81,19 +81,26 @@ def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def read_inventory(path: Path) -> list[dict[str, str]]:
+def inventory_rows(path: Path) -> list[dict[str, str]]:
     with path.open(encoding='utf-8-sig', newline='') as handle:
         rows = list(csv.DictReader(handle))
-    required = {'reference', 'footprint', 'fitted_per_board', 'footprint_check'}
+    required = {'reference', 'footprint', 'fitted_per_board', 'on_board', 'dnp', 'footprint_check'}
     if not rows or not required.issubset(rows[0]):
         raise ValueError('manufacturing BOM inventory is missing required columns or rows')
     refs = [(r['reference'] or '').strip() for r in rows]
     if not all(refs) or len(set(refs)) != len(rows) or any(
             r['reference'] != ref or r['fitted_per_board'] not in ('0', '1')
-            or r['footprint'] is None or r['footprint_check'] is None
+            or r['on_board'] not in ('0', '1') or r['dnp'] not in ('0', '1')
+            or (r['fitted_per_board'] == '1' and (r['on_board'] != '1' or r['dnp'] == '1'))
+            or r['footprint'] is None or not (r['footprint_check'] or '').strip()
+            or None in r
             for ref, r in zip(refs, rows)):
         raise ValueError('duplicate, blank or malformed BOM inventory entry')
-    return [r for r in rows if r['fitted_per_board'] == '1']
+    return rows
+
+
+def read_inventory(path: Path) -> list[dict[str, str]]:
+    return [r for r in inventory_rows(path) if r['fitted_per_board'] == '1']
 
 
 def inspect_board(path: Path) -> dict:
@@ -230,9 +237,10 @@ def audit(root: Path = ROOT, *, run_native: bool = True) -> dict:
     if missing or not sch_path.is_file():
         blocks.append('Missing essential flight radio and/or AI processor/power schematic sections')
     try:
-        items = read_inventory(inv_path)
-    except (ValueError, OSError) as exc:
-        items = []
+        inventory = inventory_rows(inv_path)
+        items = [r for r in inventory if r['fitted_per_board'] == '1']
+    except (ValueError, OSError, csv.Error) as exc:
+        inventory, items = [], []
         blocks.append(f'Fitted inventory unavailable: {exc}')
     footprint_empty = sorted(r['reference'] for r in items if not r['footprint'].strip())
     footprint_draft = sorted(r['reference'] for r in items if 'DRAFT' in r['footprint'].upper())
@@ -269,18 +277,18 @@ def audit(root: Path = ROOT, *, run_native: bool = True) -> dict:
     except (ValueError, OSError) as exc:
         blocks.append(f"Invalid electrical PCB: {exc}")
         b = inspect_board(root / "__missing_invalid_board__")
-    inv_refs = {r['reference'] for r in items}
-    if inv_path.is_file():
-        with inv_path.open(encoding='utf-8-sig', newline='') as handle:
-            inv_refs.update(r['reference'] for r in csv.DictReader(handle) if r.get('on_board') == '1')
+    inv_refs = {r['reference'] for r in inventory if r['on_board'] == '1'}
     board_refs = set(b['reference_ids'])
     b['source'] = board_path.relative_to(root).as_posix()
     b['unexpected_reference_ids'] = sorted(board_refs - inv_refs)
     if board_path == final_board and b['unexpected_reference_ids']:
         blocks.append('Electrical PCB contains references missing from inventory')
     not_placed = sorted(inv_refs - board_refs)
-    b['missing_fitted_reference_count'] = len(not_placed)
-    b['missing_fitted_reference_examples'] = not_placed[:30]
+    fitted_missing = sorted({r['reference'] for r in items} - board_refs)
+    b['missing_fitted_reference_count'] = len(fitted_missing)
+    b['missing_fitted_reference_examples'] = fitted_missing[:30]
+    b['missing_on_board_reference_count'] = len(not_placed)
+    b['missing_on_board_reference_examples'] = not_placed[:30]
     out['checks']['board'] = b
     if not b['exists'] or b['signal_footprints'] < len(items) or not_placed:
         blocks.append('PCB lacks placement matching the fitted BOM')

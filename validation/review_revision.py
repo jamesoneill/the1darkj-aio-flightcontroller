@@ -70,7 +70,10 @@ def main():
         warnings[kind] = [{'path': key[0], 'type': key[1], 'count': count,
                            'disposition': 'open, independent review required'}
                           for key, count in sorted(counts.items())]
-        print('WARNING TYPES', kind, dict(sum((Counter({k[1]: v}) for k, v in counts.items()), Counter())))
+        totals = Counter()
+        for (_, warning), count in counts.items():
+            totals[warning] += count
+        print('WARNING TYPES', kind, dict(totals))
         print('IGNORED', kind, details[kind]['ignored_check_keys'])
         if kind == 'erc':
             for sheet in raw['sheets']:
@@ -94,6 +97,9 @@ def main():
         if ref not in native_parts:
             continue
         part = native_parts[ref]
+        dnp = str(len(part.findall("property[@name='dnp']")))
+        if row['dnp'] != dnp:
+            changes.append([ref, 'dnp', row['dnp'], dnp])
         for key in ('value', 'footprint'):
             actual = part.findtext(key, default='')
             if row[key] != actual:

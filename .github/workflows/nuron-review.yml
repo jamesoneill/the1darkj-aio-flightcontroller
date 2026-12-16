@@ -99,6 +99,7 @@ jobs:
           set -euo pipefail
           python3 -B firmware/check_fc_resources.py --netlist review/board.xml | tee review/fc.json
           python3 -B rf/verify_integrated.py --native-netlist review/board.xml | tee review/rf.json
+          python3 -B integrated/revb0/rails015/test_paths.py review/board.xml manufacturing/handoff/native-checks/whole-board-erc.json
           python3 -B integrated/revb0/rails015/trace.py review/board.xml manufacturing/handoff/native-checks/whole-board-erc.json > review/rails.json
           python3 -c "import json; r=json.load(open('review/rails.json')); print('Retained errors', r['errors_retained'], 'pin checks', r['pin_checks'], 'missing drivers', r['missing_control_drivers'])"
       - name: Re-run the three native XML cases skipped on the compiler runner
