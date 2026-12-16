@@ -1,4 +1,4 @@
-"""Offline A/X build comparison. All images exist only within temporary directories."""
+"""Offline A/X comparison. Explicit local fixtures only, never a board release."""
 import argparse
 import hashlib
 import json
@@ -7,6 +7,7 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
 
+from bb51_paths import inspect_paths
 from lower import check, Lower
 from topology import SHA, audit, extract
 
@@ -56,7 +57,7 @@ def inspect(rom, dt, pwm):
           'P1 latch must precede push-pull')
     check(block(0x3040,16) == f'#A_X_{dt:02d}#'.ljust(16).encode() and
           block(0x3050,16) == b'#BLHELI$EFM8B51#' and rom[0x300a] == pwm,'settings')
-    return {'entry':hex(entry),'off':hex(off),'populated_bytes':len(rom),
+    return {'bb51':inspect_paths(rom, dt, pwm), 'entry':hex(entry),'off':hex(off),'populated_bytes':len(rom),
             'memory_sha256':sha(b''.join(a.to_bytes(2,'big')+bytes([v]) for a,v in sorted(rom.items())))}
 
 
@@ -78,13 +79,24 @@ def assemble(src, assembler, dt, pwm):
         rom = decode(data)
         return rom, {**inspect(rom,dt,pwm),'input_files':len(lower.files),
                      'lowered_sha256':sha(code.encode()),'listing_sha256':sha(listing.encode()),
-                     'hex_sha256':sha(data)}
+                     'hex_sha256':sha(data)}, data
+
+
+def address_map(rom):
+    intervals = []
+    for address in sorted(rom):
+        if not intervals or address != intervals[-1][1]:
+            intervals.append([address, address])
+        intervals[-1][1] += 1
+    return [{'start': hex(a), 'end_exclusive': hex(b), 'bytes': b-a,
+             'sha256': sha(bytes(rom[i] for i in range(a, b)))} for a,b in intervals]
 
 
 def main():
     args = argparse.ArgumentParser(description=__doc__)
     for key in ('bluejay','as31','references','netlist'):
         args.add_argument('--'+key,type=Path,required=True)
+    args.add_argument('--comparison-output', type=Path, help='new local directory for unqualified comparison files')
     a = args.parse_args()
     assembler = a.as31.resolve()
     check(sha(assembler.read_bytes()) == AS31, 'unexpected assembler')
@@ -96,6 +108,7 @@ def main():
         check(subprocess.check_output(git+['rev-parse',ref+':src'],text=True).strip()==TREE,
               'upstream source differs')
     results = {}
+    outputs = {}
     with tempfile.TemporaryDirectory() as work:
         # Use tracked content only. Never run upstream scripts or read checkout overrides.
         src = Path(work)
@@ -117,8 +130,22 @@ def main():
             ref = (a.references/f'upstream{fixture}.hex').read_bytes()
             check(sha(ref)==digest, 'wrong reference')
             check(first[0]==decode(ref), 'reference address or byte mismatch')
-            results[fixture] = {**first[1],'reference_sha256':digest,'identical_builds':2,
+            for n, run in enumerate((first, second), 1):
+                outputs[f'A_X_{fixture}.run{n}.NO-FLASH.hex.fixture'] = run[2]
+            results[fixture] = {**first[1], 'address_map': address_map(first[0]),
+                                'run_hex_sha256':[sha(run[2]) for run in (first, second)],
+                                'reference_sha256':digest,'identical_builds':2,
                                 'all_addresses_and_bytes_match':True}
+    if a.comparison_output:
+        # Only after all tuples match. Never overwrite a previous run.
+        a.comparison_output.mkdir(mode=0o700)
+        (a.comparison_output / 'README.txt').write_text(
+            'Offline comparison fixtures only. Never flash or distribute. No approved ESC timing.\n'
+            f'Bluejay {SHA}. See upstream GPL and Silicon Labs terms.\n')
+        for name, data in outputs.items():
+            path = a.comparison_output / name
+            path.write_bytes(data)
+            check(path.read_bytes() == data, 'comparison output changed')
     print(json.dumps(dict(assembler_sha256=AS31,bluejay_src_tree=TREE,board=board,
                           comparison_only=results,selected_pwm=None,selected_deadtime=None,
                           approved_for_flash=False,qualified_board_target=False),indent=2))

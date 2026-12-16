@@ -55,7 +55,9 @@ jobs:
           done
           python3 -B "$d/topology.py" --bluejay "$t/bj" --netlist evidence/native.xml | tee evidence/topology.json
           python3 -B "$d/neutral.py" "$t/bj" evidence/native.xml evidence/neutral.json
-          python3 -B "$d/build.py" --bluejay "$t/bj" --as31 "$t/usr/bin/as31" --references "$t" --netlist evidence/native.xml | tee evidence/comparison.json
+          python3 -B "$d/build.py" --bluejay "$t/bj" --as31 "$t/usr/bin/as31" --references "$t" --netlist evidence/native.xml --comparison-output "$t/unpublished" | tee evidence/comparison.json
+          test "$(find "$t/unpublished" -name '*.hex.fixture' | wc -l)" -eq 8
+          (cd "$t/unpublished" && sha256sum *.hex.fixture) | tee evidence/fixture-digests.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
