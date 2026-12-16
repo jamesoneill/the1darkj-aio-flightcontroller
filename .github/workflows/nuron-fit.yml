@@ -1,0 +1,40 @@
+name: Nuron H1 fit study
+on:
+  pull_request:
+    branches: [integration]
+    paths:
+      - 'mechanical/corner017/**'
+      - 'hardware/rev-b0/*.kicad_pcb'
+      - 'integrated/sexpr_audit.py'
+      - '.github/workflows/nuron-fit.yml'
+  push:
+    branches: [integration]
+    paths:
+      - 'mechanical/corner017/**'
+      - 'hardware/rev-b0/*.kicad_pcb'
+      - 'integrated/sexpr_audit.py'
+      - '.github/workflows/nuron-fit.yml'
+permissions:
+  contents: read
+jobs:
+  projected-fit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reproduce geometry and whole-aircraft checks
+        run: |
+          python3 -B mechanical/corner017/test_frame.py -v
+          python3 -B mechanical/corner017/test_airframe.py -v
+          python3 -B mechanical/corner017/airframe.py > airframe.json
+          cat airframe.json
+          git rev-parse HEAD HEAD^{tree} > revision.txt
+          python3 --version >> revision.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: airframe-study
+          path: |
+            airframe.json
+            revision.txt
