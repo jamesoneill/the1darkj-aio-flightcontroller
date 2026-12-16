@@ -1,0 +1,9 @@
+# Millimetres · 20 Hz
+speed = 400
+goal = choose(time_ms < 10000, 3000, 0)
+error = goal - odom_z
+
+vx = clamp(error * 1.25, -speed, speed)
+vy = clamp(-odom_x, -200, 200)
+yaw = 0
+confidence = 95

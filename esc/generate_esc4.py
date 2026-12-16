@@ -61,6 +61,9 @@ def add(ref,sym,val,x,y,connections,fp,mpn=None,omit=False,notes=''):
     assert ref not in comp,ref
     required={p[0] for p in pins[sym]}
     assert set(str(i) for i in connections)==required,(ref,required-set(connections))
+    # 50 mil electrical grid. Snap one symbol origin, never an individual
+    # wire end. Each pin, 200 mil stub, label and NC moves rigidly with it.
+    x, y = (round(round(v / 1.27) * 1.27, 2) for v in (x, y))
     comp[ref]=dict(symbol=sym,value=val,x=x,y=y,nets={str(i):n for i,n in connections.items()},fp=fp,mpn=mpn or val,dnp=omit,notes=notes)
 
 RFP='Resistor_SMD:R_0402_1005Metric';CFP='Capacitor_SMD:C_0603_1608Metric';CFP0402='Capacitor_SMD:C_0402_1005Metric'
@@ -78,7 +81,10 @@ for m in range(1,5):
     # Battery supply (not 3.3V) tracks high-side source and avoids PMOS off-state misbias.
     add(f'R{m}60','R','0R VDD link',x-42,ym+40,{'1':'VBAT','2':s('VDD')},RFP,'0R',notes='Stuffable zero-ohm filter link; optionally replace with qualified ferrite after supply-noise tests.')
     add(f'C{m}60','C','4.7uF 10V X7R',x-42,ym+52,{'1':s('VDD'),'2':'GND'},CFP)
-    add(f'C{m}61','C','100nF 10V X7R',x-15,ym+52,{'1':s('VDD'),'2':'GND'},CFP0402)
+    # Separate bypass symbols vertically: same-row 27 mm pitch overlaps their
+    # 5.08 mm wire stubs in the VDD/GND drawing. KiCad 10.0.8 exports
+    # separate nets even before this change, but the overlap is ambiguous.
+    add(f'C{m}61','C','100nF 10V X7R',x-15,ym+65,{'1':s('VDD'),'2':'GND'},CFP0402)
     # Initial DShot input resistor. Bidirectional DShot turnaround and electrical high margin not qualified.
     add(f'R{m}61','R','100R DShot',x+30,ym+52,{'1':f'DSHOT{m}','2':s('RX')},RFP)
     # Every MOSFET pair shares ONLY the matching phase net, not the opposite transistor's gate.

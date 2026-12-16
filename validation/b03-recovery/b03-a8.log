@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/30270b5cfd63/nuron-software-current/validation/run_a8.py", line 14, in <module>
+    run('A7 full offline regression',[sys.executable,str(root/'validation/run_a7.py')])
+  File "/workspace/scratch/30270b5cfd63/nuron-software-current/validation/run_a8.py", line 12, in run
+    if p.returncode:raise RuntimeError(name+': '+p.stderr[-1500:])
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: A7 full offline regression: Traceback (most recent call last):
+  File "/workspace/scratch/30270b5cfd63/nuron-software-current/validation/run_a7.py", line 54, in <module>
+    run(name+' execute',[binary],R/'firmware',timeout=20)
+  File "/workspace/scratch/30270b5cfd63/nuron-software-current/validation/run_a7.py", line 19, in run
+    if q.returncode!=0:raise RuntimeError(name+' failed: '+str(q.stderr[-1500:]))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: AI-link ASAN+UBSAN 100k fuzz tests execute failed: ==32==LeakSanitizer has encountered a fatal error.
+==32==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1
+==32==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)
+
+

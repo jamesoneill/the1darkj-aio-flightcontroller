@@ -1,0 +1,6 @@
+{
+  "ArduinoJson": "4752d9d02c34586ecdd4d688ced65398ff5fb75a2683c3b9a566b222f5313ce0",
+  "ESPAsyncTCP": "692334a8e9ce07e26c8d15ae360927f2e2fcdcc22477b84b66b5ea1582756724",
+  "ESPAsyncWebServer": "89be7e45ccbb2affd39ffe7692f1bbcbb68636ab688bfd035a5be6ec239e165c",
+  "NeoPixelBus": "de6c0080c2dd9ad408c7fbfd914e1421cb47079d753acd7294ab77d93772067d"
+}

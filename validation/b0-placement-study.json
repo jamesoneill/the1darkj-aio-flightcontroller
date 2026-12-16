@@ -1,7 +1,7 @@
 {
   "status": "PARTIAL / UNROUTED / NOT FOR FABRICATION",
   "placed_electrical_footprints": 158,
-  "named_nets": 161,
+  "named_nets": 163,
   "tracks": 0,
   "vias": 0,
   "all_on_board_symbols": 533,
@@ -13,7 +13,7 @@
       "x_mm": 113.25,
       "y_mm": 118,
       "pin_count": 142,
-      "connected_named_pads": 69,
+      "connected_named_pads": 75,
       "source_footprint": "integrated/the1darkj-RevB0-AI.pretty/STM32N657Z0H3Q_VFBGA142_DRAFT.kicad_mod"
     },
     {

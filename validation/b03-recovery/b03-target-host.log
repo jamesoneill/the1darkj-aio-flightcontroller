@@ -1,0 +1,54 @@
+PASS acquisition transactions, gyro compensation, wrap, quality, contention, stale/future data and sensor errors
+PASS 32 diagnostic task ticks, wrap, arm inhibit, re-prime, stale and invalid inputs
+PASS synthetic startup and rollover, 10 rejection cases and 296 individual transport failures
+PASS synthetic BT.656 active line, sync corruption, field, CRC, decoder startup, stream age, rollover, stop, permit loss and 54-row vision crops
+PASS BT.656 raw 525 and 625, 24 complete pairs across 12 alignments and 36 rejected faults
+525 PASS eight varied-content crops with split buffers, five invalid streams [(592578, 146688, 198708), (593247, 145019, 195613)]
+625 PASS eight varied-content crops with split buffers, five invalid streams [(592386, 144315, 198154), (590486, 151069, 195146)]
+CAM_D0 P11 PA9 AF9 PSSI input candidate only
+CAM_D1 R11 PA10 AF9 PSSI input candidate only
+CAM_D2 A8 PC8 AF9 PSSI input candidate only
+CAM_D3 B8 PC9 AF9 PSSI input candidate only
+CAM_D4 C14 PB0 AF9 PSSI input candidate only
+CAM_D5 G14 PN9 AF10 PSSI input candidate only
+CAM_D6 D15 PB6 AF9 PSSI input candidate only
+CAM_D7 E12 PB7 AF9 PSSI input candidate only
+CAM_PCLK P13 PA6 AF9 PSSI input candidate only
+PASS nine native camera inputs match draft DCMIPP ball map. Raw PSSI unbound.
+{
+  "scope": "provisional FC allocation versus native schematic netlist",
+  "resource_consistency_passed": true,
+  "mcu_pins_checked": 49,
+  "resource_defines_checked": 33,
+  "motor_timer_rows": 4,
+  "dma_options": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    11
+  ],
+  "native_tool": "Eeschema 10.0.8",
+  "input_sha256": {
+    "b03-native.xml": "7460b59ede2a9e61634106aa1c3f0da9a18acf764a217aa5b23675e9d8bb7d17",
+    "pin-resource-allocation.csv": "7939dc17c1f080c12c6ee50899cc1c4782b4688a21318d38d3d44807445df3c0",
+    "betaflight-resources.h": "e2d2a221b9f331bf4326570ccf005e8330ba805af7cbf47f24d519559fb902f5"
+  },
+  "errors": [],
+  "betaflight_target_built": false,
+  "fabrication_release": false,
+  "limitations": [
+    "Provisional alternate functions and DMA choices require pinned-upstream review",
+    "This check does not build binaries or validate alignment, calibration or timing",
+    "PMW3901 and VL53L1X diagnostic callbacks have no production hardware bindings"
+  ]
+}
+PASS 178 endpoints across 44 signal groups and 57 rail pins
+PASS 178 disconnects and 14 pilot and 196 decoder fault cases
+PB8 reserved on FC_VIDEO_DISABLE. No physical isolation claim.
