@@ -1,0 +1,89 @@
+name: Nuron engineering evidence
+on:
+  push:
+    branches: [integration]
+  pull_request:
+    branches: [integration]
+    paths:
+      - '.github/workflows/nuron-review.yml'
+      - 'validation/review_revision.py'
+      - 'scripts/pre_fab_gate.py'
+      - 'validation/tests/test_pre_fab_gate.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: ghcr.io/kicad/kicad:10.0.8@sha256:3f4a01786dfbe803a65f345c3342b765db9add913f5e9448f8356793714ddc34
+      options: --user 0:0
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: true
+          persist-credentials: false
+      - name: Identify the clean checkout and upstream radio reference
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE/third_party/anyleaf-elrs"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse --is-shallow-repository)" = false
+          test -z "$(git status --porcelain)"
+          git worktree list --porcelain
+          git log -1 --format='%H %T'
+          git fsck --full --no-dangling
+          git submodule status
+          test "$(git -C third_party/anyleaf-elrs rev-parse HEAD)" = 7302cdf9603394e0e5582ab852437479b31553e1
+          python3 -B rf/verify_reference.py
+          python3 --version
+          test "$(kicad-cli version)" = 10.0.8
+      - name: Collect native evidence without exporting manufacturing files
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest discover -v -s validation/tests -p 'test_pre_fab_gate.py'
+          python3 -B scripts/pre_fab_gate.py --report manufacturing/handoff/pre-fab-status.json
+          mkdir -p review
+          kicad-cli sch export netlist --format kicadxml -o review/board.xml hardware/rev-b0/the1darkj-whoop-aio.kicad_sch
+          python3 -B validation/review_revision.py
+      - name: Verify FC, RF and inhibited power paths against the same export
+        run: |
+          set -euo pipefail
+          python3 -B firmware/check_fc_resources.py --netlist review/board.xml | tee review/fc.json
+          python3 -B rf/verify_integrated.py --native-netlist review/board.xml | tee review/rf.json
+          python3 -B integrated/revb0/rails015/trace.py review/board.xml manufacturing/handoff/native-checks/whole-board-erc.json > review/rails.json
+          python3 -c "import json; r=json.load(open('review/rails.json')); print('Retained errors', r['errors_retained'], 'pin checks', r['pin_checks'], 'missing drivers', r['missing_control_drivers'])"
+      - name: Run the isolated retained-reset study outside the checkout
+        run: |
+          set -euo pipefail
+          sh integrated/revb0/sequence015/run.sh "$RUNNER_TEMP/sequence015" | tee review/sequence.log
+      - name: Verify the production refusal is specific to missing evidence
+        run: |
+          set -euo pipefail
+          python3 scripts/release_gate.py --phase integration
+          rc=0
+          python3 scripts/release_gate.py --phase production >review/production.log 2>&1 || rc=$?
+          cat review/production.log
+          echo "Production exit code $rc"
+          if test -e manufacturing/production-evidence.json; then
+            test "$rc" = 0
+          else
+            test "$rc" = 2
+            grep -Fq 'BLOCK: production-evidence.json: missing/invalid JSON:' review/production.log
+            ! grep -Fq 'Traceback' review/production.log
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review-${{ github.sha }}
+          if-no-files-found: error
+          path: |
+            review/
+            manufacturing/handoff/native-checks/
+            manufacturing/handoff/pre-fab-status.json
