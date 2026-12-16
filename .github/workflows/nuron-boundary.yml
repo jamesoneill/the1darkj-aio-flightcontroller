@@ -1,0 +1,59 @@
+name: Nuron pilot and AI boundary
+on:
+  pull_request:
+    branches: [integration]
+    paths:
+      - 'hardware/rev-b0/**'
+      - 'manufacturing/b0-component-inventory-DRAFT.csv'
+      - 'integrated/revb0/boundary015/**'
+      - 'integrated/revb0/13-ai-n657-pinmap.csv'
+      - 'firmware/targets/wiring.py'
+      - '.github/workflows/nuron-boundary.yml'
+  push:
+    branches: [integration]
+    paths:
+      - 'hardware/rev-b0/**'
+      - 'manufacturing/b0-component-inventory-DRAFT.csv'
+      - 'integrated/revb0/boundary015/**'
+      - 'integrated/revb0/13-ai-n657-pinmap.csv'
+      - 'firmware/targets/wiring.py'
+      - '.github/workflows/nuron-boundary.yml'
+permissions:
+  contents: read
+jobs:
+  pilot-boundary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    container:
+      image: ghcr.io/kicad/kicad:10.0.8@sha256:3f4a01786dfbe803a65f345c3342b765db9add913f5e9448f8356793714ddc34
+      options: --user 0:0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Trace pilot, camera and AI paths from the canonical schematic
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir pilot-evidence
+          echo "$GITHUB_SHA" > pilot-evidence/commit.txt
+          python3 --version
+          test "$(kicad-cli version)" = 10.0.8
+          d=integrated/revb0/boundary015
+          xml=pilot-evidence/canonical.xml
+          kicad-cli sch export netlist --format kicadxml -o "$xml" hardware/rev-b0/the1darkj-whoop-aio.kicad_sch
+          python3 -B "$d/boundary.py" "$xml" > pilot-evidence/audit.json
+          python3 -B "$d/test_boundary.py" "$xml" -v 2>&1 | tee pilot-evidence/tests.log
+          python3 -c 'import json
+          r=json.load(open("pilot-evidence/audit.json"))
+          for k in ("component_count", "endpoint_count", "ideal_pilot_load_cases",
+                    "both_bus_lines_held_low_mA", "isolation_verified", "release"):
+              print(k, r[k])
+          print("Crossings", sorted(r["crossings"]))'
+          sha256sum pilot-evidence/* > pilot-evidence/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pilot-evidence
+          path: pilot-evidence/
+          if-no-files-found: error
