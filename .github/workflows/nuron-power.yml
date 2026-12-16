@@ -28,12 +28,13 @@ jobs:
           mkdir power-evidence
           exec > >(tee power-evidence/run.log) 2>&1
           set -x
-          echo "$GITHUB_SHA"
+          echo "merge $GITHUB_SHA head ${{ github.event.pull_request.head.sha }} base ${{ github.event.pull_request.base.sha }}"
           python3 --version
           test "$(kicad-cli version)" = 10.0.8
           out=$(mktemp -d)/review
           trap 'if [ -d "$out" ]; then cp "$out"/*.{xml,json} power-evidence/ || true; fi' EXIT
           sh -x integrated/revb0/rails015/run.sh "$out"
+          sh -x integrated/revb0/rails015/studies.sh "$out"
           cp "$out"/*.{xml,json} power-evidence/
           cp "$out"/buffered/{sheets/30-ai-sequencer.kicad_sch,sequencer-bom-delta.csv} power-evidence/
           python3 -c 'import json

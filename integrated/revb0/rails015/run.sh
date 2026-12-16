@@ -10,6 +10,7 @@ python3 -B "$d/trace.py" "$out/pre.xml" "$out/pre.json" > "$out/paths.json"
 python3 -B "$d/test_paths.py" "$out/pre.xml" "$out/pre.json"
 python3 -B firmware/targets/wiring.py "$out/pre.xml"
 python3 -B "$d/shutdown.py" "$out/pre.xml" > "$out/shutdown.json"
+python3 -B "$d/boot.py" "$out/pre.xml" > "$out/boot.json"
 python3 -B "$d/test_shutdown.py" "$out/pre.xml" -v
 python3 -B "$d/pulses.py" generate "$out"
 sch="$out/buffered/the1darkj-whoop-aio.kicad_sch"
