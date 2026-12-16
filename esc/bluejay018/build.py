@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
 
-from bb51_paths import inspect_paths
+from bb51_paths import inspect_paths, interfaces
 from lower import check, Lower
 from topology import SHA, audit, extract
 
@@ -101,7 +101,9 @@ def main():
     assembler = a.as31.resolve()
     check(sha(assembler.read_bytes()) == AS31, 'unexpected assembler')
     layout = extract(a.bluejay)
-    board = audit(layout,ET.parse(a.netlist))
+    netlist = ET.parse(a.netlist)
+    board = audit(layout,netlist)
+    board['io'] = interfaces(netlist)
     board['netlist_sha256'] = sha(a.netlist.read_bytes())
     git = ['git','-C',str(a.bluejay)]
     for ref in (SHA,'v0.21.1-RC1'):

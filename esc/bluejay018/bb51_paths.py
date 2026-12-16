@@ -44,6 +44,9 @@ def expectations(dt, pwm):
             "75da42 75db42 759b80 759d00"
         ),
         "DShot_INT0_INT1_P05": "75e4d5 302703 75e45d",
+        "DShot_T0_telemetry_drive": "758e01 7589a2 d285 43a420",
+        "DShot_T0_telemetry_float": "53a4df d285 c2a9 8f8e 7589aa",
+        "CMP0_low_high_braking": "75f000 301d0e 75f040 8009 75f040 301d03 75f000",
         "read_CMP0_output": "e59b 5440 b5f0",
         "T1_subtract_counts": f"c3 e9 94{dt:02x} fb ea 9400 fc 50",
         "T1_write_both_channels": "89fc 8bea" if bits == 8 else "89fb 8afc 8be9 8cea",
@@ -98,4 +101,53 @@ def inspect_paths(rom, dt, pwm):
         "centered_pwm_hz_low_typ_high": [f / (2 ** (bits + 1)) for f in clocks],
         "unclipped_compare_skew_ns_low_typ_high": [1e9 * dt / f for f in reversed(clocks)],
         "timing_qualified": False, "gate_nonoverlap_verified": False,
+    }
+
+
+def interfaces(tree):
+    """Additional terminal and population checks after topology.audit."""
+    nets = {n.get('name'): [f"{p.get('ref')}.{p.get('pin')}" for p in n.findall("node")]
+            for n in tree.findall("./nets/net")}
+    parts = {p.get("ref"): p for p in tree.findall("./components/comp")}
+    used, optional = set(), set()
+
+    def exact(net, *pins):
+        check(sorted(nets.get(net, [])) == sorted(pins), f"{net} unexpected endpoints")
+        used.update(p.split('.')[0] for p in pins)
+
+    # Package-pin order taken from firmware/pilot015/pin-resource-allocation.csv.
+    for i, fc_pin in enumerate((42, 43, 13, 19), 1):
+        u, prefix = f"U70{i}", f"E{i}_"
+        exact(f"DSHOT{i}", f"U101.{fc_pin}", f"R7{i}61.1")
+        exact(prefix + "RX", f"R7{i}61.2", u + ".17")
+        exact(prefix + "C2CK", f"TP{i}92.1", u + ".5")
+        exact(prefix + "C2D", f"TP{i}93.1", u + ".6")
+        exact(prefix + "VNEUT", u + ".18", f"R7{i}90.2", f"R7{i}91.1", f"C7{i}90.1")
+        optional.add(f"C7{i}90")
+        for k, (phase, pin) in enumerate(zip("ABC", (19, 1, 20))):
+            exact(prefix + "BEMF_" + phase, f"{u}.{pin}", f"R7{i}{k}5.2",
+                  f"R7{i}{k}6.1", f"C7{i}{k}1.1")
+            optional.add(f"C7{i}{k}1")
+    for ref in sorted(used):
+        flags = {p.get("name") for p in parts[ref].findall("property")}
+        if ref in optional:
+            check("dnp" in flags, f"{ref} filter populated")
+        else:
+            check(not flags & {"dnp", "exclude_from_bom", "exclude_from_board"},
+                  f"{ref} signal path unpopulated")
+
+    # Nominal impedances and a static sensitivity example, deliberately
+    # separate from the ideal-resistor corner report and transient analysis.
+    k = 10 / 43
+    source_ohm = 33000 * k
+    differential = 0.010 + 2 * 2e-6 * source_ohm
+    return {
+        "dshot_U101_to_U70x_17": [42, 43, 13, 19], "filters_dnp": sorted(optional),
+        "CMP_source_ohm_nominal": source_ohm,
+        "CMP_input_only_tau_ns_typical": source_ohm * 2.8e-3,
+        "CMP_offset_plus_opposed_leakage_V_25C": differential,
+        "as_drawn_terminal_shift_V_nominal_resistors": differential / k,
+        "average_study_terminal_shift_V_nominal_resistors": differential / (k * 2 / 3),
+        "DShot_high_margin_V_loaded_example_only": round((3.3 - 0.4) - 0.7 * 4.2, 4),
+        "valid_across_temperature": False, "electrical_qualification": False,
     }
