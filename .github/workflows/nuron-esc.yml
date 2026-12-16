@@ -1,0 +1,64 @@
+name: Nuron ESC and layout evidence
+on:
+  pull_request:
+    branches: [integration]
+    paths:
+      - 'esc/**'
+      - 'hardware/**'
+      - 'integrated/**'
+      - 'manufacturing/b0-component-inventory-DRAFT.csv'
+      - '.github/workflows/nuron-esc.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  esc-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      KICAD: ghcr.io/kicad/kicad:10.0.8@sha256:3f4a01786dfbe803a65f345c3342b765db9add913f5e9448f8356793714ddc34
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Export native schematic and audit the separate HDI study
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          git log -1 --format='%H %T' | tee evidence/revision.txt
+          kicad() {
+            docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
+              -v "$PWD:/source:ro" -v "$PWD/evidence:/evidence" -w /source \
+              --entrypoint kicad-cli "$KICAD" "$@"
+          }
+          docker pull "$KICAD"
+          kicad version | tee evidence/kicad.txt
+          grep -Fxq 10.0.8 evidence/kicad.txt
+          kicad sch export netlist --format kicadxml -o /evidence/native.xml hardware/rev-b0/the1darkj-whoop-aio.kicad_sch
+          python3 -B hardware/audit_esc_layout.py evidence/native.xml evidence/layout.json
+          python3 -B esc/bluejay018/test_hex.py -v
+      - name: Rebuild four pinned comparison tuples in clean directories twice
+        shell: bash
+        run: |
+          set -euo pipefail
+          t=$(mktemp -d)
+          d=esc/bluejay018
+          git clone -q --no-checkout https://github.com/bird-sanctuary/bluejay.git "$t/bj"
+          git -C "$t/bj" checkout --detach 0368d114b72f3939ea49c671b199bf0d13d9079d
+          git -C "$t/bj" fsck --full
+          curl -fsSL --retry 3 https://deb.debian.org/debian/pool/main/a/as31/as31_2.3.1-12_amd64.deb -o "$t/as31.deb"
+          echo "151d1e4ebe762454a1d4d243b4f4f08e5e6488076fbea7dc7836f96b85ac0131  $t/as31.deb" | sha256sum -c -
+          dpkg-deb --extract "$t/as31.deb" "$t"
+          for setting in 5_24 10_48 20_96 120_24; do
+            curl -fsSL --retry 3 "https://github.com/bird-sanctuary/bluejay/releases/download/v0.21.1-RC1/A_X_${setting}_v0.21.1-RC1.hex" -o "$t/upstream${setting}.hex"
+          done
+          python3 -B "$d/topology.py" --bluejay "$t/bj" --netlist evidence/native.xml | tee evidence/topology.json
+          python3 -B "$d/neutral.py" "$t/bj" evidence/native.xml evidence/neutral.json
+          python3 -B "$d/build.py" --bluejay "$t/bj" --as31 "$t/usr/bin/as31" --references "$t" --netlist evidence/native.xml | tee evidence/comparison.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: esc-study-only-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error
