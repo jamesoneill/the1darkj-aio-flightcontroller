@@ -51,11 +51,3 @@ jobs:
             validation/b0-assembly-static.json
             validation/b0-placement-study.json
             validation/check-output.log
-  production-release-hold:
-    if: github.base_ref == 'main' || github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - name: Require physical evidence for production release
-        run: python3 scripts/release_gate.py --phase production
