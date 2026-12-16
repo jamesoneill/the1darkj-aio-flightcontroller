@@ -1,0 +1,45 @@
+name: Nuron component review
+on:
+  pull_request:
+    branches: [integration]
+    paths: ['manufacturing/**', 'validation/test_parts016.py', 'hardware/**', 'integrated/**', 'rev-a5-source/**', 'esc/**', 'monitor/**', '.github/workflows/nuron-parts.yml']
+  push:
+    branches: [integration]
+    paths: ['manufacturing/**', 'validation/test_parts016.py', 'hardware/**', 'integrated/**', 'rev-a5-source/**', 'esc/**', 'monitor/**', '.github/workflows/nuron-parts.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      KICAD: ghcr.io/kicad/kicad:10.0.8@sha256:3f4a01786dfbe803a65f345c3342b765db9add913f5e9448f8356793714ddc34
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compare fresh XML, existing inventory, subsystem tables and numbered lands
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -z "$(git status --porcelain)"
+          mkdir evidence
+          git log -1 --format='%H %T' | tee evidence/revision.txt
+          python3 -B -m unittest discover -s validation -p 'test_parts016.py' -v 2>&1 | tee evidence/tests.log
+          kicad() {
+            docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
+              -v "$PWD:/source:ro" -v "$PWD/evidence:/evidence" -w /source \
+              --entrypoint kicad-cli "$KICAD" "$@"
+          }
+          docker pull "$KICAD"
+          kicad version | tee evidence/version.txt
+          grep -Fxq 10.0.8 evidence/version.txt
+          kicad sch export netlist --format kicadxml -o /evidence/native.xml hardware/rev-b0/the1darkj-whoop-aio.kicad_sch
+          python3 -B manufacturing/qualification016/audit.py evidence/native.xml evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parts-study-${{ github.sha }}
+          path: evidence/
+          if-no-files-found: error

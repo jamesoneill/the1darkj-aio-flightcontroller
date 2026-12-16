@@ -1,0 +1,123 @@
+"""Mutation tests for the issue 16 component trace. No ordering or fabrication."""
+import sys
+import unittest
+from collections import Counter
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from manufacturing.qualification016 import audit as a
+
+
+class Parts(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.inv = a.indexed((r["reference"], r) for r in a.records(a.BOM))
+        cls.tables = a.table_index([a.ROOT / p for p in (a.HERE / "tables.txt").read_text().splitlines()])
+
+    def test_statuses_are_not_interchangeable(self):
+        self.assertEqual(Counter(map(a.population, self.inv.values())),
+                         {"fitted": 501, "dnp": 24, "unfitted_other": 8, "off_board": 6})
+        for key, val in (("dnp", "1"), ("quantity_four_boards", "1"), ("on_board", "0")):
+            with self.assertRaises(ValueError):
+                a.population({**self.inv["U101"], key: val})
+
+    def test_placeholders_are_not_part_codes(self):
+        for raw in ("SELECT", "0R", "100nF", "10k", "22R high gate", "UNRESOLVED"):
+            self.assertEqual(a.code_kind(raw), "placeholder_or_value")
+        self.assertEqual(a.code_kind("PCB_PAD"), "pad_label")
+        self.assertEqual(a.code_kind(""), "blank")
+        for code in ("74AUP1G125GW,125", "2N7002", "EFM8BB51F16G-C-QFN20"):
+            self.assertEqual(a.code_kind(code), "unverified_code")
+
+    def test_unique_sources_and_local_files(self):
+        with self.assertRaises(ValueError):
+            a.indexed([("R1", 1), ("R1", 2)])
+        with self.assertRaises(ValueError):
+            a.geometry("../outside.kicad_mod")
+        self.assertEqual(self.tables["LENS503"]["table_mpn"], "L214-ZSZ")
+
+    def test_assembly_and_pin_mutations(self):
+        row = self.inv["U304"]
+        part = ET.Element("comp")
+        ET.SubElement(part, "value").text = row["value"]
+        ET.SubElement(part, "footprint").text = row["footprint"]
+        pins = set("12345")
+        result = a.trace(row, part, pins, self.tables["U304"], {})
+        self.assertFalse(result["conflicts"])
+        self.assertIn("table_value_differs", result["review"])
+        self.assertIn("table_footprint_differs", result["review"])
+        self.assertEqual(result["table_value"], "SN74LVC1G125DCKR")
+        ET.SubElement(part, "property", name="dnp")
+        part.find("value").text = "incorrect"
+        part.find("footprint").text = "incorrect"
+        result = a.trace(row, part, pins | {"99"}, {}, {"design_value": "old"})
+        for flag in ("native_dnp_differs", "native_value_differs", "native_footprint_differs",
+                     "stale_manufacturer_reference", "missing_numbered_pads"):
+            self.assertIn(flag, result["conflicts"])
+        self.assertEqual(result["missing_pad_numbers"], "99")
+        self.assertEqual(result["disposition"], "UNQUALIFIED")
+
+    def test_bom_exclusion_is_separate_from_dnp(self):
+        for ref, excluded in (("U304", False), ("TP101", True), ("Q620", True)):
+            row = self.inv[ref]
+            part = ET.Element("comp")
+            ET.SubElement(part, "value").text = row["value"]
+            ET.SubElement(part, "footprint").text = row["footprint"]
+            if row["dnp"] == "1":
+                ET.SubElement(part, "property", name="dnp")
+            for present in (False, True):
+                if present:
+                    ET.SubElement(part, "property", name="exclude_from_bom")
+                result = a.trace(row, part, {"1"}, {}, {})
+                self.assertEqual(result["native_exclude_from_bom"], int(present))
+                self.assertEqual("native_bom_exclusion_differs" in result["conflicts"],
+                                 ref != "Q620" and present != excluded)
+                self.assertNotIn("native_dnp_differs", result["conflicts"])
+            ET.SubElement(part, "property", name="exclude_from_bom")
+            result = a.trace(row, part, {"1"}, {}, {})
+            self.assertIn("malformed_exclude_from_bom", result["conflicts"])
+
+    def test_historical_code_does_not_fill_inventory(self):
+        result = a.trace(self.inv["U101"], None, set(), self.tables["U101"], {})
+        self.assertEqual(result["candidate_mpn"], "")
+        self.assertEqual(result["table_mpn"], "AT32F435CGU7")
+        self.assertIn("code_only_in_subsystem_mpn_field", result["review"])
+        self.assertIn("missing_native_reference", result["conflicts"])
+
+    def test_ground_pins_and_exposed_pads_share_native_ground(self):
+        native = ET.fromstring("""<export><nets><net name="GND">
+          <node ref="U101" pin="47" pinfunction="VSS_47" pintype="power_in"/>
+          <node ref="U101" pin="49" pinfunction="EPAD_49" pintype="power_in"/>
+          <node ref="U1701" pin="2" pinfunction="GND_2" pintype="power_in"/>
+          <node ref="U1701" pin="5" pinfunction="EP_GND_5" pintype="passive"/>
+          </net><net name="VBAT"/></nets></export>""")
+        gnd, supply = native.findall("./nets/net")
+        self.assertEqual(len(a.ground_returns(native, self.inv)), 4)
+        for node in list(gnd):
+            gnd.remove(node)
+            with self.assertRaises(ValueError):
+                a.ground_returns(native, self.inv)
+            supply.append(node)
+            with self.assertRaises(ValueError):
+                a.ground_returns(native, self.inv)
+            supply.remove(node)
+            gnd.append(node)
+            saved = node.get("pinfunction")
+            node.set("pinfunction", "WRONG")
+            with self.assertRaises(ValueError):
+                a.ground_returns(native, self.inv)
+            node.set("pinfunction", saved)
+        for ref in ("U101", "U1701"):
+            sites = {**self.inv, ref: {**self.inv[ref], "footprint_path": ""}}
+            with self.assertRaises(ValueError):
+                a.ground_returns(native, sites)
+
+    def test_missing_package_is_visible(self):
+        result = a.trace(self.inv["U302"], None, set(), {}, {})
+        self.assertIn("no_assignment", result["review"])
+        self.assertEqual(result["numbered_pad_count"], "")
+
+
+if __name__ == "__main__":
+    unittest.main()
