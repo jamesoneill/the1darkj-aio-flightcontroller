@@ -95,10 +95,10 @@ BALLS = {"N13": "PB12", "N15": "PB10", "N14": "PB11", "A14": "PE0", "K3": "PF5",
 BALLS.update({"P13": "PA6", "E12": "PB7", "K1": "PF4", "L14": "PB4(NJTRST)"})
 BALLS.update({"D14": "PN1", "H15": "PN2", "K15": "PN3", "E14": "PN4", "F15": "PN5", "G15": "PN6"})
 ROLES = [
-    ("U321", "1", "CS_N", "input"), ("U321", "6", "CLK", "input"),
-    ("U321", "5", "IO0", "bidirectional"), ("U321", "2", "IO1", "bidirectional"),
-    ("U321", "3", "IO2", "bidirectional"), ("U321", "7", "IO3", "bidirectional"),
-    ("U321", "8", "VCC", "power_in"), ("U321", "4", "GND", "power_in"),
+    ("U321", "1", "CS_N_1", "input"), ("U321", "6", "CLK_6", "input"),
+    ("U321", "5", "IO0_5", "bidirectional"), ("U321", "2", "IO1_2", "bidirectional"),
+    ("U321", "3", "IO2_3", "bidirectional"), ("U321", "7", "IO3_7", "bidirectional"),
+    ("U321", "8", "VCC_8", "power_in"), ("U321", "4", "GND_4", "power_in"),
     ("U304", "3", "GND_3", "power_in"), ("U304", "5", "VCC_5", "power_in"),
     ("U1301", "B2", "BOOT0_B2", "input"), ("U1301", "C2", "NRST_C2", "bidirectional"),
     ("R1301", "1", "A_1", "passive"), ("R1301", "2", "B_2", "passive"),
@@ -230,7 +230,7 @@ def check_groups(tree):
                                        for b, gpio in BALLS.items())):
         node = tree.find(f"./nets/net/node[@ref='{ref}'][@pin='{pin}']")
         if node.get("pinfunction") != function or node.get("pintype") != kind:
-            raise ValueError("Changed function at " + ref + "." + pin)
+            raise ValueError(f"Changed function at {ref}.{pin}: {node.get('pinfunction')}, {node.get('pintype')}")
     return sum(len(group.split()) for group in SIGNALS.values()) + len(RAILS)
 
 
