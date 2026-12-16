@@ -82,13 +82,19 @@ static bool read_tof(uint16_t reg,uint8_t *r,uint8_t count)
 {
     assert(!held && id_checks==2);
     if (!ok()) return false;
-    assert(count==((reg==0x10f || reg==0x96) ? 2 : 1));
+    assert(count==(reg==0x89 ? 15 : reg==0x10f ? 2 : 1));
     switch(reg) {
     case 0xe5: r[0]=mode==2 ? 0 : 1; break;
     case 0x10f: r[0]=0xea; r[1]=mode==3 ? 0 : 0xcc; break;
     case 0x31: r[0]=mode==4 ? 0 : 3; data_at=now; break;
-    case 0x89: r[0]=mode==5 ? 6 : 9; break;
-    case 0x96: r[0]=mode==6 ? 0 : 3; r[1]=mode==6 ? 0 : 0xe8; break;
+    case 0x89:
+        memset(r,0xff,count);
+        r[0]=mode==5 ? 6 : 0xe9; /* high bits outside RANGE_STATUS */
+        if (mode!=11) {
+            r[13]=mode==6 ? 0 : 3;
+            r[14]=mode==6 ? 0 : 0xe8;
+        }
+        break;
     default: assert(0);
     }
     return true;
@@ -141,7 +147,7 @@ int main(int argc,char **argv)
         }
         if (clears==2) {
             assert(!fail_at && starts==2 && writes==98 && optical_writes==74 && config==91);
-            if (mode==5 || mode==6 || mode==7) {
+            if (mode==5 || mode==6 || mode==7 || mode==11) {
                 assert(!nuronSamples.range_report && !nuronSamples.range_mm);
             } else {
                 assert(nuronSamples.range_report && nuronSamples.range_mm==1000);
