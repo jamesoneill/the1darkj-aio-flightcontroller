@@ -5,7 +5,7 @@ on:
     paths: ['firmware/**', 'hardware/rev-b0/**', '.github/workflows/nuron-targets.yml']
   push:
     branches: [integration]
-    paths: ['firmware/**', 'hardware/rev-b0/**', '.github/workflows/nuron-targets.yml']
+    paths: ['docs/NURON-B03-REVIEW.md', 'firmware/**', 'hardware/rev-b0/**', '.github/workflows/nuron-targets.yml']
   workflow_dispatch:
 permissions:
   contents: read

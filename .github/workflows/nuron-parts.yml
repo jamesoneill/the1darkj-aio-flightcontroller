@@ -5,7 +5,7 @@ on:
     paths: ['manufacturing/**', 'validation/test_parts016.py', 'hardware/**', 'integrated/**', 'rev-a5-source/**', 'esc/**', 'monitor/**', '.github/workflows/nuron-parts.yml']
   push:
     branches: [integration]
-    paths: ['manufacturing/**', 'validation/test_parts016.py', 'hardware/**', 'integrated/**', 'rev-a5-source/**', 'esc/**', 'monitor/**', '.github/workflows/nuron-parts.yml']
+    paths: ['docs/NURON-B03-REVIEW.md', 'manufacturing/**', 'validation/test_parts016.py', 'hardware/**', 'integrated/**', 'rev-a5-source/**', 'esc/**', 'monitor/**', '.github/workflows/nuron-parts.yml']
   workflow_dispatch:
 permissions:
   contents: read

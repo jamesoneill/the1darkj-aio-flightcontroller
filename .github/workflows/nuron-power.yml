@@ -1,5 +1,8 @@
 name: Nuron shutdown study
 on:
+  push:
+    branches: [integration]
+    paths: ['docs/NURON-B03-REVIEW.md']
   pull_request:
     branches: [integration]
     paths:
