@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 import xml.etree.ElementTree as ET
 
-from bb51_paths import inspect_paths, interfaces
+from bb51_paths import inspect_paths, verify_interfaces
 from lower import check, Lower
 from topology import SHA, audit, extract
 
@@ -103,7 +103,7 @@ def main():
     layout = extract(a.bluejay)
     netlist = ET.parse(a.netlist)
     board = audit(layout,netlist)
-    board['io'] = interfaces(netlist)
+    board['io'] = verify_interfaces(netlist)
     board['netlist_sha256'] = sha(a.netlist.read_bytes())
     git = ['git','-C',str(a.bluejay)]
     for ref in (SHA,'v0.21.1-RC1'):

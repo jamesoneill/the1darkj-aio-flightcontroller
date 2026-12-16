@@ -3,6 +3,9 @@
 The comparison inputs are pinned by build.py. This decodes specific paths in
 that exact revision, not arbitrary 8051 code. No timing tuple is approved.
 """
+from copy import deepcopy
+import xml.etree.ElementTree as ET
+
 from lower import check
 
 # Silicon Labs BB51 RM tables 15.1 and 15.2, and section 15.4.3.
@@ -47,8 +50,8 @@ def expectations(dt, pwm):
         "DShot_T0_telemetry_drive": "758e01 7589a2 d285 43a420",
         "DShot_T0_telemetry_float": "53a4df d285 c2a9 8f8e 7589aa",
         "CMP0_low_high_braking": "75f000 301d0e 75f040 8009 75f040 301d03 75f000",
-        "read_CMP0_output": "e59b 5440 b5f0",
-        "T1_subtract_counts": f"c3 e9 94{dt:02x} fb ea 9400 fc 50",
+        "read_CMP0_output": "e59b 5440 b5f00d",
+        "T1_subtract_counts": f"c3 e9 94{dt:02x} fb ea 9400 fc 5005",
         "T1_write_both_channels": "89fc 8bea" if bits == 8 else "89fb 8afc 8be9 8cea",
     }
     result = {name: bytes.fromhex(value) for name, value in patterns.items()}
@@ -68,6 +71,13 @@ def locate(rom, patterns):
         check(offset >= 0 and data.find(signature, offset + 1) < 0, f"missing or ambiguous {name}")
         check(all(i in rom for i in range(offset, offset + len(signature))), f"hole in {name}")
         found[name] = offset
+    # These two forward branches end their signatures. Check the destination
+    # in addition to the displacement, not just the CJNE or JNC opcode.
+    for name, target in (("read_CMP0_output", b"\x20\x10\x0b"),   # JB startup
+                         ("T1_subtract_counts", b"\xc3\xeb")):   # CLR C / MOV A,R3
+        address = found[name] + len(patterns[name]) + patterns[name][-1]
+        check(bytes(rom.get(address + i, 0) for i in range(len(target))) == target,
+              f"unexpected branch target for {name}")
     starts = [found[f"step_{i + 1}"] for i in range(6)]
     check(all(b - a == len(patterns["step_1"]) for a, b in zip(starts, starts[1:])),
           "commutation block order or length changed")
@@ -109,6 +119,8 @@ def interfaces(tree):
     nets = {n.get('name'): [f"{p.get('ref')}.{p.get('pin')}" for p in n.findall("node")]
             for n in tree.findall("./nets/net")}
     parts = {p.get("ref"): p for p in tree.findall("./components/comp")}
+    check(len(nets) == len(tree.findall("./nets/net")), "duplicate net name")
+    check(len(parts) == len(tree.findall("./components/comp")), "duplicate part declaration")
     used, optional = set(), set()
 
     def exact(net, *pins):
@@ -129,6 +141,7 @@ def interfaces(tree):
                   f"R7{i}{k}6.1", f"C7{i}{k}1.1")
             optional.add(f"C7{i}{k}1")
     for ref in sorted(used):
+        check(ref in parts, f"{ref} missing part")
         flags = {p.get("name") for p in parts[ref].findall("property")}
         if ref in optional:
             check("dnp" in flags, f"{ref} filter populated")
@@ -151,3 +164,32 @@ def interfaces(tree):
         "DShot_high_margin_V_loaded_example_only": round((3.3 - 0.4) - 0.7 * 4.2, 4),
         "valid_across_temperature": False, "electrical_qualification": False,
     }
+
+
+def verify_interfaces(tree):
+    result = interfaces(tree)
+    mutations = {
+        "duplicate net name": lambda root: root.find("nets").append(
+            deepcopy(root.find("nets/net[@name='DSHOT1']"))),
+        "duplicate part declaration": lambda root: root.find("components").append(
+            deepcopy(root.find("components/comp[@ref='U701']"))),
+        "C7190 filter populated": lambda root: root.find("components/comp[@ref='C7190']").remove(
+            root.find("components/comp[@ref='C7190']/property[@name='dnp']")),
+        "E2_RX unexpected endpoints": lambda root: ET.SubElement(
+            root.find("nets/net[@name='E2_RX']"), "node", ref="TP999", pin="1"),
+        "R7361 missing part": lambda root: root.find("components").remove(
+            root.find("components/comp[@ref='R7361']")),
+        "U704 signal path unpopulated": lambda root: ET.SubElement(
+            root.find("components/comp[@ref='U704']"), "property", name="dnp"),
+    }
+    for expected, mutate in mutations.items():
+        root = deepcopy(tree.getroot())
+        mutate(root)
+        try:
+            interfaces(root)
+        except ValueError as exc:
+            check(str(exc) == expected, f"unexpected mutation result {exc}")
+        else:
+            raise ValueError(f"accepted {expected}")
+    result["rejected_mutations"] = list(mutations)
+    return result
