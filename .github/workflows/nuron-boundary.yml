@@ -12,6 +12,7 @@ on:
   push:
     branches: [integration]
     paths:
+      - 'docs/NURON-B03-REVIEW.md'
       - 'hardware/rev-b0/**'
       - 'manufacturing/b0-component-inventory-DRAFT.csv'
       - 'integrated/revb0/boundary015/**'
