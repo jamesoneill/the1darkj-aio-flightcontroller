@@ -153,3 +153,40 @@ index cc37ecce8..852ea7f83 100644
 
    . = ALIGN(4);
    .sram2 (NOLOAD) :
+diff --git a/src/platform/AT32/system_at32f43x.c b/src/platform/AT32/system_at32f43x.c
+--- a/src/platform/AT32/system_at32f43x.c
++++ b/src/platform/AT32/system_at32f43x.c
+@@ -88,9 +88,9 @@
+     // Make sure the SRAM config is correct
+     const flash_usd_eopb0_type sram_cfg = get_sram_config();
+     if (((USD->eopb0) & USD_EOPB0_SRAM_CONFIG_MASK) != sram_cfg) {
+-        flash_unlock();
+-        flash_user_system_data_erase();
+-        flash_eopb0_config(sram_cfg);
+-        systemReset();
++        // Never erase or rewrite user system data in a diagnostic.
++        // A mismatched memory configuration must stop startup.
++        __disable_irq();
++        for (;;) { __NOP(); }
+     }
+ }
+diff --git a/src/main/rx/crsf.c b/src/main/rx/crsf.c
+--- a/src/main/rx/crsf.c
++++ b/src/main/rx/crsf.c
+@@ -52,6 +52,16 @@
+ #include "fc/tasks.h"
+
+ #include "telemetry/crsf.h"
++#include "drivers/io.h"
++_Static_assert(CRSF_BAUDRATE == 420000, "ELRS default UART rate mismatch");
++_Static_assert(SERIALRX_UART == SERIAL_PORT_USART1 && GPS_UART == SERIAL_PORT_USART2, "Port assignment");
++_Static_assert(IO_TAG(UART1_TX_PIN) == IO_TAG(PA9) && IO_TAG(UART1_RX_PIN) == IO_TAG(PA10), "ELRS");
++_Static_assert(IO_TAG(UART2_TX_PIN) == IO_TAG(PA2) && IO_TAG(UART2_RX_PIN) == IO_TAG(PB0), "GNSS");
++_Static_assert(IO_TAG(UART3_TX_PIN) == IO_TAG(PB10) && IO_TAG(UART3_RX_PIN) == IO_TAG(PB11), "AI");
++_Static_assert(IO_TAG(UART7_TX_PIN) == IO_TAG(PB4), "Optional VTX");
++_Static_assert(SPI1_RX_DMA_OPT == 4 && SPI1_TX_DMA_OPT == 5 && SPI2_RX_DMA_OPT == 6 && SPI2_TX_DMA_OPT == 7, "SPI DMA");
++_Static_assert(UART1_RX_DMA_OPT == 8 && UART1_TX_DMA_OPT == 9 && ADC1_DMA_OPT == 11, "ELRS and ADC DMA");
++_Static_assert(UART2_RX_DMA_OPT == -1 && UART2_TX_DMA_OPT == -1 && UART3_RX_DMA_OPT == -1 && UART3_TX_DMA_OPT == -1 && UART7_TX_DMA_OPT == -1, "IRQ ports");
+
+ #define CRSF_TIME_NEEDED_PER_FRAME_US   1748 // a maximally sized 64byte payload will take ~1550us, round up to 1748.
+ #define CRSF_TIME_BETWEEN_FRAMES_US     6667 // At fastest, frames are sent by the transmitter every 6.667 milliseconds, 150 Hz

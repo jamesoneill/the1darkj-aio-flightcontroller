@@ -6,6 +6,7 @@ import json
 import re
 import struct
 import subprocess
+from at32_audit import linked_boot
 
 def require(value, error):
     if not value:
@@ -52,6 +53,7 @@ def audit(elf):
                 'RAM diagnostic layout drift')
     else:
         nm=subprocess.check_output(['arm-none-eabi-nm',elf],text=True)
+        row['boot']=linked_boot(raw,regions,nm)
         row['io_mask'],at=linked_gpio(raw,regions,nm)
         damaged=bytearray(raw)
         damaged[at+3]|=1

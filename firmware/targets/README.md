@@ -11,6 +11,10 @@ Keep all images off hardware. The configuration is provisional. No target has be
 - The STM32N657 Cortex-M55 diagnostic links a synthetic BT.656 active-line test and CRC in the upstream RAM debug layout. The [decoder probe](../../docs/NURON-DECODER-15.md) adds simulated cold startup, two output-enable checks, timing markers, luma, field boundaries, expiry, rollover and revocation during processing. Separate RX and RW program headers describe the linked sections. Hardware protection, live camera capture, external memory boot and inference are unverified.
 - The [issue 15 flight allocation](../pilot015/betaflight-resources.h) reserves PB8 on U101.45. The target drops the reservation macro after checking it, and its linked pin lookup excludes PB8. Never drive this pin. Direct register writes could bypass the lookup. Independent video and radio operation through fault states still require physical tests.
 
+## B0.3 diagnostic changes
+
+The [AT32 startup and resource review](AT32-REVIEW.md) applies to both variants. The [two-slot N657 queue](n657/CAPTURE.md) is exercised by the synthetic RAM probe. No active sensor feeds the flight controller's navigation or pilot inputs. The [host receive helper](../ai_link.h) is a separate replay model. A companion restart from sequence 42 to zero is rejected. A restart indistinguishable from a valid wrap, a forged fresh timestamp, and missed polling across a complete 32-bit clock period need independent session and timing guarantees. A valid packet alone cannot establish those guarantees.
+
 ## Pilot video contract
 
 Keep the original Rev A5 files as historical inputs. This target uses the [Rev B0 assignment table](../pilot015/pin-resource-allocation.csv). The build records the digests of this table, the resource header, the checker and the native XML. The two allocation files replace the archived PB8 output assignment with a reservation, with updated header notes and links to the [source register](../../rev-a5-source/flight/source-register.md). The separate 10 kΩ R622 substitution is excluded.
@@ -64,7 +68,7 @@ The CUST and WHOOPB0DEV identifiers are local build values. The code does not re
 
 ## Source and licensing
 
-The standalone diagnostics and test tools use the project MIT licence. The two Betaflight diffs modify upstream source and follow [GPL-3.0-or-later](GPL-3.0.txt). The build restores unified-diff context spaces in bf-nuron.diff. Preserve all upstream notices. No vendor SDK, startup assembly, sensor firmware or linked binaries are bundled.
+The standalone diagnostics and test tools use the project MIT licence. The two Betaflight diffs modify upstream source and follow [GPL-3.0-or-later](GPL-3.0.txt). The build restores unified-diff context spaces in bf-nuron.diff. Preserve all upstream notices. No vendor SDK, startup assembly, sensor firmware or linked binaries are committed. CI retains only two diagnostic ELF files alongside build manifests and licence references. Keep the matching source checkout, pinned upstream and submodules, local patches and scripts with any review copy. Do not redistribute or install those artifacts.
 
 - [Betaflight 2026.12.1 source](https://github.com/betaflight/betaflight/tree/f788303e009a5d3b5f151345db622bd756b0b7e0) supplies the scheduler, AT32 platform and STM32N657 RAM linker and startup files. The builder checks all three required submodule commits against that tree.
 - [PixArt PMW3901MB v1.00, pp. 9–11](https://atta.szlcsc.com/upload/public/pdf/source/20250520/4D9499F68A71D8AC420C60A53D5599FD.pdf) gives transaction timing. Verify the exact burst format and startup sequence for the selected module before binding the adapter.
