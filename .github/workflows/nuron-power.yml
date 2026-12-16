@@ -1,0 +1,59 @@
+name: Nuron shutdown study
+on:
+  pull_request:
+    branches: [integration]
+    paths:
+      - 'hardware/rev-b0/**'
+      - 'integrated/revb0/**'
+      - 'firmware/targets/wiring.py'
+      - 'manufacturing/b0-component-inventory-DRAFT.csv'
+      - '.github/workflows/nuron-power.yml'
+permissions:
+  contents: read
+jobs:
+  counterexamples:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    container:
+      image: ghcr.io/kicad/kicad:10.0.8@sha256:3f4a01786dfbe803a65f345c3342b765db9add913f5e9448f8356793714ddc34
+      options: --user 0:0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check native paths, canonical shutdown and the isolated inhibited trial
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir power-evidence
+          exec > >(tee power-evidence/run.log) 2>&1
+          set -x
+          echo "merge $GITHUB_SHA head ${{ github.event.pull_request.head.sha }} base ${{ github.event.pull_request.base.sha }}"
+          python3 --version
+          test "$(kicad-cli version)" = 10.0.8
+          out=$(mktemp -d)/review
+          trap 'if [ -d "$out" ]; then cp "$out"/*.{xml,json} power-evidence/ || true; fi' EXIT
+          sh -x integrated/revb0/rails015/run.sh "$out"
+          sh -x integrated/revb0/rails015/studies.sh "$out"
+          cp "$out"/*.{xml,json} power-evidence/
+          cp "$out"/buffered/{sheets/30-ai-sequencer.kicad_sch,sequencer-bom-delta.csv} power-evidence/
+          python3 -c 'import json
+          r=json.load(open("power-evidence/shutdown.json"))
+          print("hold us", r["hold_us"], "vs 478 us", r["historical_478us_margin_us_by_delay_us"])
+          print("6R8 sensitivity us", r["separate_6R8_example_us"], r["separate_6R8_margin_us"])
+          boot=json.load(open("power-evidence/boot.json"))
+          print("Mapping changes rejected",boot["rejected_mutations"],boot["conditional_ROM"])
+          print("Unqualified sites",boot["unqualified"])
+          print("CTRL at 3V", [x for x in r["CTRL"] if x["vbat_V"]==3])
+          print("nominal direct uF", {k:v["nominal_uF"] for k,v in r["banks"].items()})
+          for x in r["direct_RC"]:
+              if x["scale"]==1 and not x["injection_mA"] and x["stop_V"]==0.6:
+                  print(x)
+          print("release",r["release"])'
+          sha256sum power-evidence/*.{json,xml,csv,kicad_sch} > power-evidence/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nuron-power
+          path: power-evidence/
+          if-no-files-found: error

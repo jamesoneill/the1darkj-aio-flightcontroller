@@ -51,3 +51,5 @@ python3 -B "$d/test_paths.py" "$out/net.xml" "$out/erc.json"
 ```
 
 The 158 checked terminals cover the reviewed paths and selected control, feedback and return points. The script checks the native XML against the inventory and the ERC error identities. Its 208 adverse cases use temporary in-memory changes. No result approves the unresolved errors.
+
+See [the B0.3 timing and boot review](B03.md) for the conditional shutdown deficit, isolated buffered clocks and reproduction commands.

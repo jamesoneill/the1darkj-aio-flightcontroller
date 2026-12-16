@@ -160,7 +160,7 @@ def tx_symbol(prefix):
         parts.append(f'(pin {t} line (at {x} {y} {a}) (length 2.54) (name "{name}" (effects (font (size 0.8 0.8)))) (number "{n}" (effects (font (size 0.8 0.8)))))')
     return '\n'.join(parts)+'))'
 
-def child():
+def child(parts=PARTS):
     s=[f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {uid("page")}) (paper "A0")',
        '(title_block (title "the1DarkJ Nuron | AI sequencing and interface control") (rev "B0 / DRAFT / R3101 DNP / DO NOT POWER"))',
        '(lib_symbols',*(symbol(k,LIB+':') for k in PINS),')']
@@ -174,13 +174,15 @@ def child():
            '09   Startup inhibited by R3101 DNP. Pulse timing, grant recovery and absence of voltage on MAIN and AON remain unproven.',
            '10   U3114 retains ARM until HOLD ends. U3140/U3141 keep GRANT reset during sustained armed permit loss. U3142 vetoes contradictory AUX18 PG.',
            '07   This study adds the control logic missing from the historic child sheets. Treat earlier absent-driver notes as baseline history.']
+    if 'U3143' in parts:
+        notes.append('11   Inhibited edge trial. U3143 and U3144 separate HOLD and ARM RC delays from CP. Verify actual slew, pulse widths and CTRL load.')
     for i,note in enumerate(sorted(notes)):
         s.append(f'(text {Q(note)} (at 25 {502+7*i} 0) (effects (font (size 1.6 1.6)) (justify left)) (uuid {uid("note"+str(i))}))')
-    for i,(ref,(k,value,mpn,nets)) in enumerate(PARTS.items()):
+    for i,(ref,(k,value,mpn,nets)) in enumerate(parts.items()):
         # Each IC and its local bypass share a block. Passive details occupy the lower rows.
         if ref in ('R3111','C3155'):
             x,y=(868.68 if ref=='R3111' else 1000.76),355.6
-        elif ref[0] in 'UC' and 3140<=int(ref[1:])<=3142:
+        elif ref[0] in 'UC' and 3140<=int(ref[1:])<=3144:
             j=int(ref[1:])-3140
             x=round(868.68+(j%2)*132.08,3)
             y=round(421.64+(j//2)*76.2+(30.48 if ref.startswith('C') else 0),3)
@@ -196,7 +198,7 @@ def child():
             x=round(76.2+(j%6)*132.08,3)
             y=round(40.64+(j//6)*76.2+(30.48 if ref.startswith('C') else 0),3)
         else:
-            j=[r for r in PARTS if r.startswith('R') or (r.startswith('C') and int(r[1:])>=3150)].index(ref)
+            j=[r for r in parts if r.startswith('R') or (r.startswith('C') and int(r[1:])>=3150)].index(ref)
             x=round(76.2+(j%5)*132.08,3)
             y=round(406.4+(j//5)*30.48,3)
         dnp='yes' if ref=='R3101' else 'no'
@@ -220,7 +222,7 @@ def child():
             s.append(f'({scope} "{net}" {shape} (at {ex} {sy} {a}) (effects (font (size 0.85 0.85)) (justify {"right" if a==0 else "left"} bottom)) (uuid {uid(ui+"l")}))')
     return '\n'.join(s)+'\n(embedded_fonts no))\n'
 
-def compose(out):
+def compose(out, parts=PARTS):
     out.mkdir(parents=True,exist_ok=False)
     shutil.copytree(SOURCE/'sheets',out/'sheets')
     shutil.copytree(SOURCE/'libraries',out/'libraries')
@@ -242,7 +244,7 @@ def compose(out):
     bga.write_text(original.replace(nc, f'''(wire (pts (xy 190.5 194.31) (xy 185.42 194.31)) (stroke (width 0) (type default)) (uuid {uid("PE3wire")}))
 (global_label "AI_BOOT_READY" (shape passive) (at 185.42 194.31 0) (effects (font (size 0.65 0.65)) (justify right bottom)) (uuid {uid("PE3")}))'''))
     dst=out/'sheets'/(SHEET+'.kicad_sch')
-    dst.write_text(child())
+    dst.write_text(child(parts))
     for f in (dst,bga):
         p,g=pins(f),audit(f)
         if p['unconnected_pin_count'] or p['unknown_symbols'] or p['mirrored_skipped'] or g['copper_short_conflicts'] or g['no_connect_conflicts']:
@@ -256,9 +258,9 @@ def compose(out):
     with (out/'sequencer-bom-delta.csv').open('w',newline='') as f:
         w=csv.writer(f,lineterminator='\n')
         w.writerow(['ref','value','candidate_mpn','footprint','fitted','approved'])
-        for ref,(k,v,mpn,nets) in PARTS.items():
+        for ref,(k,v,mpn,nets) in parts.items():
             w.writerow([ref,v,mpn,FP[k],int(ref!='R3101'),'NO'])
-    print('Nuron #15 inhibited study',len(PARTS),'additional sites, R3101 DNP')
+    print('Nuron #15 inhibited study',len(parts),'additional sites, R3101 DNP')
 
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
