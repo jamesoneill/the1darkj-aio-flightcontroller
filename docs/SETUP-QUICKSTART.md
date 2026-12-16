@@ -1,4 +1,4 @@
-# Work on the WHOOP AIO
+# Work on the1DarkJ Nuron AIO Whoop
 
 The [public repository](https://github.com/jamesoneill/the1darkj-aio-flightcontroller) contains the engineering draft. Use the existing repository and retain Git history for regression tests.
 

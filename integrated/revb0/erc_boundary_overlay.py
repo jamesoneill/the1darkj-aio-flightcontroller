@@ -4,7 +4,8 @@ Legacy subsection sources are preserved. A nonphysical HOST_BOUNDARY cannot
 supply a rail or drive a signal in the complete design. The duplicate FC flags
 were legitimate in an isolated subsection; U610 supplies +3V3_FC and the
 battery-entry #FLG602 already declares the external ground return.
-This overlay adds no flags, drivers, net connections, or ERC exclusions.
+The B0 camera overlay also changes the R310 bias to the switched decoder
+supply for open-drain reset. No flags, false drivers or ERC exclusions.
 """
 import re
 
@@ -85,10 +86,26 @@ def remove_external_fc_flag(raw, reference, net):
     return raw
 
 
+def decoder_reset_bias(raw):
+    """Move only the camera R310.2 stub to AUX. Reject a changed A-series source."""
+    old = '(global_label "GND" (shape passive) (at 148.59 224.79 0)'
+    label = next(b for b in blocks(raw) if b.startswith(old))
+    assert one(parse(label), 'uuid')[1] == '02f9beef-8d3d-5da7-9f08-020957f43366'
+    assert raw.count(old) == 1
+    note = ('Decoder reset: PDN=HIGH, RESET_N=LOW; wait >=20ms from valid rails, '
+            'pulse >=500ns, then >=200us before I2C. No I2C transitions during reset.')
+    assert raw.count(note) == 1
+    raw = raw.replace(old, old.replace('"GND"', '"3V3_AI_AUX"'))
+    return raw.replace(note, 'PDN and RESETB pulled high to AUX. After stable rails >=20 ms, '
+                       'pulse RESETB low >=500 ns then wait >=200 us before I2C. Never both low.')
+
+
 def apply(raw, name):
     if name == '04-flow-tof.kicad_sch':
         raw = passive_host_boundary(raw)
     elif name == '03-flight-imu.kicad_sch':
         raw = remove_external_fc_flag(raw, '#FLG01', '+3V3_FC')
         raw = remove_external_fc_flag(raw, '#FLG04', 'GND')
+    elif name == '05-camera-tap.kicad_sch':
+        raw = decoder_reset_bias(raw)
     return raw

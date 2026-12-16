@@ -47,9 +47,22 @@ class BoundaryOverlayTests(unittest.TestCase):
             apply(source, '04-flow-tof.kicad_sch')
 
     def test_no_other_sheet_is_rewritten(self):
-        for name in ('01-battery-reservoir.kicad_sch', '05-camera-tap.kicad_sch'):
+        for name in ('01-battery-reservoir.kicad_sch', '06-vision-memory.kicad_sch'):
             source = (ROOT / 'integrated' / name).read_text()
             self.assertEqual(source, apply(source, name))
+
+    def test_camera_only_changes_reset_bias_and_its_note(self):
+        name = '05-camera-tap.kicad_sch'
+        source = (ROOT / 'integrated' / name).read_text()
+        original, result = parse(source), parse(apply(source, name))
+        old = [b for b in original if b not in result]
+        new = [b for b in result if b not in original]
+        self.assertEqual([b[0] for b in old], ['global_label', 'text'])
+        self.assertEqual(old[0][1], 'GND')
+        self.assertEqual(new[0][1], '3V3_AI_AUX')
+        self.assertEqual(new[0][2:], old[0][2:])
+        self.assertEqual(new[1][2:], old[1][2:])
+        self.assertEqual([b[0] for b in new], ['global_label', 'text'])
 
 
 if __name__ == '__main__':

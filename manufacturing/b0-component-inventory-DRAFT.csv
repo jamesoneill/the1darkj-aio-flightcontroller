@@ -519,7 +519,7 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 05-camera-tap.kicad_sch,U301,THS7314D,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/vision/native/vendor/Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod,,NO
 05-camera-tap.kicad_sch,U302,TMUX1072RUTR,,1,1,4,0,MISSING_FOOTPRINT,,,NO
 05-camera-tap.kicad_sch,U303,TVP5150AM1IPBS,Package_QFP:TQFP-32_5x5mm_P0.5mm,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/vision/native/vendor/Package_QFP.pretty/TQFP-32_5x5mm_P0.5mm.kicad_mod,,NO
-05-camera-tap.kicad_sch,U304,SN74LVC1G125DCKR,Package_TO_SOT_SMD:SOT-353_SC-70-5,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
+05-camera-tap.kicad_sch,U304,74AUP1G125GW,The1DarkJ_B0_Clock015:Nexperia_SOT353-1_74AUP1G125GW_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/clock015/The1DarkJ_B0_Clock015.pretty/Nexperia_SOT353-1_74AUP1G125GW_DRAFT.kicad_mod,"74AUP1G125GW,125",NO
 06-vision-memory.kicad_sch,U320,TPS62823DLCR,Package_SON:Texas_VSON-HR-8_1.5x2mm_P0.5mm,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/vision/native/vendor/Package_SON.pretty/Texas_VSON-HR-8_1.5x2mm_P0.5mm.kicad_mod,TPS62823DLCR,NO
 06-vision-memory.kicad_sch,U321,W25Q256JVEIQ PROTOTYPE ONLY,,1,1,4,0,MISSING_FOOTPRINT,,,NO
 04-flow-tof.kicad_sch,U501,TPS7A0220PDBVR,Package_TO_SOT_SMD:SOT-23-5,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod,TPS7A0220PDBVR,NO

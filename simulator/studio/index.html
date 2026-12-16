@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; img-src data: blob:; connect-src 'none'; frame-src 'none'">
+<title>the1DarkJ Nuron Studio · AIO Whoop</title><style>/*STYLE*/</style></head>
+<body>
+<header>
+<svg viewBox="0 0 44 44" width="39" height="39" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"><path d="M18 4a6 6 0 0 1 8 0l14 14a6 6 0 0 1 0 8L26 40a6 6 0 0 1-8 0L4 26a6 6 0 0 1 0-8Z"/><path d="M15 27V15l14 14V17"/></g><g fill="currentColor"><circle cx="15" cy="27" r="3.3"/><circle cx="29" cy="17" r="3.3"/></g></svg>
+<strong>the1DarkJ <span>Nuron</span> Studio</strong><em>AIO Whoop &nbsp; / &nbsp; Rev B0</em>
+<i></i><small id="engine">INITIALISING</small><button id="help">? &nbsp; Controls</button>
+</header>
+<main>
+<section id="viewport">
+<div class="row bar">
+<select id="mode" aria-label="Street"><option value="street">Market Street</option><option value="quiet">Quiet training</option><option value="rush">Crossing approach</option></select>
+<select id="weather" aria-label="Conditions"><option>Day</option><option>Dusk</option><option>Wind</option><option>Rain</option></select>
+<i></i><div class="group" id="views"><button class="on">FPV</button><button>Chase</button><button>Above</button></div>
+</div>
+<div id="stage">
+<canvas id="scene"></canvas><canvas id="overlay"></canvas>
+<div id="hud"><span id="source">PILOT</span><span id="pilotFeed">● &nbsp; PILOT VIDEO</span><i></i><span id="clock">00:00.00</span></div>
+<div id="error" hidden></div>
+<div id="foot"><span id="hint">W A S D &nbsp; Move &nbsp;&nbsp; Q E &nbsp; Turn &nbsp;&nbsp; R F &nbsp; Altitude</span><i></i><span id="fps"></span></div>
+</div>
+<div class="row timeline">
+<button id="pause" aria-label="Play or pause">Ⅱ &nbsp; Pause</button><button id="step" title="Pause and advance 10 ms">Step</button>
+<button id="reset">↺ &nbsp;Reset</button>
+<select id="rate" aria-label="Speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+<i></i><button id="replay">▷ Replay</button><button id="save">Save</button><button id="load">Load</button><input hidden type="file" id="open" accept=".json">
+</div>
+<div id="meters"></div>
+<div class="row legend"><b>Live trace</b><span class="gold">● &nbsp;Speed · m/s</span><span class="mint">● &nbsp;Range · m</span><i></i><small>10 S</small></div>
+<canvas id="trace"></canvas>
+</section>
+<aside>
+<nav><button class="on">Policy</button><button>Inspect</button><button>Setup</button><button>Board</button></nav>
+<div class="pane" id="policy">
+<div class="row"><b>Exercise</b><i></i><select id="example" aria-label="Exercise"></select></div>
+<div class="editor"><div class="row"><span id="dot">●</span> pilot.policy<i></i><small>20 HZ</small></div>
+<textarea id="code" aria-label="Policy source" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea></div>
+<div id="message" role="status">Edit the speed, then compile to enable assist.</div>
+<div class="row"><button id="run" class="primary">▶︎ &nbsp; Compile &amp; run</button><button id="pilot">Take over</button></div>
+</div>
+<div class="pane" id="inspect" hidden>
+<h3>Receiver &amp; sensors</h3>
+<pre id="packet"></pre>
+<label class="visionChoice">N657 vision · C / WebAssembly<i></i>Edges <input type="checkbox" id="edgeMode" checked></label>
+<div class="row"><canvas id="pixels" width="88" height="54"></canvas><small id="vision">AI PREVIEW</small></div>
+<p id="watts"></p><button id="csv">Export telemetry CSV</button>
+</div>
+<div class="pane" id="setup" hidden>
+<h3>Training model</h3>
+<label>Repeatable seed <input type="number" min="0" max="4294967295" value="42" id="seed"></label>
+<label>Profile <select id="profile"><option>estimated</option><option>ideal</option></select></label>
+<label>Scene detail <select id="renderScale"><option value="auto">Automatic</option><option value="1">Full resolution</option><option value="0.5">Half resolution</option></select></label>
+<label>Debug world coordinates <input type="checkbox" id="debug"></label>
+<label>Gamepad sticks <input type="checkbox" id="pad"></label>
+<p>Four 1102 motors · 38.1 mm props · 1S2P<br>All performance values are synthetic. Seed and profile apply on reset. Gamepads stay local.</p>
+<button id="apply">Apply and reset</button>
+</div>
+<div class="pane" id="board" hidden>
+<div class="row"><h3>Camera clock</h3><i></i><button id="zoom" aria-pressed="false">Clock detail</button></div>
+<div class="row"><select id="study" aria-label="Routing study"><option value="hdi">HDI · 4 microvias</option><option value="clock">Front only · prior</option></select><select id="face" aria-label="Board face"><option value="F">Top</option><option value="B">Bottom</option></select><input list="refs" id="find" placeholder="U1301" aria-label="Find reference"><datalist id="refs"></datalist></div>
+<canvas aria-label="Placement and partial clock traces. Find a component or select a net using the controls." id="boardmap" width="500" height="500"></canvas>
+<div hidden id="nets"></div><p hidden id="netinfo"></p>
+<div id="part" role="status"></div>
+<small id="cadinfo"></small>
+<p id="copperNote"></p><p><span id="routingNote"></span> Supply feed open. Fabrication blocked.</p></div>
+<div class="pane faults">
+<div class="row"><b>Fault injection</b><i></i><button id="clear">Clear all</button></div><div id="faults"></div>
+</div>
+<div class="pane events">
+<div class="row"><b>Event log</b><i></i><small id="count"></small></div>
+<div id="log"></div>
+</div>
+</aside>
+</main>
+<footer>REV B0 &nbsp; / &nbsp; LOCAL SIMULATION<i></i>NO HARDWARE OUTPUT &nbsp; · &nbsp; UNCALIBRATED</footer>
+<dialog id="guide"><button id="close">Close</button>
+<h2>What happens when the AI freezes?</h2>
+<p>Compile the example. After a second, freeze AI. Watch the authority badge return to Pilot after the last suggestion expires. Inertia continues. Use a stick or Take over, then replay. Compare two runs at 250 and 400 mm/s. Compile restarts the exercise and grants assist.</p>
+<p>W/S forward and back · A/D sideways · Q/E yaw · R/F rise and descend · Space pauses · Esc takes over. Gamepad axes 0/1 translate, 2/3 yaw and climb. Press any movement key to take control. A radio fault invokes the FC failsafe.</p>
+<p>One expression per line. Use + − * / &lt; &gt;, parentheses, abs(x), clamp(x,min,max) and choose(condition,yes,no). The last values of vx and vy are forward and right in mm/s, yaw in mrad/s and confidence in percent. The FC accepts at most ±500 and confidence 60–100. No access to world coordinates.</p>
+<p id="api"></p>
+<p>In Inspect, toggle Edges to compare texture with the intensity image. AI video removes only the companion view. Camera loss removes both feeds. Hold the pad in wind, then disable texture. For crossing practice, stop before the zebra. People are protected. Check separation and contacts in Inspect. Save before reset. Load accepts input recordings only. Replays ignore editor text. Simulation time can slow on low-end GPUs.</p></dialog>
+<!--BUNDLE-->
+</body></html>

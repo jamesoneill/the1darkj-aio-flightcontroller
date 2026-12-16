@@ -1,0 +1,24 @@
+name: Nuron Studio offline workshop
+on:
+  pull_request:
+    branches: [integration, main]
+    paths: ['simulator/**', 'firmware/ai_link.*', 'firmware/targets/n657/**', '.github/workflows/nuron-workshop.yml']
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Compare C and offline receivers, SDK and seeded scenarios
+        run: |
+          node simulator/core/test.cjs
+          sh simulator/test.sh
+          node simulator/sdk/workshop.cjs "$RUNNER_TEMP/recordings"
+          python3 simulator/build.py "$RUNNER_TEMP/Nuron-Studio.html"

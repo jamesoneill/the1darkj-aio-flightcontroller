@@ -1,7 +1,7 @@
-"""Exact, reviewable migrations of historical expectations for issue #3.
+"""Exact, reviewable migrations of historical expectations for issues #3, #15 and #17.
 
 Never apply these helpers to the current board/schematic under test. They
-advance old expected fixtures by the specific electrical fixes in issue #3;
+advance old expected fixtures by the specific electrical fixes in issues #3, #15 and #17;
 all remaining historical bytes and pad nets must continue to compare exactly.
 """
 from copy import deepcopy
@@ -16,11 +16,25 @@ def after_power003_pads(expected):
         for pin, old in [('P8', 'AI_CSI_SUPPLY_REVIEW'), ('R7', 'AI_1V8_ANALOG')]:
             assert result['U1301'][pin] == old, ('unexpected historical CSI net', pin)
             result['U1301'][pin] = 'GND'
+        # Six former NCs. Do not derive expectations from the live generator.
+        for pin, net in [('N13','DEC_RESET_N'), ('N14','DEC_SDA'), ('N15','DEC_SCL'),
+                         ('A14','DEC_PDN'), ('K3','CAM_CLK_DISABLE'), ('L4','AI_TAP_DISABLE')]:
+            assert result['U1301'][pin] is None, ('unexpected historical decoder connection', pin)
+            result['U1301'][pin] = net
+    if 'U101' in result:
+        assert result['U101']['45'] == 'VIDEO_EN', 'unexpected historical PB8 net'
+        result['U101']['45'] = 'FC_VIDEO_DISABLE'
     return result
 
 
 def after_power003_sheet(name, expected):
-    patch = ''.join(json.loads((Path(__file__).parent / 'fixtures/issue003-schematic.json').read_text()))
+    for issue in ('003', '017', '015pilot', '015', '015clock'):
+        expected = _migrate_sheet(name, expected, issue)
+    return expected
+
+
+def _migrate_sheet(name, expected, issue):
+    patch = ''.join(json.loads((Path(__file__).parent / f'fixtures/issue{issue}-schematic.json').read_text()))
     sections = patch.split('diff --git ')[1:]
     section = next((s for s in sections if s.splitlines()[0].endswith('/' + name)), None)
     if section is None:

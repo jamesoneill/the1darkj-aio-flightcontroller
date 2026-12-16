@@ -1,0 +1,41 @@
+{
+  "target_commit": "c93edbcc6db36fd6d83f0b3f98f9bc3fe4c405b1",
+  "elrs_commit": "a9d4a9cb5b5687c4c9d7e9e7fbdf44ad93651da6",
+  "sha256": {
+    "targets.json": "7f73f456ec8ce1179139ba604fff5368d7d6b38f1277d3c5206fc492f32857b0",
+    "RX/Generic 2400 Diversity PA.json": "3baeddff5577713506a5bd171ac6317588081f28c4ce3fdfd0111345ecc1fd1e",
+    "src/targets/common.ini": "28a8246c6dfc3232f5afaf4f648b2f055cc132cbd4f39e75f1dff1ff304d236c",
+    "src/targets/esp8285-rx.ini": "45f6def63f95cfae8687a74a8a87f0f4f44fc62f613095b74fa6fe16a064b990"
+  },
+  "upstream": "anyleaf.rx_2400.single-radio",
+  "build_environment": "Unified_ESP8285_2400_RX_via_UART",
+  "candidate_mcu": "ESP8285",
+  "exact_variant_confirmed": false,
+  "hardware": {
+    "gpio": {
+      "serial_rx": 3,
+      "serial_tx": 1,
+      "radio_busy": 5,
+      "radio_dio1": 4,
+      "radio_miso": 12,
+      "radio_mosi": 13,
+      "radio_nss": 15,
+      "radio_rst": 2,
+      "radio_sck": 14,
+      "ant_ctrl": 9,
+      "power_txen": 10,
+      "button": 0,
+      "led": 16
+    },
+    "radio_dcdc": true
+  },
+  "hardware_verified": false,
+  "pa_calibrated": false,
+  "flash_allowed": false,
+  "connectivity": {
+    "status": "PASS_CONNECTIVITY_ONLY_NOT_RF_QUALIFIED",
+    "source_and_consolidated_sheets": 8,
+    "critical_endpoints_per_copy": 58,
+    "native_netlist_checked": true
+  }
+}

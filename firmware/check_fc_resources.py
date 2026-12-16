@@ -14,8 +14,8 @@ import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-PIN_MAP = ROOT / "rev-a5-source/flight/pin-resource-allocation.csv"
-HEADER = ROOT / "rev-a5-source/flight/betaflight-resources.h"
+PIN_MAP = ROOT / "firmware/pilot015/pin-resource-allocation.csv"
+HEADER = ROOT / "firmware/pilot015/betaflight-resources.h"
 # FC-side signals, irrespective of the peripheral at the far end of a UART.
 NET_DEFINES = {
     "DSHOT1": "MOTOR1_PIN", "DSHOT2": "MOTOR2_PIN",
@@ -36,7 +36,7 @@ NET_DEFINES = {
     "TOF_DOWN_XSHUT": "WHOOP_CUSTOM_TOF_DOWN_XSHUT_PIN",
     "TOF_FRONT_XSHUT": "WHOOP_CUSTOM_TOF_FRONT_XSHUT_PIN",
     "AI_EN": "WHOOP_CUSTOM_AI_ENABLE_PIN",
-    "VIDEO_EN": "WHOOP_CUSTOM_VIDEO_ENABLE_PIN",
+    "FC_VIDEO_DISABLE": "WHOOP_RESERVED_VIDEO_DISABLE_PIN",
     "FLASH_CS_N": "WHOOP_OPTIONAL_BLACKBOX_CS_PIN",
 }
 
@@ -52,13 +52,21 @@ def audit(netlist: Path, pin_map: Path = PIN_MAP, header: Path = HEADER) -> dict
     spliced = header_text.replace("\\\n", "")
     uncommented = re.sub(r"/\*.*?\*/|//[^\n]*", " ", spliced, flags=re.S)
     definitions: dict[str, list[str]] = {}
-    for name, value in re.findall(r"^\s*#\s*define\s+(\w+)\s+([^\n]+)", uncommented, re.M):
+    for name, value in re.findall(r"^[ \t]*#[ \t]*define[ \t]+(\w+)[ \t]+([^\n]+)", uncommented, re.M):
         definitions.setdefault(name, []).append(value.strip())
     errors = []
     if re.search(r"^\s*#\s*(?:if|ifdef|ifndef|elif|else|undef|include)\b", uncommented, re.M):
         errors.append("resource audit accepts only an unconditional standalone fragment")
     if definitions.get("FC_TARGET_MCU") != ["AT32F435G"]:
         errors.append("resource fragment MCU must remain AT32F435G for the CGU7")
+    if (definitions.get("WHOOP_RESERVED_VIDEO_DISABLE_PIN") != ["PB8"]
+            or len(re.findall(r"\bPB8\b", uncommented)) != 1
+            or "WHOOP_CUSTOM_VIDEO_ENABLE_PIN" in uncommented):
+        errors.append("PB8 must appear only in the reserved pilot video definition")
+    if [r["Package pin"] for r in rows if r["Pin name"].split("/")[0] == "PB8"] != ["45"] or not any(
+            r["Package pin"] == "45" and r["Net"] == "FC_VIDEO_DISABLE"
+            and r["Allocated function"] == "Reserved" for r in rows):
+        errors.append("U101.45 must stay reserved on FC_VIDEO_DISABLE")
     expected_pins = {str(pin) for pin in range(1, 50)}
     row_pins = [row["Package pin"] for row in rows]
     if len(rows) != 49 or set(row_pins) != expected_pins:
@@ -114,8 +122,8 @@ def audit(netlist: Path, pin_map: Path = PIN_MAP, header: Path = HEADER) -> dict
         "errors": errors, "betaflight_target_built": False,
         "fabrication_release": False,
         "limitations": ["Provisional alternate functions and DMA choices require pinned-upstream review",
-                        "No target binary, gyro placement alignment, calibration or timing validation",
-                        "PMW3901 and VL53L1X acquisition drivers remain unimplemented"],
+                        "This check does not build binaries or validate alignment, calibration or timing",
+                        "PMW3901 and VL53L1X diagnostic callbacks have no production hardware bindings"],
     }
 
 

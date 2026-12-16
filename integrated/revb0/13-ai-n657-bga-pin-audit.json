@@ -1,8 +1,8 @@
 {
   "source": "LibrePCB stm-db 6f8736f / STM32N657Z0HxQ.json; licensed MIT",
   "pinout_count": 142,
-  "assigned_pin_count": 69,
-  "explicit_nc_pin_count": 73,
+  "assigned_pin_count": 75,
+  "explicit_nc_pin_count": 67,
   "selected_interfaces": [
     {
       "ball": "P11",
@@ -69,6 +69,42 @@
       "gpio": "PA6",
       "function": "DCMIPP_PIXCLK",
       "net": "CAM_PCLK"
+    },
+    {
+      "ball": "N15",
+      "gpio": "PB10",
+      "function": "I2C2_SCL_AF4",
+      "net": "DEC_SCL"
+    },
+    {
+      "ball": "N14",
+      "gpio": "PB11",
+      "function": "I2C2_SDA_AF4",
+      "net": "DEC_SDA"
+    },
+    {
+      "ball": "N13",
+      "gpio": "PB12",
+      "function": "GPIO_OD",
+      "net": "DEC_RESET_N"
+    },
+    {
+      "ball": "A14",
+      "gpio": "PE0",
+      "function": "GPIO_OD",
+      "net": "DEC_PDN"
+    },
+    {
+      "ball": "L4",
+      "gpio": "PF3",
+      "function": "GPIO_OD",
+      "net": "AI_TAP_DISABLE"
+    },
+    {
+      "ball": "K3",
+      "gpio": "PF5",
+      "function": "GPIO_OD",
+      "net": "CAM_CLK_DISABLE"
     },
     {
       "ball": "G15",

@@ -336,7 +336,9 @@ def flip(b):
  b=re.sub(r'\((at|start|end|center|mid|xy)\s+(-?[\d.]+)\s+(-?[\d.]+)(?:\s+(-?[\d.]+))?\)',coord,b)
  return b
 embedded=[];summary=[]
-for ref,r,x,y,side,raw,ns,instance in selected:
+def embedded_part(ref, r, x, y, side, raw, ns, instance, angle=0):
+ if angle not in (0,90,-90,180) or (angle and side!='F'):
+  raise ValueError('Unsupported placement transform')
  parts=[]
  for b in blocks(raw):
   d=parse(b); tag=d[0]
@@ -348,6 +350,11 @@ for ref,r,x,y,side,raw,ns,instance in selected:
    label='Reference' if d[1]=='reference' else 'Value'; value=ref if label=='Reference' else r['value']
    b=re.sub(r'^\(fp_text\s+(?:reference|value)\s+"(?:\\.|[^"\\])*"',lambda m:'(property '+Q(label)+' '+Q(value),b,count=1)
   if tag=='pad':
+   if angle:
+    at=one(d,'at')
+    rotation=angle+(float(at[3]) if len(at)>3 else 0)
+    b,nsub=re.subn(r'\(at\s+[^)]+\)',f'(at {at[1]} {at[2]} {rotation:g})',b,count=1)
+    if nsub!=1:raise ValueError('Missing local pad position')
    assert not one(d,'net')
    net=ns.get(d[1]);
    if net:b=b[:-1]+f' (net {netids[net]} {Q(net)}))'
@@ -356,8 +363,16 @@ for ref,r,x,y,side,raw,ns,instance in selected:
   if side=='B':
    b=flip(b)
   parts.append(b)
- embedded.append(f'(footprint {Q(r["footprint"])} (layer "{side}.Cu") (at {x} {y}) (uuid {U(ref)}) (path {Q(instance)})\n'+'\n'.join(parts)+'\n)')
- summary.append({'reference':ref,'value':r['value'],'side':side,'x_mm':x,'y_mm':y,'pin_count':len(ns),'connected_named_pads':sum(v is not None for v in ns.values()),'source_footprint':r['footprint_path']})
+ orientation=' '+str(angle) if angle else ''
+ line=f'(footprint {Q(r["footprint"])} (layer "{side}.Cu") (at {x} {y}{orientation}) (uuid {U(ref)}) (path {Q(instance)})\n'+'\n'.join(parts)+'\n)'
+ entry={'reference':ref,'value':r['value'],'side':side,'x_mm':x,'y_mm':y,'pin_count':len(ns),'connected_named_pads':sum(v is not None for v in ns.values()),'source_footprint':r['footprint_path']}
+ if angle:entry['angle_deg']=angle
+ return line,entry
+
+for args in selected:
+ line,entry=embedded_part(*args)
+ embedded.append(line)
+ summary.append(entry)
 board=base+'\n'+'\n'.join(embedded)+'\n(gr_text "PARTIAL / UNROUTED - NOT FOR FAB" (at 120 135 0) (layer "Dwgs.User") (effects (font (size 0.7 0.7) (thickness 0.1))))\n)\n'
 board_path=O/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb';board_path.write_text(board)
 d=parse(board);assert len(children(d,'footprint'))==4+len(selected);assert len(children(d,'segment'))==0
