@@ -130,6 +130,16 @@ class HDIView(StudyInputs):
                     build.hdi_view(self.parent)
                 path.write_bytes(original)
 
+    def test_stack_thickness_even_after_rehash(self):
+        self.change(self.hdi,b'(thickness 0.0784)',b'(thickness 0.086)', 'board_sha256')
+        with self.assertRaisesRegex(ValueError,'board setup'):
+            build.hdi_view(self.parent)
+
+    def test_inherited_setup_even_after_rehash(self):
+        self.change(self.hdi,b'(pad_to_mask_clearance 0)',b'(pad_to_mask_clearance 0.1)', 'board_sha256')
+        with self.assertRaisesRegex(ValueError,'board setup'):
+            build.hdi_view(self.parent)
+
     def test_plan_mismatch_even_after_rehash(self):
         self.change(self.escape,b'0.12, "F.Cu"',b'0.13, "F.Cu"','plan_sha256')
         with self.assertRaisesRegex(ValueError,'segments differ'):

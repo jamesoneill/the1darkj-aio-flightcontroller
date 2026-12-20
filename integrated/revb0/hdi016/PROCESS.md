@@ -44,9 +44,26 @@ Dimensions in mm unless stated. When the tables give rounded metric and mil equi
 | Copper fill | Laser fill electroplated and planarised. Maximum recess 25.4 µm. | Confirmation by fabricator remains open. Board geometry alone cannot prove fill. |
 | General mask screen | Opening to neighbouring track at least 0.090. With 1 oz copper, black or white mask requires at least 0.130 pad spacing. With 2 oz, at least 0.200 for any colour. | Retain black as target. The selected copper and mask process requires confirmation. Screen pad openings to the four covered via lands at 0.090 or greater as well. |
 | General multilayer pad spacing | SMD pads on separate nets at least 0.150. Local BGA pad to unrelated trace minimum 0.090. | The inherited B0.3 U1701 DFN land gap is 0.1195. It misses the pad-to-pad minimum by 0.0305 and the black-mask pad-spacing criterion by 0.0105. A 3 mil trace/space capability cannot qualify those lands. |
-| General SMD pad dimensions | Minimum 0.250 × 0.250 per general SMD table. The BGA section has its own land limits. | Check non-BGA pad widths across the final footprint set before ordering. A package drawing alone cannot establish manufacturer acceptance of a smaller width. |
+| General SMD pad dimensions | Minimum 0.250 × 0.250 per general SMD table. The BGA section has its own land limits. | The 51 below-limit lands at U101 and U1501 require a package-specific DFM decision. |
 
 A 0.100 laser and 0.300 land provide 0.0238 nominal radial excess over 0.0762. This number is an artwork margin. It does not establish allowable drill wandering or finished annulus. General mechanical hole-position and component PTH tolerances do not establish laser registration. If the inherited BGA copper were used for a centred 0.100 laser, a 0.250 land would be 0.0024 below the stricter 6 mil diameter increment even though the supplier's rounded metric example permits it. Keeping the landing outside the pad avoids this discrepancy and avoids inferring a solderable land diameter from the package ball size.
+
+## Placed SMD land screen
+
+On the 166-footprint HDI study, KiCad 10.0.8 finds 676 outer copper SMD lands, including the 142 circular Ø0.250 mm U1301 BGA lands. Of the other 534 lands, **51 have a 0.200 mm short dimension**, 0.050 mm below the published general minimum. The totals count physical lands, including unconnected pads. They exclude holes and paste-only apertures.
+
+| Reference | Package | Lands for review | Native copper bounds (mm) |
+|---|---|---:|---|
+| U101, AT32F435CGU7 | Artery QFN48 | 48 perimeter lands | 0.200 × 0.850 |
+| U1501, TPS6282618DMQR | TI VSON-HR DMQ0006A | 3 lands, pins 4–6 | 0.200 × 1.000 |
+
+The BGA rule permits 0.200–0.250 mm circular pads with ENIG. The 48 QFN and three VSON-HR lands are rectangular or rounded rectangular. JLCPCB's separate assembly pitch table and HDI conductor width table give no exception for these two copper land patterns. Increasing the width would also change the adjacent gap. U101 already has 0.199796 mm nominal minimum pad-to-pad. Obtain the manufacturer's artwork-specific acceptance or rework the land pattern or package and recheck the pitch, solder-mask web and assembly process. [JLCPCB rigid PCB capabilities](https://jlcpcb.com/capabilities/pcb-capabilities) · [JLCPCB assembly capabilities](https://jlcpcb.com/capabilities/pcb-assembly-capabilities) · [Artery drawing and nominal clearance](../flightland016/README.md) · [TI TPS6282618DMQR](https://www.ti.com/product/TPS62826/part-details/TPS6282618DMQR)
+
+To repeat on a board revision, run the following with KiCad's Python bindings. The screen uses the effective copper shape in the pad's local axes, including custom-pad polygons. It reports the full outer bounds. Tapered features, local spacing and mask openings need separate geometric checks.
+
+```sh
+/usr/bin/python3 -B integrated/revb0/hdi016/screen_smd.py hardware/rev-b0/DRAFT-hdi-escape-NOT-FOR-FABRICATION.kicad_pcb
+```
 
 ## Independent geometric check
 
