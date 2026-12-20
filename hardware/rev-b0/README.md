@@ -3,7 +3,7 @@
 > [!WARNING]
 > The local control routing study is the active PCB. First-article release is on hold.
 
-Open the [cumulative project](DRAFT-control-routing-NOT-FOR-FABRICATION.kicad_pro) with its [PCB](DRAFT-control-routing-NOT-FOR-FABRICATION.kicad_pcb) and [local rules](DRAFT-control-routing-NOT-FOR-FABRICATION.kicad_dru). The [routing plan and native checks](../routing017/) extend the [HDI parent](DRAFT-hdi-escape-NOT-FOR-FABRICATION.kicad_pro). Both use [JLCPCB's selected six-layer catalog stack](../../integrated/revb0/hdi016/PROCESS.md). Board-specific process acceptance is outstanding.
+Open the [cumulative project](control-routing/DRAFT-control-routing-NOT-FOR-FABRICATION.kicad_pro) with its [PCB](control-routing/DRAFT-control-routing-NOT-FOR-FABRICATION.kicad_pcb) and [local rules](control-routing/DRAFT-control-routing-NOT-FOR-FABRICATION.kicad_dru). The [routing plan and native checks](../routing017/) extend the [HDI parent](DRAFT-hdi-escape-NOT-FOR-FABRICATION.kicad_pro). Both use [JLCPCB's selected six-layer catalog stack](../../integrated/revb0/hdi016/PROCESS.md). Board-specific process acceptance is outstanding.
 
 Open [the project](the1darkj-whoop-aio.kicad_pro) and [root schematic](the1darkj-whoop-aio.kicad_sch) in KiCad. Open the [separate placement study](DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb) directly in PCB Editor. It is deliberately separate from the final board filename.
 

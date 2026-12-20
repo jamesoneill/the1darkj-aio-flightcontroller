@@ -10,6 +10,7 @@ import tempfile
 
 from route_controls import BOARD, CAD, PARENT, ROOT, paths
 from u1701_cluster import POSES, apply
+from legend import board_artwork
 
 
 def markers(entries):
@@ -29,14 +30,22 @@ def main(out):
         shutil.copytree(CAD, work, ignore=shutil.ignore_patterns('DRAFT-*', '*.lck', '*.kicad_prl'))
         for name in ('integrated', 'rev-a5-source', 'esc', 'monitor'):
             shutil.copytree(ROOT / name, stage / name)
-        top = work / 'the1darkj-whoop-aio.kicad_pcb'
-        if top.exists():
+        title = 'the1darkj-whoop-aio'
+        if (work / (title + '.kicad_pcb')).exists():
             raise ValueError('A canonical electrical board now exists and requires review')
+        # Open the child with its own project directory and actual library table.
+        # The governing schematic retains the same title, sheet names and UUIDs.
+        child = stage / BOARD.parent.relative_to(ROOT)
+        shutil.copyfile(work / (title + '.kicad_sch'), child / (title + '.kicad_sch'))
+        shutil.copytree(work / 'sheets', child / 'sheets')
+        parent = PARENT.read_text(encoding='utf-8')
+        old_placement = apply(parent)
         reports = []
-        for name, src in [('parent', PARENT), ('placed', PARENT), ('controls', BOARD)]:
-            pcb = src.read_text(encoding='utf-8')
-            if name == 'placed':
-                pcb = apply(pcb)
+        runs = [('parent', work, parent, PARENT), ('original-libraries', work, old_placement, PARENT),
+                ('placed', child, board_artwork(old_placement), BOARD),
+                ('controls', child, BOARD.read_text(encoding='utf-8'), BOARD)]
+        for name, project_dir, pcb, src in runs:
+            top = project_dir / (title + '.kicad_pcb')
             top.write_bytes(pcb.encode('utf-8'))
             project = json.loads(src.with_suffix('.kicad_pro').read_text(encoding='utf-8'))
             project['meta']['filename'] = top.with_suffix('.kicad_pro').name
@@ -49,7 +58,7 @@ def main(out):
             if result.returncode != 5:
                 raise ValueError(f'{name}: expected outstanding board findings, exit {result.returncode}')
             reports.append(json.loads(report.read_text(encoding='utf-8')))
-    before, placed, after = reports
+    before, original, placed, after = reports
     # DRC caps some silkscreen categories, so improving local marks can
     # expose existing marks elsewhere. Check all reported local marks and
     # require a third run to isolate what changed when copper was added.
@@ -63,10 +72,23 @@ def main(out):
     moved_strokes = ('lib_footprint_mismatch', 'warning',
                      "Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'",
                      (('Footprint R1701', 112.75, 128.6),))
-    added = local_marks(placed) - local_marks(before)
+    added = local_marks(original) - local_marks(before)
     if added != Counter({moved_strokes: 1}):
         raise ValueError(f'Unexpected local footprint or silk findings: {added}')
-    print('R1701 reports a library mismatch for the two silkscreen strokes moved to F.Fab.')
+    def mismatched_refs(report):
+        return Counter(item['description'] for v in report['violations'] if v['type'] == 'lib_footprint_mismatch'
+                       for item in v['items'])
+    original_refs = mismatched_refs(original)
+    child_refs = mismatched_refs(placed)
+    if (original_refs - child_refs != Counter({'Footprint R1701': 1}) or child_refs - original_refs or
+            child_refs != mismatched_refs(before)):
+        raise ValueError(f'Unexpected footprint library diagnostics: added {child_refs - original_refs}, '
+                         f'removed {original_refs - child_refs}')
+    print(f'Library mismatches: parent {sum(mismatched_refs(before).values())}, '
+          f'original libraries {sum(original_refs.values())}, child {sum(child_refs.values())}. '
+          'R1701 now matches the child library.')
+    if local_marks(placed) - local_marks(before):
+        raise ValueError('New diagnostic in the AON cluster with the process-specific libraries')
     if markers(before['schematic_parity']) != markers(placed['schematic_parity']):
         raise ValueError('Placement changed schematic parity')
     if any(v['severity'] == 'error' for r in reports for v in r['violations']):
@@ -76,7 +98,7 @@ def main(out):
         if old != new:
             raise ValueError(f'{section}: added {list((new - old).items())[:4]}, '
                              f'removed {list((old - new).items())[:4]}')
-    if not before['ignored_checks'] == placed['ignored_checks'] == after['ignored_checks']:
+    if not before['ignored_checks'] == original['ignored_checks'] == placed['ignored_checks'] == after['ignored_checks']:
         raise ValueError('Ignored board checks changed')
     nets = {r['net'] for r in paths()}
     def other_opens(report):
@@ -91,8 +113,8 @@ def main(out):
         return counts
     if other_opens(before) != other_opens(after):
         raise ValueError('Open counts outside the planned control nets changed')
-    start, mid, end = [len(r['unconnected_items']) for r in reports]
-    if start != mid:
+    start, legacy_count, mid, end = [len(r['unconnected_items']) for r in reports]
+    if not start == legacy_count == mid:
         raise ValueError('Placement unexpectedly changed the open count')
     if start - end != len(paths()):
         raise ValueError(f'Unexpected open count change {start} to {end}')
