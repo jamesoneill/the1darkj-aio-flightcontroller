@@ -101,6 +101,7 @@ class Pilot(unittest.TestCase):
         expected = expected.replace(old_aon, aon_row.format(part='LP5907MFX-1.8/NOPB', land='TI_DBV0005A_LP5907_DRAFT'))
         expected = _migrate_sheet(Path(path).name, expected.encode(), '016flash').decode()
         expected = _migrate_sheet(Path(path).name, expected.encode(), '003gyro').decode()
+        expected = _migrate_sheet(Path(path).name, expected.encode(), '016esc').decode()
         self.assertEqual(expected.splitlines(), (ROOT / path).read_text().splitlines())
         with (ROOT / path).open(newline='') as f:
             items = {row['reference']: row for row in csv.DictReader(f)}

@@ -245,6 +245,25 @@ class Parts(unittest.TestCase):
             expected.add(("circle", center, (.65,.65)))
         self.assertEqual(stencil, expected)
 
+    def test_switch_lands_match_motor_and_manufacturer(self):
+        for switch, mpn, width, length, y in (
+                (1, "AO3401A", .800, .800, 1.2),
+                (2, "IRLML6244TRPBF", .802, .972, .885)):
+            sites = {f"Q{motor}{phase}{switch}" for motor in range(1, 5) for phase in range(3)}
+            self.assertEqual({ref for ref, row in self.inv.items() if row["candidate_mpn"] == mpn}, sites)
+            paths = {self.inv[ref]["footprint_path"] for ref in sites}
+            self.assertEqual(len(paths), 1)
+            body = parse((a.ROOT / paths.pop()).read_text())
+            pads = children(body, "pad")
+            self.assertEqual(len(pads), 3)
+            expected = {"1": (-.95, y), "2": (.95, y), "3": (0, -y)}
+            for pad in pads:
+                self.assertEqual(pad[2:4], ["smd", "rect"])
+                self.assertEqual(tuple(map(float, one(pad, "at")[1:])), expected.pop(pad[1]))
+                self.assertEqual(tuple(map(float, one(pad, "size")[1:])), (width, length))
+                self.assertEqual(set(one(pad, "layers")[1:]), {"F.Cu", "F.Mask", "F.Paste"})
+            self.assertFalse(expected)
+
     def test_missing_package_is_visible(self):
         result = a.trace(self.inv["Y301"], None, set(), {}, {})
         self.assertIn("no_assignment", result["review"])
