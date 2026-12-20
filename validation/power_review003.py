@@ -37,7 +37,7 @@ def after_power003_pads(expected):
 
 def after_power003_sheet(name, expected):
     for issue in ('003', '017', '015pilot', '015', '015clock', '016tap', '016flight',
-                  '016aon', '003grid', '015sources', '003gyro'):
+                  '016aon', '003grid', '015sources', '016flash', '003gyro'):
         expected = _migrate_sheet(name, expected, issue)
     return expected
 
