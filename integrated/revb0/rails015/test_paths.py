@@ -19,6 +19,22 @@ def run(xml,erc):
         except ValueError:
             return
         raise RuntimeError('accepted '+msg)
+    for sheet in findings['sheets']:
+        for item in sheet['violations']:
+            if item['severity'] != 'error' or item['type'] != 'pin_to_pin':
+                continue
+            for target, key, bad in [(sheet,'path','/WRONG/'), (item['items'][0],'uuid','wrong'),
+                                     (item['items'][1],'uuid','wrong')]:
+                old = target[key]
+                target[key] = bad
+                rejected('incorrect ST marker '+key)
+                target[key] = old
+            item['excluded'] = True
+            rejected('excluded ST error')
+            del item['excluded']
+    need(report['erc_disposition'] == {'unresolved_supply_inputs':8,
+         'datasheet_grounded_unused_st':['U2001.5','U2601.5']},'electrical dispositions')
+    print('Rejected eight incorrect or excluded unused-ST markers')
     nodes={n.get('ref')+'.'+n.get('pin'):n for n in root.findall('./nets/net/node')}
     for key in sorted(pins):
         node=nodes[key]
