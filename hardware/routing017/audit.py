@@ -7,6 +7,7 @@ import xml.etree.ElementTree as ET
 import pcbnew as k
 from route_controls import BOARD, PARENT, paths
 from u1701_cluster import POSES
+from gyro_projection import report as report_gyro
 
 
 def require(condition, message):
@@ -105,6 +106,7 @@ def audit(native_xml, original, candidate):
     require(before - after == len(plan), f'Open count mismatch {before} to {after}')
     print(f'KiCad {k.GetBuildVersion()}: {len(names)} schematic nets, {len(plan)} connections, '
           f'{sum(expected.values())} added tracks. Native opens {before} -> {after}.')
+    return report_gyro(board)
 
 
 if __name__ == '__main__':
@@ -112,5 +114,8 @@ if __name__ == '__main__':
     parser.add_argument('native_xml', type=Path)
     parser.add_argument('--parent', type=Path, default=PARENT)
     parser.add_argument('--board', type=Path, default=BOARD)
+    parser.add_argument('--require-gyro-clear', action='store_true',
+                        help='exit 2 for a gyro projection conflict or missing bypass capacitor')
     args = parser.parse_args()
-    audit(args.native_xml, args.parent, args.board)
+    if audit(args.native_xml, args.parent, args.board) and args.require_gyro_clear:
+        raise SystemExit(2)
