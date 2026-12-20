@@ -40,7 +40,7 @@ class CircularCourtyard(unittest.TestCase):
         old = {row['reference']: row for row in self.before_report['placed']}
         new = {row['reference']: row for row in self.current['placed']}
         self.assertEqual(after_courtyard_repairs(old), new)
-        self.assertEqual({r for r in old if old[r] != new[r]}, set(RELOCATIONS) | {'U1301'})
+        self.assertEqual({r for r in old if old[r] != new[r]}, set(RELOCATIONS) | {'U101', 'U102', 'U1301'})
         difference = {k for k in old['U1301'] if old['U1301'][k] != new['U1301'][k]}
         self.assertEqual(difference, {'connected_named_pads'})
         # Compare every actual footprint pose independently of regenerated net IDs.

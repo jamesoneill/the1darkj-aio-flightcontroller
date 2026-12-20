@@ -52,7 +52,8 @@ class Pilot(unittest.TestCase):
             path = 'hardware/rev-b0/sheets/' + name
             original = subprocess.check_output(['git', 'show', BASE + ':' + path], cwd=ROOT)
             # This branch assumes the issue 3 migration, so use the later fixture directly.
-            self.assertEqual(_migrate_sheet(name, original, '015pilot'), (ROOT / path).read_text().encode())
+            expected = _migrate_sheet(name, original, '015pilot')
+            self.assertEqual(_migrate_sheet(name, expected, '016flight'), (ROOT / path).read_text().encode())
         with self.assertRaises(AssertionError):
             after_power003_pads({'U101': {'45': 'OTHER'}})
 
@@ -73,7 +74,22 @@ class Pilot(unittest.TestCase):
                    'integrated/revb0/tap016/The1DarkJ_B0_Tap016.pretty/'
                    'TI_RUT0012A_TMUX1072_DRAFT.kicad_mod,TMUX1072RUTR,NO')
         self.assertEqual(expected.splitlines().count(old_tap), 1)
-        self.assertEqual(expected.replace(old_tap, new_tap).splitlines(), (ROOT / path).read_text().splitlines())
+        expected = expected.replace(old_tap, new_tap)
+        for ref, old_land, old_path, new_land, mpn in (
+            ('U101', 'AIO_FC:AT32F435CGU7_QFN48_6x6_P0.4_EP3.17',
+             'integrated/../rev-a5-source/flight/subsection/AIO_FC.pretty/AT32F435CGU7_QFN48_6x6_P0.4_EP3.17',
+             'Artery_AT32F435CxU7_QFN48_DRAFT', 'AT32F435CGU7'),
+            ('U102', 'Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y',
+             'integrated/../rev-a5-source/flight/subsection/vendor/Package_LGA.pretty/LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y',
+             'TDK_ICM42688P_LGA14_DRAFT', 'ICM-42688-P'),
+        ):
+            prefix = f'03-flight-imu.kicad_sch,{ref},{mpn},'
+            old_row = f'{prefix}{old_land},1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,{old_path}.kicad_mod,,NO'
+            new_row = (f'{prefix}The1DarkJ_B0_Flight016:{new_land},1,1,4,0,DRAFT_LAND_PATTERN,'
+                       f'integrated/revb0/flightland016/The1DarkJ_B0_Flight016.pretty/{new_land}.kicad_mod,{mpn},NO')
+            self.assertEqual(expected.splitlines().count(old_row), 1)
+            expected = expected.replace(old_row, new_row)
+        self.assertEqual(expected.splitlines(), (ROOT / path).read_text().splitlines())
         with (ROOT / path).open(newline='') as f:
             items = {row['reference']: row for row in csv.DictReader(f)}
         for ref in (*pilot.DNP, 'U620', 'R622', 'R105'):

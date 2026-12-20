@@ -492,8 +492,8 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 10-elrs-rf.kicad_sch,U1003,ESP8285,Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
 10-elrs-rf.kicad_sch,U1004,2450FM07D0034T,Anyleaf_Shared:2450FM07D0034,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
 10-elrs-rf.kicad_sch,U1006,SE2431L,Package_DFN_QFN:QFN-24-1EP_3x4mm_P0.4mm_EP1.65x2.65mm,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
-03-flight-imu.kicad_sch,U101,AT32F435CGU7,AIO_FC:AT32F435CGU7_QFN48_6x6_P0.4_EP3.17,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/AIO_FC.pretty/AT32F435CGU7_QFN48_6x6_P0.4_EP3.17.kicad_mod,,NO
-03-flight-imu.kicad_sch,U102,ICM-42688-P,Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Package_LGA.pretty/LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y.kicad_mod,,NO
+03-flight-imu.kicad_sch,U101,AT32F435CGU7,The1DarkJ_B0_Flight016:Artery_AT32F435CxU7_QFN48_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/flightland016/The1DarkJ_B0_Flight016.pretty/Artery_AT32F435CxU7_QFN48_DRAFT.kicad_mod,AT32F435CGU7,NO
+03-flight-imu.kicad_sch,U102,ICM-42688-P,The1DarkJ_B0_Flight016:TDK_ICM42688P_LGA14_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/flightland016/The1DarkJ_B0_Flight016.pretty/TDK_ICM42688P_LGA14_DRAFT.kicad_mod,ICM-42688-P,NO
 11-gnss.kicad_sch,U1101,MIA-M10Q,DRAFT:UBLOX_MIA-M10Q_LGA,1,1,4,0,DRAFT_LAND_PATTERN,,,NO
 13-ai-n657-bga.kicad_sch,U1301,STM32N657Z0H3Q,the1darkj-RevB0-AI:STM32N657Z0H3Q_VFBGA142_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/the1darkj-RevB0-AI.pretty/STM32N657Z0H3Q_VFBGA142_DRAFT.kicad_mod,,NO
 14-ai-uart-isolation.kicad_sch,U1401,TXU0202DCUR,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO

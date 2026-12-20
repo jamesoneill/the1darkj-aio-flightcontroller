@@ -48,8 +48,9 @@ def main():
         work=stage/'hardware/rev-b0'
         shutil.copytree(CAD,work,ignore=shutil.ignore_patterns('*.kicad_prl','*.lck'))
         for folder in ('integrated','rev-a5-source','esc','monitor'):
-            # Resolve the four directories in fp-lib-table. All inputs are read-only.
-            (stage/folder).symlink_to(ROOT/folder,target_is_directory=True)
+            # Native KiCad must resolve project libraries when the host Python
+            # and CLI use different filesystem drivers (e.g. WSL and Windows).
+            shutil.copytree(ROOT/folder, stage/folder)
         target=work/(TOP+'.kicad_pcb')
         local=target.with_suffix('.kicad_dru')
         need(not target.exists() and not local.exists(),'A real PCB or rule file needs a new review')
@@ -79,12 +80,13 @@ def main():
             return errors,n,sorted(x['key'] for x in data['ignored_checks'])
 
         before,n,ignored=run('parent',PARENT.read_text(),None)
-        need(n==407 and sum(before.values())==57 and len(ignored)==5,'Unexpected issue 15 parent')
+        need(n==407 and sum(before.values())==3 and len(ignored)==5,'Unexpected issue 15 parent')
         target.with_suffix('.kicad_pro').write_text(json.dumps(project,indent=2)+'\n')
         after,n,kept=run('hdi',board,rules)
         need(n==405 and kept==ignored and before==after,'HDI regression or hidden finding')
         need(all(k[0]=='clearance' for k in after),'Expected only existing pad spacing errors')
-        print('Existing 57 error identities retained, including pad references, locations and gaps.')
+        need(all('U1701' in str(k[2]) for k in after), 'Unexpected remaining clearance site')
+        print('Three U1701 clearance errors match the clock parent, including pad references, locations and gaps.')
 
         def test(name,text,custom,wanted):
             errors,n,held=run(name,text,custom)

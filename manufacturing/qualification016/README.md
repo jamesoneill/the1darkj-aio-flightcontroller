@@ -16,6 +16,8 @@ python3 -B manufacturing/qualification016/audit.py "$out/native.xml" "$out"
 
 Read `summary.json` with `review.csv` and the source XML. The summary records commit, tree and input hashes. The CSV carries the original design fields, native values and DNP state, numbered library pad differences, library hashes, subsystem evidence, candidate categories and review notes. The six excluded symbols are the five power flags and IF1. The eight zero-quantity sites without a DNP flag are J501, J601 and TP101–106. Other pad-like rows carry a fitted quantity. Reconcile their procurement status individually before preparing any parts count. Fitted sites must remain in the native BOM. The eight unfitted sites must remain excluded. Preserve all 24 explicit DNPs. Their BOM exclusion status is recorded independently, since an exclusion alone cannot establish DNP.
 
+The [U101 and U102 package review](../../integrated/revb0/flightland016/README.md) records the flight MCU and IMU land dimensions, native DRC comparison and remaining process limits.
+
 ## U302 camera tap switch
 
 The B0 camera sheet and draft inventory identify the 12-pin TMUX1072RUTR. The manufacturer lists this complete order code in the RUT package. Its pin assignments are on page 3 of SCDS382C. The component audit compares the inventory MPN field with the native export for each site, including empty fields. [TI ordering information](https://www.ti.com/product/TMUX1072/part-details/TMUX1072RUTR) · [TI datasheet](https://www.ti.com/lit/ds/symlink/tmux1072.pdf#page=3)
