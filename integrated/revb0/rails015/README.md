@@ -1,6 +1,6 @@
 # Nuron Rev B0 · Native supply paths
 
-The merged schematic at `c45ea8e` produced 16 errors and 65 warnings in KiCad 10.0.8. Six were passive DC supply paths already connected on the drawing. After recording the actual source at each downstream wire and assigning the fitted part candidates, native ERC reports **10 errors and 65 warnings**. The before/after native netlists have identical assignments and pin types on all 1,695 physical terminals. The schematic remains an unfinished, unpowered prototype. [Issue 15](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/15)
+The merged schematic at `c45ea8e` produced 16 errors and 65 warnings in KiCad 10.0.8. Six were passive DC supply paths already connected on the drawing. After recording the actual source at each downstream wire and assigning the fitted part candidates, native ERC reported **10 errors and 65 warnings**. The later ESC package review cleared 24 footprint-link warnings, leaving 10 errors and 41 warnings. [ESC land drawings](../../../esc/bluejay018/README.md#esc-mosfet-lands-for-the-b0-layout) The before/after native netlists have identical assignments and pin types on all 1,695 physical terminals. The schematic remains an unfinished, unpowered prototype. [Issue 15](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/15)
 
 ## Power paths
 
