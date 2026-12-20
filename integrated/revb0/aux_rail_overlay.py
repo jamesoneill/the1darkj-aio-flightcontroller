@@ -18,12 +18,21 @@ PARTS={
  'R322':('RC0402FR-07100KL',R),
  'R323':('RC0402FR-07470KL',R),
 }
+# Decoupling and pull-ups for the external NOR on the switched 3.3 V bank.
+FLASH_PARTS={
+ 'U321':('W25Q256JVEIQ','The1DarkJ_B0_Flash016:Winbond_WSON8_8x6mm_E_DRAFT'),
+ 'C324':('GRM155R71C104KA88D','Capacitor_SMD:C_0402_1005Metric'),
+ 'C325':('GRM188R71A105KA61D',C),
+ 'R324':('RC0402FR-0710KL',R),
+ 'R325':('RC0402FR-0710KL',R),
+ 'R326':('RC0402FR-0710KL',R),
+}
 
 def apply(raw):
     # Exactly two U320 supply connections in this sheet; never change other sheets.
     assert raw.count('(global_label "VBAT_FILTERED"')==2
     raw=raw.replace('(global_label "VBAT_FILTERED"','(global_label "AI_PRIMARY_VIN"')
-    for ref,(mpn,fp) in PARTS.items():
+    for ref,(mpn,fp) in (PARTS | FLASH_PARTS).items():
         pattern=r'(\(property "Reference" "'+ref+r'"[^\n]*\n[^\n]*\n)(\(property "Footprint" ")[^"\n]*("[^\n]*)(\n)'
         def update(m):
             # Use identical location/style as the hidden Footprint property.

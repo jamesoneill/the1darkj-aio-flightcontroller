@@ -12,7 +12,7 @@ PINS={'TPS63802DLA':[(10,'VIN','power_in'),(1,'EN','input'),(2,'MODE','input'),(
 # ref, type, value, x,y, ordered pin nets, candidate MPN, draft footprint
 PARTS=[
  ('U670','TPS63802DLA','TPS63802DLAR',76.2,63.5,['VBAT','VBAT','GND','GND','ELRS_FB','+3V3_ELRS','ELRS_SW1','ELRS_SW2','GND','ELRS_PG'],'TPS63802DLAR','Package_DFN_QFN:Texas_DLA0010A_3x2mm_P0.5mm'),
- ('L670','L','0.47uH',172.72,38.1,['ELRS_SW1','ELRS_SW2'],'DFE201612E-R47M=P2',''),
+ ('L670','L','0.47uH',172.72,38.1,['ELRS_SW1','ELRS_SW2'],'DFE201612E-R47M=P2','the1darkj-B0-Primary011:Murata_DFE201612E_DRAFT'),
  ('R670','R','511k 1%',172.72,63.5,['+3V3_ELRS','ELRS_FB'],'SELECT','Resistor_SMD:R_0402_1005Metric'),
  ('R671','R','91k 1%',172.72,83.82,['ELRS_FB','GND'],'SELECT','Resistor_SMD:R_0402_1005Metric'),
  ('R672','R','100k 1%',172.72,104.14,['VBAT','ELRS_PG'],'SELECT','Resistor_SMD:R_0402_1005Metric'),
@@ -53,7 +53,7 @@ def generate():
             s.append(f'({scope} {Q(net)} {shape} (at {ex} {sy} {0 if a==0 else 180}) (effects (font (size 0.88 0.88)) (justify {"right bottom" if a==0 else "left bottom"})) (uuid {U(ref+str(n)+"label")}))')
             rows.append([ref,n,name,net,scope])
         bom.append([ref,kind,value,mpn,fp,1,4,'DRAFT / land pattern and procurement not approved'])
-    for i,t in enumerate(['VBAT is post-shunt battery; EN hardwired to VBAT. No AI-controlled enable.','PG pulled to VBAT: test pad only; not an MCU logic input. MODE low: PFM candidate.','TI Fig 10-1 topology; 2x22uF nominal output, verify effective C and RF ripple.','L670 footprint deliberately unset pending exact land pattern; DO NOT FABRICATE.']):
+    for i,t in enumerate(['VBAT is post-shunt battery; EN hardwired to VBAT. No AI-controlled enable.','PG pulled to VBAT: test pad only; not an MCU logic input. MODE low: PFM candidate.','TI Fig 10-1 topology; 2x22uF nominal output, verify effective C and RF ripple.','L670 uses the Murata DFE201612E reference lands. Verify loop layout and RF ripple; DO NOT FABRICATE.']):
         s.append(f'(text {Q(t)} (at 20.32 {157.48+i*5.08} 0) (effects (font (size 1 1)) (justify left)) (uuid {U("note"+str(i))}))')
     s.append('(embedded_fonts no))')
     (OUT/(BASE+'.kicad_sch')).write_text('\n'.join(s)+'\n')

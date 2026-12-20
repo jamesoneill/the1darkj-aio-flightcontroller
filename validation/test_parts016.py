@@ -213,8 +213,40 @@ class Parts(unittest.TestCase):
                 self.assertGreater(float(one(pad, "solder_mask_margin")[1]), 0)
                 self.assertLessEqual(float(one(pad, "solder_mask_margin")[1]), .05)
 
+    def test_flash_memory_and_support_lands(self):
+        candidates = {
+            "C324": ("GRM155R71C104KA88D", "Capacitor_SMD:C_0402_1005Metric"),
+            "C325": ("GRM188R71A105KA61D", "Capacitor_SMD:C_0603_1608Metric"),
+            **dict.fromkeys(("R324", "R325", "R326"), ("RC0402FR-0710KL", "Resistor_SMD:R_0402_1005Metric")),
+            "U321": ("W25Q256JVEIQ", "The1DarkJ_B0_Flash016:Winbond_WSON8_8x6mm_E_DRAFT"),
+            "L670": ("DFE201612E-R47M=P2", self.inv["L1601"]["footprint"]),
+        }
+        for ref, (mpn, land) in candidates.items():
+            row = self.inv[ref]
+            self.assertEqual((row["candidate_mpn"], row["footprint"]), (mpn, land))
+            self.assertEqual(row["production_approved"], "NO")
+            self.assertTrue((a.ROOT / row["footprint_path"]).is_file())
+        fp = parse((a.ROOT / self.inv["U321"]["footprint_path"]).read_text())
+        def xy(item, key):
+            return tuple(map(float, one(item, key)[1:3]))
+        pads = children(fp, "pad")
+        copper = {p[1]: p for p in pads if "F.Cu" in one(p, "layers")}
+        self.assertEqual(set(copper), {"", *map(str, range(1, 9))})
+        for i in range(1, 9):
+            x = -4.15 if i <= 4 else 4.15
+            y = [-1.905, -.635, .635, 1.905][i-1 if i<=4 else 8-i]
+            self.assertEqual(xy(copper[str(i)], "at"), (x, y))
+            self.assertEqual(xy(copper[str(i)], "size"), (1.50, .80))
+        self.assertEqual(xy(copper[""], "at"), (0, 0))
+        self.assertEqual(xy(copper[""], "size"), (3.25, 4.05))
+        stencil = {(p[3], xy(p, "at"), xy(p, "size")) for p in pads if "F.Paste" in one(p, "layers")}
+        expected = {("rect", (x,y), (1.4,.7)) for x in (-4.20,4.20) for y in (-1.905,-.635,.635,1.905)}
+        for center in ((-.65,-.9),(.65,-.9),(0,0),(-.65,.9),(.65,.9)):
+            expected.add(("circle", center, (.65,.65)))
+        self.assertEqual(stencil, expected)
+
     def test_missing_package_is_visible(self):
-        result = a.trace(self.inv["U321"], None, set(), {}, {})
+        result = a.trace(self.inv["Y301"], None, set(), {}, {})
         self.assertIn("no_assignment", result["review"])
         self.assertEqual(result["numbered_pad_count"], "")
 
