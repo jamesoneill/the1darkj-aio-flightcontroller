@@ -20,4 +20,4 @@ python3 hardware/routing017/route_controls.py
 
 The [issue 15 clock board](DRAFT-clock-route-NOT-FOR-FABRICATION.kicad_pcb) adds four parts and 43 local F.Cu segments to the retained 158-site, 162-net pre-route study. Regeneration now needs native KiCad XML. See [scope, measured counts and limitations](../../docs/NURON-CLOCK-15.md). Both boards remain separate from the project PCB filename. No complete fit in the 40 mm outline has been demonstrated.
 
-The [inventory](../../manufacturing/b0-component-inventory-DRAFT.csv) contains 430 bundled geometries awaiting approval, 44 draft land patterns, 58 unbundled geometries and one missing footprint assignment. The [combined review](../../validation/combined-20261211/README.md) and the [016 handoff](../../docs/REV-B0-016-HANDOFF.md) describe earlier revisions.
+The [inventory](../../manufacturing/b0-component-inventory-DRAFT.csv) contains 430 bundled geometries awaiting approval, 68 draft land patterns, 34 unbundled geometries and one missing footprint assignment. The [combined review](../../validation/combined-20261211/README.md) and the [016 handoff](../../docs/REV-B0-016-HANDOFF.md) describe earlier revisions.
