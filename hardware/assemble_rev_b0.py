@@ -55,6 +55,7 @@ sym_paths=libtable(I/'sym-lib-table'); fp_paths=libtable(I/'fp-lib-table')
 sym_paths.setdefault('the1darkj_RevB0_RF','revb0/the1darkj_RevB0_RF.kicad_sym')
 flight_lib='The1DarkJ_B0_Flight016'
 fp_paths[flight_lib]='revb0/flightland016/'+flight_lib+'.pretty'
+fp_paths['The1DarkJ_B0_Flash016']='revb0/flash016/The1DarkJ_B0_Flash016.pretty'
 tap_lib='The1DarkJ_B0_Tap016'
 fp_paths[tap_lib]='revb0/tap016/'+tap_lib+'.pretty'
 fp_paths[CLOCK_LIB]='revb0/clock015/'+CLOCK_LIB+'.pretty'

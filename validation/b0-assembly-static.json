@@ -308,10 +308,10 @@
   "on_board": 533,
   "fitted_bom": 501,
   "footprint_status": {
-    "BUNDLED_GEOMETRY_UNAPPROVED": 425,
-    "DRAFT_LAND_PATTERN": 42,
-    "MISSING_FOOTPRINT": 8,
-    "MISSING_BUNDLED_GEOMETRY": 58
+    "BUNDLED_GEOMETRY_UNAPPROVED": 430,
+    "DRAFT_LAND_PATTERN": 44,
+    "MISSING_BUNDLED_GEOMETRY": 58,
+    "MISSING_FOOTPRINT": 1
   },
   "cross_sheet_global_labels": {
     "+3V3_ELRS": [
