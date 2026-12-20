@@ -4,6 +4,12 @@
   "host": "Windows KiCad 10.0.8 on the WSL working tree",
   "schematic": "hardware/rev-b0/the1darkj-whoop-aio.kicad_sch",
   "scope": [
+    "02-regulated-power",
+    "08-current-monitor",
+    "09-analogue-video",
+    "10-elrs-rf",
+    "11-gnss",
+    "12-usb-swd",
     "14-ai-uart-isolation",
     "27-ai-switched-discharge"
   ],
@@ -26,6 +32,39 @@
   "after": {
     "erc_exit": 5,
     "errors": 16,
+    "warnings": 65,
+    "off_grid": 0,
+    "ignored_checks": [
+      "single_global_label",
+      "four_way_junction",
+      "simulation_model_issue",
+      "footprint_filter"
+    ],
+    "erc_sha256": "2386a377d11a8313ec8d93860f925deb95ff9e89792f1d36db717048c125d8b1",
+    "netlist_sha256": "3620db618d5e95e2a2b5818ae4dda2b7657261fa95398578b27bb01c4fa05527"
+  },
+  "comparison": {
+    "grid_warnings_removed_by_sheet": {
+      "02-regulated-power": 3,
+      "08-current-monitor": 12,
+      "09-analogue-video": 27,
+      "10-elrs-rf": 201,
+      "11-gnss": 49,
+      "12-usb-swd": 10,
+      "14-ai-uart-isolation": 24,
+      "27-ai-switched-discharge": 20
+    },
+    "remaining_erc_changes": "All 81 remaining findings match the baseline by sheet, rule, severity, descriptions and item UUIDs. Marker positions follow the revised schematic geometry.",
+    "xml": "Full native XML content matched after omitting the single export date at design/date.",
+    "nets": 463,
+    "endpoints": 1695,
+    "schematic_contacts": "1,462 pins, label anchors, no-connect markers and wire ends across the eight changed sheets retained the same coincident anchors and touching wire UUIDs. Every label touches a wire."
+  },
+  "release_status": "Unfinished prototype. Fabrication and production remain blocked.",
+  "after_ai_sheets": {
+    "commit": "1018c1f8d985ba7fb3d5fe2bd64dd487e46b452f",
+    "erc_exit": 5,
+    "errors": 16,
     "warnings": 367,
     "off_grid": 302,
     "ignored_checks": [
@@ -36,16 +75,5 @@
     ],
     "erc_sha256": "49a1db208c28a14e1a5cee785c71a49ddb6d1fe672371ecd91f4250e5316eb1b",
     "netlist_sha256": "ee0969d7685128917713c21bf40b0b61aff898afde2f73320f75a6085fe45254"
-  },
-  "comparison": {
-    "grid_warnings_removed_by_sheet": {
-      "14-ai-uart-isolation": 24,
-      "27-ai-switched-discharge": 20
-    },
-    "remaining_erc_changes": "Only the existing U1401 footprint-link marker moved with its symbol, from (75, 35) to (74.93, 35.56) mm.",
-    "xml": "Full native XML content matched after omitting the single export date at design/date.",
-    "nets": 463,
-    "endpoints": 1695
-  },
-  "release_status": "Unfinished prototype. Fabrication and production remain blocked."
+  }
 }
