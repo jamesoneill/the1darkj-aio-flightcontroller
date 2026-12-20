@@ -90,6 +90,14 @@ static bool read_tof(uint16_t reg,uint8_t *r,uint8_t count)
     case 0x89:
         memset(r,0xff,count);
         r[0]=mode==5 ? 6 : 0xe9; /* high bits outside RANGE_STATUS */
+        if (mode==12) {
+            /* Initial, valid, duplicate, rollover, bad status,
+               duplicate of that rejected result, then a fresh result. */
+            static const uint8_t counts[] = {0, 255, 255, 128, 129, 129, 130};
+            assert(clears>=1 && clears<=sizeof(counts));
+            r[2]=counts[clears-1];
+            if (clears==5) r[0]=6;
+        }
         if (mode!=11) {
             r[13]=mode==6 ? 0 : 3;
             r[14]=mode==6 ? 0 : 0xe8;
@@ -144,6 +152,20 @@ int main(int argc,char **argv)
             assert(nuronSamples.phase>=NPH_POLL && nuronSamples.phase<=NPH_CLEAR);
             assert(!nuronSamples.motion_report);
             return 0;
+        }
+        if (mode==12) {
+            if (nuronSamples.phase==NPH_POLL && clears>=2) {
+                static const unsigned expected_ranges[] = {0, 1, 1, 2, 2, 2, 3};
+                unsigned i=clears-2;
+                assert(i<sizeof(expected_ranges)/sizeof(expected_ranges[0]));
+                assert(nuronSamples.ranges==expected_ranges[i]);
+                bool fresh=i && expected_ranges[i]>expected_ranges[i-1];
+                assert(nuronSamples.range_report==fresh);
+                assert(nuronSamples.range_mm==(fresh ? 1000 : 0));
+                assert(nuronSamples.ready_us==(fresh ? data_at : 0));
+                if (clears==8) return 0;
+            }
+            continue;
         }
         if (clears==2) {
             assert(!fail_at && starts==2 && writes==98 && optical_writes==74 && config==91);
