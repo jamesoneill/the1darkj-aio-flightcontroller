@@ -41,7 +41,7 @@ class SupplyTest(unittest.TestCase):
         self.assertEqual(actual,{(r,p):n for r,pins in EXPECTED.items() for p,n in pins.items()})
         with (HERE/'02b-elrs-supply-bom.csv').open() as f: bom=list(csv.DictReader(f))
         self.assertEqual({r['ref'] for r in bom},set(EXPECTED));self.assertTrue(all(r['qty_four']=='4' and 'DRAFT' in r['status'] for r in bom))
-        self.assertEqual(next(r for r in bom if r['ref']=='L670')['draft_footprint'],'')
+        self.assertEqual(next(r for r in bom if r['ref']=='L670')['draft_footprint'],'the1darkj-B0-Primary011:Murata_DFE201612E_DRAFT')
     def test_regeneration(self):
         files=[S,*HERE.glob('02b-elrs-supply-*.csv'),HERE/'The1DarkJ_B0_ELRS_Power.kicad_sym',HERE/'02b-elrs-supply.kicad_pro']
         before={p:p.read_bytes() for p in files};subprocess.run([sys.executable,str(HERE/'generate_elrs_supply.py')],check=True)

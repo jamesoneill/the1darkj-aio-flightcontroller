@@ -14,6 +14,7 @@
  (lib (name "The1DarkJ_B0_Clock015") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/revb0/clock015/The1DarkJ_B0_Clock015.pretty") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "The1DarkJ_B0_Discharge") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/revb0/discharge014/The1DarkJ_B0_Discharge.pretty") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "The1DarkJ_B0_Discharge035") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/revb0/discharge035/The1DarkJ_B0_Discharge035.pretty") (options "") (descr "Rev B0 engineering candidate"))
+ (lib (name "The1DarkJ_B0_Flash016") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/revb0/flash016/The1DarkJ_B0_Flash016.pretty") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "The1DarkJ_B0_Flight016") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/revb0/flightland016/The1DarkJ_B0_Flight016.pretty") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "The1DarkJ_B0_Interlock036") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/revb0/interlock036/The1DarkJ_B0_Interlock036.pretty") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "The1DarkJ_B0_Retention037") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/revb0/retention037/The1DarkJ_B0_Retention037.pretty") (options "") (descr "Rev B0 engineering candidate"))

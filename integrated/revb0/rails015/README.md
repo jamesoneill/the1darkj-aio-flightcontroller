@@ -1,6 +1,6 @@
 # Nuron Rev B0 · Native supply paths
 
-The merged schematic at `c45ea8e` produced 16 errors and 65 warnings in KiCad 10.0.8. Six were passive DC supply paths already connected on the drawing. After recording the actual source at each downstream wire and assigning the fitted part candidates, native ERC reports **10 errors and 65 warnings**. The before/after native netlists have identical assignments and pin types on all 1,695 physical terminals. The schematic remains an unfinished, unpowered prototype. [Issue 15](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/15)
+The merged schematic at `c45ea8e` produced 16 errors and 65 warnings in KiCad 10.0.8. Six were passive DC supply paths already connected on the drawing. After recording the actual source at each downstream wire and assigning the fitted part candidates, native ERC reported **10 errors and 65 warnings**. The later ESC package review cleared 24 footprint-link warnings, leaving 10 errors and 41 warnings. [ESC land drawings](../../../esc/bluejay018/README.md#esc-mosfet-lands-for-the-b0-layout) The before/after native netlists have identical assignments and pin types on all 1,695 physical terminals. The schematic remains an unfinished, unpowered prototype. [Issue 15](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/15)
 
 ## Power paths
 
@@ -23,7 +23,22 @@ The original 14 supply findings cover 24 power inputs. All trace to J601.2 on BA
 
 **The eighth outstanding supply error is U2601.1.** Its local input has R2602.2 and C2601.1 (1 µF) as its only other endpoints. R2601 and R2602 intentionally limit current into the LM66100 and its 44 µF nominal reservoir. AI_CONTROL_VIN supplies U2501, U2701, three logic gates and associated pull-ups. At 3.0 V VBAT, 444.4 Ω worst series resistance and zero diode loss, maintaining the 2.424074 V conservative rising threshold allows 1.296 mA. At 1.5 mA the same ideal supply reaches just 2.3334 V. The opposite resistance corner limits a hard short to about 9.64 mA at 4.2 V. Lowering the resistances changes that battery fault and startup current. Closing this finding requires a reviewed worst-case aggregate load including transitioning inputs, diode drop, capacitor charging and the final sequencer load, plus a startup/brownout and stored-energy check. [Original resistor fault screen](../../../docs/AI-CONTROL-RESERVOIR-033.md), [control-valid threshold and retention screen](B03.md)
 
-U2001.5 and U2601.5 are unused ST outputs grounded per [TI LM66100 Rev A, p. 3](https://www.ti.com/lit/ds/symlink/lm66100.pdf). Pin 3 senses the corresponding output. TI directs the unused open-drain ST pin to ground. Both native conflicts with #FLG602 remain visible. The schematic preserves the terminal types and mandatory ground connections.
+U2001.5 and U2601.5 are unused ST outputs grounded per [TI LM66100 Rev A, p. 3](https://www.ti.com/lit/ds/symlink/lm66100.pdf). Pin 3 senses the corresponding output. TI directs the unused open-drain ST pin to ground. The native audit now identifies each conflict against #FLG602 by its two pin UUIDs, sheet, grounded open-collector ST terminal and LM66100DCKR ordering code. It records both as datasheet-directed connections. The raw result still includes all ten errors. Eight are unresolved supply findings. The schematic preserves the terminal types and mandatory ground connections.
+
+### Reservoir startup and sustained discharge
+
+The native supply bank is 44.5 µF nominal. It includes five 100 nF bypasses in addition to C2602 and C2603. The 1 µF C2601 is on the input side of U2601. R2503/R2504 pull up the two open-drain comparator outputs, R2701 pulls up the supervisor output, and both 10 kΩ gate pull-downs draw supply current while U2902/U2903 drive high. The canonical request is held low. The discharge rows show the demand a future sequencer would create.
+
+| Output state | Pulls conducting | Current left for ICs, leakage and future logic at 2.5 V VBAT | At 3.0 V VBAT |
+|---|---|---:|---:|
+| Reset asserted, both auxiliary rails low | R2503, R2701 | 122 µA | 1,247 µA |
+| CTRL valid and idle, both rails low | R2503 | 146 µA | 1,272 µA |
+| CTRL valid and both discharges requested, both rails above threshold | R2504, R2803, R2804 | −343 µA | 782 µA |
+| Same request, AUX18 low and AUX33 still high | R2503, R2504, R2803, R2804 | −368 µA | 757 µA |
+
+These figures evaluate (VBAT − 2.424074 V)/444.4 Ω minus the load through the conducting resistors at −1%, assuming zero diode loss and full output swing. Negative headroom means the DC source cannot maintain the conservative rising threshold in that model. An already valid supervisor has hysteresis. In the last row at 2.5 V, even with zero IC current the modeled equilibrium is below the conservative early falling threshold (2.36495 V). A transient request can instead draw on the precharged bank. The current and discharge duration of the eventual sequencer matter. [Nexperia 74LVC1G97, tables 4 and 8](https://assets.nexperia.com/documents/data-sheet/74LVC1G97.pdf) · [TI TPS3808, electrical and timing characteristics](https://www.ti.com/lit/ds/symlink/tps3808.pdf)
+
+The CI shutdown report also integrates this load line. As a sensitivity case, holding other draw at 50 µA with an ideal diode and nominal capacitors gives a cold 0 → 2.424074 V crossing at 87.2 ms (2.5 V VBAT) or 34.5 ms (3 V VBAT). The TPS3808 open-CT release delay follows the crossing. A previously charged, *isolated* 44.5 µF output under the last table load gives 31.1 ms from 2.8 V to 2.36495 V. Each case freezes the pull states. Real POR behavior, body-diode precharge, gate transitions, capacitor bias, leakage, source sag, and rail crossings change the time. The TLV6700 needs up to 450 µs above 1.8 V at startup. Nexperia specifies 4 µA maximum static gate supply current at its rail-input test condition and up to 500 µA additional at its intermediate-input test point. The illustrative 50 µA cannot bound those transitions. Leave U2601.1 open in ERC pending startup, retention and warm-retry evidence. [TI TLV6700, §7.5](https://www.ti.com/lit/ds/symlink/tlv6700.pdf#page=5) · [TI LM66100, §§6.5 and 8.3.2](https://www.ti.com/lit/ds/symlink/lm66100.pdf)
 
 ## Six fitted DC paths
 
@@ -64,6 +79,6 @@ python3 -B "$d/trace.py" "$out/net.xml" "$out/erc.json" > "$out/paths.json"
 python3 -B "$d/test_paths.py" "$out/net.xml" "$out/erc.json"
 ```
 
-The 186 checked terminals cover the reviewed paths and selected control, feedback and return points. The script checks the native XML against the inventory and the ERC error identities. Its 266 adverse cases use temporary in-memory changes. No result approves the unresolved errors.
+The 186 checked terminals cover the reviewed paths and selected control, feedback and return points. The script checks the native XML against the inventory and the ERC error identities. Its 274 adverse cases use temporary in-memory changes. No result approves the unresolved errors.
 
 See [the B0.3 timing and boot review](B03.md) for the conditional shutdown deficit, isolated buffered clocks and reproduction commands.

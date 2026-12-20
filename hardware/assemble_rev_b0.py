@@ -55,6 +55,7 @@ sym_paths=libtable(I/'sym-lib-table'); fp_paths=libtable(I/'fp-lib-table')
 sym_paths.setdefault('the1darkj_RevB0_RF','revb0/the1darkj_RevB0_RF.kicad_sym')
 flight_lib='The1DarkJ_B0_Flight016'
 fp_paths[flight_lib]='revb0/flightland016/'+flight_lib+'.pretty'
+fp_paths['The1DarkJ_B0_Flash016']='revb0/flash016/The1DarkJ_B0_Flash016.pretty'
 tap_lib='The1DarkJ_B0_Tap016'
 fp_paths[tap_lib]='revb0/tap016/'+tap_lib+'.pretty'
 fp_paths[CLOCK_LIB]='revb0/clock015/'+CLOCK_LIB+'.pretty'
@@ -80,6 +81,22 @@ for idx,f in enumerate(files):
  raw=isolate_pilot(raw,name)
  raw=clock_buffer(raw,name)
  raw=passive_sources(raw,name,I,blocks,uid)
+ if name == '07-four-esc.kicad_sch':
+  # Each motor has three high-side AO3401As and three low-side IRLML6244s.
+  for kind, digit, mpn, land in (
+      ('P_MOS', 1, 'AO3401A', 'AOS_AO3401A_SOT23_DRAFT'),
+      ('N_MOS', 2, 'IRLML6244TRPBF', 'Infineon_IRLML6244_Micro3_DRAFT')):
+   expected = {f'Q{motor}{phase}{digit}' for motor in range(1, 5) for phase in range(3)}
+   instances = [b for b in blocks(raw) if b.startswith(f'(symbol (lib_id "The1DarkJ_ESC4:{kind}")')]
+   for instance in instances:
+    fields = prop(parse(instance))
+    if (fields['MPN'] != mpn or fields['Footprint'] != 'Package_TO_SOT_SMD:SOT-23'
+        or fields['Reference'] not in expected):
+     raise ValueError('Review ESC switch package at ' + fields['Reference'])
+    expected.remove(fields['Reference'])
+    raw = raw.replace(instance, instance.replace(Q(fields['Footprint']), Q('WhoopAIO:' + land)))
+   if expected:
+    raise ValueError(f'Missing {kind} switches: {sorted(expected)}')
  if name == '03-flight-imu.kicad_sch':
   flight_parts = (
    ('U101', 'AT32F435CGU7', 'AIO_FC:AT32F435CGU7_QFN48_6x6_P0.4_EP3.17',

@@ -67,6 +67,14 @@ PULLS={'AI_CHARGE_REQUEST':('R2404','10k 1% request pull-down','U2402.1 U2403.1'
        'AI_AUX_ENABLE_FROM_SEQUENCER':('R323','470k','U320.1 U2902.6'),
        'AI_UART_ISO_EN':('R1401','47k','U1401.6')}
 
+# Native pin UUIDs identify the two reviewed unused ST connections and the
+# same nonphysical ground flag in KiCad's report. Keep every raw ERC marker.
+STATUS_SHEETS = {
+    'U2001': ('/20-AI-HOLDUP-INPUT/', 'f6c7fa18-b231-5ffa-b429-376deff6ffe4'),
+    'U2601': ('/25-AI-CONTROL-RESERVOIR/', '832aa2f2-8132-5157-acd7-a978429b611a'),
+}
+GROUND_FLAG_PIN = '7c156c94-9cb5-51c6-a751-876102a43851'
+
 def need(ok,message):
     if not ok:
         raise ValueError(message)
@@ -158,6 +166,7 @@ def inspect(root,erc,inventory):
             cap=pin.split('.')[0]
             if cap in BYPASS_CAPS:
                 passive(cap,BYPASS_CAPS[cap],net,'GND')
+    status_connections = []
     errors=[]
     for sheet in erc['sheets']:
         for item in sheet['violations']:
@@ -168,10 +177,26 @@ def inspect(root,erc,inventory):
                 match=re.match(r'Symbol (\S+) Pin (\S+) ',obj['description'])
                 need(match,'unknown ERC error')
                 ids.append('.'.join(match.groups()))
+            need(not item.get('excluded',False),'excluded ERC error')
             errors.append((item['type'],tuple(sorted(ids))))
+            if item['type'] == 'pin_to_pin':
+                status_id, = [key for key in ids if key != '#FLG602.1']
+                ref = status_id.split('.')[0]
+                need(ref in STATUS_SHEETS and status_id == ref+'.5','unreviewed pin conflict')
+                path, uid = STATUS_SHEETS[ref]
+                pin_ids = dict(zip(ids, (o['uuid'] for o in item['items'])))
+                need(sheet['path'] == path and comps[ref].find('sheetpath').get('names') == path,
+                     ref+' status sheet')
+                need(pin_ids == {status_id:uid, '#FLG602.1':GROUND_FLAG_PIN},ref+' status pins')
+                need(comps[ref].findtext("./fields/field[@name='MPN']") ==
+                     inventory[ref]['candidate_mpn'] == 'LM66100DCKR',ref+' status MPN')
+                node = root.find(f"./nets/net[@name='GND']/node[@ref='{ref}'][@pin='5']")
+                need(node is not None and node.get('pinfunction') == 'ST_5',ref+' unused ST')
+                status_connections.append(status_id)
     wanted=[('power_pin_not_driven',(loads.split()[0],)) for rail,loads in LOADS.items() if rail not in PASSIVES]
     wanted.extend(('pin_to_pin',('#FLG602.1',ref+'.5')) for ref in ('U2001','U2601'))
     need(Counter(wanted)==Counter(errors),'unexpected native error set')
+    need(sorted(status_connections) == ['U2001.5','U2601.5'],'grounded status markers')
     paths=[]
     for rail,loads in LOADS.items():
         for key in loads.split():
@@ -190,7 +215,9 @@ def inspect(root,erc,inventory):
         paths.append(dict(rail=rail,erc_pin=None if rail in PASSIVES else loads.split()[0],consumers=loads.split(),missing_controls=blocks,
                           source_pad='J601.2',supply_order=chain[::-1]))
     return dict(paths=paths,verified_passive_sources=sorted(PASSIVES),errors_retained=len(errors),pin_checks=len(checked),missing_control_drivers=list(PULLS),
-                reset_endpoints=['U1301.C2'],st_ground=['U2001.5','U2601.5'],
+                reset_endpoints=['U1301.C2'],st_ground=sorted(status_connections),
+                erc_disposition=dict(unresolved_supply_inputs=len(errors)-len(status_connections),
+                                     datasheet_grounded_unused_st=sorted(status_connections)),
                 pwm_divider_only_min_nom_max_volts={'FC':divider(.5,511,91,.01),'AUX':divider(.6,200,100,.001)},
                 unresolved_geometry={p:inventory[p]['footprint_check'] for p in sorted(parts)
                                      if inventory[p]['footprint_check']!='BUNDLED_GEOMETRY_UNAPPROVED'},

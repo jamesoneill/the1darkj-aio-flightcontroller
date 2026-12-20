@@ -30,9 +30,22 @@ SIGNALS = {
     "AI_AUX33_DISCHARGE_DRAIN": "Q2802.3 R2802.2",
     "AI_AUX18_DISCHARGE_EN": "Q2801.1 R2803.1 U2902.4",
     "AI_AUX33_DISCHARGE_EN": "Q2802.1 R2804.1 U2903.4",
+    "/25-AI-CONTROL-RESERVOIR/CTRL_DIODE_IN": "C2601.1 R2602.2 U2601.1",
+    "/25-AI-CONTROL-RESERVOIR/CTRL_LIMIT_MID": "R2601.2 R2602.1",
+    "AI_CONTROL_VIN": ("C2501.1 C2602.1 C2603.1 C2701.1 C2901.1 C2902.1 C2903.1 R2503.1 R2504.1 "
+                       "R2701.1 U2501.5 U2601.3 U2601.6 U2701.3 U2701.5 U2701.6 U2901.5 U2902.5 U2903.5"),
+    "AI_AUX18_ABOVE_RAW": "R2503.2 U2501.1",
+    "AI_AUX33_BELOW_RAW": "R2504.2 U2501.6",
+    "AI_CONTROL_VALID_RAW": "R2701.2 U2701.1 U2901.6",
+    "/28-AI-DISCHARGE-VETO/AI_DISCHARGE_QUALIFIED_LOCAL": "U2901.4 U2902.1 U2903.1",
+    "AI_DISCHARGE_REQUEST": "R2901.1 U2901.3",
+    "AI_AUX_ENABLE_FROM_SEQUENCER": "R323.1 U2902.6 U320.1",
+    "AI_AUX33_EN": "R2301.1 U2301.3 U2903.6",
 }
 POWER = {
-    "GND": "C318.2 C319.2 U1401.2 R1401.2 R1301.2 U321.4 Q2801.2 Q2802.2 R2803.2 R2804.2",
+    "GND": "C318.2 C319.2 U1401.2 R1401.2 R1301.2 U321.4 Q2801.2 Q2802.2 R2803.2 R2804.2 "
+           "C2601.2 R2901.2 U2901.1 U2902.3 U2903.3",
+    "VBAT": "R2601.1",
     "+3V3_FC": "R1402.2 U1401.3", "3V3_AI_MAIN": "R1403.2 U1401.7",
     "1V8_AI_AUX": "R2801.1",
     "3V3_AI_AUX": "R2802.1 R324.2 R325.2 R326.2 U321.8 U1301.K12 U1301.L12",
@@ -48,6 +61,10 @@ VALUES = {
     **dict.fromkeys("Q2801 Q2802".split(), "DMN3200U-7"),
     **dict.fromkeys("R2803 R2804".split(), "10k 1%"),
     **dict.fromkeys("R2601 R2602".split(), "220R 1%"),
+    **dict.fromkeys("R2503 R2504 R2701".split(), "100k 1%"),
+    "R2901": "100k 1% request pull-down", "C2601": "1uF 10V X5R",
+    "U2501": "TLV6700DDCR", "U2701": "TPS3808G25DBVR", "U2601": "LM66100DCKR",
+    **dict.fromkeys("U2901 U2902 U2903".split(), "74LVC1G97GW"),
     **dict.fromkeys("C3001 C3002".split(), "470uF 6.3V polymer"),
     **dict.fromkeys("C2602 C2603".split(), "22uF 10V X5R"),
 }
@@ -139,6 +156,31 @@ def margins(hold, decay):
             for delay in (0, 10, 50, 100)}
 
 
+def control_load_line(vbat, mode, low_pullups, high_gate_outputs, downstream_uF, other_uA=50):
+    """A conditional ideal-diode/load-line screen, holding the output states fixed."""
+    # Upper resistive demand at the threshold, using ideal full-swing outputs.
+    conductance = low_pullups / 99000 + high_gate_outputs / 9900
+    series = 2 * 220 * 1.01
+    rise = 2.42407375
+    early_fall = 2.36495
+    other_A = other_uA * 1e-6
+    rth = 1 / (1/series + conductance)
+    final = (vbat/series - other_A) * rth
+    # C2601, 1 uF before the diode, charges with the downstream bank only
+    # in this ideal shorted-diode startup model. It cannot fund isolation.
+    result = dict(vbat_V=vbat, sunk_100k=low_pullups, sourced_10k=high_gate_outputs,
+                  available_other_uA_at_rise=1e6*((vbat-rise)/series-conductance*rise),
+                  assumed_other_uA=other_uA, equilibrium_V=final)
+    if mode == "cold_reset_aux_below":
+        result["cold_rise_ms"] = (-rth * (downstream_uF + 1) / 1000 * math.log1p(-rise/final)
+                                  if final > rise else None)
+    else:
+        from_v = 2.8  # hypothetical already charged output when VBAT is lost
+        result["isolated_2V8_to_early_fall_ms"] = downstream_uF / (1000*conductance) * math.log(
+            (other_A + conductance*from_v) / (other_A + conductance*early_fall))
+    return result
+
+
 def evaluate(banks):
     hold = 1e6 * screen(3.0, 2.8, 1.0)
     rc = []
@@ -165,7 +207,14 @@ def evaluate(banks):
     trial = decay_us(44, 6.8 * 1.01 + 0.2, 1.8, 0.387, 0)
     return dict(hold_us=hold, historical_478us_margin_us_by_delay_us=margins(hold, 478),
                 separate_6R8_example_us=trial, separate_6R8_margin_us=margins(hold, trial),
-                direct_RC=rc, CTRL=control, banks=banks, signals=SIGNALS, bias_and_supply=POWER,
+                direct_RC=rc, CTRL=control,
+                CTRL_load_line={mode:[control_load_line(vbat, mode, sinks, high, banks["AI_CONTROL_VIN"]["nominal_uF"])
+                                      for vbat in (2.5, 3.0, 4.2)]
+                                for mode, sinks, high in [
+                                    ("cold_reset_aux_below",2,0), ("idle_valid_aux_below",1,0),
+                                    ("discharge_valid_both_aux_above",1,2),
+                                    ("discharge_valid_aux18_below_aux33_above",2,2)]},
+                banks=banks, signals=SIGNALS, bias_and_supply=POWER,
                 release=False, power_authorized=False)
 
 

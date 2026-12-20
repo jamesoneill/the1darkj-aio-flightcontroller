@@ -14,11 +14,11 @@ from sexpr_audit import parse, children, one
 # Absolute origins are quantised to a 50 mil grid. All relative offsets, UUIDs,
 # names, pin numbers, label classes and drawing primitives must remain identical.
 # The B0 fingerprint additionally records the four reviewed #15 supply indicators
-# and fitted jumper part codes. The two historical sheets keep their original digests.
+# and fitted jumper part codes, plus the 24 manufacturer-specific switch lands. The two historical sheets keep their original digests.
 ORIGINS = {
     'esc/the1darkj-esc4-rev-a6.kicad_sch': '046d87fd32aaf2f7ee12ae4db6a9d5d664e2e5cf625aa4f84643647616a3be49',
     'integrated/07-four-esc.kicad_sch': 'f18b252dfdb0ce9877941d6cef237a5bbcb61ba32408128f19eab9190961e8e9',
-    'hardware/rev-b0/sheets/07-four-esc.kicad_sch': '2b867ed047667d17bf5b81868215e487fd09d6e8abfd4b4b7639c97641596c3d',
+    'hardware/rev-b0/sheets/07-four-esc.kicad_sch': '4b29a682f1b0cd6b940d45886580e7614131a77880ea90c460c4a193b1746b45',
 }
 
 def fingerprint(text, source_flags=0, enforce_grid=True):
