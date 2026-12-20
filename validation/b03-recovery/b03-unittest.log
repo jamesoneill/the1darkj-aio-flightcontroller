@@ -1,0 +1,14 @@
+.../workspace/scratch/30270b5cfd63/nuron-software-current/validation/test_ai_input_composition.py:69: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/scratch/30270b5cfd63/nuron-software-current/manufacturing/b0-component-inventory-DRAFT.csv' mode='r' encoding='UTF-8'>
+  d=json.loads((R/'validation/b0-placement-study.json').read_text());self.assertEqual(d['placed_electrical_footprints'],158); self.assertEqual(d['all_on_board_symbols'],sum(r['on_board']=='1' for r in csv.DictReader((R/'manufacturing/b0-component-inventory-DRAFT.csv').open()))); self.assertEqual(d['native_eda_validation'],'NOT RUN');self.assertEqual(d['skipped'],[])
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..................................................PASS 50 rollback and permit-loss cases including start, all active stages and stop
+PASS orderly YOUT disable, no-bus emergency, NACK, permit drop, readback and no retry
+TVP cold start timing, stream request, stop, latched faults and fresh-instance recovery passed
+..................................................................................................................PASS: 28 decoder standby cases (including 10 write failures, 13 authorisation losses, wait/PDN failures, invalid adapters)
+.................
+----------------------------------------------------------------------
+Ran 184 tests in 8.027s
+
+OK
+Partial study: 158 footprints; 163 named nets; 0 rejected placements; 0 tracks
+Audited 30 sheets, 1544 wires, 159 NC markers

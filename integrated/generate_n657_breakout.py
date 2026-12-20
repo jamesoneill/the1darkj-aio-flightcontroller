@@ -59,18 +59,19 @@ assert len({p[0] for p in PASSIVES}) == len(PASSIVES)
 # Exact manufacturer ball numbering - local two-column KiCad symbol.
 keys=list(BALLS)
 N=(len(keys)+1)//2
-X=26
+# All electrical contact points on the KiCad 50 mil grid.
+X=26.67
 TOP=88.9
 symbol=[f'(symbol {Q(LIB+":"+NAME)} (pin_names (offset 0.508)) (in_bom yes) (on_board yes)',
         f'(property "Reference" "U" (at 0 98 0) (effects (font (size 1.27 1.27))))',
         f'(property "Value" {Q(NAME)} (at 0 95 0) (effects (font (size 1.27 1.27))))',
-        f'(symbol {Q(NAME+"_0_1")} (rectangle (start -26 92) (end 26 -92) (stroke (width 0.254) (type default)) (fill (type background))))',
+        f'(symbol {Q(NAME+"_0_1")} (rectangle (start -26.67 92) (end 26.67 -92) (stroke (width 0.254) (type default)) (fill (type background))))',
         f'(symbol {Q(NAME+"_1_1")}']
 PIN_LOC={}
 for i,ball in enumerate(keys):
     side = i>=N
     row = i-N if side else i
-    px = 28.54 if side else -28.54
+    px = X+2.54 if side else -(X+2.54)
     py=TOP-row*2.54
     typ='power_in' if BALLS[ball] in FIXED and BALLS[ball] not in ('PWR_ON','NRST','PDR_ON','BOOT0','V08CAP','VLXSMPS') else 'bidirectional'
     if BALLS[ball]=='NC':typ='no_connect'
@@ -108,7 +109,7 @@ lines=[f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {ROOT_ID}) (
     '(lib_symbols'] + symbol + [')']
 
 # Need unique instance-specific pin UUIDs. The pin number is ball ID, NOT row index.
-CENTER=(220,194)
+CENTER=(219.71,194.31)
 lines += [f'(symbol (lib_id {Q(LIB+":"+NAME)}) (at {CENTER[0]} {CENTER[1]} 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid {U("U1301")})',
     '(property "Reference" "U1301" (at 220 89 0) (effects (font (size 1.2 1.2))))',
     f'(property "Value" "{NAME}" (at 220 92 0) (effects (font (size 1.2 1.2))))',
@@ -128,26 +129,28 @@ for b,(px,py,right) in PIN_LOC.items():
         lines.append(f'(global_label {Q(net)} (shape passive) (at {ex} {sy} 0) (effects (font (size 0.65 0.65)) (justify {"left" if right else "right"} bottom)) (uuid {U("label/"+b)}))')
 
 for i,(ref,value,n1,n2,fp) in enumerate(PASSIVES):
-    x=410+(i//17)*75;y=45+(i%17)*18
+    x=round((323+(i//17)*59)*1.27,2);y=round((35+(i%17)*14)*1.27,2)
     typ='INDUCTOR' if ref.startswith('L') else 'BEAD' if ref.startswith('FB') else 'RESISTOR' if ref.startswith('R') else 'CAP'
     lines += [f'(symbol (lib_id {Q(LIB+":"+typ)}) (at {x} {y} 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid {U(ref)})',
     f'(property "Reference" {Q(ref)} (at {x} {y-5} 0) (effects (font (size 1 1))))',
-    f'(property "Value" {Q(value)} (at {x} {y-2.6} 0) (effects (font (size 0.75 0.75))))',
+    f'(property "Value" {Q(value)} (at {x} {round(y-2.6,2)} 0) (effects (font (size 0.75 0.75))))',
     f'(property "Footprint" {Q(fp)} (at {x} {y} 0) (effects (font (size 1 1)) (hide yes)))',
     f'(property "MPN" {Q(MPNS.get(ref,""))} (at {x} {y} 0) (effects (font (size 1 1)) (hide yes)))',
     f'(pin "1" (uuid {U(ref+"/pin1")}))',f'(pin "2" (uuid {U(ref+"/pin2")}))',
     f'(instances (project "the1darkj-whoop-aio-b0" (path "/{ROOT_ID}" (reference {Q(ref)}) (unit 1)))))']
     for pn,net,sgn in ((1,n1,-1),(2,n2,1)):
-        sx=x+sgn*5.08;ex=x+sgn*10.16
+        sx=round(x+sgn*5.08,2);ex=round(x+sgn*10.16,2)
         lines.append(f'(wire (pts (xy {sx} {y}) (xy {ex} {y})) (stroke (width 0) (type default)) (uuid {U(ref+"/wire"+str(pn))}))')
         lines.append(f'(global_label {Q(net)} (shape passive) (at {ex} {y} 0) (effects (font (size 0.65 0.65)) (justify {"right" if sgn<0 else "left"} bottom)) (uuid {U(ref+"/net"+str(pn))}))')
 
 for i,note in enumerate([
     'EXTERNAL AI POWER SEQUENCER IS STILL REQUIRED. COORDINATE AON AND VDD RAMPS PER AN5967.',
-    'FPGA BALL/ALT MUX: CAMERA PARALLEL D0..D7; XSPIM P2 QUAD NOR at 3V3_AI_AUX.',
+    'MCU BALL/ALT MUX: CAMERA PARALLEL D0..D7; XSPIM P2 QUAD NOR at 3V3_AI_AUX.',
     'PWM/DShot + ELRS remain solely on FC. AI must never commandeer motor outputs directly.',
     'BOOT0: R1301 defaults low. PA6/BOOT1 also carries CAM_PCLK: reset-time level and boot mapping UNQUALIFIED.',
     'ST AN5967/DS14791 must be validated in native KiCad ERC; no assembly authorisation.',
+    'Decoder: PB10/11 I2C2 AF4. PB12 reset, PE0 PDN, PF3 tap and PF5 clock gate. Open drain only. No internal pulls.',
+    'Keep tap and clock disabled through reset. Verify MAIN / AUX rail tracking and PA6 boot strap before enabling.',
 ]):lines.append(f'(text {Q(note)} (at 20 {340+i*7} 0) (effects (font (size 1 1)) (justify left)) (uuid {U("note"+str(i))}))')
 lines.append('(embedded_fonts no))')
 (OUT/(SHEET+'.kicad_sch')).write_text('\n'.join(lines)+'\n')

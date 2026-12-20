@@ -1,7 +1,7 @@
 """Issue #6: explicit reviewed coordinate migration for historical placement tests.
 
-Only the two testpoint positions change. Net, geometry, side, value and all
-unrelated coordinates still use the complete historical equality assertions.
+Only two testpoint positions change. The six new U1301 nets in #15
+are checked separately by power_review003 and test_decoder015.
 """
 from copy import deepcopy
 
@@ -12,6 +12,10 @@ RELOCATIONS = {
 
 def after_courtyard_repairs(historical):
     expected = deepcopy(historical)
+    if 'U1301' in expected:
+        if expected['U1301']['connected_named_pads'] != 69:
+            raise AssertionError('Unexpected historical U1301 pad count')
+        expected['U1301']['connected_named_pads'] = 75
     for reference, (old, new, side) in RELOCATIONS.items():
         if reference not in expected:
             continue

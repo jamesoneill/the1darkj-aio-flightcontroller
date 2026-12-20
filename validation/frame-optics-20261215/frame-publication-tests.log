@@ -1,0 +1,14 @@
+test_bad_dimensions (__main__.Geometry.test_bad_dimensions) ... ok
+test_contact (__main__.Geometry.test_contact) ... ok
+test_corruption (__main__.Geometry.test_corruption) ... ok
+test_courtyard_stroke_can_consume_aperture_margin (__main__.Geometry.test_courtyard_stroke_can_consume_aperture_margin) ... ok
+test_explicit_supported_courtyard_required (__main__.Geometry.test_explicit_supported_courtyard_required) ... ok
+test_missing_and_deformed_strokes (__main__.Geometry.test_missing_and_deformed_strokes) ... ok
+test_new_silks_and_text_position (__main__.Geometry.test_new_silks_and_text_position) ... ok
+test_studio (__main__.Geometry.test_studio) ... ok
+test_winding_and_angles (__main__.Geometry.test_winding_and_angles) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.405s
+
+OK

@@ -1,0 +1,101 @@
+name: Nuron receiver replay
+on:
+  push:
+    branches: [integration]
+    paths: ['docs/NURON-B03-REVIEW.md']
+  pull_request:
+    branches: [integration]
+    paths:
+      - 'rf/**'
+      - 'firmware/pilot015/pin-resource-allocation.csv'
+      - 'hardware/rev-b0/**'
+      - 'integrated/**'
+      - '.github/workflows/nuron-rx.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  receiver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    env:
+      KICAD: ghcr.io/kicad/kicad:10.0.8@sha256:3f4a01786dfbe803a65f345c3342b765db9add913f5e9448f8356793714ddc34
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          submodules: true
+      - name: Verify reference and export fresh unmodified native netlist
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/rx019"
+          echo "RX=$RUNNER_TEMP/rx019" >> "$GITHUB_ENV"
+          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/rx019/revision.txt"
+          python3 -B rf/verify_reference.py
+          docker run --rm --network none --entrypoint kicad-cli --user 0:0 \
+            -v "$PWD:/src:ro" -v "$RUNNER_TEMP/rx019:/out" "$KICAD" \
+            sch export netlist --format kicadxml -o /out/native.xml /src/hardware/rev-b0/the1darkj-whoop-aio.kicad_sch
+          python3 -B rf/verify_integrated.py --native-netlist "$RUNNER_TEMP/rx019/native.xml"
+          python3 -B rf/interface019.py "$RUNNER_TEMP/rx019/native.xml" | tee "$RUNNER_TEMP/rx019/interface.json"
+          python3 -B rf/test_interface019.py "$RUNNER_TEMP/rx019/native.xml" -v
+          python3 -B validation/test_rf019_replay.py -v
+          python3 -B validation/test_integrity019.py -v
+      - name: Check exact upstream sources and hardware profile
+        run: |
+          set -euo pipefail
+          git clone -q --depth=1 --branch 4.1.0 https://github.com/ExpressLRS/ExpressLRS.git "$RX/elrs"
+          git clone -q https://github.com/ExpressLRS/targets.git "$RX/profiles"
+          git -C "$RX/profiles" checkout --detach c93edbcc6db36fd6d83f0b3f98f9bc3fe4c405b1
+          git clone -q https://github.com/mavlink/c_library_v2.git "$RX/mavlink"
+          git -C "$RX/mavlink" checkout --detach e54a8d2e8cf7985e689ad1c8c8f37dc0800ea87b
+          python3 -B rf/target019.py "$RX/profiles" "$RX/elrs" "$RX/native.xml" > "$RX/target.json"
+          cmp rf/target019.lock.json "$RX/target.json"
+      - name: Provision pinned official packages
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RX/venv"
+          "$RX/venv/bin/python" -m pip install --report "$RX/pip.json" --disable-pip-version-check -r rf/build019-requirements.txt
+          "$RX/venv/bin/python" -B rf/provision019.py "$RX"
+      - name: Compare two offline receiver builds in disposable checkouts
+        run: |
+          set -euo pipefail
+          for n in 1 2; do
+            "$RX/venv/bin/python" -B rf/build019.py "$RX/profiles" "$RX/elrs" "$RX/native.xml" \
+              "$RX/core" "$RX/libs" "$RX/mavlink" > "$RX/run$n.json" 2> >(tee "$RX/run$n.log" >&2)
+          done
+          cmp "$RX/run1.json" "$RX/run2.json"
+          git diff --exit-code --submodule=short
+          cat "$RX/run1.json"
+          # Reconcile the fresh export with the FC allocation, then compare firmware
+          # against the recorded #33 build. KiCad embeds paths and a timestamp.
+          python3 - "$RX" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          out = Path(sys.argv[1])
+          live = json.loads((out / 'run1.json').read_bytes())
+          ref = json.loads(Path('rf/reference019-49896461295.json').read_bytes())
+          interface = json.loads((out / 'interface.json').read_bytes())
+          if live.pop('native_xml_sha256') != interface['native_xml_sha256']:
+              raise SystemExit('UART check and compilation used different exports')
+          ref.pop('native_xml_sha256')
+          if live != ref:
+              raise SystemExit('Receiver differs from recorded replay')
+          PY
+      - name: Retain build logs and hashes without firmware
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: receiver-review
+          path: |
+            ${{ runner.temp }}/rx019/revision.txt
+            ${{ runner.temp }}/rx019/target.json
+            ${{ runner.temp }}/rx019/interface.json
+            ${{ runner.temp }}/rx019/pip.json
+            ${{ runner.temp }}/rx019/registry.jsonl
+            ${{ runner.temp }}/rx019/run*.json
+            ${{ runner.temp }}/rx019/run*.log
+          if-no-files-found: error

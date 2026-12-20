@@ -7,6 +7,8 @@ import csv, json, re, sys, uuid, os, collections
 R=Path(__file__).resolve().parents[1]; I=R/'integrated'; O=R/'hardware/rev-b0'; O.mkdir(exist_ok=True); (O/'sheets').mkdir(exist_ok=True); (O/'libraries').mkdir(exist_ok=True)
 sys.path.insert(0,str(I)); from sexpr_audit import parse,children,one,audit
 from pin_connect_audit import audit as pins
+from revb0.clock015.buffer import apply as clock_buffer, LIB as CLOCK_LIB
+from revb0.pilot015 import apply as isolate_pilot
 from revb0.aux_rail_overlay import apply as aux_overlay
 from revb0.erc_boundary_overlay import apply as erc_boundary_overlay
 Q=lambda s:json.dumps(str(s),ensure_ascii=False)
@@ -50,6 +52,7 @@ refs={}; labels=collections.defaultdict(set); missinglibs=collections.defaultdic
 sym_paths=libtable(I/'sym-lib-table'); fp_paths=libtable(I/'fp-lib-table')
 # Preserve the existing RF symbol path even after the legacy A8 regenerator drops its table entry.
 sym_paths.setdefault('the1darkj_RevB0_RF','revb0/the1darkj_RevB0_RF.kicad_sym')
+fp_paths[CLOCK_LIB]='revb0/clock015/'+CLOCK_LIB+'.pretty'
 fp_paths['The1DarkJ_B0_Retention037']='revb0/retention037/The1DarkJ_B0_Retention037.pretty'
 fp_paths['The1DarkJ_B0_Interlock036']='revb0/interlock036/The1DarkJ_B0_Interlock036.pretty'
 fp_paths['The1DarkJ_B0_Discharge035']='revb0/discharge035/The1DarkJ_B0_Discharge035.pretty'
@@ -69,6 +72,8 @@ for idx,f in enumerate(files):
  source=I/f; raw=source.read_text(); name=source.name
  if name=='06-vision-memory.kicad_sch':raw=aux_overlay(raw)
  raw=erc_boundary_overlay(raw,name)
+ raw=isolate_pilot(raw,name)
+ raw=clock_buffer(raw,name)
  d=parse(raw); sid=uid('sheet/'+f); path=f'/{ROOT_ID}/{sid}'
  # Existing sheets use global labels rather than hierarchy ports; no new connections invented.
  raw,n=re.subn(r'\(project\s+"[^"\n]+"\s+\(path\s+"[^"\n]+"\s+\(reference\s+',f'(project "{PROJECT}" (path "{path}" (reference ',raw)
@@ -94,7 +99,8 @@ for idx,f in enumerate(files):
   previous=missinglibs[prefix].get(symbol)
   if previous and parse(previous)!=parse(text):raise ValueError(f'Conflicting cached symbol {prefix}:{symbol}')
   missinglibs[prefix][symbol]=text
- reports.append({'sheet':name,'symbol_instances':n,'pins':pins(dest)['pin_total'],'geometry_conflicts':audit(dest)['copper_short_conflicts']})
+ geometry=audit(dest); pin_report=pins(dest)
+ reports.append({'sheet':name,'symbol_instances':n,'pins':pin_report['pin_total'],'geometry_conflicts':geometry['copper_short_conflicts'],'no_connect_conflicts':geometry['no_connect_conflicts'],'unconnected_pins':pin_report['unconnected_pin_count'],'unknown_symbols':pin_report['unknown_symbols'],'mirrored_skipped':pin_report['mirrored_skipped']})
 # The root page uses sheet_instances. Only child sheets use project instance records.
 root.extend(['(sheet_instances (path "/" (page "1")))','(embedded_fonts no))'])
 (O/(PROJECT+'.kicad_sch')).write_text('\n'.join(root)+'\n')
@@ -114,5 +120,6 @@ with (R/'manufacturing/b0-component-inventory-DRAFT.csv').open('w',newline='') a
  w=csv.DictWriter(f,fieldnames=rows[0].keys());w.writeheader();w.writerows(rows)
 report={'status':'ENGINEERING ONLY; native ERC not run','root':(O/(PROJECT+'.kicad_sch')).relative_to(R).as_posix(),'sheets':reports,'symbol_instances':len(refs),'unique_references':len(refs),'on_board':sum(r['on_board'] for r in rows),'fitted_bom':sum(r['fitted_per_board'] for r in rows),'footprint_status':dict(collections.Counter(r['footprint_check'] for r in rows if r['on_board'])),'cross_sheet_global_labels':{k:sorted(v) for k,v in sorted(labels.items()) if len(v)>1},'single_sheet_labels':{k:next(iter(v)) for k,v in sorted(labels.items()) if len(v)==1},'missing_physical_power_sequencer':True}
 (R/'validation/b0-assembly-static.json').write_text(json.dumps(report,indent=2)+'\n')
-assert not any(x['geometry_conflicts'] for x in reports)
+if any(x[k] for x in reports for k in ('geometry_conflicts','no_connect_conflicts','unconnected_pins','unknown_symbols','mirrored_skipped')):
+ raise SystemExit('Static schematic audit failed; inspect validation/b0-assembly-static.json')
 print('Consolidated',len(files),'sheets;',len(refs),'unique symbol references;',report['on_board'],'on-board symbols;',report['fitted_bom'],'fitted BOM entries;',report['footprint_status'])

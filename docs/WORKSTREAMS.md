@@ -1,5 +1,9 @@
 # Agent workstreams - current engineering plan
 
+**15 December 2026:** Read [the current recovery and validation status](PROJECT-STATUS-2026-12-15.md) before the historical entries below. The independently reviewed source candidate preserves all five public follow-up PRs and the compatible B0.3 software changes. New power-circuit work stays on its own branch. Main and the fabrication gate require their separate approvals.
+
+**13 December 2026.** Read the [current Nuron AIO Whoop decision and evidence register](NURON-B0.md) first. PR 2 has reached main. The detailed lane history below describes the earlier integration period.
+
 Snapshot: 11 December 2026. Coordination issue: [#8](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/issues/8). Baseline: `integration` at `532f879f7d58da1a831ba4c8ba548c7789764eaf`.
 
 The current project is **unfinished Rev B0 milestone-038 prototype source**, derived from the Rev A8 baseline. Existing circuitry and host tests are substantial, but the PCB is partial and unrouted. No working flight controller or manufactured units are established. See [the dated status and evidence](PROJECT-STATUS-2026-12-11.md) and [the coordination boundaries](COORDINATION-2026-12-11.md).
@@ -97,6 +101,6 @@ The reviewed fixes are collected in [merged PR #20](https://github.com/jamesonei
 
 ## Source integration completed
 
-[PR #20](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/20) was merged into `integration` at `61f02db1c9a7f5ba1a9aacb782b28159f817244f` on 11 December 2026, preserving all feature and historical ancestry. Worker PRs #9–#14 are also marked merged. The exact pre-merge head `4d516462865cc31bbeae509fac603015b570e703` passed all three workflows, including 149 validation tests. Independent pre-merge review confirmed the reviewed tree and no unresolved high-severity blocker for these bounded source changes. `main` remains owner-controlled and unchanged; [owner PR #2](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/2) stays draft. Hardware fabrication, purchasing, production and flight remain blocked. Follow-up issues #15–#19 remain open.
+[PR #20](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/20) was merged into `integration` at `61f02db1c9a7f5ba1a9aacb782b28159f817244f` on 11 December 2026, preserving all feature and historical ancestry. Worker PRs #9–#14 are also marked merged. The exact pre-merge head `4d516462865cc31bbeae509fac603015b570e703` passed all three workflows, including 149 validation tests. Independent pre-merge review confirmed the reviewed tree and no unresolved high-severity blocker for these bounded source changes. [Owner PR #2](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/2) subsequently merged into main at 311aea4. Hardware fabrication, purchasing, production and flight remain blocked. Follow-up issues #15–#19 remain open.
 
 This merge is engineering-source integration only. Native findings remain 16 ERC errors, 57 DRC clearance errors, 401 unconnected items, 375 unplaced symbols and zero routing. The existing evidence and detailed completion plan remain in force.

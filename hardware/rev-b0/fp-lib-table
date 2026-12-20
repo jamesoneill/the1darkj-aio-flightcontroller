@@ -11,6 +11,7 @@
  (lib (name "Sensor_Distance") (type "KiCad") (uri "${KIPRJMOD}/../../rev-a5-source/sensors/vendor/Sensor_Distance.pretty") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "TestPoint") (type "KiCad") (uri "${KIPRJMOD}/../../rev-a5-source/flight/subsection/vendor/TestPoint.pretty") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "The1DarkJ_B0_Brownout") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/revb0/brownout019/The1DarkJ_B0_Brownout.pretty") (options "") (descr "Rev B0 engineering candidate"))
+ (lib (name "The1DarkJ_B0_Clock015") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/revb0/clock015/The1DarkJ_B0_Clock015.pretty") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "The1DarkJ_B0_Discharge") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/revb0/discharge014/The1DarkJ_B0_Discharge.pretty") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "The1DarkJ_B0_Discharge035") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/revb0/discharge035/The1DarkJ_B0_Discharge035.pretty") (options "") (descr "Rev B0 engineering candidate"))
  (lib (name "The1DarkJ_B0_Interlock036") (type "KiCad") (uri "${KIPRJMOD}/../../integrated/revb0/interlock036/The1DarkJ_B0_Interlock036.pretty") (options "") (descr "Rev B0 engineering candidate"))

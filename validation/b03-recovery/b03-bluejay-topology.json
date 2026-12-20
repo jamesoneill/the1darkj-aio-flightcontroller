@@ -1,0 +1,28 @@
+{
+  "bluejay": "0368d114b72f3939ea49c671b199bf0d13d9079d",
+  "candidate": "A/X",
+  "mapped_esc_signal_pins_per_copy": {
+    "RX": 17,
+    "VNEUT": 18,
+    "BEMF_A": 19,
+    "A_COM": 13,
+    "A_PWM": 14,
+    "BEMF_B": 1,
+    "B_COM": 10,
+    "B_PWM": 11,
+    "BEMF_C": 20,
+    "C_COM": 8,
+    "C_PWM": 9
+  },
+  "copies": 4,
+  "bridges": 12,
+  "topology_check": true,
+  "deadtime": null,
+  "pwm": null,
+  "electrical_qualification": false,
+  "board_target_built": false,
+  "physical_validation": false,
+  "fabrication_approval": false,
+  "netlist_sha256": "7460b59ede2a9e61634106aa1c3f0da9a18acf764a217aa5b23675e9d8bb7d17",
+  "negative_disconnect_tests": 6
+}

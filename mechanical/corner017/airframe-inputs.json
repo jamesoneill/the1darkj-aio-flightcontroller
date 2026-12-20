@@ -1,0 +1,18 @@
+{
+  "diagonal_mm": 100,
+  "mass_g": {
+    "populated_aio_including_rx_esc_gnss_ai": null,
+    "camera_and_all_optics": null,
+    "vtx": null,
+    "antennas_and_feeds": null,
+    "four_motors_with_leads": null,
+    "four_propellers": null,
+    "frame_guards_and_canopy": null,
+    "mounts_fasteners_and_retention": null,
+    "matched_1s2p_pack_with_lead": null,
+    "remaining_wiring_connectors_and_solder": null
+  },
+  "flight_phases": null,
+  "pack_mm": null,
+  "cones_mm": {"U503": null, "U504": null}
+}

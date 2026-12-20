@@ -1,0 +1,89 @@
+{
+  "offline_library_digests": {
+    "ArduinoJson": "4752d9d02c34586ecdd4d688ced65398ff5fb75a2683c3b9a566b222f5313ce0",
+    "ESPAsyncTCP": "692334a8e9ce07e26c8d15ae360927f2e2fcdcc22477b84b66b5ea1582756724",
+    "ESPAsyncWebServer": "89be7e45ccbb2affd39ffe7692f1bbcbb68636ab688bfd035a5be6ec239e165c",
+    "NeoPixelBus": "de6c0080c2dd9ad408c7fbfd914e1421cb47079d753acd7294ab77d93772067d"
+  },
+  "sockets_disabled": true,
+  "integrity": {
+    "segments": [
+      2,
+      5
+    ],
+    "crc32_mpeg2": "b4250b88",
+    "application_extent": 547712
+  },
+  "platformio": "6.1.18",
+  "versions": {
+    "platforms/espressif8266": "4.2.1",
+    "packages/toolchain-xtensa": "2.100300.220621",
+    "packages/tool-scons": "4.40801.0",
+    "packages/tool-esptool": "1.413.0",
+    "packages/tool-esptoolpy": "1.30000.201119",
+    "packages/framework-arduinoespressif8266": "3.30102.0"
+  },
+  "libraries": {
+    "NeoPixelBus": "2.8.4",
+    "ArduinoJson": "7.4.2",
+    "ESPAsyncTCP": "2.0.0",
+    "ESPAsyncWebServer": "3.8.1"
+  },
+  "mavlink": "e54a8d2e8cf7985e689ad1c8c8f37dc0800ea87b",
+  "firmware": "a9d4a9cb5b5687c4c9d7e9e7fbdf44ad93651da6",
+  "targets": "c93edbcc6db36fd6d83f0b3f98f9bc3fe4c405b1",
+  "environment": "Unified_ESP8285_2400_RX_via_UART",
+  "target": "anyleaf.rx_2400.single-radio",
+  "native_xml_sha256": "a3bcc703502c39114dd8ad5d54ee7ef45776fe4706bad5087df3c9b319d94fdf",
+  "application_bytes": 547712,
+  "application_sha256": "b09abcb6aac82d47ec66fc96dd7c7b7300b8893199a99afcc0ad2cf2d9783487",
+  "elf_sha256": "c73fd2a46684e00f8e7832f4d7a3ed9194cb1f0bf1826359fa3d3fb8f26948ad",
+  "sections": {
+    ".data": {
+      "vma": "0x3ffe8000",
+      "bytes": 2652
+    },
+    ".noinit": {
+      "vma": "0x3ffe8a5c",
+      "bytes": 60
+    },
+    ".text": {
+      "vma": "0x40100000",
+      "bytes": 495
+    },
+    ".irom0.text": {
+      "vma": "0x40201010",
+      "bytes": 487396
+    },
+    ".text1": {
+      "vma": "0x401001f0",
+      "bytes": 38773
+    },
+    ".rodata": {
+      "vma": "0x3ffe8aa0",
+      "bytes": 14248
+    },
+    ".bss": {
+      "vma": "0x3ffec248",
+      "bytes": 32952
+    }
+  },
+  "configured_bytes": 550439,
+  "configured_sha256": "79c8bd0c0532b82aaf73e59d2c754474b77cbfed0089d332ad0ecfe54128ff44",
+  "offline_test_only": true,
+  "trailer_bytes": 23,
+  "options": {
+    "wifi-on-interval": 60,
+    "domain": 0,
+    "lock-on-first-connection": true,
+    "flash-discriminator": 24680668
+  },
+  "gpio_count": 13,
+  "profile_roundtrip": true,
+  "target_compiled": true,
+  "firmware_retained": false,
+  "pa_calibrated": false,
+  "physical_validation": false,
+  "flash_allowed": false,
+  "approval": false
+}
