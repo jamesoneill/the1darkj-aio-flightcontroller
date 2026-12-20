@@ -21,7 +21,7 @@ class TestShutdown(unittest.TestCase):
 
     def test_banks(self):
         for rail, uF in (("1V8_AI_AUX", 30.4), ("3V3_AI_AUX", 1.5),
-                         ("AI_1V8_SMPS_INPUT", 42.2), ("AI_CORE", 65)):
+                         ("AI_1V8_SMPS_INPUT", 42.2), ("AI_CORE", 65), ("AI_CONTROL_VIN",44.5)):
             self.assertAlmostEqual(self.report["banks"][rail]["nominal_uF"], uF)
         self.assertNotIn("C323", self.report["banks"]["1V8_AI_AUX"]["direct_uF"])
 
@@ -82,6 +82,27 @@ class TestShutdown(unittest.TestCase):
             if case["rail"] == "1V8_AI_AUX" and case["decay_us"] is not None:
                 self.assertLess(case["margin_us_by_delay_us"]["0"], 0)
         self.assertFalse(self.report["release"])
+
+    def test_ctrl_states(self):
+        cases = self.report["CTRL_load_line"]
+        cold = cases["cold_reset_aux_below"]
+        self.assertAlmostEqual(cold[0]["cold_rise_ms"], 87.198, places=3)
+        self.assertAlmostEqual(cold[1]["cold_rise_ms"], 34.517, places=3)
+        decay = cases["discharge_valid_aux18_below_aux33_above"]
+        self.assertAlmostEqual(decay[0]["available_other_uA_at_rise"], -367.8, places=1)
+        self.assertAlmostEqual(decay[1]["available_other_uA_at_rise"], 757.3, places=1)
+        self.assertAlmostEqual(decay[0]["isolated_2V8_to_early_fall_ms"], 31.093, places=3)
+        self.assertNotIn("cold_rise_ms", decay[0])
+        self.assertLess(decay[0]["equilibrium_V"], 2.36495)
+
+    def test_new_ctrl_load_needs_review(self):
+        net = self.root.find("./nets/net[@name='AI_CONTROL_VIN']")
+        extra = ET.SubElement(net, "node", ref="U9999", pin="1", pintype="power_in")
+        try:
+            with self.assertRaisesRegex(ValueError, "AI_CONTROL_VIN"):
+                audit(self.root, self.inventory)
+        finally:
+            net.remove(extra)
 
     def test_ctrl_preload(self):
         corners = {(r["vbat_V"], r["mA"]): r for r in self.report["CTRL"]}
