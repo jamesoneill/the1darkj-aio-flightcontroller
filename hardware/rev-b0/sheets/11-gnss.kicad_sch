@@ -1,6 +1,121 @@
 (kicad_sch (version 20250114) (generator "eeschema") (uuid c5493193-368c-585b-9e19-03e3581e2ce4) (paper "A2")
 (title_block (title "the1darkj A7 - integrated MIA-M10Q GNSS pin-level draft") (rev "A7 REVIEW") (date "2026-12-05") (comment 1 "ELECTRICAL DRAFT / NOT FOR FABRICATION"))
 (lib_symbols
+(symbol "power:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 (symbol "the1darkj-A7-IO:PAD3" (pin_names (offset 0.508)) (in_bom yes) (on_board yes)
 (property "Reference" "J" (at 0 8.89 0) (effects (font (size 1.27 1.27))))
 (property "Value" "PAD3" (at 0 6.35 0) (effects (font (size 1.27 1.27))))
@@ -276,8 +391,9 @@
 (global_label "GND" (shape passive) (at 193.04 187.96 0) (effects (font (size 0.65 0.65)) (justify left bottom)) (uuid 46b883ae-22cd-5bd1-8ca5-854e5ff5964d))
 (symbol (lib_id "the1darkj-A7-IO:FB") (at 72.39 91.44 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 379f86bf-1cfc-5967-871c-e3fe12e54ab3)
 (property "Reference" "FB1101" (at 72.39 85.09 0) (effects (font (size 0.9 0.9)) ))
-(property "Value" "GNSS VCC ferrite low DCR" (at 72.39 87.63 0) (effects (font (size 0.9 0.9)) ))
+(property "Value" "220R at 100MHz; 45mR max DCR" (at 72.39 87.63 0) (effects (font (size 0.9 0.9)) ))
 (property "Footprint" "Inductor_SMD:L_0805_2012Metric" (at 72.39 91.44 0) (effects (font (size 0.9 0.9)) (hide yes)))
+(property "MPN" "BLM21PG221SN1D" (at 72.39 91.44 0) (effects (font (size 0.9 0.9)) (hide yes)))
 (pin "1" (uuid c1ff6a87-ce0c-5941-8c0f-ee3e2f0d0c07))
 (pin "2" (uuid c09f5b0b-9361-58fe-addc-07fc6b05ee4c))
 (instances (project "the1darkj-whoop-aio" (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6/bde3eb34-6609-51fc-a715-3d9f4c402983" (reference "FB1101") (unit 1)))))
@@ -285,6 +401,11 @@
 (global_label "+3V3_FC" (shape passive) (at 62.23 91.44 0) (effects (font (size 0.65 0.65)) (justify right bottom)) (uuid 5c4c2a5c-5be3-574d-b65c-59521d1b0b2e))
 (wire (pts (xy 77.47 91.44) (xy 82.55 91.44)) (stroke (width 0) (type default)) (uuid f5d0529c-b5f9-5fd3-8450-30c0426188c3))
 (global_label "+3V3_GPS" (shape passive) (at 82.55 91.44 0) (effects (font (size 0.65 0.65)) (justify left bottom)) (uuid 6f7c57f5-8760-524e-9ba8-971686b18eb1))
+(symbol (lib_id "power:PWR_FLAG") (at 82.55 91.44 0) (unit 1) (in_bom no) (on_board no) (dnp no) (uuid 69190340-1939-5500-91a7-c2485362fc5a)
+(property "Reference" "#FLG1101" (at 82.55 91.44 0) (effects (font (size 1 1)) (hide yes)))
+(property "Value" "PWR_FLAG" (at 82.55 91.44 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid dbdc4f06-1b3c-563b-b706-0212f9f711f1))
+(instances (project "the1darkj-whoop-aio" (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6/bde3eb34-6609-51fc-a715-3d9f4c402983" (reference "#FLG1101") (unit 1)))))
 (symbol (lib_id "the1darkj-A7-IO:C") (at 105.41 91.44 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid f2c063f1-57e7-5bce-b5fb-6d5de3b5d150)
 (property "Reference" "C1101" (at 105.41 85.09 0) (effects (font (size 0.9 0.9)) ))
 (property "Value" "4.7uF GNSS decouple" (at 105.41 87.63 0) (effects (font (size 0.9 0.9)) ))

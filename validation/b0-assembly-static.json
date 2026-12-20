@@ -14,8 +14,8 @@
     },
     {
       "sheet": "02-regulated-power.kicad_sch",
-      "symbol_instances": 34,
-      "pins": 77,
+      "symbol_instances": 35,
+      "pins": 78,
       "geometry_conflicts": {},
       "no_connect_conflicts": [],
       "unconnected_pins": 0,
@@ -74,8 +74,8 @@
     },
     {
       "sheet": "07-four-esc.kicad_sch",
-      "symbol_instances": 168,
-      "pins": 408,
+      "symbol_instances": 172,
+      "pins": 412,
       "geometry_conflicts": {},
       "no_connect_conflicts": [],
       "unconnected_pins": 0,
@@ -114,8 +114,8 @@
     },
     {
       "sheet": "11-gnss.kicad_sch",
-      "symbol_instances": 7,
-      "pins": 66,
+      "symbol_instances": 8,
+      "pins": 67,
       "geometry_conflicts": {},
       "no_connect_conflicts": [],
       "unconnected_pins": 0,
@@ -303,8 +303,8 @@
       "mirrored_skipped": []
     }
   ],
-  "symbol_instances": 539,
-  "unique_references": 539,
+  "symbol_instances": 545,
+  "unique_references": 545,
   "on_board": 533,
   "fitted_bom": 501,
   "footprint_status": {

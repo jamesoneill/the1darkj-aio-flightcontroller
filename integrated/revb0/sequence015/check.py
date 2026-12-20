@@ -367,7 +367,7 @@ def main(d,prior_xml=None):
     def errors(r):
         return Counter((s['path'],v['type'],v['description'],tuple(i['uuid'] for i in v['items']))
                        for s in r['sheets'] for v in s['violations'] if v['severity']=='error')
-    check(errors(reports[0])==errors(reports[1]) and sum(errors(reports[1]).values())==16,'ERC findings changed')
+    check(errors(reports[0])==errors(reports[1]) and sum(errors(reports[1]).values())==10,'ERC findings changed')
     check(reports[0]['ignored_checks']==reports[1]['ignored_checks'],'ERC rules changed')
     seq,=[s for s in reports[1]['sheets'] if s['path']=='/30-AI-SEQUENCER/']
     check(not seq['violations'],'control findings')

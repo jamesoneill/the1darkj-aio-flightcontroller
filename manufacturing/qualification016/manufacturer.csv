@@ -45,3 +45,9 @@ U2902,74LVC1G97GW,Nexperia,SOT363-2,6,https://assets.nexperia.com/documents/data
 U2903,74LVC1G97GW,Nexperia,SOT363-2,6,https://assets.nexperia.com/documents/data-sheet/74LVC1G97.pdf,Confirm GW suffix and packing.
 U501,TPS7A0220PDBVR,Texas Instruments,SOT-23 DBV,5,https://www.ti.com/product/TPS7A02/part-details/TPS7A0220PDBVR,Check 2.0 V variant.
 U502,TPS7A0228PDBVR,Texas Instruments,SOT-23 DBV,5,https://www.ti.com/product/TPS7A02/part-details/TPS7A0228PDBVR,Check 2.8 V variant.
+FB630,220R at 100MHz; 45mR max DCR,Murata,0805,2,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=cgsubChipFerriBead&partno=BLM21PG221SN1D,BLM21PG221SN1D. Verify assembled supply impedance and land dimensions.
+FB1101,220R at 100MHz; 45mR max DCR,Murata,0805,2,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=cgsubChipFerriBead&partno=BLM21PG221SN1D,BLM21PG221SN1D. Verify assembled supply impedance and land dimensions.
+R7160,0R VDD link,Panasonic,0402,2,https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/255705,ERJ2GE0R00X. Verify actual supply transients and jumper temperature.
+R7260,0R VDD link,Panasonic,0402,2,https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/255705,ERJ2GE0R00X. Verify actual supply transients and jumper temperature.
+R7360,0R VDD link,Panasonic,0402,2,https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/255705,ERJ2GE0R00X. Verify actual supply transients and jumper temperature.
+R7460,0R VDD link,Panasonic,0402,2,https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/255705,ERJ2GE0R00X. Verify actual supply transients and jumper temperature.
