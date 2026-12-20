@@ -9,7 +9,7 @@ _Static_assert(sizeof(optical_init) / sizeof(*optical_init) > PMW_WAIT_AT, "PMW 
 volatile nuron_observations nuronSamples;
 static enum boot_phase phase;
 static uint32_t changed, wait, first_ready;
-static uint8_t index, field;
+static uint8_t index, field, stream_count, last_cleared_stream;
 static uint16_t candidate;
 static down_state optical;
 
@@ -110,19 +110,24 @@ static bool service(const nuron_transport *io, uint32_t now)
            combine a previous tick's status with a new distance. */
         if (!io->read(0x89,r,NURON_RANGE_BYTES)) return false;
         field=r[0]&31;
+        stream_count=r[0x8b-0x89];
         candidate=(uint16_t)(256u*r[0x96-0x89]+r[0x97-0x89]);
         next(NPH_CLEAR,now,0);
         break;
     case NPH_CLEAR:
         if (!io->write(0x86,1)) return false;
         nuronSamples.raw_status=field;
-        if (field==9 && candidate && candidate!=UINT16_MAX &&
+        /* ST marks the first result (stream zero) as lacking the wraparound
+           check. A repeated count after a clear is the same observation. */
+        if (field==9 && stream_count && stream_count!=last_cleared_stream &&
+            candidate && candidate!=UINT16_MAX &&
             b->now_us(b->ctx)-first_ready<=50000u) {
             nuronSamples.ready_us=first_ready;
             nuronSamples.range_mm=candidate;
             nuronSamples.range_report=true;
             ++nuronSamples.ranges;
         }
+        last_cleared_stream=stream_count;
         next(NPH_POLL,now,0);
         break;
     default: return false;
