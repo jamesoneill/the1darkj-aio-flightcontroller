@@ -10,6 +10,9 @@ ai_command ai_sequence_step(ai_sequence *s, ai_sample i) {
      * based on inconsistent feedback. Timing/freshness still require hardware. */
     bool drained = i.aux_core_discharged && !i.aux_good && !i.core_good;
     bool primary_drained = i.main_aon_discharged && !i.main_good && !i.aon_good;
+    if ((i.aux_core_discharged && !drained) ||
+        (i.main_aon_discharged && !primary_drained))
+        s->fault = true;
     switch(s->phase) {
     case AI_OFF:
         if (!drained || !primary_drained) { s->fault=true; s->phase=AI_LOCK; }
@@ -32,8 +35,14 @@ ai_command ai_sequence_step(ai_sequence *s, ai_sample i) {
     case AI_DRAIN:
         if(i.timeout) s->fault=true;
         /* Never use timeout as permission to remove the primary rails. */
-        if(i.aux_core_discharged && !drained) s->fault=true;
-        if(drained) s->phase=s->fault?AI_LOCK:AI_OFF;
+        if(drained) s->phase=s->fault?AI_LOCK:AI_PRIMARY_DECAY;
+        break;
+    case AI_PRIMARY_DECAY:
+        /* MAIN/AON may still read good after their enables fall. Keep the
+         * outputs off, and require a released request after both groups drain. */
+        if (i.timeout || !drained) s->fault = true;
+        if (s->fault) s->phase = AI_LOCK;
+        else if (primary_drained && !i.request) s->phase = AI_OFF;
         break;
     case AI_LOCK:
         if(i.clear_fault && !i.request && drained && primary_drained) {s->fault=false;s->phase=AI_OFF;}
