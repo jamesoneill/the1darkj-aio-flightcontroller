@@ -28,12 +28,24 @@ This project brings flight control, four ESCs, radio, navigation and a vision co
 | Open | What it contains |
 |---|---|
 | [Root schematic](hardware/rev-b0/the1darkj-whoop-aio.kicad_sch) | 30 child sheets and 539 symbol instances, including five power flags |
-| [Placement study](hardware/rev-b0/DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb) | 158 of 533 on-board symbols placed, 161 named nets and no routing |
+| [Placement study](hardware/rev-b0/DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb) | 158 of 533 on-board symbols placed, 163 named nets and no routing |
 | [Candidate inventory](manufacturing/b0-component-inventory-DRAFT.csv) | 501 provisional fitted entries. The inventory carries no purchasing approval. |
 | [Companion power and standby](docs/AI-DECODER-STANDBY-038.md) | Decoder standby latency, missing controls and shutdown limits |
 | [Import and native checks](validation/import-038/) | Source provenance, regression logs, ERC and placement DRC failures |
 
-## Current plan and review candidate
+## V1 production readiness
+
+**Fabrication remains blocked.** As of 20 December 2026, the 40 × 40 mm design still needs an approved layer stack and a fully routed electrical board. No first article has been built.
+
+| Review | Result |
+|---|---|
+| Schematic | All 346 off-grid warnings were removed. KiCad still reports 16 electrical errors. The 463 nets and 1,695 pin connections were preserved. [Native comparison](validation/issue-003/ai-grid-erc-delta.json) |
+| PCB studies | The corrected MCU and IMU footprints reduced clearance errors from 57 to three on each study. All three involve U1701. U101 still has no clearance margin at the 0.20 mm rule. The HDI study has 405 unconnected items. [Land geometry and process limits](integrated/revb0/flightland016/README.md) |
+| Parts and firmware | The camera switch has a sourced candidate footprint. The AI power-sequencing model rejects conflicting rail feedback, and the motor-disabled range diagnostic rejects repeated readings. The fitted BOM and board-specific firmware still require qualification. [Component review](manufacturing/qualification016/README.md) |
+
+The next physical milestone is an independently reviewed board and assembly process suitable for P1-001. Pilot takeover, failsafe, pilot video with AI off, power and thermal limits, and flight performance still need first-article measurements. [First-article acceptance record](manufacturing/handoff/P1-001-first-article.md)
+
+## Earlier reviews
 
 **15 December 2026:** [B0.3 source recovery and fresh reproduction](docs/PROJECT-STATUS-2026-12-15.md) preserves the five follow-up PRs and the compatible historical software work. Host, simulator, ARM diagnostic and Bluejay reference checks have been rerun. The later sequencer and PCB studies remain separate engineering candidates. B0.3 fabrication approval is still blocked.
 
