@@ -125,7 +125,7 @@
       "local_labels_converted": 77,
       "global_label_count": 77,
       "unique_net_names": 16,
-      "bytes": 62178
+      "bytes": 62180
     },
     "03-flight-imu": {
       "local_labels_converted": 114,
@@ -161,7 +161,7 @@
       "local_labels_converted": 0,
       "global_label_count": 13,
       "unique_net_names": 6,
-      "bytes": 12487
+      "bytes": 12521
     }
   },
   "sanity_checks": {

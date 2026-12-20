@@ -9,8 +9,9 @@ DIR=Path(__file__).resolve().parent
 LIB='The1DarkJ_Current';BASE='whoop-current-monitor-a6'
 U=lambda v:str(uuid.uuid5(uuid.NAMESPACE_URL,'the1darkj/a6/currentsense/'+v))
 Q=lambda s:json.dumps(str(s))
+# Electrical pin endpoints use the 50 mil schematic grid.
 PINS={
- 'INA180A3': [('1','OUT','output',-16,5,0),('2','GND','power_in',0,-17,90),('3','IN+','input',-16,-5,0),('4','IN-','input',16,-5,180),('5','VS','power_in',0,17,270)],
+ 'INA180A3': [('1','OUT','output',-16.51,5.08,0),('2','GND','power_in',0,-16.51,90),('3','IN+','input',-16.51,-5.08,0),('4','IN-','input',16.51,-5.08,180),('5','VS','power_in',0,16.51,270)],
  'R':[('1','1','passive',-12.7,0,0),('2','2','passive',12.7,0,180)],
  'C':[('1','1','passive',-12.7,0,0),('2','2','passive',12.7,0,180)]}
 
@@ -35,7 +36,7 @@ root_id=U('root');items=[f'(kicad_sch (version 20250114) (generator "eeschema") 
 for name,pins in PINS.items():items.append(libsym(name,pins).replace('(symbol '+Q(name),'(symbol '+Q(LIB+':'+name),1))
 items.append(')')
 for i,(ref,(sym,val,nets,fp,note)) in enumerate(entries.items()):
- x=50.8+i%3*70;y=66.04+i//3*60.96
+ x=round(50.8+i%3*69.85,2);y=round(66.04+i//3*60.96,2)
  sid=U(ref);items.append(f'(symbol (lib_id {Q(LIB+":"+sym)}) (at {x} {y} 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid {sid})')
  for field,value,hidden in [('Reference',ref,False),('Value',val,False),('Footprint',fp,True),('DesignNote',note,True)]:
   items.append(f'(property {Q(field)} {Q(value)} (at {x} {y-12} 0) (effects (font (size 0.85 0.85)) {"(hide yes)" if hidden else ""}))')

@@ -27,14 +27,14 @@ def make_sym(name,left,right,width=14.0,ref='U'):
     return ('\n'.join(s),pins)
 S={}
 def add(name,l,r,w=14,ref='U'):S[name]=make_sym(name,l,r,w,ref)
-add('PAD3',[('1','PWR','passive'),('2','GND','passive')],[('3','VIDEO','passive')],8,'J')
-add('PAD4',[('1','PWR','passive'),('2','GND','passive')],[('3','VIDEO','passive'),('4','CONTROL','passive')],8,'J')
-add('PAD5',[('1','SWDIO','passive'),('2','SWCLK','passive'),('3','RESET','passive')],[('4','VREF','passive'),('5','GND','passive')],8,'J')
-add('PAD4_USB',[('1','USB_D+','passive'),('2','USB_D-','passive')],[('3','GND','passive'),('4','VBUS_DETECT_ONLY','passive')],8,'J')
+add('PAD3',[('1','PWR','passive'),('2','GND','passive')],[('3','VIDEO','passive')],7.62,'J')
+add('PAD4',[('1','PWR','passive'),('2','GND','passive')],[('3','VIDEO','passive'),('4','CONTROL','passive')],7.62,'J')
+add('PAD5',[('1','SWDIO','passive'),('2','SWCLK','passive'),('3','RESET','passive')],[('4','VREF','passive'),('5','GND','passive')],7.62,'J')
+add('PAD4_USB',[('1','USB_D+','passive'),('2','USB_D-','passive')],[('3','GND','passive'),('4','VBUS_DETECT_ONLY','passive')],7.62,'J')
 add('R',[('1','A','passive')],[('2','B','passive')],2.54,'R')
 add('C',[('1','A','passive')],[('2','B','passive')],2.54,'C')
 add('FB',[('1','A','passive')],[('2','B','passive')],2.54,'FB')
-add('UFL',[('1','RF_50','passive')],[('2','GND','passive'),('3','GND','passive')],8,'J')
+add('UFL',[('1','RF_50','passive')],[('2','GND','passive'),('3','GND','passive')],7.62,'J')
 
 GND=['A1','A2','A3','A8','A9','B2','B8','C3','C9','E3','E4','E9','F1','F3','F4','G3','G4','G5','G6','H8','J8','J9']
 Gpins={x:'GND' for x in GND}
@@ -48,7 +48,7 @@ assert len(Gpins)==len(set(Gpins))
 ball_order=sorted(Gpins,key=lambda b:('ABCDEFGHJ'.index(b[0]),int(b[1:])))
 left=[(b,Gpins[b],'power_in' if Gpins[b] in ['VCC','V_IO','V_BCKP'] else 'passive' if Gpins[b]=='GND' else 'bidirectional') for b in ball_order[::2]]
 right=[(b,Gpins[b],'power_in' if Gpins[b] in ['VCC','V_IO','V_BCKP'] else 'passive' if Gpins[b]=='GND' else 'bidirectional') for b in ball_order[1::2]]
-add('MIA_M10Q',left,right,25,'U')
+add('MIA_M10Q',left,right,25.4,'U')
 
 # net=None means deliberately unused pin, explicitly marked no-connect.
 C={}
@@ -65,18 +65,20 @@ def generate(filename,title,notes):
  for name,(symbol,_) in S.items():arr.append(symbol.replace('(symbol '+Q(name),'(symbol '+Q(LIB+':'+name),1))
  arr.append(')')
  for ref,v in C.items():
-  x,y=v['x'],v['y']; pins=S[v['sym']][1]; sid=U(filename+'/'+ref)
+  # Pins are defined on the 50 mil grid relative to this origin.
+  x, y = (round(round(v[axis] / 1.27) * 1.27, 2) for axis in ('x', 'y'))
+  pins=S[v['sym']][1]; sid=U(filename+'/'+ref)
   arr.append(f'(symbol (lib_id {Q(LIB+":"+v["sym"])}) (at {x} {y} 0) (unit 1) (in_bom {"no" if v["dnp"] else "yes"}) (on_board yes) (dnp {"yes" if v["dnp"] else "no"}) (uuid {sid})')
   basey=y-max(p[4] for p in pins)-6.35
   for prop,val,px,py,hide in [('Reference',ref,x,basey,False),('Value',v['value'],x,basey+2.54,False),('Footprint',v['fp'],x,y,True)]:
-   arr.append(f'(property {Q(prop)} {Q(val)} (at {px} {py} 0) (effects (font (size 0.9 0.9)) {"(hide yes)" if hide else ""}))')
+   arr.append(f'(property {Q(prop)} {Q(val)} (at {px} {round(py,2)} 0) (effects (font (size 0.9 0.9)) {"(hide yes)" if hide else ""}))')
   for no,*_ in pins:arr.append(f'(pin {Q(no)} (uuid {U(filename+"/"+ref+"/pin/"+no)}))')
   arr.append(f'(instances (project "the1darkj-whoop-aio-a7" (path "/{root}" (reference {Q(ref)}) (unit 1)))))')
   for pn,nm,t,px,py,deg in pins:
-   net=v['nets'][pn];sx,sy=x+px,y-py
+   net=v['nets'][pn];sx,sy=round(x+px,2),round(y-py,2)
    if net is None:
     arr.append(f'(no_connect (at {sx} {sy}) (uuid {U(filename+"/"+ref+"/nc/"+pn)}))');continue
-   dx=-5.08 if deg==0 else 5.08; ex=sx+dx
+   dx=-5.08 if deg==0 else 5.08; ex=round(sx+dx,2)
    arr.append(f'(wire (pts (xy {sx} {sy}) (xy {ex} {sy})) (stroke (width 0) (type default)) (uuid {U(filename+"/"+ref+"/wire/"+pn)}))')
    arr.append(f'(global_label {Q(net)} (shape passive) (at {ex} {sy} 0) (effects (font (size 0.65 0.65)) (justify {"right bottom" if dx<0 else "left bottom"})) (uuid {U(filename+"/"+ref+"/label/"+pn)}))')
  for i,t in enumerate(notes):

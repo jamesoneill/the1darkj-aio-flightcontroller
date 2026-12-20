@@ -52,7 +52,8 @@ class Pilot(unittest.TestCase):
             path = 'hardware/rev-b0/sheets/' + name
             original = subprocess.check_output(['git', 'show', BASE + ':' + path], cwd=ROOT)
             # This branch assumes the issue 3 migration, so use the later fixture directly.
-            self.assertEqual(_migrate_sheet(name, original, '015pilot'), (ROOT / path).read_text().encode())
+            pilot_sheet = _migrate_sheet(name, original, '015pilot')
+            self.assertEqual(_migrate_sheet(name, pilot_sheet, '003grid'), (ROOT / path).read_text().encode())
         with self.assertRaises(AssertionError):
             after_power003_pads({'U101': {'45': 'OTHER'}})
 

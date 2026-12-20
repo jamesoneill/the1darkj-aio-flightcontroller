@@ -22,8 +22,10 @@ for ref,val,fp,pins in parts:
     lines.append('))')
 lines.append(')')
 for i,(ref,val,fp,pins) in enumerate(parts):
-    x=75 if i<3 else 205;y=35+(i%3)*48
-    lines += [f'(symbol (lib_id {Q("B0_UART:"+ref)}) (at {x} {y} 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid {U(ref)})',f'(property "Reference" {Q(ref)} (at {x} {y-12} 0) (effects (font (size 1 1))))',f'(property "Value" {Q(val)} (at {x} {y-9} 0) (effects (font (size 1 1))))',f'(property "Footprint" {Q(fp)} (at {x} {y} 0) (effects (font (size 1 1)) (hide yes)))']
+    # Use the nearest 50 mil grid origin for each symbol and its connected stubs.
+    x = 74.93 if i < 3 else 204.47
+    y = (35.56, 82.55, 130.81)[i % 3]
+    lines += [f'(symbol (lib_id {Q("B0_UART:"+ref)}) (at {x} {y} 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid {U(ref)})',f'(property "Reference" {Q(ref)} (at {x} {round(y-12, 2)} 0) (effects (font (size 1 1))))',f'(property "Value" {Q(val)} (at {x} {round(y-9, 2)} 0) (effects (font (size 1 1))))',f'(property "Footprint" {Q(fp)} (at {x} {y} 0) (effects (font (size 1 1)) (hide yes)))']
     for pn,_,_,_ in pins:lines.append(f'(pin "{pn}" (uuid {U(ref+str(pn))}))')
     lines.append(f'(instances (project "the1darkj-whoop-aio-b0" (path "/{root}" (reference {Q(ref)}) (unit 1)))))')
     for pn,_,_,net in pins:

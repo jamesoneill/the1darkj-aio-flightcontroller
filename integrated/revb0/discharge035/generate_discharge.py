@@ -18,13 +18,15 @@ def sym(k,prefix=''):
     return '\n'.join(s)+'))'
 PARTS=[]
 for idx,(rail,val,mpn) in enumerate([('1V8_AI_AUX','33','RC1206FR-0733RL'),('3V3_AI_AUX','68','RC1206FR-0768RL')]):
-    n=idx+1;y=55+idx*65; gate='AI_AUX'+('18' if idx==0 else '33')+'_DISCHARGE_EN'; drain='AI_AUX'+('18' if idx==0 else '33')+'_DISCHARGE_DRAIN'
+    # Keep each symbol and its wire stubs on the same 50 mil grid.
+    y = (54.61, 119.38)[idx]
+    n=idx+1;gate='AI_AUX'+('18' if idx==0 else '33')+'_DISCHARGE_EN'; drain='AI_AUX'+('18' if idx==0 else '33')+'_DISCHARGE_DRAIN'
     PARTS.extend([(f'Q280{n}',K,K,139.7,y,[gate,'GND',drain],K,FQ), (f'R280{n}','R',val+'R 1% 0.25W',53.34,y,[rail,drain],mpn,FR),(f'R280{n+2}','R','10k 1%',226.06,y,[gate,'GND'],'RC0402FR-0710KL',FP)])
 def generate():
     rid=U('root');s=[f'(kicad_sch (version 20250114) (generator "eeschema") (uuid {rid}) (paper "A4")','(title_block (title "Rev B0 switched auxiliary discharge candidates") (rev "035 DRAFT / NOT FOR FABRICATION"))','(lib_symbols',*(sym(k,LIB+':') for k in PINS),')'];rows=[];bom=[]
     for ref,k,v,x,y,nets,mpn,fp in PARTS:
         assert len(nets)==len(PINS[k]);s.append(f'(symbol (lib_id "{LIB}:{k}") (at {x} {y} 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid {U(ref)})')
-        for prop,val,dy,hide in [('Reference',ref,-13 if k==K else -7.62,''),('Value',v,-10 if k==K else -5.08,''),('Footprint',fp,0,'(hide yes)'),('MPN',mpn,0,'(hide yes)')]:s.append(f'(property {Q(prop)} {Q(val)} (at {x} {y+dy} 0) (effects (font (size 1 1)) {hide}))')
+        for prop,val,dy,hide in [('Reference',ref,-13 if k==K else -7.62,''),('Value',v,-10 if k==K else -5.08,''),('Footprint',fp,0,'(hide yes)'),('MPN',mpn,0,'(hide yes)')]:s.append(f'(property {Q(prop)} {Q(val)} (at {x} {round(y+dy, 2)} 0) (effects (font (size 1 1)) {hide}))')
         for n,*_ in PINS[k]:s.append(f'(pin "{n}" (uuid {U(ref+str(n))}))')
         s.append(f'(instances (project "{BASE}" (path "/{rid}" (reference "{ref}") (unit 1)))))')
         for (n,name,t,dx,dy,a),net in zip(PINS[k],nets):
