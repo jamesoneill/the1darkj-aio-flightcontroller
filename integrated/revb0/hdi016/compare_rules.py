@@ -2,7 +2,7 @@
 """KiCad 10 native regression of the only local HDI width and clearance rules.
 
 Control edits use temporary copies. A successful comparison still requires a
-failing board DRC. The older 57 errors must remain individually visible.
+failing board DRC. Open connections and parity defects must remain individually visible.
 """
 from pathlib import Path
 from collections import Counter
@@ -74,19 +74,17 @@ def main():
             n=len(data['unconnected_items'])
             print(key, 'exit',result.returncode,'errors',sum(errors.values()),'opens',n,'parity',dict(hits))
             if key in ('parent','hdi'):
-                need(sum(v['severity']=='warning' for v in issues)==711,'Warning count changed')
+                need(sum(v['severity']=='warning' for v in issues)==710,'Warning count changed')
                 need(hits==Counter(missing_footprint=199,extra_footprint=4,footprint_symbol_mismatch=14),
                      'Parity flags changed')
             return errors,n,sorted(x['key'] for x in data['ignored_checks'])
 
         before,n,ignored=run('parent',PARENT.read_text(),None)
-        need(n==407 and sum(before.values())==3 and len(ignored)==5,'Unexpected issue 15 parent')
+        need(n==406 and not before and len(ignored)==5,'Unexpected issue 15 parent')
         target.with_suffix('.kicad_pro').write_text(json.dumps(project,indent=2)+'\n')
         after,n,kept=run('hdi',board,rules)
-        need(n==405 and kept==ignored and before==after,'HDI regression or hidden finding')
-        need(all(k[0]=='clearance' for k in after),'Expected only existing pad spacing errors')
-        need(all('U1701' in str(k[2]) for k in after), 'Unexpected remaining clearance site')
-        print('Three U1701 clearance errors match the clock parent, including pad references, locations and gaps.')
+        need(n==404 and kept==ignored and before==after,'HDI regression or hidden finding')
+        print('Both boards clear the default U1701 spacing check with no copper violations.')
 
         def test(name,text,custom,wanted):
             errors,n,held=run(name,text,custom)
@@ -94,9 +92,19 @@ def main():
             counts=Counter()
             for row,mult in added.items():
                 counts[row[0]]+=mult
-            need(not (after-errors) and counts==Counter(wanted) and held==ignored and n==405,
+            need(not (after-errors) and counts==Counter(wanted) and held==ignored and n==404,
                  name+' unchecked change '+str(counts))
             return added
+        # Shift only LP5907 IN toward its adjacent GND pin: a 0.15-mm gap
+        # must still fail the ordinary 0.20-mm clearance rule outside the BGA.
+        aon='(pad "1" smd roundrect (at -1.3 -0.95) (size 1.1 0.6)'
+        candidates=[line for line in board.splitlines() if line.startswith(aon)
+                    and line.endswith('"AI_PRIMARY_VIN"))')]
+        need(len(candidates)==1, 'Unexpected U1701 VIN pad geometry')
+        aon=candidates[0]
+        rejected=test('aon-pad-too-close',board.replace(aon,aon.replace('-0.95','-0.75')),
+                      rules,dict(clearance=1))
+        need(all('U1701' in item[0] for k in rejected for item in k[2]), 'Wrong AON negative-control site')
         mismatch=test('without-local-rules',board,None,dict(clearance=2,track_width=1))
         details=' '.join(str(k[2]) for k in mismatch)
         need(all(x in details for x in ('CAM_PCLK','Pad P12','Pad N13')), 'Wrong clearance pair')

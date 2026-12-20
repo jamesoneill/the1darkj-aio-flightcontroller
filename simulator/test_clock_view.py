@@ -84,8 +84,13 @@ class ClockView(StudyInputs):
         with self.assertRaisesRegex(ValueError,'Track on a no-connect pad'):
             build.public_placement()
 
+    def test_aon_nc_missing_after_rehash(self):
+        self.change(self.pcb,b'(net 255 "unconnected-(U1701-NC-Pad4)"))',b')','board_sha256')
+        with self.assertRaisesRegex(ValueError,'No-connect pad missing or shared'):
+            build.public_placement()
+
     def test_no_connect_count(self):
-        self.change(self.report,b'"single_pin_no_connects": 96',b'"single_pin_no_connects": 95')
+        self.change(self.report,b'"single_pin_no_connects": 97',b'"single_pin_no_connects": 96')
         with self.assertRaisesRegex(ValueError,'Net list changed'):
             build.public_placement()
 

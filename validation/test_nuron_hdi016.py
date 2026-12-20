@@ -72,7 +72,7 @@ class HDI(unittest.TestCase):
             self.assertEqual(children(prev,tag),children(board,tag),tag)
         self.assertFalse(children(board,'zone'))
         self.assertEqual(len(children(board,'footprint')),166)
-        self.assertEqual(len(children(board,'net')),260)
+        self.assertEqual(len(children(board,'net')),261)
         tracks=children(board,'segment')
         self.assertEqual(Counter(one(t,'layer')[1] for t in tracks),{'F.Cu':48,'In1.Cu':5})
         self.assertEqual(Counter(float(one(t,'width')[1]) for t in tracks),{0.2:52,0.12:1})

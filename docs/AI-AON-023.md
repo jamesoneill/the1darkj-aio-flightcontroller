@@ -1,4 +1,7 @@
 # Rev B0 023 — integrate AON supply and PDR_ON (DRAFT / NOT FOR FABRICATION)
+
+The current U1701 is the LP5907 DBV candidate. This prior design review documents the superseded ST regulator. [Issue 16 decision and bench conditions](../integrated/revb0/aon013/REVIEW016.md)
+
 Single-agent Power/AI workstream, no independent approval. Dependent branch from 022 (0142fac), itself unapproved, not a merge into integration or main. Recovered all 24 existing branches including 007, 013 and 016. Both canonical Library bundles matched their refs; all seven Library patch headers/statistics inspected. The 013 source is preserved in its original branch; its historical review is included unchanged, superseded by this note.
 
 ## Electrical and placement changes

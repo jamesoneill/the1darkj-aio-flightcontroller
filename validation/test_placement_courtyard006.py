@@ -11,7 +11,7 @@ import unittest
 from copy import deepcopy
 from pathlib import Path
 
-from placement_review006 import RELOCATIONS, after_courtyard_repairs
+from placement_review006 import AON_RELOCATIONS, RELOCATIONS, after_courtyard_repairs
 
 ROOT = Path(__file__).resolve().parents[1]
 BASELINE = '532f879f7d58da1a831ba4c8ba548c7789764eaf'
@@ -40,7 +40,7 @@ class CircularCourtyard(unittest.TestCase):
         old = {row['reference']: row for row in self.before_report['placed']}
         new = {row['reference']: row for row in self.current['placed']}
         self.assertEqual(after_courtyard_repairs(old), new)
-        self.assertEqual({r for r in old if old[r] != new[r]}, set(RELOCATIONS) | {'U101', 'U102', 'U1301'})
+        self.assertEqual({r for r in old if old[r] != new[r]}, set(RELOCATIONS) | set(AON_RELOCATIONS) | {'U101', 'U102', 'U1301'})
         difference = {k for k in old['U1301'] if old['U1301'][k] != new['U1301'][k]}
         self.assertEqual(difference, {'connected_named_pads'})
         # Compare every actual footprint pose independently of regenerated net IDs.
@@ -55,7 +55,7 @@ class CircularCourtyard(unittest.TestCase):
                     for part in children(parse(text), 'footprint')}
         before_poses = poses(self.before_board)
         after_poses = poses((ROOT / BOARD).read_text())
-        for reference, (old_xy, new_xy, side) in RELOCATIONS.items():
+        for reference, (old_xy, new_xy, side) in (RELOCATIONS | AON_RELOCATIONS).items():
             self.assertEqual(tuple(map(float, before_poses[reference][0][1:3])), old_xy)
             before_poses[reference][0][1:3] = list(map(str, new_xy))
         self.assertEqual(before_poses, after_poses)

@@ -26,7 +26,7 @@ U1101,MIA-M10Q,u-blox,MIA-M10Q,,https://content.u-blox.com/sites/default/files/d
 U1301,STM32N657Z0H3Q,ST,VFBGA142,142,https://www.st.com/en/microcontrollers-microprocessors/stm32n657z0.html,Check ball map and escape against DS14791.
 U1401,TXU0202DCUR,Texas Instruments,VSSOP DCU,8,https://www.ti.com/lit/ds/symlink/txu0202.pdf,Confirm both supply domains.
 U1501,TPS6282618DMQR,Texas Instruments,VSON-HR DMQ,6,https://www.ti.com/product/TPS62826/part-details/TPS6282618DMQR,Confirm fixed output and exposed pad.
-U1701,LD39020ADTPU18R,ST,DFN4 1x1,4,https://www.st.com/resource/en/datasheet/ld39020.pdf,Check independent mask and paste clearances.
+U1701,LP5907MFX-1.8/NOPB,Texas Instruments,DBV0005A SOT-23,5,https://www.ti.com/lit/ds/symlink/lp5907.pdf,DBV0005A drawing 4214839/K; pad 4 NC.
 U1801,TLV6700DDCR,Texas Instruments,SOT-23-THN DDC,6,https://www.ti.com/product/TLV6700/part-details/TLV6700DDCR,Confirm DDC landing pattern.
 U2501,TLV6700DDCR,Texas Instruments,SOT-23-THN DDC,6,https://www.ti.com/product/TLV6700/part-details/TLV6700DDCR,Confirm DDC landing pattern.
 U1901,TPS3808G33DBVR,Texas Instruments,SOT-23 DBV,6,https://www.ti.com/lit/ds/symlink/tps3808.pdf,G33 threshold variant.

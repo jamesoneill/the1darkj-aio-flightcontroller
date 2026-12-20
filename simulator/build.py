@@ -40,7 +40,7 @@ def public_placement():
     unused = {k for k,v in nets.items() if v.startswith('unconnected-')}
     if (nets.get('0') != '' or len(nets) != len(children(obj,'net')) or
             len(set(nets.values())) != len(nets) or len(nets)-1-len(unused) != report['named_nets'] or
-            len(unused) != report['native_xml']['single_pin_no_connects'] or len(unused) != 96):
+            len(unused) != report['native_xml']['single_pin_no_connects'] or len(unused) != 97):
         raise ValueError('Net list changed')
     singleton_pads = []
     tracks, lengths, ends = [], {}, set()

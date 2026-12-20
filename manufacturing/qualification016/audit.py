@@ -161,12 +161,10 @@ def trace(row, comp, pins, table, ic):
             "disposition": "UNQUALIFIED"}
 
 
-# The exposed pads are additional to the nominal lead counts. Require the
-# ordinary ground pins on the very same native net as both exposed pads.
+# U101 has both VSS and an exposed ground pad. U1701 DBV has one ground pin.
 RETURNS = {("U101", "47"): ("VSS_47", "power_in"),
            ("U101", "49"): ("EPAD_49", "power_in"),
-           ("U1701", "2"): ("GND_2", "power_in"),
-           ("U1701", "5"): ("EP_GND_5", "passive")}
+           ("U1701", "2"): ("GND_2", "power_in")}
 
 
 def ground_returns(native, sites):

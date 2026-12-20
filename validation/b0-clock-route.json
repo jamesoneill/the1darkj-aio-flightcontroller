@@ -1,8 +1,8 @@
 {
   "status": "PARTIAL CLOCK STUDY / DO NOT FABRICATE",
-  "base_sha256": "ba930c48cdf393d895f3a4c7d764064bebe3fffed5f5822304367ca559ca477f",
+  "base_sha256": "c76f9a5ae7358017bd940b8e9bf72dfbdb6c666ab368c32f79b327189a91d792",
   "plan_sha256": "18b3441021c39418624225bae5e58d5c73b78f9161d13599399429b583963b60",
-  "board_sha256": "45552fd78592c40af2f34329830dbba2339e2f67e4dccd3b9c4a38463b13dad4",
+  "board_sha256": "368e517ccbc83ada61d625d238bb7e30d8dad7e61683cc524810ebe6e5ca3af3",
   "placed_electrical_footprints": 162,
   "all_on_board_symbols": 533,
   "named_nets": 163,
@@ -36,9 +36,9 @@
   },
   "native_xml": {
     "numbered_pads": 676,
-    "single_pin_no_connects": 96,
+    "single_pin_no_connects": 97,
     "fields_copied": {
-      "Datasheet": 8,
+      "Datasheet": 9,
       "Engineering note": 3,
       "MPN": 153,
       "Manufacturer": 1,
@@ -938,20 +938,20 @@
     },
     {
       "reference": "U1701",
-      "value": "LD39020ADTPU18R",
+      "value": "LP5907MFX-1.8/NOPB",
       "side": "F",
-      "x_mm": 106.25,
-      "y_mm": 111.25,
+      "x_mm": 112.5,
+      "y_mm": 129.75,
       "pin_count": 5,
-      "connected_named_pads": 5,
-      "source_footprint": "integrated/revb0/aon013/the1darkj-B0-AON.pretty/ST_DFN4_1x1_LD39020_DRAFT.kicad_mod"
+      "connected_named_pads": 4,
+      "source_footprint": "integrated/revb0/aon013/the1darkj-B0-AON.pretty/TI_DBV0005A_LP5907_DRAFT.kicad_mod"
     },
     {
       "reference": "C1701",
       "value": "1uF 10V X7R",
       "side": "F",
-      "x_mm": 102.5,
-      "y_mm": 110.0,
+      "x_mm": 112.5,
+      "y_mm": 132.5,
       "pin_count": 2,
       "connected_named_pads": 2,
       "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod"
@@ -960,8 +960,8 @@
       "reference": "C1702",
       "value": "1uF 10V X7R",
       "side": "F",
-      "x_mm": 102.5,
-      "y_mm": 108.25,
+      "x_mm": 108.75,
+      "y_mm": 128.75,
       "pin_count": 2,
       "connected_named_pads": 2,
       "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod"
@@ -970,8 +970,8 @@
       "reference": "R1701",
       "value": "100k 1%",
       "side": "F",
-      "x_mm": 108.25,
-      "y_mm": 111.25,
+      "x_mm": 109.25,
+      "y_mm": 127.25,
       "pin_count": 2,
       "connected_named_pads": 2,
       "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
