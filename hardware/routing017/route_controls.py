@@ -10,10 +10,11 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'integrated'))
 from sexpr_audit import children, parse
 from u1701_cluster import apply
+from legend import board_artwork, library_files
 
 CAD = ROOT / 'hardware/rev-b0'
 PARENT = CAD / 'DRAFT-hdi-escape-NOT-FOR-FABRICATION.kicad_pcb'
-BOARD = CAD / 'DRAFT-control-routing-NOT-FOR-FABRICATION.kicad_pcb'
+BOARD = CAD / 'control-routing' / 'DRAFT-control-routing-NOT-FOR-FABRICATION.kicad_pcb'
 PLAN = Path(__file__).with_name('control-paths.csv')
 REGULATOR = PLAN.with_name('u1701-paths.csv')
 
@@ -28,7 +29,7 @@ def paths():
 
 def build():
     source = PARENT.read_text(encoding='utf-8').rstrip()
-    source = apply(source)
+    source = board_artwork(apply(source))
     nets = {n[2]: int(n[1]) for n in children(parse(source), 'net')}
     segments = []
     for row in paths():
@@ -54,6 +55,7 @@ def build():
     source = source.replace('HDI STUDY - NOT FOR FAB', 'CONTROL ROUTING - NOT FOR FAB')
     board = source.removesuffix(')') + '\n' + '\n'.join(segments) + '\n)\n'
     return {
+        **library_files(CAD, BOARD.parent),
         BOARD: board,
         BOARD.with_suffix('.kicad_pro'): json.dumps(project, indent=2) + '\n',
         BOARD.with_suffix('.kicad_dru'): PARENT.with_suffix('.kicad_dru').read_text(encoding='utf-8'),
@@ -69,6 +71,7 @@ def main():
             if path.read_text(encoding='utf-8') != data:
                 raise ValueError(f'Stale routing output: {path.name}')
         else:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data.encode('utf-8'))
 
 

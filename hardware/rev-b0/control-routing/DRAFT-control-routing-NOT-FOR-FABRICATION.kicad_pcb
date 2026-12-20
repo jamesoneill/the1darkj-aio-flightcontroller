@@ -2183,7 +2183,7 @@
 (property "Value" "TPS6282618DMQR" (at -0.0 1.5) (layer "B.Fab") (effects (font (size 0.7 0.7) (thickness 0.12))))
 (fp_rect (start 0.775 -0.775) (end -0.775 0.775) (stroke (width 0.1) (type solid)) (fill none) (layer "B.Fab"))
 (fp_rect (start 1.2 -1.05) (end -1.2 1.05) (stroke (width 0.05) (type solid)) (fill none) (layer "B.CrtYd"))
-(fp_circle (center 1.15 -0.7) (end 1.05 -0.7) (stroke (width 0.1) (type solid)) (fill solid) (layer "B.SilkS"))
+(fp_circle (center 1.33 -0.73) (end 1.23 -0.73) (stroke (width 0.15) (type solid)) (fill solid) (layer "B.SilkS"))
 (pad "1" smd roundrect (at 0.65 -0.5) (size 0.6 0.25) (layers "B.Cu" "B.Paste" "B.Mask") (roundrect_rratio 0.2) (solder_mask_margin 0.05) (net 64 "AI_SMPS_EN"))
 (pad "2" smd roundrect (at 0.65 0) (size 0.6 0.25) (layers "B.Cu" "B.Paste" "B.Mask") (roundrect_rratio 0.2) (solder_mask_margin 0.05) (net 6 "/15-AI-SMPS-SUPPLY/AI_SMPS_PG_TEST"))
 (pad "3" smd roundrect (at 0.65 0.5) (size 0.6 0.25) (layers "B.Cu" "B.Paste" "B.Mask") (roundrect_rratio 0.2) (solder_mask_margin 0.05) (net 33 "AI_1V8_SMPS_INPUT"))
@@ -2532,7 +2532,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -2541,7 +2541,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -2631,7 +2631,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -2640,7 +2640,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -2741,10 +2741,10 @@
 (attr exclude_from_pos_files exclude_from_bom)
 (duplicate_pad_numbers_are_jumpers no)
 (fp_circle
-		(center -0.0 0)
-		(end -0.0 0.7)
+		(center 0 0)
+		(end 0 0.8)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type solid)
 		)
 		(fill no)
@@ -3464,7 +3464,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -3473,7 +3473,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -3563,7 +3563,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -3572,7 +3572,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -3662,7 +3662,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -3671,7 +3671,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -3761,7 +3761,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -3770,7 +3770,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -3860,7 +3860,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -3869,7 +3869,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -3959,7 +3959,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -3968,7 +3968,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -4058,7 +4058,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -4067,7 +4067,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -4157,7 +4157,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -4166,7 +4166,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -4256,7 +4256,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -4265,7 +4265,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -4355,7 +4355,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -4364,7 +4364,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -4454,7 +4454,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -4463,7 +4463,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -4553,7 +4553,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -4562,7 +4562,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -4850,7 +4850,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -4859,7 +4859,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -4949,7 +4949,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -4958,7 +4958,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -5246,7 +5246,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -5255,7 +5255,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -5345,7 +5345,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -5354,7 +5354,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -5444,7 +5444,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -5453,7 +5453,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -5543,7 +5543,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -5552,7 +5552,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -5642,7 +5642,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -5651,7 +5651,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -5741,7 +5741,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -5750,7 +5750,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -5840,7 +5840,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -5849,7 +5849,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -5939,7 +5939,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -5948,7 +5948,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -6038,7 +6038,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -6047,7 +6047,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -6137,7 +6137,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -6146,7 +6146,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -6566,7 +6566,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.153641 0.38)
@@ -6575,7 +6575,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.93 -0.47)
@@ -6665,7 +6665,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.153641 0.38)
@@ -6674,7 +6674,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.93 -0.47)
@@ -6764,7 +6764,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.153641 0.38)
@@ -6773,7 +6773,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.93 -0.47)
@@ -6863,7 +6863,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.153641 0.38)
@@ -6872,7 +6872,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.93 -0.47)
@@ -6974,9 +6974,9 @@
 (duplicate_pad_numbers_are_jumpers no)
 (fp_circle
 		(center 0 0)
-		(end 0 0.7)
+		(end 0 0.8)
 		(stroke
-			(width 0.12)
+			(width 0.15)
 			(type solid)
 		)
 		(fill no)
@@ -7073,7 +7073,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -7082,7 +7082,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -7172,7 +7172,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.153641 0.38)
@@ -7181,7 +7181,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.93 -0.47)
@@ -7271,7 +7271,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.153641 0.38)
@@ -7280,7 +7280,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.93 -0.47)
@@ -7387,7 +7387,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -7396,7 +7396,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -7700,7 +7700,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -7709,7 +7709,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -7799,7 +7799,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.153641 0.38)
@@ -7808,7 +7808,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.93 -0.47)
@@ -7898,7 +7898,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.153641 0.38)
@@ -7907,7 +7907,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.93 -0.47)
@@ -7997,7 +7997,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -8006,7 +8006,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)
@@ -8096,7 +8096,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.153641 0.38)
@@ -8105,7 +8105,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.93 -0.47)
@@ -8818,7 +8818,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -8827,7 +8827,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -8917,7 +8917,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -8926,7 +8926,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -9115,7 +9115,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -9124,7 +9124,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -9214,7 +9214,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -9223,7 +9223,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -9428,7 +9428,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.107836 0.36)
@@ -9437,7 +9437,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.91 -0.46)
@@ -9527,7 +9527,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -9536,7 +9536,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -9642,7 +9642,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -9651,7 +9651,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -9741,7 +9741,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -9750,7 +9750,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -9800,16 +9800,7 @@
 (footprint "Resistor_SMD:R_0402_1005Metric" (layer "B.Cu") (at 109.5 120.75) (uuid e2ebf26d-06ec-5fa4-ab24-a8129b8d3bdb) (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6/486152ca-0061-5a7d-afaa-7917b1d9a545/40d2b092-a736-5c3d-8304-c95ded36dac6")
 (descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 (tags "resistor")
-(property "Reference" "R1803"
-		(at -0.0 -1.17 -0.0)
-		(layer "B.SilkS")
-		(effects
-			(font
-				(size 1 1)
-				(thickness 0.15)
-			)
-		)
-	)
+(property "Reference" "R1803" (at -6 -0.4 0) (layer "B.SilkS") (effects (font (size 1 0.8) (thickness 0.15)) (justify mirror)))
 (property "Value" "10k 1%"
 		(at -0.0 1.17 -0.0)
 		(layer "B.Fab")
@@ -9840,7 +9831,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -9849,7 +9840,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -9939,7 +9930,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -9948,7 +9939,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -10038,7 +10029,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.107836 0.36)
@@ -10047,7 +10038,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.91 -0.46)
@@ -10153,7 +10144,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -10162,7 +10153,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -10252,7 +10243,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.107836 0.36)
@@ -10261,7 +10252,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.91 -0.46)
@@ -10367,7 +10358,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -10376,7 +10367,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -10466,7 +10457,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.107836 0.36)
@@ -10475,7 +10466,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.91 -0.46)
@@ -10581,7 +10572,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.107836 0.36)
@@ -10590,7 +10581,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.91 -0.46)
@@ -10680,7 +10671,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -10689,7 +10680,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -10779,7 +10770,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -10788,7 +10779,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -10878,7 +10869,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.107836 0.36)
@@ -10887,7 +10878,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.91 -0.46)
@@ -10977,7 +10968,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -10986,7 +10977,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -11076,7 +11067,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -11085,7 +11076,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -11193,7 +11184,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.107836 0.36)
@@ -11202,7 +11193,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.91 -0.46)
@@ -11307,7 +11298,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.107836 0.36)
@@ -11316,7 +11307,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.91 -0.46)
@@ -11422,7 +11413,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -11431,7 +11422,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -11521,7 +11512,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -11530,7 +11521,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -11620,7 +11611,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -11629,7 +11620,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -11719,7 +11710,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -11728,7 +11719,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -11818,7 +11809,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.107836 0.36)
@@ -11827,7 +11818,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.91 -0.46)
@@ -11934,7 +11925,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -11943,7 +11934,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -12033,7 +12024,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -12042,7 +12033,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -12132,7 +12123,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.107836 0.36)
@@ -12141,7 +12132,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.91 -0.46)
@@ -12445,7 +12436,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.107836 0.36)
@@ -12454,7 +12445,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.91 -0.46)
@@ -12544,7 +12535,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -12553,7 +12544,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -12607,7 +12598,7 @@
 (property "Value" "DMN3200U-7" (at -0.0 2.1) (layer "B.Fab") (effects (font (size .6 .6) (thickness .1))))
 (fp_rect (start 1.45 -0.65) (end -1.45 0.65) (stroke (width .1) (type default)) (fill none) (layer "B.Fab"))
 (fp_rect (start 1.75 -1.7) (end -1.75 1.7) (stroke (width .05) (type default)) (fill none) (layer "B.CrtYd"))
-(fp_circle (center 1.5 1.5) (end 1.4 1.5) (stroke (width .1) (type default)) (fill none) (layer "B.SilkS"))
+(fp_circle (center 1.7 1.55) (end 1.6 1.55) (stroke (width 0.15) (type default)) (fill none) (layer "B.SilkS"))
 (pad "1" smd rect (at 0.95 1) (size 0.8 0.9) (layers "B.Cu" "B.Paste" "B.Mask") (uuid 50511076-3a9a-5831-a664-21c653eff861) (net 38 "AI_AUX18_DISCHARGE_EN"))
 (pad "2" smd rect (at -0.95 1) (size 0.8 0.9) (layers "B.Cu" "B.Paste" "B.Mask") (uuid ecc0f3a2-ab23-5e82-b8ab-c9baabd22e41) (net 132 "GND"))
 (pad "3" smd rect (at -0.0 -1) (size 0.8 0.9) (layers "B.Cu" "B.Paste" "B.Mask") (uuid 9fc5fca5-39b1-568f-8132-0dc6d484192e) (net 37 "AI_AUX18_DISCHARGE_DRAIN"))
@@ -12667,7 +12658,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -12676,7 +12667,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -12730,7 +12721,7 @@
 (property "Value" "DMN3200U-7" (at -0.0 2.1) (layer "B.Fab") (effects (font (size .6 .6) (thickness .1))))
 (fp_rect (start 1.45 -0.65) (end -1.45 0.65) (stroke (width .1) (type default)) (fill none) (layer "B.Fab"))
 (fp_rect (start 1.75 -1.7) (end -1.75 1.7) (stroke (width .05) (type default)) (fill none) (layer "B.CrtYd"))
-(fp_circle (center 1.5 1.5) (end 1.4 1.5) (stroke (width .1) (type default)) (fill none) (layer "B.SilkS"))
+(fp_circle (center 1.7 1.55) (end 1.6 1.55) (stroke (width 0.15) (type default)) (fill none) (layer "B.SilkS"))
 (pad "1" smd rect (at 0.95 1) (size 0.8 0.9) (layers "B.Cu" "B.Paste" "B.Mask") (uuid f6bc1d6a-ee3a-5a80-bb5f-34d01e206dd0) (net 42 "AI_AUX33_DISCHARGE_EN"))
 (pad "2" smd rect (at -0.95 1) (size 0.8 0.9) (layers "B.Cu" "B.Paste" "B.Mask") (uuid bedee794-36ea-50f6-8ff4-a61c2d6d7677) (net 132 "GND"))
 (pad "3" smd rect (at -0.0 -1) (size 0.8 0.9) (layers "B.Cu" "B.Paste" "B.Mask") (uuid b56bb378-58fb-54db-9769-7c95c4cf6fa0) (net 41 "AI_AUX33_DISCHARGE_DRAIN"))
@@ -12790,7 +12781,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -12799,7 +12790,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -12905,7 +12896,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.107836 0.36)
@@ -12914,7 +12905,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.91 -0.46)
@@ -13004,7 +12995,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.153641 0.38)
@@ -13013,7 +13004,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.93 -0.47)
@@ -13119,7 +13110,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.107836 0.36)
@@ -13128,7 +13119,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.91 -0.46)
@@ -13234,7 +13225,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_line
 		(start 0.107836 0.36)
@@ -13243,7 +13234,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "B.SilkS")
+		(layer "B.Fab")
 	)
 (fp_rect
 		(start 0.91 -0.46)
@@ -13384,7 +13375,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.153641 0.38)
@@ -13393,7 +13384,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.93 -0.47)
@@ -13482,7 +13473,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.153641 0.38)
@@ -13491,7 +13482,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.93 -0.47)
@@ -13580,7 +13571,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.107836 0.36)
@@ -13589,7 +13580,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.91 -0.46)

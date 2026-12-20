@@ -51,6 +51,9 @@ jobs:
             --entrypoint /usr/bin/python3 "$KICAD" -B hardware/routing017/audit.py /evidence/native.xml
           docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
             -v "$PWD:/source:ro" -v "$PWD/evidence:/evidence" -w /source \
+            --entrypoint /usr/bin/python3 "$KICAD" -B hardware/routing017/check_legend.py
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
+            -v "$PWD:/source:ro" -v "$PWD/evidence:/evidence" -w /source \
             --entrypoint /usr/bin/python3 "$KICAD" -B hardware/routing017/compare_drc.py /evidence/control-drc
       - name: Rebuild four pinned comparison tuples in clean directories twice
         shell: bash
