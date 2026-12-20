@@ -3,6 +3,121 @@
  (comment 1 "CONNECTED PRE-REVIEW CIRCUIT. NOT POWERED, FIRMWARE-TESTED, ROUTED, OR CURRENT-RATED.")
  (comment 2 "Four EFM8BB51 BB51 layout A, P/N MOSFET bridges, BEMF and programmer pads"))
 (lib_symbols
+(symbol "power:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 (symbol "The1DarkJ_ESC4:BB51" (pin_names (offset 0.508)) (in_bom yes) (on_board yes)
 (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27))))
 (property "Value" "BB51" (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
@@ -135,7 +250,7 @@
 (property "Reference" "R7160" (at 41.91 115.57000000000001 0) (effects (font (size 0.85 0.85)) ))
 (property "Value" "0R VDD link" (at 41.91 118.11000000000001 0) (effects (font (size 0.85 0.85)) ))
 (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 41.91 120.65 0) (effects (font (size 0.85 0.85)) (hide yes)))
-(property "MPN" "0R" (at 41.91 120.65 0) (effects (font (size 0.85 0.85)) (hide yes)))
+(property "MPN" "ERJ2GE0R00X" (at 41.91 120.65 0) (effects (font (size 0.85 0.85)) (hide yes)))
 (pin "1" (uuid 5931f206-daea-52ae-a83f-0f83db9e4935))
 (pin "2" (uuid 3795d366-480b-5aad-9507-4dda8b421ce6))
 (instances (project "the1darkj-whoop-aio" (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6/4d8fcab8-5cc4-507f-b7ef-93c321cc59f5" (reference "R7160") (unit 1)))))
@@ -143,6 +258,11 @@
 (global_label "VBAT" (shape passive) (at 24.13 120.65 0) (effects (font (size 0.78 0.78)) (justify right bottom)) (uuid e47d8b85-6265-50ee-819a-35004c481e94))
 (wire (pts (xy 54.61 120.65) (xy 59.69 120.65)) (stroke (width 0) (type default)) (uuid 0ab65eda-2957-59b0-817a-dce327c0e01d))
 (global_label "E1_VDD" (shape passive) (at 59.69 120.65 0) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid 1e4345f5-c10e-5cdf-ad14-29176a68adbb))
+(symbol (lib_id "power:PWR_FLAG") (at 59.69 120.65 0) (unit 1) (in_bom no) (on_board no) (dnp no) (uuid 2d6d11e4-dd46-5589-802d-41817b64c444)
+(property "Reference" "#FLG7160" (at 59.69 120.65 0) (effects (font (size 1 1)) (hide yes)))
+(property "Value" "PWR_FLAG" (at 59.69 120.65 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid 9f3f925a-52b6-5b9e-93da-d9d10bb65725))
+(instances (project "the1darkj-whoop-aio" (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6/4d8fcab8-5cc4-507f-b7ef-93c321cc59f5" (reference "#FLG7160") (unit 1)))))
 (symbol (lib_id "The1DarkJ_ESC4:C") (at 41.91 133.35 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 4e47db91-f0a8-5565-a206-0372c505587d)
 (property "Reference" "C7160" (at 41.91 128.26999999999998 0) (effects (font (size 0.85 0.85)) ))
 (property "Value" "4.7uF 10V X7R" (at 41.91 130.80999999999997 0) (effects (font (size 0.85 0.85)) ))
@@ -689,7 +809,7 @@
 (property "Reference" "R7260" (at 229.87 115.57000000000001 0) (effects (font (size 0.85 0.85)) ))
 (property "Value" "0R VDD link" (at 229.87 118.11000000000001 0) (effects (font (size 0.85 0.85)) ))
 (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 229.87 120.65 0) (effects (font (size 0.85 0.85)) (hide yes)))
-(property "MPN" "0R" (at 229.87 120.65 0) (effects (font (size 0.85 0.85)) (hide yes)))
+(property "MPN" "ERJ2GE0R00X" (at 229.87 120.65 0) (effects (font (size 0.85 0.85)) (hide yes)))
 (pin "1" (uuid 2ff470c0-5cb8-5c73-8ece-b71af8a17b2d))
 (pin "2" (uuid 46704862-a8ba-598b-b1fc-5c309967928d))
 (instances (project "the1darkj-whoop-aio" (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6/4d8fcab8-5cc4-507f-b7ef-93c321cc59f5" (reference "R7260") (unit 1)))))
@@ -697,6 +817,11 @@
 (global_label "VBAT" (shape passive) (at 212.09 120.65 0) (effects (font (size 0.78 0.78)) (justify right bottom)) (uuid 9f6552c3-0f16-5f0c-b107-758d9a445d30))
 (wire (pts (xy 242.57 120.65) (xy 247.65 120.65)) (stroke (width 0) (type default)) (uuid 9c870fbd-411c-5dcd-9dfb-735614b5b55e))
 (global_label "E2_VDD" (shape passive) (at 247.65 120.65 0) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid f6499a87-615c-5d2a-a58b-264dfe76b10c))
+(symbol (lib_id "power:PWR_FLAG") (at 247.65 120.65 0) (unit 1) (in_bom no) (on_board no) (dnp no) (uuid e4cd5e74-d7b6-523b-976a-e6e8e89e3cd7)
+(property "Reference" "#FLG7260" (at 247.65 120.65 0) (effects (font (size 1 1)) (hide yes)))
+(property "Value" "PWR_FLAG" (at 247.65 120.65 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid fdfbe859-3144-5cfa-99b1-239619f10f0e))
+(instances (project "the1darkj-whoop-aio" (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6/4d8fcab8-5cc4-507f-b7ef-93c321cc59f5" (reference "#FLG7260") (unit 1)))))
 (symbol (lib_id "The1DarkJ_ESC4:C") (at 229.87 133.35 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 86aa596d-f4c9-5ef1-ab97-05ae6fd1576b)
 (property "Reference" "C7260" (at 229.87 128.26999999999998 0) (effects (font (size 0.85 0.85)) ))
 (property "Value" "4.7uF 10V X7R" (at 229.87 130.80999999999997 0) (effects (font (size 0.85 0.85)) ))
@@ -1243,7 +1368,7 @@
 (property "Reference" "R7360" (at 417.83 115.57000000000001 0) (effects (font (size 0.85 0.85)) ))
 (property "Value" "0R VDD link" (at 417.83 118.11000000000001 0) (effects (font (size 0.85 0.85)) ))
 (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 417.83 120.65 0) (effects (font (size 0.85 0.85)) (hide yes)))
-(property "MPN" "0R" (at 417.83 120.65 0) (effects (font (size 0.85 0.85)) (hide yes)))
+(property "MPN" "ERJ2GE0R00X" (at 417.83 120.65 0) (effects (font (size 0.85 0.85)) (hide yes)))
 (pin "1" (uuid cf507fa4-f4c1-5b3e-9eaf-d858ff2759c5))
 (pin "2" (uuid 00aabf32-6288-5f8a-be83-1a9c76764cd1))
 (instances (project "the1darkj-whoop-aio" (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6/4d8fcab8-5cc4-507f-b7ef-93c321cc59f5" (reference "R7360") (unit 1)))))
@@ -1251,6 +1376,11 @@
 (global_label "VBAT" (shape passive) (at 400.05 120.65 0) (effects (font (size 0.78 0.78)) (justify right bottom)) (uuid d26af93a-47b5-5b36-ac90-e30521868ca4))
 (wire (pts (xy 430.53 120.65) (xy 435.61 120.65)) (stroke (width 0) (type default)) (uuid 5747413d-3cc9-51af-b289-fa3adb6d7d47))
 (global_label "E3_VDD" (shape passive) (at 435.61 120.65 0) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid 24672585-ab83-509e-b48d-bc9917f32672))
+(symbol (lib_id "power:PWR_FLAG") (at 435.61 120.65 0) (unit 1) (in_bom no) (on_board no) (dnp no) (uuid 3d38c3df-dc5f-5c2f-a446-7ed854b1be55)
+(property "Reference" "#FLG7360" (at 435.61 120.65 0) (effects (font (size 1 1)) (hide yes)))
+(property "Value" "PWR_FLAG" (at 435.61 120.65 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid 538dc97b-7bd7-596c-9016-ed3ad7433353))
+(instances (project "the1darkj-whoop-aio" (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6/4d8fcab8-5cc4-507f-b7ef-93c321cc59f5" (reference "#FLG7360") (unit 1)))))
 (symbol (lib_id "The1DarkJ_ESC4:C") (at 417.83 133.35 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid fd02e873-5f68-57f7-805b-324b2dc85b14)
 (property "Reference" "C7360" (at 417.83 128.26999999999998 0) (effects (font (size 0.85 0.85)) ))
 (property "Value" "4.7uF 10V X7R" (at 417.83 130.80999999999997 0) (effects (font (size 0.85 0.85)) ))
@@ -1797,7 +1927,7 @@
 (property "Reference" "R7460" (at 605.79 115.57000000000001 0) (effects (font (size 0.85 0.85)) ))
 (property "Value" "0R VDD link" (at 605.79 118.11000000000001 0) (effects (font (size 0.85 0.85)) ))
 (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 605.79 120.65 0) (effects (font (size 0.85 0.85)) (hide yes)))
-(property "MPN" "0R" (at 605.79 120.65 0) (effects (font (size 0.85 0.85)) (hide yes)))
+(property "MPN" "ERJ2GE0R00X" (at 605.79 120.65 0) (effects (font (size 0.85 0.85)) (hide yes)))
 (pin "1" (uuid 70806754-c6f8-544b-a28f-3f731f56b154))
 (pin "2" (uuid 9b096ce2-2e9f-51a5-9836-19aba972de78))
 (instances (project "the1darkj-whoop-aio" (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6/4d8fcab8-5cc4-507f-b7ef-93c321cc59f5" (reference "R7460") (unit 1)))))
@@ -1805,6 +1935,11 @@
 (global_label "VBAT" (shape passive) (at 588.01 120.65 0) (effects (font (size 0.78 0.78)) (justify right bottom)) (uuid 6a60f987-ce8c-5de2-9f9f-9668abab2b4b))
 (wire (pts (xy 618.49 120.65) (xy 623.57 120.65)) (stroke (width 0) (type default)) (uuid 03e97473-8fa3-5d76-8a2f-45bc569a474e))
 (global_label "E4_VDD" (shape passive) (at 623.57 120.65 0) (effects (font (size 0.78 0.78)) (justify left bottom)) (uuid 4866c677-7a82-5e9d-b6fe-abed562051e7))
+(symbol (lib_id "power:PWR_FLAG") (at 623.57 120.65 0) (unit 1) (in_bom no) (on_board no) (dnp no) (uuid 87f0a59a-1e4c-5cb8-96c1-b921c31b81fb)
+(property "Reference" "#FLG7460" (at 623.57 120.65 0) (effects (font (size 1 1)) (hide yes)))
+(property "Value" "PWR_FLAG" (at 623.57 120.65 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid 956ee481-6b11-5a2f-89ee-35fbb11acccd))
+(instances (project "the1darkj-whoop-aio" (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6/4d8fcab8-5cc4-507f-b7ef-93c321cc59f5" (reference "#FLG7460") (unit 1)))))
 (symbol (lib_id "The1DarkJ_ESC4:C") (at 605.79 133.35 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid fddce3e1-b2a0-5983-b90b-3e0124a2d683)
 (property "Reference" "C7460" (at 605.79 128.26999999999998 0) (effects (font (size 0.85 0.85)) ))
 (property "Value" "4.7uF 10V X7R" (at 605.79 130.80999999999997 0) (effects (font (size 0.85 0.85)) ))

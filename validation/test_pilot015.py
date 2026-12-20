@@ -54,7 +54,7 @@ class Pilot(unittest.TestCase):
             # The historical pilot, flight-land and grid patches each apply
             # only to the sheets recorded by their exact migration fixture.
             expected = original
-            for change in ('015pilot', '016flight', '003grid'):
+            for change in ('015pilot', '016flight', '003grid', '015sources'):
                 expected = _migrate_sheet(name, expected, change)
             self.assertEqual(expected, (ROOT / path).read_text().encode())
         with self.assertRaises(AssertionError):
@@ -92,6 +92,7 @@ class Pilot(unittest.TestCase):
                        f'integrated/revb0/flightland016/The1DarkJ_B0_Flight016.pretty/{new_land}.kicad_mod,{mpn},NO')
             self.assertEqual(expected.splitlines().count(old_row), 1)
             expected = expected.replace(old_row, new_row)
+        expected = _migrate_sheet(Path(path).name, expected.encode(), '015sources').decode()
         aon_row = ('17-ai-aon-supply.kicad_sch,U1701,{part},the1darkj-B0-AON:{land},'
                    '1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/aon013/the1darkj-B0-AON.pretty/'
                    '{land}.kicad_mod,{part},NO')
