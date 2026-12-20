@@ -106,6 +106,17 @@ def apply(raw, name):
     elif name == '03-flight-imu.kicad_sch':
         raw = remove_external_fc_flag(raw, '#FLG01', '+3V3_FC')
         raw = remove_external_fc_flag(raw, '#FLG04', 'GND')
+        raw = remove_external_fc_flag(raw, '#FLG03', '+3V3_IMU')
+        old_label = '(global_label "+3V3_IMU" '
+        if raw.count(old_label) != 6:
+            raise ValueError('Review both IMU supplies, three bypasses and the CS pull-up')
+        raw = raw.replace(old_label, '(global_label "+3V3_FC" ')
+        old_note = ('EXTERNAL INPUTS: regulated +3V3_FC / +3V3_IMU and scaled BAT_ADC / CURR_ADC. '
+                    'Power flags declare these inputs; no regulators or current sensor are present here.')
+        if raw.count(old_note) != 1:
+            raise ValueError('Review FC supply annotation')
+        raw = raw.replace(old_note, 'U610 supplies +3V3_FC to the flight MCU and gyro VDD/VDDIO. '
+                          'R101 feeds MCU VDDA. BAT_ADC and CURR_ADC are scaled inputs.')
     elif name == '05-camera-tap.kicad_sch':
         raw = decoder_reset_bias(raw)
     return raw

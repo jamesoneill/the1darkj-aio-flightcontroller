@@ -24,6 +24,10 @@ def after_power003_pads(expected):
     if 'U101' in result:
         assert result['U101']['45'] == 'VIDEO_EN', 'unexpected historical PB8 net'
         result['U101']['45'] = 'FC_VIDEO_DISABLE'
+    if 'U102' in result:
+        for pin in ('5', '8'):
+            assert result['U102'][pin] == '+3V3_IMU', 'unexpected historical gyro supply'
+            result['U102'][pin] = '+3V3_FC'
     if 'U1701' in result:
         before = {'1': '1V8_AI_AON', '2': 'GND', '3': 'AI_AON_EN', '4': 'AI_PRIMARY_VIN', '5': 'GND'}
         assert result['U1701'] == before, 'unexpected historical ST regulator pinout'
@@ -33,7 +37,7 @@ def after_power003_pads(expected):
 
 def after_power003_sheet(name, expected):
     for issue in ('003', '017', '015pilot', '015', '015clock', '016tap', '016flight',
-                  '016aon', '003grid', '015sources', '016flash'):
+                  '016aon', '003grid', '015sources', '016flash', '003gyro'):
         expected = _migrate_sheet(name, expected, issue)
     return expected
 

@@ -18,7 +18,7 @@ class Parts(unittest.TestCase):
 
     def test_statuses_are_not_interchangeable(self):
         self.assertEqual(Counter(map(a.population, self.inv.values())),
-                         {"fitted": 501, "dnp": 24, "unfitted_other": 8, "off_board": 12})
+                         {"fitted": 501, "dnp": 24, "unfitted_other": 8, "off_board": 11})
         for key, val in (("dnp", "1"), ("quantity_four_boards", "1"), ("on_board", "0")):
             with self.assertRaises(ValueError):
                 a.population({**self.inv["U101"], key: val})

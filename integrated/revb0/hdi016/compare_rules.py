@@ -80,10 +80,10 @@ def main():
             return errors,n,sorted(x['key'] for x in data['ignored_checks'])
 
         before,n,ignored=run('parent',PARENT.read_text(),None)
-        need(n==406 and not before and len(ignored)==5,'Unexpected issue 15 parent')
+        need(n==407 and not before and len(ignored)==5,'Unexpected issue 15 parent')
         target.with_suffix('.kicad_pro').write_text(json.dumps(project,indent=2)+'\n')
         after,n,kept=run('hdi',board,rules)
-        need(n==404 and kept==ignored and before==after,'HDI regression or hidden finding')
+        need(n==405 and kept==ignored and before==after,'HDI regression or hidden finding')
         print('Both boards clear the default U1701 spacing check with no copper violations.')
 
         def test(name,text,custom,wanted):
@@ -92,7 +92,7 @@ def main():
             counts=Counter()
             for row,mult in added.items():
                 counts[row[0]]+=mult
-            need(not (after-errors) and counts==Counter(wanted) and held==ignored and n==404,
+            need(not (after-errors) and counts==Counter(wanted) and held==ignored and n==405,
                  name+' unchecked change '+str(counts))
             return added
         # Shift only LP5907 IN toward its adjacent GND pin: a 0.15-mm gap

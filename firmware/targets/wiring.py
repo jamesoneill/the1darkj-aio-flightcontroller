@@ -1,4 +1,4 @@
-"""Check the exact Rev B0 PMW, downward ToF, pilot-video, decoder and prototype NOR signal groups in KiCad XML."""
+"""Check the exact Rev B0 gyro supply, PMW, downward ToF, pilot-video, decoder and prototype NOR signal groups in KiCad XML."""
 from copy import deepcopy
 import csv
 from pathlib import Path
@@ -57,7 +57,15 @@ SIGNALS = {
     "VIDEO_GATE": "Q620.1 R623.2 R624.1",
 }
 RAILS = {"R622.1": "VBAT", "Q620.2": "GND", "R105.2": "GND", "R624.2": "GND"}
+# Trace the gyro supply all the way to the battery-enabled FC regulator.
 RAILS.update({
+    "U610.1": "VBAT", "U610.10": "VBAT", "U610.3": "GND", "U610.8": "GND",
+    "U610.6": "+3V3_FC", "R610.1": "+3V3_FC", "R610.2": "FC_FB",
+    "U610.4": "FC_FB", "R611.1": "FC_FB", "R611.2": "GND",
+    "U102.5": "+3V3_FC", "U102.8": "+3V3_FC", "U102.6": "GND",
+    "C201.1": "+3V3_FC", "C202.1": "+3V3_FC", "C203.1": "+3V3_FC",
+    "C201.2": "GND", "C202.2": "GND", "C203.2": "GND",
+    "R201.1": "+3V3_FC", "R201.2": "GYRO_CS_N",
     "U321.8": "3V3_AI_AUX", "U321.4": "GND",
     "R324.2": "3V3_AI_AUX", "R325.2": "3V3_AI_AUX", "R326.2": "3V3_AI_AUX",
     "C324.1": "3V3_AI_AUX", "C324.2": "GND", "C325.1": "3V3_AI_AUX", "C325.2": "GND",
@@ -91,10 +99,15 @@ DECODER = {
     "C313": "100nF", "U304": "74AUP1G125GW", "R307": "100k", "R308": "10k", "R310": "10k",
     "R311": "10k", "R312": "2.2k", "R313": "2.2k",
 }
+GYRO_SUPPLY = {"U102": "ICM-42688-P", "U610": "TPS63802DLAR", "R610": "511k 1%",
+               "R611": "91k 1%", "C201": "100nF", "C202": "2.2uF X7R",
+               "C203": "10nF X7R", "R201": "47k"}
 BALLS = {"N13": "PB12", "N15": "PB10", "N14": "PB11", "A14": "PE0", "K3": "PF5", "L4": "PF3"}
 BALLS.update({"P13": "PA6", "E12": "PB7", "K1": "PF4", "L14": "PB4(NJTRST)"})
 BALLS.update({"D14": "PN1", "H15": "PN2", "K15": "PN3", "E14": "PN4", "F15": "PN5", "G15": "PN6"})
 ROLES = [
+    ("U610","6","VOUT_6","power_out"), ("U102","5","VDDIO_5","power_in"),
+    ("U102","8","VDD_8","power_in"), ("U102","6","GND_6","power_in"),
     ("U321", "1", "CS_N_1", "input"), ("U321", "6", "CLK_6", "input"),
     ("U321", "5", "IO0_5", "bidirectional"), ("U321", "2", "IO1_2", "bidirectional"),
     ("U321", "3", "IO2_3", "bidirectional"), ("U321", "7", "IO3_7", "bidirectional"),
@@ -172,7 +185,7 @@ def check_groups(tree):
         if not ref or ref in parts:
             raise ValueError("Missing or duplicated component")
         parts[ref] = part
-    for ref in (*DNP, "R622", "R105", "U101", "U620", *DECODER):
+    for ref in (*DNP, "R622", "R105", "U101", "U620", *DECODER, *GYRO_SUPPLY):
         part = parts.get(ref)
         if part is None or part.find("property[@name='exclude_from_board']") is not None:
             raise ValueError("Missing fitted or option component " + ref)
@@ -180,7 +193,7 @@ def check_groups(tree):
             tags = part.findall(f"property[@name='{flag}']")
             if len(tags) != int(ref in DNP) or any(t.get("value") is not None for t in tags):
                 raise ValueError("Assembly state changed for " + ref)
-    for ref, value in (*DECODER.items(), ("R906", "0R 3V3 CAM OPTION / DNP"),
+    for ref, value in (*GYRO_SUPPLY.items(), *DECODER.items(), ("R906", "0R 3V3 CAM OPTION / DNP"),
                        ("R622", "100k EN pullup; VIDEO ON default"), ("R105", "100k"),
                        ("U620", "TPS61023DRLR"), ("U101", "AT32F435CGU7")):
         if [v.text for v in parts[ref].findall("value")] != [value]:

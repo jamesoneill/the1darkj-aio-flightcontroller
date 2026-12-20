@@ -99,3 +99,9 @@ component mass is unmeasured. A low BOOT0 has no intentional supply-to-ground
 resistor path; if externally driven high, the candidate 10 kΩ draws about
 0.33 mA at 3.3 V. No board/endurance improvement is claimed. All BGA escape,
 regulator capacity, camera isolation and physical tests remain release gates.
+
+## Flight gyro supply
+
+The integrated gyro supply now comes from the same regulated rail as the flight MCU. U610 (TPS63802DLAR) has VIN and EN on VBAT. With the nominal 500 mV feedback reference and the fitted 511 kΩ / 91 kΩ divider, its setpoint is 3.308 V. U102 VDDIO pin 5 and VDD pin 8, their 10 nF and 100 nF / 2.2 µF bypasses, and the 47 kΩ chip-select pull-up all connect to U610 VOUT pin 6. The rail is independent of the AI controls. No new components are required. TDK specifies 1.71–3.6 V for both rails. Measure the voltage, ripple and startup under battery sag and motor and AI load steps on the first article. [TDK ICM-42688-P, §§3.4 and 4.2](https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/ds-000347-icm-42688-p-v1.6.pdf#page=21) · [TI TPS63802, electrical characteristics and output setting](https://www.ti.com/lit/ds/symlink/tps63802.pdf)
+
+At the previous integration revision the six terminals shared an isolated rail, and its standalone power flag masked the missing source in ERC. The assembly generator removes that flag and its stub. The native wiring audit verifies the physical driver, fitted divider, both gyro power inputs, the bypass capacitors and their returns. The separate analogue supply to U101 VDDA still passes through R101. Native ERC retains ten independent errors. The corrected routing study reports one additional open for the real supply connection. The PCB needs local low-inductance bypass loops and a connection back to the FC regulator.
