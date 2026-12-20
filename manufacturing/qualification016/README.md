@@ -26,9 +26,9 @@ The [candidate land pattern](../../integrated/revb0/tap016/The1DarkJ_B0_Tap016.p
 
 ## Exposed ground pads
 
-[Artery AT32F435/437 V2.12, QFN48 pinout](https://www.arterychip.com/download/DS/DS_AT32F435_437_V2.12_EN.pdf) identifies the centre pad as pin 49. The [flight sheet](../../hardware/rev-b0/sheets/03-flight-imu.kicad_sch) assigns it to ground with VSS pin 47. [ST LD39020 DS9956, page 3, Table 1](https://www.st.com/resource/en/datasheet/ld39020.pdf#page=3) requires its thermal pad on PCB ground. The [AON sheet](../../hardware/rev-b0/sheets/17-ai-aon-supply.kicad_sch) numbers that pad 5 in addition to GND pin 2.
+[Artery AT32F435/437 V2.12, QFN48 pinout](https://www.arterychip.com/download/DS/DS_AT32F435_437_V2.12_EN.pdf) identifies the centre pad as pin 49. The [flight sheet](../../hardware/rev-b0/sheets/03-flight-imu.kicad_sch) assigns it to ground with VSS pin 47. U1701 in the SOT-23 DBV package has a single ground, pin 2. Pin 4 has no internal connection and pin 5 is the regulator output. [AON package review](../../integrated/revb0/aon013/REVIEW016.md)
 
-The report requires U101.47, U101.49, U1701.2 and U1701.5 on the single native GND net with matching functions, electrical types and local numbered lands. The nominal 48 versus 49 and four versus five differences remain visible for assembly review. Native XML and library numbers establish the intended connections only. Check actual ground copper, return continuity, exposed-pad geometry, mask registration, stencil apertures, solder coverage and thermal performance independently on the final board.
+The report requires U101.47, U101.49 and U1701.2 on the single native GND net with matching functions, electrical types and local numbered lands. The 48 perimeter leads and 49th exposed pad of U101 remain visible for assembly review. Native XML and library numbers establish the intended connections only. Check actual ground copper, return continuity, exposed-pad geometry, mask registration, stencil apertures, solder coverage and thermal performance independently on the final board.
 
 ## Review order
 

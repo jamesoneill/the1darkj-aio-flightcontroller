@@ -21,7 +21,7 @@ BOARD = PREFIX.with_suffix('.kicad_pcb')
 PROJECT = PREFIX.with_suffix('.kicad_pro')
 RULES = PREFIX.with_suffix('.kicad_dru')
 REPORT = ROOT/'validation/b0-hdi-escape.json'
-PARENT = '45552fd78592c40af2f34329830dbba2339e2f67e4dccd3b9c4a38463b13dad4'
+PARENT = '368e517ccbc83ada61d625d238bb7e30d8dad7e61683cc524810ebe6e5ca3af3'
 CLK, OE = 'CAM_PCLK','CAM_CLK_DISABLE'
 SPAN = ['F.Cu','In1.Cu']
 

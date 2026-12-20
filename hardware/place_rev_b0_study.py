@@ -349,6 +349,10 @@ def embedded_part(ref, r, x, y, side, raw, ns, instance, angle=0):
    # Legacy library text must become an actual board instance reference/value.
    label='Reference' if d[1]=='reference' else 'Value'; value=ref if label=='Reference' else r['value']
    b=re.sub(r'^\(fp_text\s+(?:reference|value)\s+"(?:\\.|[^"\\])*"',lambda m:'(property '+Q(label)+' '+Q(value),b,count=1)
+  # The larger DBV sits under C1701's old top legend. Keep its
+  # reference on the assembly layer, clear of U1701 EN and NC lands.
+  if ref=='C1701' and b.startswith('(property "Reference"'):
+   b=b.replace('"F.SilkS"','"F.Fab"')
   if tag=='pad':
    if angle:
     at=one(d,'at')

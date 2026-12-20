@@ -105,10 +105,9 @@ class Parts(unittest.TestCase):
           <node ref="U101" pin="47" pinfunction="VSS_47" pintype="power_in"/>
           <node ref="U101" pin="49" pinfunction="EPAD_49" pintype="power_in"/>
           <node ref="U1701" pin="2" pinfunction="GND_2" pintype="power_in"/>
-          <node ref="U1701" pin="5" pinfunction="EP_GND_5" pintype="passive"/>
           </net><net name="VBAT"/></nets></export>""")
         gnd, supply = native.findall("./nets/net")
-        self.assertEqual(len(a.ground_returns(native, self.inv)), 4)
+        self.assertEqual(len(a.ground_returns(native, self.inv)), 3)
         for node in list(gnd):
             gnd.remove(node)
             with self.assertRaises(ValueError):

@@ -499,7 +499,7 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 14-ai-uart-isolation.kicad_sch,U1401,TXU0202DCUR,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
 15-ai-smps-supply.kicad_sch,U1501,TPS6282618DMQR,the1darkj-B0-Power010:TI_DMQ0006A_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/the1darkj-B0-Power010.pretty/TI_DMQ0006A_DRAFT.kicad_mod,TPS6282618DMQR,NO
 16-ai-main-supply.kicad_sch,U1601,TPS63802DLAR,the1darkj-B0-Primary011:TI_DLA0010A_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/primary011/the1darkj-B0-Primary011.pretty/TI_DLA0010A_DRAFT.kicad_mod,TPS63802DLAR,NO
-17-ai-aon-supply.kicad_sch,U1701,LD39020ADTPU18R,the1darkj-B0-AON:ST_DFN4_1x1_LD39020_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/aon013/the1darkj-B0-AON.pretty/ST_DFN4_1x1_LD39020_DRAFT.kicad_mod,LD39020ADTPU18R,NO
+17-ai-aon-supply.kicad_sch,U1701,LP5907MFX-1.8/NOPB,the1darkj-B0-AON:TI_DBV0005A_LP5907_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/aon013/the1darkj-B0-AON.pretty/TI_DBV0005A_LP5907_DRAFT.kicad_mod,LP5907MFX-1.8/NOPB,NO
 18-ai-discharge-monitor.kicad_sch,U1801,TLV6700DDCR,The1DarkJ_B0_Discharge:TI_DDC0006A_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/discharge014/The1DarkJ_B0_Discharge.pretty/TI_DDC0006A_DRAFT.kicad_mod,TLV6700DDCR,NO
 19-ai-primary-monitor.kicad_sch,U1901,TPS3808G33DBVR,The1DarkJ_B0_Valid:TI_DBV0006A_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/valid015/The1DarkJ_B0_Valid.pretty/TI_DBV0006A_DRAFT.kicad_mod,TPS3808G33DBVR,NO
 19-ai-primary-monitor.kicad_sch,U1902,TPS3808G33DBVR,The1DarkJ_B0_Valid:TI_DBV0006A_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/valid015/The1DarkJ_B0_Valid.pretty/TI_DBV0006A_DRAFT.kicad_mod,TPS3808G33DBVR,NO

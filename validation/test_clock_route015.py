@@ -54,11 +54,11 @@ class ClockStudy(unittest.TestCase):
         for tag in ['via','arc','zone']:
             self.assertFalse(children(board,tag))
         nets = {n[1]:n[2] for n in children(board,'net')}
-        self.assertEqual(len(nets),260)
+        self.assertEqual(len(nets),261)
         tracks = [one(seg,'net')[1] for seg in children(board,'segment')]
         self.assertEqual({nets[i] for i in tracks},route['ALLOWED'])
         self.assertEqual(len({one(seg,'uuid')[1] for seg in children(board,'segment')}),43)
-        self.assertEqual(sum(n.startswith('unconnected-') for n in nets.values()),96)
+        self.assertEqual(sum(n.startswith('unconnected-') for n in nets.values()),97)
 
     def test_bound_part_and_fields(self):
         tree = parse(route['PCB'].read_text())

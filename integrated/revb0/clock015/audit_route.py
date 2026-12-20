@@ -125,7 +125,7 @@ def preserved(old, new, schema):
         u = restored
         check(normalized(u) == normalized(v), 'pad or net changed '+ref)
         renamed += sum((u-v).values())
-    check(len(migrated) == 96, 'expected exactly 96 singleton no-connect names')
+    check(len(migrated) == 97, 'expected exactly 97 singleton no-connect names')
     print(f'Native XML matches {numbered} numbered pads including {len(migrated)} '
           f'formerly blank no-connects, 14 unnumbered pads remain blank, {loaded} MPNs '
           f'and {blank} empty MPN fields.')
@@ -169,8 +169,8 @@ def islands(board):
     check(all(t.GetClass() == 'PCB_TRACK' and t.GetLayer() == k.F_Cu and
               t.GetWidth() == 200000 and t.GetLength() > 0 for t in tracks),
           'unexpected segment properties')
-    check(con.GetUnconnectedCount(False) == 407, 'revisit expected opens')
-    print('43 F.Cu segments at 0.20 mm, zero vias, 407 open connections.')
+    check(con.GetUnconnectedCount(False) == 406, 'revisit expected opens')
+    print('43 F.Cu segments at 0.20 mm, zero vias, 406 open connections.')
     return pads
 
 

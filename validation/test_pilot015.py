@@ -92,6 +92,12 @@ class Pilot(unittest.TestCase):
                        f'integrated/revb0/flightland016/The1DarkJ_B0_Flight016.pretty/{new_land}.kicad_mod,{mpn},NO')
             self.assertEqual(expected.splitlines().count(old_row), 1)
             expected = expected.replace(old_row, new_row)
+        aon_row = ('17-ai-aon-supply.kicad_sch,U1701,{part},the1darkj-B0-AON:{land},'
+                   '1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/aon013/the1darkj-B0-AON.pretty/'
+                   '{land}.kicad_mod,{part},NO')
+        old_aon = aon_row.format(part='LD39020ADTPU18R', land='ST_DFN4_1x1_LD39020_DRAFT')
+        self.assertEqual(expected.splitlines().count(old_aon), 1)
+        expected = expected.replace(old_aon, aon_row.format(part='LP5907MFX-1.8/NOPB', land='TI_DBV0005A_LP5907_DRAFT'))
         self.assertEqual(expected.splitlines(), (ROOT / path).read_text().splitlines())
         with (ROOT / path).open(newline='') as f:
             items = {row['reference']: row for row in csv.DictReader(f)}
