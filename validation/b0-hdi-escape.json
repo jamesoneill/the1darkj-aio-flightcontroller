@@ -1,8 +1,8 @@
 {
   "status": "HDI STUDY / DO NOT FABRICATE",
   "release": false,
-  "base_sha256": "368e517ccbc83ada61d625d238bb7e30d8dad7e61683cc524810ebe6e5ca3af3",
-  "board_sha256": "71dd32a5bf32d43cc1ae171c686010ba319bfe094eaeb22e8f5eee5bcc0efa23",
+  "base_sha256": "85aee14f8b24e36ececef77ea29724d2de1e9da8e48bac0a329bf709d6a59f60",
+  "board_sha256": "38e7f33ee74ae9e83ff0056d81a70180e87875cebf2e22088dbf820cd908b2a4",
   "plan_sha256": "c9344d3985cd04d504aaaa2650a45f61b4f0453e3bb8fb2d793d702bc0be60b9",
   "profile_sha256": "d32603de3d7f80716f9b1855775604831ba16ef0d6018e1b97fe0c0c6ecc9fd9",
   "project_sha256": "264c3c3ad8e8fc209963e7e247ae2d7ed8710fdf031aea1cceddffa19b8a23c7",

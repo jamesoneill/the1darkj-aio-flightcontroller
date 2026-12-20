@@ -1,11 +1,11 @@
 {
   "status": "PARTIAL CLOCK STUDY / DO NOT FABRICATE",
-  "base_sha256": "c76f9a5ae7358017bd940b8e9bf72dfbdb6c666ab368c32f79b327189a91d792",
+  "base_sha256": "da254109887c25f41d2c91177d2e2095e04a88ce8b36a0c2b56a8e923f32e6f1",
   "plan_sha256": "18b3441021c39418624225bae5e58d5c73b78f9161d13599399429b583963b60",
-  "board_sha256": "368e517ccbc83ada61d625d238bb7e30d8dad7e61683cc524810ebe6e5ca3af3",
+  "board_sha256": "85aee14f8b24e36ececef77ea29724d2de1e9da8e48bac0a329bf709d6a59f60",
   "placed_electrical_footprints": 162,
   "all_on_board_symbols": 533,
-  "named_nets": 163,
+  "named_nets": 162,
   "tracks": 43,
   "vias": 0,
   "local_path_changes": {

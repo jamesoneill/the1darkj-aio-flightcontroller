@@ -43,7 +43,7 @@ class ClockStudy(unittest.TestCase):
     def test_draft_ancestry_and_copper(self):
         info = json.loads(route['REPORT'].read_text())
         self.assertFalse(info['release'])
-        self.assertEqual((162,533,163,43,0), tuple(info[key] for key in (
+        self.assertEqual((162,533,162,43,0), tuple(info[key] for key in (
             'placed_electrical_footprints','all_on_board_symbols','named_nets','tracks','vias')))
         self.assertEqual(info['base_sha256'],digest(FOLDER/'DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb'))
         self.assertEqual(info['plan_sha256'],digest(route['PLAN']))
@@ -54,7 +54,7 @@ class ClockStudy(unittest.TestCase):
         for tag in ['via','arc','zone']:
             self.assertFalse(children(board,tag))
         nets = {n[1]:n[2] for n in children(board,'net')}
-        self.assertEqual(len(nets),261)
+        self.assertEqual(len(nets),260)
         tracks = [one(seg,'net')[1] for seg in children(board,'segment')]
         self.assertEqual({nets[i] for i in tracks},route['ALLOWED'])
         self.assertEqual(len({one(seg,'uuid')[1] for seg in children(board,'segment')}),43)

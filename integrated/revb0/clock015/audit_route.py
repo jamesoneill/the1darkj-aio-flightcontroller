@@ -169,8 +169,8 @@ def islands(board):
     check(all(t.GetClass() == 'PCB_TRACK' and t.GetLayer() == k.F_Cu and
               t.GetWidth() == 200000 and t.GetLength() > 0 for t in tracks),
           'unexpected segment properties')
-    check(con.GetUnconnectedCount(False) == 406, 'revisit expected opens')
-    print('43 F.Cu segments at 0.20 mm, zero vias, 406 open connections.')
+    check(con.GetUnconnectedCount(False) == 407, 'revisit expected opens')
+    print('43 F.Cu segments at 0.20 mm, zero vias, 407 open connections.')
     return pads
 
 

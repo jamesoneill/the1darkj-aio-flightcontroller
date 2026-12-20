@@ -27,8 +27,8 @@ This project brings flight control, four ESCs, radio, navigation and a vision co
 
 | Open | What it contains |
 |---|---|
-| [Root schematic](hardware/rev-b0/the1darkj-whoop-aio.kicad_sch) | 30 child sheets and 545 symbol instances, including 11 power flags |
-| [Placement study](hardware/rev-b0/DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb) | 158 of 533 on-board symbols placed, 163 named nets and no routing |
+| [Root schematic](hardware/rev-b0/the1darkj-whoop-aio.kicad_sch) | 30 child sheets and 544 symbol instances, including 10 power flags |
+| [Placement study](hardware/rev-b0/DRAFT-placement-study-NOT-FOR-FABRICATION.kicad_pcb) | 158 of 533 on-board symbols placed, 162 named nets and no routing |
 | [Candidate inventory](manufacturing/b0-component-inventory-DRAFT.csv) | 501 provisional fitted entries. The inventory carries no purchasing approval. |
 | [Companion power and standby](docs/AI-DECODER-STANDBY-038.md) | Decoder standby latency, missing controls and shutdown limits |
 | [Import and native checks](validation/import-038/) | Source provenance, regression logs, ERC and placement DRC failures |
@@ -40,9 +40,9 @@ This project brings flight control, four ESCs, radio, navigation and a vision co
 | Review | Result |
 |---|---|
 | Fabrication process | JLCPCB catalog stack JLCH06081HN1-1078 uses six layers, single-stage HDI and a 0.79 ± 0.10 mm finished thickness. U101 and U1501 have 51 lands below JLCPCB's published general 0.25 mm SMD minimum. Board-specific DFM and stack acceptance are open. [Stack and pad screen](integrated/revb0/hdi016/PROCESS.md) |
-| Schematic | Native ERC fell from 16 to 10 errors. Seven supply findings depend on missing AI control drivers, one concerns the current-limited control reservoir, and two concern the grounded status pins of ideal diodes. KiCad reports 65 warnings. [Power paths and manufacturer guidance](integrated/revb0/rails015/README.md) |
+| Schematic | The flight gyro now takes power from the always-on FC regulator. Native ERC reports 10 errors, down from 16. Seven supply findings depend on missing AI control drivers, one concerns the current-limited control reservoir, and two concern the grounded status pins of ideal diodes. KiCad reports 65 warnings. [Power paths and manufacturer guidance](integrated/revb0/rails015/README.md) |
 | U1701 | TI's 1.8 V LP5907 in SOT-23-5 replaces the ST DFN. The minimum pad gap rises from 0.1195 to 0.350 mm. Its supply and shutdown transients, full-frame height and effective capacitance still need qualification. [Regulator and land review](integrated/revb0/aon013/REVIEW016.md) |
-| Routing | The cumulative board has 373 unconnected items, down from 405 on the earlier HDI study. It has zero copper-rule errors and 217 schematic-parity findings. [Current board and native checks](hardware/routing017/) |
+| Routing | The cumulative board has 374 unconnected items. Correcting the formerly isolated gyro rail exposes one additional supply connection to route. It has zero copper-rule errors and 217 schematic-parity findings. [Current board and native checks](hardware/routing017/) |
 | Parts and firmware | The camera switch has a sourced candidate footprint. The AI power-sequencing model rejects conflicting rail feedback, and the motor-disabled range diagnostic rejects repeated readings. The fitted BOM and board-specific firmware still require qualification. [Component review](manufacturing/qualification016/README.md) |
 
 The next physical milestone is an independently reviewed board and assembly process suitable for P1-001. Pilot takeover, failsafe, pilot video with AI off, power and thermal limits, and flight performance still need first-article measurements. [First-article acceptance record](manufacturing/handoff/P1-001-first-article.md)

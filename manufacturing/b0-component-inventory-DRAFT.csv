@@ -1,6 +1,5 @@
 sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,dnp,footprint_check,footprint_path,candidate_mpn,production_approved
 03-flight-imu.kicad_sch,#FLG02,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
-03-flight-imu.kicad_sch,#FLG03,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
 11-gnss.kicad_sch,#FLG1101,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
 04-flow-tof.kicad_sch,#FLG501,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
 01-battery-reservoir.kicad_sch,#FLG601,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
