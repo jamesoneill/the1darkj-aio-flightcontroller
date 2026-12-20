@@ -1,9 +1,15 @@
 sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,dnp,footprint_check,footprint_path,candidate_mpn,production_approved
 03-flight-imu.kicad_sch,#FLG02,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
 03-flight-imu.kicad_sch,#FLG03,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
+11-gnss.kicad_sch,#FLG1101,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
 04-flow-tof.kicad_sch,#FLG501,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
 01-battery-reservoir.kicad_sch,#FLG601,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
 01-battery-reservoir.kicad_sch,#FLG602,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
+02-regulated-power.kicad_sch,#FLG630,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
+07-four-esc.kicad_sch,#FLG7160,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
+07-four-esc.kicad_sch,#FLG7260,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
+07-four-esc.kicad_sch,#FLG7360,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
+07-four-esc.kicad_sch,#FLG7460,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
 10-elrs-rf.kicad_sch,C1002,2.2u,Capacitor_SMD:C_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod,,NO
 10-elrs-rf.kicad_sch,C1003,10n,Capacitor_SMD:C_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod,,NO
 10-elrs-rf.kicad_sch,C1004,"470n, 10V",Capacitor_SMD:C_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod,,NO
@@ -192,11 +198,11 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 09-analogue-video.kicad_sch,C903,10uF local camera / DNP,Capacitor_SMD:C_0603_1608Metric,1,0,0,1,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod,,NO
 09-analogue-video.kicad_sch,C904,100nF local camera / DNP,Capacitor_SMD:C_0402_1005Metric,1,0,0,1,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod,,NO
 10-elrs-rf.kicad_sch,D1001,LED,LED_SMD:LED_0603_1608Metric,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
-11-gnss.kicad_sch,FB1101,GNSS VCC ferrite low DCR,Inductor_SMD:L_0805_2012Metric,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
+11-gnss.kicad_sch,FB1101,220R at 100MHz; 45mR max DCR,Inductor_SMD:L_0805_2012Metric,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,BLM21PG221SN1D,NO
 13-ai-n657-bga.kicad_sch,FB1301,EMI bead (PMU),DRAFT:RF_BEAD,1,1,4,0,DRAFT_LAND_PATTERN,,,NO
 13-ai-n657-bga.kicad_sch,FB1302,EMI bead (analogue 1V8),DRAFT:RF_BEAD,1,1,4,0,DRAFT_LAND_PATTERN,,,NO
 02-regulated-power.kicad_sch,FB620,"Power ferrite >=1A, impedance TBD",Inductor_SMD:L_0805_2012Metric,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
-02-regulated-power.kicad_sch,FB630,3V3 video bead 1A / DCR TBD,Inductor_SMD:L_0805_2012Metric,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
+02-regulated-power.kicad_sch,FB630,220R at 100MHz; 45mR max DCR,Inductor_SMD:L_0805_2012Metric,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,BLM21PG221SN1D,NO
 09-analogue-video.kicad_sch,FB903,3V3 camera ferrite OPTIONAL DNP,Inductor_SMD:L_0805_2012Metric,1,0,0,1,MISSING_BUNDLED_GEOMETRY,,,NO
 04-flow-tof.kicad_sch,IF1,FC interface — not a fitted part,,0,0,0,0,NOT_APPLICABLE,,,NO
 10-elrs-rf.kicad_sch,J1001,Conn_Coaxial,Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
@@ -372,7 +378,7 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 07-four-esc.kicad_sch,R7124,100k NMOS gate pulldown,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,100k NMOS gate pulldown,NO
 07-four-esc.kicad_sch,R7125,33k BEMF series,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,33k BEMF series,NO
 07-four-esc.kicad_sch,R7126,10k BEMF return,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,10k BEMF return,NO
-07-four-esc.kicad_sch,R7160,0R VDD link,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,0R,NO
+07-four-esc.kicad_sch,R7160,0R VDD link,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,ERJ2GE0R00X,NO
 07-four-esc.kicad_sch,R7161,100R DShot,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,100R DShot,NO
 07-four-esc.kicad_sch,R7190,33k neutral top,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,33k neutral top,NO
 07-four-esc.kicad_sch,R7191,10k neutral bottom,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,10k neutral bottom,NO
@@ -394,7 +400,7 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 07-four-esc.kicad_sch,R7224,100k NMOS gate pulldown,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,100k NMOS gate pulldown,NO
 07-four-esc.kicad_sch,R7225,33k BEMF series,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,33k BEMF series,NO
 07-four-esc.kicad_sch,R7226,10k BEMF return,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,10k BEMF return,NO
-07-four-esc.kicad_sch,R7260,0R VDD link,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,0R,NO
+07-four-esc.kicad_sch,R7260,0R VDD link,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,ERJ2GE0R00X,NO
 07-four-esc.kicad_sch,R7261,100R DShot,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,100R DShot,NO
 07-four-esc.kicad_sch,R7290,33k neutral top,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,33k neutral top,NO
 07-four-esc.kicad_sch,R7291,10k neutral bottom,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,10k neutral bottom,NO
@@ -416,7 +422,7 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 07-four-esc.kicad_sch,R7324,100k NMOS gate pulldown,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,100k NMOS gate pulldown,NO
 07-four-esc.kicad_sch,R7325,33k BEMF series,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,33k BEMF series,NO
 07-four-esc.kicad_sch,R7326,10k BEMF return,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,10k BEMF return,NO
-07-four-esc.kicad_sch,R7360,0R VDD link,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,0R,NO
+07-four-esc.kicad_sch,R7360,0R VDD link,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,ERJ2GE0R00X,NO
 07-four-esc.kicad_sch,R7361,100R DShot,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,100R DShot,NO
 07-four-esc.kicad_sch,R7390,33k neutral top,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,33k neutral top,NO
 07-four-esc.kicad_sch,R7391,10k neutral bottom,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,10k neutral bottom,NO
@@ -438,7 +444,7 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 07-four-esc.kicad_sch,R7424,100k NMOS gate pulldown,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,100k NMOS gate pulldown,NO
 07-four-esc.kicad_sch,R7425,33k BEMF series,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,33k BEMF series,NO
 07-four-esc.kicad_sch,R7426,10k BEMF return,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,10k BEMF return,NO
-07-four-esc.kicad_sch,R7460,0R VDD link,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,0R,NO
+07-four-esc.kicad_sch,R7460,0R VDD link,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,ERJ2GE0R00X,NO
 07-four-esc.kicad_sch,R7461,100R DShot,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,100R DShot,NO
 07-four-esc.kicad_sch,R7490,33k neutral top,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,33k neutral top,NO
 07-four-esc.kicad_sch,R7491,10k neutral bottom,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,10k neutral bottom,NO

@@ -84,7 +84,7 @@ DECODER = {
     "R305": "37.4R 1%", "R306": "37.4R 1%", "R309": "10k BOOT1",
     "R314": "10k I2C=0x5C", "R316": "0R / filter option", "R317": "0R / filter option",
     "C301": "100nF", "C302": "100nF", "C303": "100nF", "U301": "THS7314D",
-    "FB630": "3V3 video bead 1A / DCR TBD", "R901": "0R VIDEO BYPASS",
+    "FB630": "220R at 100MHz; 45mR max DCR", "R901": "0R VIDEO BYPASS",
     "J901": "FPV CAM 3 pads", "J902": "ANALOG VTX 4 pads",
     "R905": "0R 5V CAM DEFAULT / FIT",
     "U1301": "STM32N657Z0H3Q", "U302": "TMUX1072RUTR", "U303": "TVP5150AM1IPBS",

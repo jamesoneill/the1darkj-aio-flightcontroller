@@ -8,6 +8,7 @@ R=Path(__file__).resolve().parents[1]; I=R/'integrated'; O=R/'hardware/rev-b0'; 
 sys.path.insert(0,str(I)); from sexpr_audit import parse,children,one,audit
 from pin_connect_audit import audit as pins
 from revb0.clock015.buffer import apply as clock_buffer, LIB as CLOCK_LIB
+from revb0.rails015.passives import apply as passive_sources
 from revb0.pilot015 import apply as isolate_pilot
 from revb0.aux_rail_overlay import apply as aux_overlay
 from revb0.erc_boundary_overlay import apply as erc_boundary_overlay
@@ -78,6 +79,7 @@ for idx,f in enumerate(files):
  raw=erc_boundary_overlay(raw,name)
  raw=isolate_pilot(raw,name)
  raw=clock_buffer(raw,name)
+ raw=passive_sources(raw,name,I,blocks,uid)
  if name == '03-flight-imu.kicad_sch':
   flight_parts = (
    ('U101', 'AT32F435CGU7', 'AIO_FC:AT32F435CGU7_QFN48_6x6_P0.4_EP3.17',
