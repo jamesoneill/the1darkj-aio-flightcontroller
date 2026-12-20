@@ -54,7 +54,7 @@ class Pilot(unittest.TestCase):
             # The historical pilot, flight-land and grid patches each apply
             # only to the sheets recorded by their exact migration fixture.
             expected = original
-            for change in ('015pilot', '016flight', '003grid', '015sources'):
+            for change in ('015pilot', '016flight', '003grid', '015sources', '003gyro'):
                 expected = _migrate_sheet(name, expected, change)
             self.assertEqual(expected, (ROOT / path).read_text().encode())
         with self.assertRaises(AssertionError):
@@ -99,6 +99,7 @@ class Pilot(unittest.TestCase):
         old_aon = aon_row.format(part='LD39020ADTPU18R', land='ST_DFN4_1x1_LD39020_DRAFT')
         self.assertEqual(expected.splitlines().count(old_aon), 1)
         expected = expected.replace(old_aon, aon_row.format(part='LP5907MFX-1.8/NOPB', land='TI_DBV0005A_LP5907_DRAFT'))
+        expected = _migrate_sheet(Path(path).name, expected.encode(), '003gyro').decode()
         self.assertEqual(expected.splitlines(), (ROOT / path).read_text().splitlines())
         with (ROOT / path).open(newline='') as f:
             items = {row['reference']: row for row in csv.DictReader(f)}

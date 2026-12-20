@@ -173,9 +173,9 @@ def evaluate(parent, route):
         length = sum(hypot(t.GetStart().x-t.GetEnd().x,t.GetStart().y-t.GetEnd().y)
                      for t in added if t.GetNetname()==net)
         print(f'{net}: {length/1e6:.6f} mm added planar length, {", ".join(sorted(members))}')
-    require(parent.GetConnectivity().GetUnconnectedCount(False)==406 and
-            con.GetUnconnectedCount(False)==404, 'unexpected open items')
-    print('KiCad native opens 406 -> 404. No return plane, SI proof or fabrication approval.')
+    require(parent.GetConnectivity().GetUnconnectedCount(False)==407 and
+            con.GetUnconnectedCount(False)==405, 'unexpected open items')
+    print('KiCad native opens 407 -> 405. No return plane, SI proof or fabrication approval.')
 
 
 def main():

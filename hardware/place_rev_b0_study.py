@@ -320,7 +320,10 @@ for ref,(x,y,side) in loc.items():
  raw=(R/path).read_text(); d=parse(raw); pads={p[1] for p in children(d,'pad') if p[1]}; ns,errors,instance=maps
  if errors or set(ns)!=pads:skipped.append([ref,'pin mapping incomplete or pad set differs',errors,sorted(set(ns)^pads)]);continue
  selected.append((ref,r,x,y,side,raw,ns,instance))
-netids={n:i+1 for i,n in enumerate(sorted({n for *_,ns,instance in selected for n in ns.values() if n}))}
+active_nets = {n for *_, ns, instance in selected for n in ns.values() if n}
+# Keep previous board net numbers stable when retiring the unpowered IMU island.
+ordered_nets = sorted(active_nets | {'+3V3_IMU'})
+netids = {name: i for i, name in enumerate(ordered_nets, start=1) if name in active_nets}
 # Use original board outline and mounting holes. The board name and silk deliberately say DRAFT.
 base=(R/'mechanical/the1darkj-rev-a8-40mm-frame.kicad_pcb').read_text();base=base.rstrip()[:-1]
 base=base.replace('(47 "Dwgs.User" user) (48 "Cmts.User" user)','(40 "Dwgs.User" user) (41 "Cmts.User" user) (46 "B.CrtYd" user) (47 "F.CrtYd" user) (48 "B.Fab" user) (49 "F.Fab" user)')

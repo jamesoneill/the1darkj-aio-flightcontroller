@@ -34,8 +34,8 @@
     },
     {
       "sheet": "03-flight-imu.kicad_sch",
-      "symbol_instances": 30,
-      "pins": 113,
+      "symbol_instances": 29,
+      "pins": 112,
       "geometry_conflicts": {},
       "no_connect_conflicts": [],
       "unconnected_pins": 0,
@@ -303,8 +303,8 @@
       "mirrored_skipped": []
     }
   ],
-  "symbol_instances": 545,
-  "unique_references": 545,
+  "symbol_instances": 544,
+  "unique_references": 544,
   "on_board": 533,
   "fitted_bom": 501,
   "footprint_status": {
@@ -691,7 +691,6 @@
     "+2V8_TOF": "04-flow-tof.kicad_sch",
     "+3V3_FC_A": "03-flight-imu.kicad_sch",
     "+3V3_GPS": "11-gnss.kicad_sch",
-    "+3V3_IMU": "03-flight-imu.kicad_sch",
     "+5V_VIDEO_RAW": "02-regulated-power.kicad_sch",
     "1V8_DEC_ANA": "05-camera-tap.kicad_sch",
     "1V8_DEC_PLL": "05-camera-tap.kicad_sch",

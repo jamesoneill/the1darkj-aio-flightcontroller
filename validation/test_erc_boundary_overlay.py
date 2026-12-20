@@ -29,16 +29,17 @@ class BoundaryOverlayTests(unittest.TestCase):
         for key in ('wire', 'global_label', 'no_connect'):
             self.assertEqual(children(parse(source), key), children(parse(result), key))
 
-    def test_only_redundant_fc_flags_and_their_stubs_are_removed(self):
+    def test_fc_external_flags_and_gyro_supply(self):
         source = (ROOT / 'integrated/03-flight-imu.kicad_sch').read_text()
         result = apply(source, '03-flight-imu.kicad_sch')
         before, after = refs(source), refs(result)
-        self.assertEqual({'#FLG01', '#FLG04'}, before.keys() - after.keys())
+        self.assertEqual({'#FLG01', '#FLG03', '#FLG04'}, before.keys() - after.keys())
         self.assertEqual(set(), after.keys() - before.keys())
         for ref in after:
             self.assertEqual(before[ref], after[ref], ref)
-        self.assertIn('#FLG02', after); self.assertIn('#FLG03', after)
-        self.assertEqual(2, len(children(parse(source), 'wire')) - len(children(parse(result), 'wire')))
+        self.assertIn('#FLG02', after)  # VDDA is fed through physical R101.
+        self.assertNotIn('"+3V3_IMU"', result)
+        self.assertEqual(3, len(children(parse(source), 'wire')) - len(children(parse(result), 'wire')))
 
     def test_boundary_rejects_a_fitted_host_driver(self):
         source = (ROOT / 'integrated/04-flow-tof.kicad_sch').read_text()
