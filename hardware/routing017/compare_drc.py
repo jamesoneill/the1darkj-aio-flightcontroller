@@ -57,8 +57,16 @@ def main(out):
     def local_marks(report):
         return markers([v for v in report['violations'] if any(
             refs.search(i['description']) for i in v['items'])])
-    if local_marks(placed) - local_marks(before):
-        raise ValueError(f'New local footprint or silk findings: {local_marks(placed) - local_marks(before)}')
+    # The two 0402 body strokes moved to F.Fab for the supplier's 0.15 mm
+    # pad-to-silk limit. The original library is unchanged. Preserve and
+    # report KiCad's one artwork-difference warning on the reviewed part.
+    moved_strokes = ('lib_footprint_mismatch', 'warning',
+                     "Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'",
+                     (('Footprint R1701', 112.75, 128.6),))
+    added = local_marks(placed) - local_marks(before)
+    if added != Counter({moved_strokes: 1}):
+        raise ValueError(f'Unexpected local footprint or silk findings: {added}')
+    print('R1701 reports a library mismatch for the two silkscreen strokes moved to F.Fab.')
     if markers(before['schematic_parity']) != markers(placed['schematic_parity']):
         raise ValueError('Placement changed schematic parity')
     if any(v['severity'] == 'error' for r in reports for v in r['violations']):
