@@ -1,7 +1,7 @@
-"""Exact, reviewable migrations of historical expectations for issues #3, #15 and #17.
+"""Exact, reviewable migrations of historical expectations for issues #3, #15, #16 and #17.
 
 Never apply these helpers to the current board/schematic under test. They
-advance old expected fixtures by the specific electrical fixes in issues #3, #15 and #17;
+advance old expected fixtures by the specific electrical fixes in issues #3, #15, #16 and #17;
 all remaining historical bytes and pad nets must continue to compare exactly.
 """
 from copy import deepcopy
@@ -28,7 +28,7 @@ def after_power003_pads(expected):
 
 
 def after_power003_sheet(name, expected):
-    for issue in ('003', '017', '015pilot', '015', '015clock'):
+    for issue in ('003', '017', '015pilot', '015', '015clock', '016tap'):
         expected = _migrate_sheet(name, expected, issue)
     return expected
 

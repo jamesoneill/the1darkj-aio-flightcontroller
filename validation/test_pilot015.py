@@ -66,7 +66,14 @@ class Pilot(unittest.TestCase):
                'integrated/revb0/clock015/The1DarkJ_B0_Clock015.pretty/'
                'Nexperia_SOT353-1_74AUP1G125GW_DRAFT.kicad_mod,"74AUP1G125GW,125",NO')
         self.assertEqual(original.decode().splitlines().count(old), 1)
-        self.assertEqual(original.decode().replace(old,new).splitlines(), (ROOT / path).read_text().splitlines())
+        expected = original.decode().replace(old, new)
+        old_tap = '05-camera-tap.kicad_sch,U302,TMUX1072RUTR,,1,1,4,0,MISSING_FOOTPRINT,,,NO'
+        new_tap = ('05-camera-tap.kicad_sch,U302,TMUX1072RUTR,The1DarkJ_B0_Tap016:'
+                   'TI_RUT0012A_TMUX1072_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,'
+                   'integrated/revb0/tap016/The1DarkJ_B0_Tap016.pretty/'
+                   'TI_RUT0012A_TMUX1072_DRAFT.kicad_mod,TMUX1072RUTR,NO')
+        self.assertEqual(expected.splitlines().count(old_tap), 1)
+        self.assertEqual(expected.replace(old_tap, new_tap).splitlines(), (ROOT / path).read_text().splitlines())
         with (ROOT / path).open(newline='') as f:
             items = {row['reference']: row for row in csv.DictReader(f)}
         for ref in (*pilot.DNP, 'U620', 'R622', 'R105'):

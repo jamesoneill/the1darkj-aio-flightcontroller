@@ -52,6 +52,8 @@ refs={}; labels=collections.defaultdict(set); missinglibs=collections.defaultdic
 sym_paths=libtable(I/'sym-lib-table'); fp_paths=libtable(I/'fp-lib-table')
 # Preserve the existing RF symbol path even after the legacy A8 regenerator drops its table entry.
 sym_paths.setdefault('the1darkj_RevB0_RF','revb0/the1darkj_RevB0_RF.kicad_sym')
+tap_lib='The1DarkJ_B0_Tap016'
+fp_paths[tap_lib]='revb0/tap016/'+tap_lib+'.pretty'
 fp_paths[CLOCK_LIB]='revb0/clock015/'+CLOCK_LIB+'.pretty'
 fp_paths['The1DarkJ_B0_Retention037']='revb0/retention037/The1DarkJ_B0_Retention037.pretty'
 fp_paths['The1DarkJ_B0_Interlock036']='revb0/interlock036/The1DarkJ_B0_Interlock036.pretty'
@@ -74,6 +76,19 @@ for idx,f in enumerate(files):
  raw=erc_boundary_overlay(raw,name)
  raw=isolate_pilot(raw,name)
  raw=clock_buffer(raw,name)
+ if name == '05-camera-tap.kicad_sch':
+  # The legacy camera source leaves U302's land blank. Bind the RUT drawing
+  # on the B0 instance only, keeping the original A-series source intact.
+  tap, = [b for b in blocks(raw) if b.startswith('(symbol (lib_id "WhoopVision:TMUX1072RUT")')]
+  fields = prop(parse(tap))
+  if (fields['Reference'], fields['Value'], fields['Footprint']) != ('U302','TMUX1072RUTR','') or 'MPN' in fields:
+   raise ValueError('Review U302 identity and footprint before applying the B0 RUT assignment')
+  blank = '(property "Footprint" ""'
+  if tap.count(blank) != 1:
+   raise ValueError('Expected one blank U302 footprint')
+  updated = tap.replace(blank, '(property "Footprint" "' + tap_lib + ':TI_RUT0012A_TMUX1072_DRAFT"')
+  mpn = '(property "MPN" "TMUX1072RUTR" (at 224.79 59.69 0) (effects (font (size 1 1)) (hide yes)))'
+  raw = raw.replace(tap, updated.replace('(property "Datasheet"', mpn + '\n(property "Datasheet"'))
  d=parse(raw); sid=uid('sheet/'+f); path=f'/{ROOT_ID}/{sid}'
  # Existing sheets use global labels rather than hierarchy ports; no new connections invented.
  raw,n=re.subn(r'\(project\s+"[^"\n]+"\s+\(path\s+"[^"\n]+"\s+\(reference\s+',f'(project "{PROJECT}" (path "{path}" (reference ',raw)
