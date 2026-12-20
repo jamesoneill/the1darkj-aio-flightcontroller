@@ -308,8 +308,8 @@
   "on_board": 533,
   "fitted_bom": 501,
   "footprint_status": {
-    "BUNDLED_GEOMETRY_UNAPPROVED": 427,
-    "DRAFT_LAND_PATTERN": 40,
+    "BUNDLED_GEOMETRY_UNAPPROVED": 425,
+    "DRAFT_LAND_PATTERN": 42,
     "MISSING_FOOTPRINT": 8,
     "MISSING_BUNDLED_GEOMETRY": 58
   },

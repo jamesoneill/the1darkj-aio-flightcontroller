@@ -108,7 +108,7 @@ def preserved(old, new, schema):
                 continue
             numbered += 1
             check(q.GetNetname() == nets.get((ref, pin)), 'XML mismatch '+ref+'.'+pin)
-    check((numbered, loaded, blank) == (676, 123, 28), 'placed pad or MPN total')
+    check((numbered, loaded, blank) == (676, 125, 28), 'placed pad or MPN total')
     renamed = 0
     for ref, before in a.items():
         after = b[ref]

@@ -52,6 +52,8 @@ refs={}; labels=collections.defaultdict(set); missinglibs=collections.defaultdic
 sym_paths=libtable(I/'sym-lib-table'); fp_paths=libtable(I/'fp-lib-table')
 # Preserve the existing RF symbol path even after the legacy A8 regenerator drops its table entry.
 sym_paths.setdefault('the1darkj_RevB0_RF','revb0/the1darkj_RevB0_RF.kicad_sym')
+flight_lib='The1DarkJ_B0_Flight016'
+fp_paths[flight_lib]='revb0/flightland016/'+flight_lib+'.pretty'
 tap_lib='The1DarkJ_B0_Tap016'
 fp_paths[tap_lib]='revb0/tap016/'+tap_lib+'.pretty'
 fp_paths[CLOCK_LIB]='revb0/clock015/'+CLOCK_LIB+'.pretty'
@@ -76,6 +78,19 @@ for idx,f in enumerate(files):
  raw=erc_boundary_overlay(raw,name)
  raw=isolate_pilot(raw,name)
  raw=clock_buffer(raw,name)
+ if name == '03-flight-imu.kicad_sch':
+  flight_parts = (
+   ('U101', 'AT32F435CGU7', 'AIO_FC:AT32F435CGU7_QFN48_6x6_P0.4_EP3.17',
+    'Artery_AT32F435CxU7_QFN48_DRAFT', 'Artery component library V1.2 candidate; validate pad clearance and stencil.'),
+   ('U102', 'ICM-42688-P', 'Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y',
+    'TDK_ICM42688P_LGA14_DRAFT', 'TDK terminal-sized land candidate; verify assembly process and physical axis alignment.'))
+  for ref, mpn, old_land, new_land, note in flight_parts:
+   instance, = [b for b in blocks(raw) if b.startswith(f'(symbol (lib_id "AIO_FC:{mpn}")')]
+   fields = prop(parse(instance))
+   if (fields['Reference'], fields['Manufacturer Part Number'], fields['Value'], fields['Footprint']) != (ref, mpn, mpn, old_land):
+    raise ValueError('Unexpected flight package assignment at ' + ref)
+   updated = instance.replace(Q(old_land), Q(flight_lib+':'+new_land)).replace(Q(fields['Engineering note']), Q(note))
+   raw = raw.replace(instance, updated.replace('(property "Manufacturer Part Number"', '(property "MPN"'))
  if name == '05-camera-tap.kicad_sch':
   # The legacy camera source leaves U302's land blank. Bind the RUT drawing
   # on the B0 instance only, keeping the original A-series source intact.

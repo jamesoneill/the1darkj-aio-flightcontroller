@@ -94,7 +94,7 @@ class Parts(unittest.TestCase):
             self.assertEqual("native_mpn_differs" not in result["conflicts"], valid)
 
     def test_historical_code_does_not_fill_inventory(self):
-        result = a.trace(self.inv["U101"], None, set(), self.tables["U101"], {})
+        result = a.trace({**self.inv["U101"], "candidate_mpn": ""}, None, set(), self.tables["U101"], {})
         self.assertEqual(result["candidate_mpn"], "")
         self.assertEqual(result["table_mpn"], "AT32F435CGU7")
         self.assertIn("code_only_in_subsystem_mpn_field", result["review"])
@@ -127,6 +127,66 @@ class Parts(unittest.TestCase):
             sites = {**self.inv, ref: {**self.inv[ref], "footprint_path": ""}}
             with self.assertRaises(ValueError):
                 a.ground_returns(native, sites)
+
+    def test_artery_qfn48_geometry_and_stencil(self):
+        # Artery component library v1.2, AT32F435CxU7. Convert the published
+        # mil coordinates to KiCad mm, keeping the manufacturer's rounding.
+        row = self.inv["U101"]
+        body = parse((a.ROOT / row["footprint_path"]).read_text())
+        pads = children(body, "pad")
+        pins = a.indexed((int(p[1]), p) for p in pads if p[1])
+        self.assertEqual(set(pins), set(range(1, 50)))
+        offsets = [-86.61, -70.87, -55.12, -39.37, -23.62, -7.87,
+                   7.87, 23.62, 39.37, 55.12, 70.87, 86.61]
+        centres = ([(-117.126, v) for v in offsets] + [(v, 117.126) for v in offsets]
+                   + [(117.126, -v) for v in offsets] + [(-v, -117.126) for v in offsets])
+        for n, centre_mil in enumerate(centres, start=1):
+            pad = pins[n]
+            sides = 33.4646, 7.874
+            if n in range(13, 25) or n > 36:
+                sides = sides[::-1]
+            for key, expected in (("at", centre_mil), ("size", sides)):
+                self.assertEqual(tuple(map(float, one(pad, key)[1:])),
+                                 tuple(round(v * .0254, 6) for v in expected))
+            self.assertEqual(pad[2:4], ["smd", "rect"])
+            self.assertEqual(float(one(pad, "solder_mask_margin")[1]), .0508)
+        ep = pins[49]
+        self.assertEqual(tuple(map(float, one(ep, "size")[1:])), (3.169996, 3.169996))
+        self.assertEqual(one(ep, "at")[1:], ["0", "0"])
+        self.assertEqual(set(one(ep, "layers")[1:]), {"F.Cu", "F.Mask"})
+        paste = [p for p in pads if not p[1]]
+        self.assertEqual(len(paste), 4)
+        self.assertEqual({tuple(map(float, one(p, "at")[1:])) for p in paste},
+                         {(x, y) for x in (-.8, .8) for y in (-.8, .8)})
+        for aperture in paste:
+            self.assertEqual(one(aperture, "size")[1:], ["1.2", "1.2"])
+            self.assertEqual(one(aperture, "layers")[1:], ["F.Paste"])
+
+    def test_tdk_lga14_top_view_and_stencil(self):
+        row = self.inv["U102"]
+        body = parse((a.ROOT / row["footprint_path"]).read_text())
+        pins = a.indexed((int(p[1]), p) for p in children(body, "pad"))
+        self.assertEqual(set(pins), set(range(1, 15)))
+        side = [-.75, -.25, .25, .75]
+        end = [-.5, 0, .5]
+        centres = ([(-1.1625, v) for v in side] + [(v, .9125) for v in end]
+                   + [(1.1625, -v) for v in side] + [(-v, -.9125) for v in end])
+        openings = {}
+        for rect in children(body, "fp_rect"):
+            if one(rect, "layer")[1] == "F.Paste":
+                x, y = map(float, one(rect, "start")[1:])
+                xx, yy = map(float, one(rect, "end")[1:])
+                openings[round((x+xx)/2, 5), round((y+yy)/2, 5)] = (xx-x, yy-y)
+        self.assertEqual(set(openings), set(centres))
+        for n, xy in enumerate(centres, start=1):
+            pad = pins[n]
+            dims = (.25, .475) if n in (5, 6, 7, 12, 13, 14) else (.475, .25)
+            self.assertEqual(tuple(map(float, one(pad, "at")[1:])), xy)
+            self.assertEqual(tuple(map(float, one(pad, "size")[1:])), dims)
+            self.assertEqual(set(one(pad, "layers")[1:]), {"F.Cu", "F.Mask"})
+            self.assertEqual(float(one(pad, "solder_mask_margin")[1]), .05)
+            for actual, copper in zip(openings[xy], dims):
+                self.assertAlmostEqual(actual, copper * .9 ** .5, delta=.000002)
 
     def test_u302_rut_top_view_and_lands(self):
         # TI 4220310/A. Pin numbering is viewed from the component side of
