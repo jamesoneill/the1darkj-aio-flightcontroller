@@ -62,5 +62,25 @@ def apply(source):
             body, changes = match.subn(lambda m: m[1] + f'(at {dx:g} {dy:g} 0)', body)
             if changes != 1:
                 raise ValueError('Review visible reference at ' + ref)
+        if ref == 'R1701':
+            # The standard 0402 body lines sit 0.100 mm from their own lands.
+            # Keep that geometry for assembly and the designator on top silk.
+            drawings = body.split('\n(')
+            heights = []
+            for index, drawing in enumerate(drawings):
+                if not drawing.startswith('fp_line'):
+                    continue
+                line = parse('(' + drawing)
+                y = one(line, 'start')[2]
+                if (one(line, 'start')[1] != '-0.153641' or
+                        one(line, 'end')[1:] != ['0.153641', y] or
+                        one(line, 'stroke') != ['stroke', ['width', '0.12'], ['type', 'solid']] or
+                        one(line, 'layer') != ['layer', 'F.SilkS']):
+                    raise ValueError('Review R1701 body lines against the silk-to-pad minimum')
+                heights.append(y)
+                drawings[index] = drawing.replace('(layer "F.SilkS")', '(layer "F.Fab")')
+            if sorted(heights) != ['-0.38', '0.38']:
+                raise ValueError('Expected both reviewed R1701 body lines')
+            body = '\n('.join(drawings)
         source = source[:start] + head + body + source[end:]
     return source

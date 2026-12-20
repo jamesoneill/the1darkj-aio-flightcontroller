@@ -8411,7 +8411,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_line
 		(start -0.153641 0.38)
@@ -8420,7 +8420,7 @@
 			(width 0.12)
 			(type solid)
 		)
-		(layer "F.SilkS")
+		(layer "F.Fab")
 	)
 (fp_rect
 		(start -0.93 -0.47)
