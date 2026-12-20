@@ -51,9 +51,12 @@ class Pilot(unittest.TestCase):
         for name in (pilot.POWER, pilot.FC):
             path = 'hardware/rev-b0/sheets/' + name
             original = subprocess.check_output(['git', 'show', BASE + ':' + path], cwd=ROOT)
-            # This branch assumes the issue 3 migration, so use the later fixture directly.
-            expected = _migrate_sheet(name, original, '015pilot')
-            self.assertEqual(_migrate_sheet(name, expected, '016flight'), (ROOT / path).read_text().encode())
+            # The historical pilot, flight-land and grid patches each apply
+            # only to the sheets recorded by their exact migration fixture.
+            expected = original
+            for change in ('015pilot', '016flight', '003grid'):
+                expected = _migrate_sheet(name, expected, change)
+            self.assertEqual(expected, (ROOT / path).read_text().encode())
         with self.assertRaises(AssertionError):
             after_power003_pads({'U101': {'45': 'OTHER'}})
 

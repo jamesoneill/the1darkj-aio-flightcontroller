@@ -1,6 +1,6 @@
 # Flight MCU and IMU package review for issue 16
 
-U101 and U102 retain their reference, placement, orientation, numbering and schematic connections. The board studies use the [two new candidate footprints](The1DarkJ_B0_Flight016.pretty/). The integration baseline is `7414081`. All four assemblies remain on hold.
+U101 and U102 retain their reference, placement, orientation, numbering and schematic connections. The board studies use the [two new candidate footprints](The1DarkJ_B0_Flight016.pretty/). The package comparison starts at `7414081`, and the changes also integrate the subsequent schematic-grid repair. All four assemblies remain on hold.
 
 ## U101, Artery AT32F435CGU7
 
