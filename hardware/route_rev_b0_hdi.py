@@ -44,16 +44,33 @@ def pretty(obj):
 
 
 def profile(p):
-    need(p['fabrication_approved'] is False and p['pressed_stack_confirmed'] is False and
-         p['inner_dielectrics'] is None and p['finished_copper_thicknesses'] is None,
+    need(p['fabrication_approved'] is False and p['pressed_stack_confirmed'] is False,
          'Unapproved construction')
     need(p['layer_order'] == ['F.Cu','In1.Cu','In2.Cu','In3.Cu','In4.Cu','B.Cu']
          and p['laser_span'] == SPAN and p['finished_target']==0.8 and
          p['reference_layer_target']=='In2.Cu', 'Layer or board target')
     need(p['units']=='mm' and p['finish_candidate']=='ENIG' and
-         p['material_candidate']=='S1000-2M' and p['outer_prepreg_candidate']=='1078/1080 RC69' and
+         p['material_candidate']=='S1000-2M' and p['outer_prepreg_candidate']=='1078 RC69' and
          p['laser_fill']=='copper, planarised' and
          p['via_in_pad'] is False and p['via_stacking'] is False, 'Unreviewed plating')
+    stack = p['catalog_stack']
+    need(stack['name']=='JLCH06081HN1-1078' and
+         stack['catalog_id']=='b43ae2a39d8a42409ab03f8a712aabd0' and
+         stack['finished_mm']==0.79 and stack['finished_tolerance_mm']==0.10 and
+         stack['via_spans']==[[1,2,1],[1,6,0],[5,6,1]],
+         'Review supplier HDI template and via spans')
+    layers = stack['layers']
+    need([r['type'] for r in layers[1::2]]==['prepreg','core','prepreg','core','prepreg'] and
+         all(r['type']=='copper' for r in layers[::2]), 'Review HDI layer order')
+    need([r['mm'] for r in layers[::2]]==[0.035,0.0152,0.0152,0.0152,0.0152,0.035]
+         and [r['mm'] for r in layers[1::2]]==[0.0784,0.15,0.2008,0.15,0.0784],
+         'Review copper and dielectric thicknesses')
+    dielectrics = layers[1::2]
+    need([r['before_adjustment_mm'] for r in dielectrics]==[0.086,0.15,0.216,0.15,0.086] and
+         [r['dk'] for r in dielectrics]==[3.99,4.35,4.46,4.35,3.99] and
+         [r['material'] for r in dielectrics]==['1078RC69%3.39mil','S1000-2M',
+                                               '7628RC50%8.5mil','S1000-2M','1078RC69%3.39mil'],
+         'Review material parameters against supplier catalog')
     laser = p['laser_diameter']
     need(0.05 <= p['outer_dielectric_nominal'] == 0.086 < laser == 0.1 and
          p['via_land']==0.3 and p['min_annular_ring']==0.1 and
@@ -71,6 +88,30 @@ def profile(p):
     return pretty(dict(meta=dict(filename=PROJECT.name,version=1),
                        board=dict(design_settings=dict(rules=limits,drc_exclusions=[])),
                        net_settings=dict(classes=[default],meta=dict(version=3))))
+
+
+def catalog_stackup(p):
+    """Represent the catalog cross-section. Mask thickness and laminate loss are unspecified."""
+    stack = p['catalog_stack']
+    lines = ['(stackup', '(layer "F.SilkS" (type "Top Silk Screen") (color "White"))',
+             '(layer "F.Paste" (type "Top Solder Paste"))',
+             '(layer "F.Mask" (type "Top Solder Mask") (color "Black"))']
+    for index, spec in enumerate(stack['layers']):
+        kind, thickness = spec['type'], spec['mm']
+        if kind == 'copper':
+            layer = p['layer_order'][index // 2]
+            lines.append(f'(layer "{layer}" (type "copper") (thickness {thickness}))')
+        else:
+            material = p['material_candidate']
+            if kind == 'prepreg':
+                material += ' ' + spec['material']
+            lines.append(f'(layer "dielectric {1 + index // 2}" (type "{kind}") '
+                         f'(thickness {thickness}) (material "{material}") (epsilon_r {spec["dk"]}))')
+    lines.extend(['(layer "B.Mask" (type "Bottom Solder Mask") (color "Black"))',
+                  '(layer "B.Paste" (type "Bottom Solder Paste"))',
+                  '(layer "B.SilkS" (type "Bottom Silk Screen") (color "White"))',
+                  f'(copper_finish "{p["finish_candidate"]}"))'])
+    return '\n'.join(lines)
 
 
 def design_rules():
@@ -125,6 +166,9 @@ def build():
     need(not children(doc,'via') and not children(doc,'zone') and len(children(doc,'segment'))==43,'Base copper')
     base=source.replace('40mm partial clock routing study','40mm HDI escape study')
     base=base.replace('PARTIAL CLOCK ROUTING','HDI ESCAPE ONLY').replace('CLOCK STUDY - NOT FOR FAB','HDI STUDY - NOT FOR FAB')
+    setup = '(setup (pad_to_mask_clearance 0))'
+    need(base.count(setup)==1, 'Review existing stack-up before assigning the HDI catalog')
+    base = base.replace(setup, '(setup ' + catalog_stackup(p) + ' (pad_to_mask_clearance 0))')
     # Replace only the two R308 lead segments. Keep the laser and L2 route
     # clear of the projection of the switching pad on the rear side.
     def seg(net,x,y,a,b,w,layer,key):
