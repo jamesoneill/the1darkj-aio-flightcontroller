@@ -7,6 +7,7 @@ from xml.etree import ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from manufacturing.qualification016 import audit as a
+from hardware.audit_esc_layout import children, one, parse
 
 
 class Parts(unittest.TestCase):
@@ -42,6 +43,8 @@ class Parts(unittest.TestCase):
         part = ET.Element("comp")
         ET.SubElement(part, "value").text = row["value"]
         ET.SubElement(part, "footprint").text = row["footprint"]
+        fields = ET.SubElement(part, "fields")
+        ET.SubElement(fields, "field", name="MPN").text = row["candidate_mpn"]
         pins = set("12345")
         result = a.trace(row, part, pins, self.tables["U304"], {})
         self.assertFalse(result["conflicts"])
@@ -78,6 +81,18 @@ class Parts(unittest.TestCase):
             result = a.trace(row, part, {"1"}, {}, {})
             self.assertIn("malformed_exclude_from_bom", result["conflicts"])
 
+    def test_u302_ordering_code_matches_native_field(self):
+        row = self.inv["U302"]
+        comp = ET.fromstring("<comp><fields/></comp>")
+        fields = comp.find("fields")
+        for codes, valid in (([], False), (["TMUX1072"], False), (["TMUX1072RUTR"], True),
+                             (["TMUX1072RUTR", "TMUX1072RUTR"], False)):
+            fields.clear()
+            for code in codes:
+                ET.SubElement(fields, "field", name="MPN").text = code
+            result = a.trace(row, comp, set(), {}, {})
+            self.assertEqual("native_mpn_differs" not in result["conflicts"], valid)
+
     def test_historical_code_does_not_fill_inventory(self):
         result = a.trace(self.inv["U101"], None, set(), self.tables["U101"], {})
         self.assertEqual(result["candidate_mpn"], "")
@@ -113,8 +128,34 @@ class Parts(unittest.TestCase):
             with self.assertRaises(ValueError):
                 a.ground_returns(native, sites)
 
+    def test_u302_rut_top_view_and_lands(self):
+        # TI 4220310/A. Pin numbering is viewed from the component side of
+        # the board. Pads 6 and 12 have different orientation and Y centres.
+        row = self.inv["U302"]
+        self.assertEqual(row["candidate_mpn"], "TMUX1072RUTR")
+        self.assertEqual(row["footprint_check"], "DRAFT_LAND_PATTERN")
+        self.assertEqual(row["production_approved"], "NO")
+        path = a.ROOT / row["footprint_path"]
+        self.assertEqual(row["footprint"], path.parent.stem + ":" + path.stem)
+        land = parse(path.read_text())
+        pads = a.indexed((p[1], p) for p in children(land, "pad"))
+        centers = [(-.70,-.80), (-.70,-.40), (-.70,0), (-.70,.40), (-.70,.80), (0,.85),
+                   (.70,.80), (.70,.40), (.70,0), (.70,-.40), (.70,-.80), (0,-.85)]
+        self.assertEqual(len(pads), len(centers))
+        for n, xy in enumerate(centers, start=1):
+            with self.subTest(pin=n):
+                pad = pads[str(n)]
+                self.assertEqual(pad[2:4], ["smd", "roundrect"])
+                self.assertEqual(tuple(map(float, one(pad, "at")[1:])), xy)
+                self.assertEqual(tuple(map(float, one(pad, "size")[1:])),
+                                 (.20,.70) if n in (6,12) else (.70,.20))
+                self.assertEqual(float(one(pad, "roundrect_rratio")[1]), .25)
+                self.assertEqual(set(one(pad, "layers")[1:]), {"F.Cu", "F.Mask", "F.Paste"})
+                self.assertGreater(float(one(pad, "solder_mask_margin")[1]), 0)
+                self.assertLessEqual(float(one(pad, "solder_mask_margin")[1]), .05)
+
     def test_missing_package_is_visible(self):
-        result = a.trace(self.inv["U302"], None, set(), {}, {})
+        result = a.trace(self.inv["U321"], None, set(), {}, {})
         self.assertIn("no_assignment", result["review"])
         self.assertEqual(result["numbered_pad_count"], "")
 

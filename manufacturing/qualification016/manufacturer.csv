@@ -2,7 +2,7 @@ ref,design_value,manufacturer,package_reference,nominal_pins,manufacturer_source
 U101,AT32F435CGU7,Artery,QFN48,48,https://www.arterychip.com/download/DS/DS_AT32F435_437_V2.12_EN.pdf,Compare Rev 2.12 package with newer drawing requested in FC source register. Check exposed pad and corner lands.
 U102,ICM-42688-P,TDK InvenSense,LGA14,14,https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/ds-000347-icm-42688-p-v1.6.pdf,Check axis and land orientation against final FRONT.
 U301,THS7314D,Texas Instruments,SOIC D,8,https://www.ti.com/lit/ds/symlink/ths7314.pdf,Confirm tray or reel ordering suffix.
-U302,TMUX1072RUTR,Texas Instruments,UQFN RUT,12,https://www.ti.com/lit/ds/symlink/tmux1072.pdf,No footprint. Review RUT drawing and orientation.
+U302,TMUX1072RUTR,Texas Instruments,UQFN RUT,12,https://www.ti.com/lit/ds/symlink/tmux1072.pdf,RUT0012A drawing 4220310/A. U302 has 12 numbered candidate lands. Verify finished mask and stencil.
 U303,TVP5150AM1IPBS,Texas Instruments,TQFP PBS,32,https://www.ti.com/lit/ds/symlink/tvp5150am1.pdf,IPBS is tray. Keep IPBSR separate.
 U304,74AUP1G125GW,Nexperia,SOT353-1,5,https://assets.nexperia.com/documents/data-sheet/74AUP1G125.pdf,Check SOT353-1. Historical SN74LVC1G125DCKR is superseded.
 U320,TPS62823DLCR,Texas Instruments,VSON-HR DLC,8,https://www.ti.com/lit/ds/symlink/tps62823.pdf,Check pad map against DLC drawing.

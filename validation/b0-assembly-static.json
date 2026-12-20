@@ -309,8 +309,8 @@
   "fitted_bom": 501,
   "footprint_status": {
     "BUNDLED_GEOMETRY_UNAPPROVED": 427,
-    "DRAFT_LAND_PATTERN": 39,
-    "MISSING_FOOTPRINT": 9,
+    "DRAFT_LAND_PATTERN": 40,
+    "MISSING_FOOTPRINT": 8,
     "MISSING_BUNDLED_GEOMETRY": 58
   },
   "cross_sheet_global_labels": {
