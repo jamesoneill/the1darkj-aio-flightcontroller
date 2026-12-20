@@ -1,0 +1,51 @@
+{
+  "issue": 3,
+  "baseline": "d89ea96337bb97dfc283b1b7c63cff0deab0a126",
+  "host": "Windows KiCad 10.0.8 on the WSL working tree",
+  "schematic": "hardware/rev-b0/the1darkj-whoop-aio.kicad_sch",
+  "scope": [
+    "14-ai-uart-isolation",
+    "27-ai-switched-discharge"
+  ],
+  "erc_command": "kicad-cli sch erc --severity-all --format json --exit-code-violations -o REPORT.json SCHEMATIC",
+  "netlist_command": "kicad-cli sch export netlist --format kicadxml -o NETLIST.xml SCHEMATIC",
+  "before": {
+    "erc_exit": 5,
+    "errors": 16,
+    "warnings": 411,
+    "off_grid": 346,
+    "ignored_checks": [
+      "single_global_label",
+      "four_way_junction",
+      "simulation_model_issue",
+      "footprint_filter"
+    ],
+    "erc_sha256": "484eb45578889e6bfe365dadd24d483ddb8edeb3dbc8ba4d0d354c4e692eded8",
+    "netlist_sha256": "ad374d2e660ebed9de16167db4a2057ffa5e9ed138060da4b0892cc6f02f6d3e"
+  },
+  "after": {
+    "erc_exit": 5,
+    "errors": 16,
+    "warnings": 367,
+    "off_grid": 302,
+    "ignored_checks": [
+      "single_global_label",
+      "four_way_junction",
+      "simulation_model_issue",
+      "footprint_filter"
+    ],
+    "erc_sha256": "49a1db208c28a14e1a5cee785c71a49ddb6d1fe672371ecd91f4250e5316eb1b",
+    "netlist_sha256": "ee0969d7685128917713c21bf40b0b61aff898afde2f73320f75a6085fe45254"
+  },
+  "comparison": {
+    "grid_warnings_removed_by_sheet": {
+      "14-ai-uart-isolation": 24,
+      "27-ai-switched-discharge": 20
+    },
+    "remaining_erc_changes": "Only the existing U1401 footprint-link marker moved with its symbol, from (75, 35) to (74.93, 35.56) mm.",
+    "xml": "Full native XML content matched after omitting the single export date at design/date.",
+    "nets": 463,
+    "endpoints": 1695
+  },
+  "release_status": "Unfinished prototype. Fabrication and production remain blocked."
+}
