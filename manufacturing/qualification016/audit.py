@@ -96,13 +96,17 @@ def trace(row, comp, pins, table, ic):
                 flags.append("candidate_mpn_differs")
     if re.search(r"testpoint|pad|pogo", expected, re.I) or ref.startswith("TP"):
         flags.append("check_bare_copper_vs_bom")
-    native_value = native_fp = native_doc = native_dnp = native_excluded = ""
+    native_value = native_fp = native_doc = native_mpn = native_dnp = native_excluded = ""
     if comp is None:
         errors.append("missing_native_reference")
     else:
         native_value = comp.findtext("value", "")
         native_fp = comp.findtext("footprint", "")
         native_doc = comp.findtext("datasheet", "")
+        mpn_fields = comp.findall("./fields/field[@name='MPN']")
+        native_mpn = comp.findtext("./fields/field[@name='MPN']", "")
+        if len(mpn_fields) > 1 or native_mpn != part:
+            errors.append("native_mpn_differs")
         def flag(key):
             tags = comp.findall(f"property[@name='{key}']")
             if len(tags) > 1 or any(t.get("value") is not None for t in tags):
@@ -147,7 +151,7 @@ def trace(row, comp, pins, table, ic):
             flags.append("check_pad_count_including_ep")
     return {**row, "population": pop, "candidate_kind": kind,
             "table_candidate_kind": table_kind, **table, **ic,
-            "native_value": native_value, "native_footprint": native_fp,
+            "native_value": native_value, "native_footprint": native_fp, "native_mpn": native_mpn,
             "native_dnp": native_dnp, "native_exclude_from_bom": native_excluded,
             "native_datasheet_as_written": native_doc,
             "native_pin_count": len(pins), "numbered_pad_count": len(pads) if sha else "",
@@ -157,12 +161,10 @@ def trace(row, comp, pins, table, ic):
             "disposition": "UNQUALIFIED"}
 
 
-# The exposed pads are additional to the nominal lead counts. Require the
-# ordinary ground pins on the very same native net as both exposed pads.
+# U101 has both VSS and an exposed ground pad. U1701 DBV has one ground pin.
 RETURNS = {("U101", "47"): ("VSS_47", "power_in"),
            ("U101", "49"): ("EPAD_49", "power_in"),
-           ("U1701", "2"): ("GND_2", "power_in"),
-           ("U1701", "5"): ("EP_GND_5", "passive")}
+           ("U1701", "2"): ("GND_2", "power_in")}
 
 
 def ground_returns(native, sites):

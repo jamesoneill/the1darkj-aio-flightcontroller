@@ -1,12 +1,12 @@
 ref,design_value,manufacturer,package_reference,nominal_pins,manufacturer_source,review_note
-U101,AT32F435CGU7,Artery,QFN48,48,https://www.arterychip.com/download/DS/DS_AT32F435_437_V2.12_EN.pdf,Compare Rev 2.12 package with newer drawing requested in FC source register. Check exposed pad and corner lands.
-U102,ICM-42688-P,TDK InvenSense,LGA14,14,https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/ds-000347-icm-42688-p-v1.6.pdf,Check axis and land orientation against final FRONT.
+U101,AT32F435CGU7,Artery,QFN48,48,https://www.arterychip.com/download/DS/DS_AT32F435_437_V2.12_EN.pdf,CxU7 footprint now transcribes Artery SCH PCB library V1.2. Verify documented worst pad gap and EP stencil.
+U102,ICM-42688-P,TDK InvenSense,LGA14,14,https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/ds-000347-icm-42688-p-v1.6.pdf,TDK nominal terminal copper and NSMD mask per AN-000393. Confirm stencil and alignment against final FRONT.
 U301,THS7314D,Texas Instruments,SOIC D,8,https://www.ti.com/lit/ds/symlink/ths7314.pdf,Confirm tray or reel ordering suffix.
-U302,TMUX1072RUTR,Texas Instruments,UQFN RUT,12,https://www.ti.com/lit/ds/symlink/tmux1072.pdf,No footprint. Review RUT drawing and orientation.
+U302,TMUX1072RUTR,Texas Instruments,UQFN RUT,12,https://www.ti.com/lit/ds/symlink/tmux1072.pdf,RUT0012A drawing 4220310/A. U302 has 12 numbered candidate lands. Verify finished mask and stencil.
 U303,TVP5150AM1IPBS,Texas Instruments,TQFP PBS,32,https://www.ti.com/lit/ds/symlink/tvp5150am1.pdf,IPBS is tray. Keep IPBSR separate.
 U304,74AUP1G125GW,Nexperia,SOT353-1,5,https://assets.nexperia.com/documents/data-sheet/74AUP1G125.pdf,Check SOT353-1. Historical SN74LVC1G125DCKR is superseded.
 U320,TPS62823DLCR,Texas Instruments,VSON-HR DLC,8,https://www.ti.com/lit/ds/symlink/tps62823.pdf,Check pad map against DLC drawing.
-U321,W25Q256JVEIQ PROTOTYPE ONLY,Winbond,SON-8 8x6 mm,8,https://www.winbond.com/hq/product/code-storage-flash/qspi-nor/w25q-jv/?__locale=en&partNo=W25Q256JVEIQ,Industrial status N. Prototype only. No footprint. Require production decision.
+U321,W25Q256JVEIQ PROTOTYPE ONLY,Winbond,SON-8 8x6 mm,8,https://www.winbond.com/hq/product/code-storage-flash/qspi-nor/w25q-jv/?__locale=en&partNo=W25Q256JVEIQ,Industrial status N. Package E prototype land per AN00000009 Rev 2.1 p.21. Require production decision.
 U503,PMW3901MB-TXQT + L214-ZSZ,PixArt,,,,No verified manufacturer drawing here. Resolve L214-ZSZ optical assembly separately.
 U504,VL53L1CXV0FY/1,ST,Optical LGA12,12,https://www.st.com/resource/en/datasheet/vl53l1x.pdf,Check window and liner handling.
 U610,TPS63802DLAR,Texas Instruments,VSON-HR DLA,10,https://www.ti.com/product/TPS63802/part-details/TPS63802DLAR,Compare different library assignments for the same code.
@@ -26,7 +26,7 @@ U1101,MIA-M10Q,u-blox,MIA-M10Q,,https://content.u-blox.com/sites/default/files/d
 U1301,STM32N657Z0H3Q,ST,VFBGA142,142,https://www.st.com/en/microcontrollers-microprocessors/stm32n657z0.html,Check ball map and escape against DS14791.
 U1401,TXU0202DCUR,Texas Instruments,VSSOP DCU,8,https://www.ti.com/lit/ds/symlink/txu0202.pdf,Confirm both supply domains.
 U1501,TPS6282618DMQR,Texas Instruments,VSON-HR DMQ,6,https://www.ti.com/product/TPS62826/part-details/TPS6282618DMQR,Confirm fixed output and exposed pad.
-U1701,LD39020ADTPU18R,ST,DFN4 1x1,4,https://www.st.com/resource/en/datasheet/ld39020.pdf,Check independent mask and paste clearances.
+U1701,LP5907MFX-1.8/NOPB,Texas Instruments,DBV0005A SOT-23,5,https://www.ti.com/lit/ds/symlink/lp5907.pdf,DBV0005A drawing 4214839/K; pad 4 NC.
 U1801,TLV6700DDCR,Texas Instruments,SOT-23-THN DDC,6,https://www.ti.com/product/TLV6700/part-details/TLV6700DDCR,Confirm DDC landing pattern.
 U2501,TLV6700DDCR,Texas Instruments,SOT-23-THN DDC,6,https://www.ti.com/product/TLV6700/part-details/TLV6700DDCR,Confirm DDC landing pattern.
 U1901,TPS3808G33DBVR,Texas Instruments,SOT-23 DBV,6,https://www.ti.com/lit/ds/symlink/tps3808.pdf,G33 threshold variant.
@@ -45,3 +45,15 @@ U2902,74LVC1G97GW,Nexperia,SOT363-2,6,https://assets.nexperia.com/documents/data
 U2903,74LVC1G97GW,Nexperia,SOT363-2,6,https://assets.nexperia.com/documents/data-sheet/74LVC1G97.pdf,Confirm GW suffix and packing.
 U501,TPS7A0220PDBVR,Texas Instruments,SOT-23 DBV,5,https://www.ti.com/product/TPS7A02/part-details/TPS7A0220PDBVR,Check 2.0 V variant.
 U502,TPS7A0228PDBVR,Texas Instruments,SOT-23 DBV,5,https://www.ti.com/product/TPS7A02/part-details/TPS7A0228PDBVR,Check 2.8 V variant.
+FB630,220R at 100MHz; 45mR max DCR,Murata,0805,2,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=cgsubChipFerriBead&partno=BLM21PG221SN1D,BLM21PG221SN1D. Verify assembled supply impedance and land dimensions.
+FB1101,220R at 100MHz; 45mR max DCR,Murata,0805,2,https://www.murata.com/en-eu/api/pdfdownloadapi?cate=cgsubChipFerriBead&partno=BLM21PG221SN1D,BLM21PG221SN1D. Verify assembled supply impedance and land dimensions.
+R7160,0R VDD link,Panasonic,0402,2,https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/255705,ERJ2GE0R00X. Verify actual supply transients and jumper temperature.
+R7260,0R VDD link,Panasonic,0402,2,https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/255705,ERJ2GE0R00X. Verify actual supply transients and jumper temperature.
+R7360,0R VDD link,Panasonic,0402,2,https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/255705,ERJ2GE0R00X. Verify actual supply transients and jumper temperature.
+R7460,0R VDD link,Panasonic,0402,2,https://api.pim.na.industrial.panasonic.com/file_stream/main/fileversion/255705,ERJ2GE0R00X. Verify actual supply transients and jumper temperature.
+R324,10k,Yageo,0402,2,https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-0710KL,RC0402FR-0710KL. Pull-up to switched flash supply.
+R325,10k,Yageo,0402,2,https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-0710KL,RC0402FR-0710KL. Pull-up to switched flash supply.
+R326,10k,Yageo,0402,2,https://yageogroup.com/component-documentation/download/specsheet/RC0402FR-0710KL,RC0402FR-0710KL. Pull-up to switched flash supply.
+C324,100nF,Murata,0402,2,https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71C104KA88-01A-EN_PDF_CERAMICCAPACITORSMD,GRM155R71C104KA88D. Bypass at NOR VCC.
+C325,1uF,Murata,0603,2,https://ds.murata.com/simsurfing/mlcc.html?partnumbers=%5B%22GRM188R71A105KA61%22%5D,GRM188R71A105KA61D. Check effective capacitance at the switched supply voltage.
+L670,0.47uH,Murata,DFE201612E,2,https://atta.szlcsc.com/upload/public/pdf/source/20190227/C337893_7FE30528A4C33F920D01E38BD9851F7D.pdf,DFE201612E-R47M=P2. Murata reference drawing J(E)TE243A-0006-01 p.5. Same land as L1601.

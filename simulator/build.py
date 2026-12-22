@@ -8,6 +8,8 @@ import sys
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent / 'integrated'))
 from sexpr_audit import parse, children, one
+sys.path.insert(0, str(ROOT.parent / 'hardware'))
+from route_rev_b0_hdi import catalog_stackup, profile
 
 
 def public_placement():
@@ -38,7 +40,7 @@ def public_placement():
     unused = {k for k,v in nets.items() if v.startswith('unconnected-')}
     if (nets.get('0') != '' or len(nets) != len(children(obj,'net')) or
             len(set(nets.values())) != len(nets) or len(nets)-1-len(unused) != report['named_nets'] or
-            len(unused) != report['native_xml']['single_pin_no_connects'] or len(unused) != 96):
+            len(unused) != report['native_xml']['single_pin_no_connects'] or len(unused) != 97):
         raise ValueError('Net list changed')
     singleton_pads = []
     tracks, lengths, ends = [], {}, set()
@@ -139,7 +141,15 @@ def hdi_view(parent):
     if any(report[k] is not False for k in ('release','stack_verified','reference_plane_verified','physical_tests')):
         raise ValueError('Review HDI study status')
     obj, original = [parse(files[k].decode('utf-8')) for k in ('board','base')]
-    if (any(children(obj,k) != children(original,k) for k in ('footprint','net','layers','setup','gr_line'))
+    process = json.loads(files['profile'])
+    profile(process)
+    setup, = children(obj, 'setup')
+    parent_setup, = children(original, 'setup')
+    expected_stack = parse(catalog_stackup(process))
+    if (children(setup, 'stackup') != [expected_stack] or
+            [field for field in setup if field != expected_stack] != parent_setup):
+        raise ValueError('Review HDI board setup and catalog stack')
+    if (any(children(obj,k) != children(original,k) for k in ('footprint','net','layers','gr_line'))
             or any(children(obj,k) for k in ('arc','zone'))):
         raise ValueError('Review changed HDI board geometry')
     plan = json.loads(files['plan'])

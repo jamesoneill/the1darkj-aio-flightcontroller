@@ -8,6 +8,7 @@ R=Path(__file__).resolve().parents[1]; I=R/'integrated'; O=R/'hardware/rev-b0'; 
 sys.path.insert(0,str(I)); from sexpr_audit import parse,children,one,audit
 from pin_connect_audit import audit as pins
 from revb0.clock015.buffer import apply as clock_buffer, LIB as CLOCK_LIB
+from revb0.rails015.passives import apply as passive_sources
 from revb0.pilot015 import apply as isolate_pilot
 from revb0.aux_rail_overlay import apply as aux_overlay
 from revb0.erc_boundary_overlay import apply as erc_boundary_overlay
@@ -52,6 +53,11 @@ refs={}; labels=collections.defaultdict(set); missinglibs=collections.defaultdic
 sym_paths=libtable(I/'sym-lib-table'); fp_paths=libtable(I/'fp-lib-table')
 # Preserve the existing RF symbol path even after the legacy A8 regenerator drops its table entry.
 sym_paths.setdefault('the1darkj_RevB0_RF','revb0/the1darkj_RevB0_RF.kicad_sym')
+flight_lib='The1DarkJ_B0_Flight016'
+fp_paths[flight_lib]='revb0/flightland016/'+flight_lib+'.pretty'
+fp_paths['The1DarkJ_B0_Flash016']='revb0/flash016/The1DarkJ_B0_Flash016.pretty'
+tap_lib='The1DarkJ_B0_Tap016'
+fp_paths[tap_lib]='revb0/tap016/'+tap_lib+'.pretty'
 fp_paths[CLOCK_LIB]='revb0/clock015/'+CLOCK_LIB+'.pretty'
 fp_paths['The1DarkJ_B0_Retention037']='revb0/retention037/The1DarkJ_B0_Retention037.pretty'
 fp_paths['The1DarkJ_B0_Interlock036']='revb0/interlock036/The1DarkJ_B0_Interlock036.pretty'
@@ -74,6 +80,49 @@ for idx,f in enumerate(files):
  raw=erc_boundary_overlay(raw,name)
  raw=isolate_pilot(raw,name)
  raw=clock_buffer(raw,name)
+ raw=passive_sources(raw,name,I,blocks,uid)
+ if name == '07-four-esc.kicad_sch':
+  # Each motor has three high-side AO3401As and three low-side IRLML6244s.
+  for kind, digit, mpn, land in (
+      ('P_MOS', 1, 'AO3401A', 'AOS_AO3401A_SOT23_DRAFT'),
+      ('N_MOS', 2, 'IRLML6244TRPBF', 'Infineon_IRLML6244_Micro3_DRAFT')):
+   expected = {f'Q{motor}{phase}{digit}' for motor in range(1, 5) for phase in range(3)}
+   instances = [b for b in blocks(raw) if b.startswith(f'(symbol (lib_id "The1DarkJ_ESC4:{kind}")')]
+   for instance in instances:
+    fields = prop(parse(instance))
+    if (fields['MPN'] != mpn or fields['Footprint'] != 'Package_TO_SOT_SMD:SOT-23'
+        or fields['Reference'] not in expected):
+     raise ValueError('Review ESC switch package at ' + fields['Reference'])
+    expected.remove(fields['Reference'])
+    raw = raw.replace(instance, instance.replace(Q(fields['Footprint']), Q('WhoopAIO:' + land)))
+   if expected:
+    raise ValueError(f'Missing {kind} switches: {sorted(expected)}')
+ if name == '03-flight-imu.kicad_sch':
+  flight_parts = (
+   ('U101', 'AT32F435CGU7', 'AIO_FC:AT32F435CGU7_QFN48_6x6_P0.4_EP3.17',
+    'Artery_AT32F435CxU7_QFN48_DRAFT', 'Artery component library V1.2 candidate; validate pad clearance and stencil.'),
+   ('U102', 'ICM-42688-P', 'Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y',
+    'TDK_ICM42688P_LGA14_DRAFT', 'TDK terminal-sized land candidate; verify assembly process and physical axis alignment.'))
+  for ref, mpn, old_land, new_land, note in flight_parts:
+   instance, = [b for b in blocks(raw) if b.startswith(f'(symbol (lib_id "AIO_FC:{mpn}")')]
+   fields = prop(parse(instance))
+   if (fields['Reference'], fields['Manufacturer Part Number'], fields['Value'], fields['Footprint']) != (ref, mpn, mpn, old_land):
+    raise ValueError('Unexpected flight package assignment at ' + ref)
+   updated = instance.replace(Q(old_land), Q(flight_lib+':'+new_land)).replace(Q(fields['Engineering note']), Q(note))
+   raw = raw.replace(instance, updated.replace('(property "Manufacturer Part Number"', '(property "MPN"'))
+ if name == '05-camera-tap.kicad_sch':
+  # The legacy camera source leaves U302's land blank. Bind the RUT drawing
+  # on the B0 instance only, keeping the original A-series source intact.
+  tap, = [b for b in blocks(raw) if b.startswith('(symbol (lib_id "WhoopVision:TMUX1072RUT")')]
+  fields = prop(parse(tap))
+  if (fields['Reference'], fields['Value'], fields['Footprint']) != ('U302','TMUX1072RUTR','') or 'MPN' in fields:
+   raise ValueError('Review U302 identity and footprint before applying the B0 RUT assignment')
+  blank = '(property "Footprint" ""'
+  if tap.count(blank) != 1:
+   raise ValueError('Expected one blank U302 footprint')
+  updated = tap.replace(blank, '(property "Footprint" "' + tap_lib + ':TI_RUT0012A_TMUX1072_DRAFT"')
+  mpn = '(property "MPN" "TMUX1072RUTR" (at 224.79 59.69 0) (effects (font (size 1 1)) (hide yes)))'
+  raw = raw.replace(tap, updated.replace('(property "Datasheet"', mpn + '\n(property "Datasheet"'))
  d=parse(raw); sid=uid('sheet/'+f); path=f'/{ROOT_ID}/{sid}'
  # Existing sheets use global labels rather than hierarchy ports; no new connections invented.
  raw,n=re.subn(r'\(project\s+"[^"\n]+"\s+\(path\s+"[^"\n]+"\s+\(reference\s+',f'(project "{PROJECT}" (path "{path}" (reference ',raw)

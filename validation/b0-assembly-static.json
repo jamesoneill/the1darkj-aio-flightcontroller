@@ -14,8 +14,8 @@
     },
     {
       "sheet": "02-regulated-power.kicad_sch",
-      "symbol_instances": 34,
-      "pins": 77,
+      "symbol_instances": 35,
+      "pins": 78,
       "geometry_conflicts": {},
       "no_connect_conflicts": [],
       "unconnected_pins": 0,
@@ -34,8 +34,8 @@
     },
     {
       "sheet": "03-flight-imu.kicad_sch",
-      "symbol_instances": 30,
-      "pins": 113,
+      "symbol_instances": 29,
+      "pins": 112,
       "geometry_conflicts": {},
       "no_connect_conflicts": [],
       "unconnected_pins": 0,
@@ -74,8 +74,8 @@
     },
     {
       "sheet": "07-four-esc.kicad_sch",
-      "symbol_instances": 168,
-      "pins": 408,
+      "symbol_instances": 172,
+      "pins": 412,
       "geometry_conflicts": {},
       "no_connect_conflicts": [],
       "unconnected_pins": 0,
@@ -114,8 +114,8 @@
     },
     {
       "sheet": "11-gnss.kicad_sch",
-      "symbol_instances": 7,
-      "pins": 66,
+      "symbol_instances": 8,
+      "pins": 67,
       "geometry_conflicts": {},
       "no_connect_conflicts": [],
       "unconnected_pins": 0,
@@ -303,15 +303,15 @@
       "mirrored_skipped": []
     }
   ],
-  "symbol_instances": 539,
-  "unique_references": 539,
+  "symbol_instances": 544,
+  "unique_references": 544,
   "on_board": 533,
   "fitted_bom": 501,
   "footprint_status": {
-    "BUNDLED_GEOMETRY_UNAPPROVED": 427,
-    "DRAFT_LAND_PATTERN": 39,
-    "MISSING_FOOTPRINT": 9,
-    "MISSING_BUNDLED_GEOMETRY": 58
+    "BUNDLED_GEOMETRY_UNAPPROVED": 430,
+    "DRAFT_LAND_PATTERN": 68,
+    "MISSING_BUNDLED_GEOMETRY": 34,
+    "MISSING_FOOTPRINT": 1
   },
   "cross_sheet_global_labels": {
     "+3V3_ELRS": [
@@ -691,7 +691,6 @@
     "+2V8_TOF": "04-flow-tof.kicad_sch",
     "+3V3_FC_A": "03-flight-imu.kicad_sch",
     "+3V3_GPS": "11-gnss.kicad_sch",
-    "+3V3_IMU": "03-flight-imu.kicad_sch",
     "+5V_VIDEO_RAW": "02-regulated-power.kicad_sch",
     "1V8_DEC_ANA": "05-camera-tap.kicad_sch",
     "1V8_DEC_PLL": "05-camera-tap.kicad_sch",

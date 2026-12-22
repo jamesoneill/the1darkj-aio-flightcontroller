@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "filename": "DRAFT-control-routing-NOT-FOR-FABRICATION.kicad_pro",
+    "version": 1
+  },
+  "board": {
+    "design_settings": {
+      "rules": {
+        "min_track_width": 0.2,
+        "min_hole_clearance": 0.25,
+        "min_hole_to_hole": 0.25,
+        "min_copper_edge_clearance": 0.5,
+        "min_microvia_diameter": 0.3,
+        "min_microvia_drill": 0.1,
+        "min_via_annular_width": 0.1,
+        "min_via_diameter": 0.5,
+        "min_through_hole_diameter": 0.3,
+        "allow_microvias": true
+      },
+      "drc_exclusions": []
+    }
+  },
+  "net_settings": {
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.2,
+        "track_width": 0.2,
+        "via_diameter": 0.5,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1
+      }
+    ],
+    "meta": {
+      "version": 3
+    }
+  }
+}

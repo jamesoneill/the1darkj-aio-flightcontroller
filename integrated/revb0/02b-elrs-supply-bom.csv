@@ -1,6 +1,6 @@
 ref,kind,value,candidate_mpn,draft_footprint,qty_board,qty_four,status
 U670,TPS63802DLA,TPS63802DLAR,TPS63802DLAR,Package_DFN_QFN:Texas_DLA0010A_3x2mm_P0.5mm,1,4,DRAFT / land pattern and procurement not approved
-L670,L,0.47uH,DFE201612E-R47M=P2,,1,4,DRAFT / land pattern and procurement not approved
+L670,L,0.47uH,DFE201612E-R47M=P2,the1darkj-B0-Primary011:Murata_DFE201612E_DRAFT,1,4,DRAFT / land pattern and procurement not approved
 R670,R,511k 1%,SELECT,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT / land pattern and procurement not approved
 R671,R,91k 1%,SELECT,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT / land pattern and procurement not approved
 R672,R,100k 1%,SELECT,Resistor_SMD:R_0402_1005Metric,1,4,DRAFT / land pattern and procurement not approved

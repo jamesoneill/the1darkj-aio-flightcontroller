@@ -1,9 +1,14 @@
 sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,dnp,footprint_check,footprint_path,candidate_mpn,production_approved
 03-flight-imu.kicad_sch,#FLG02,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
-03-flight-imu.kicad_sch,#FLG03,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
+11-gnss.kicad_sch,#FLG1101,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
 04-flow-tof.kicad_sch,#FLG501,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
 01-battery-reservoir.kicad_sch,#FLG601,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
 01-battery-reservoir.kicad_sch,#FLG602,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
+02-regulated-power.kicad_sch,#FLG630,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
+07-four-esc.kicad_sch,#FLG7160,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
+07-four-esc.kicad_sch,#FLG7260,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
+07-four-esc.kicad_sch,#FLG7360,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
+07-four-esc.kicad_sch,#FLG7460,PWR_FLAG,,0,0,0,0,NOT_APPLICABLE,,,NO
 10-elrs-rf.kicad_sch,C1002,2.2u,Capacitor_SMD:C_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod,,NO
 10-elrs-rf.kicad_sch,C1003,10n,Capacitor_SMD:C_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod,,NO
 10-elrs-rf.kicad_sch,C1004,"470n, 10V",Capacitor_SMD:C_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod,,NO
@@ -129,8 +134,8 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 06-vision-memory.kicad_sch,C321,10uF 10V X7R,Capacitor_SMD:C_0603_1608Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod,GRM188Z71A106MA73D,NO
 06-vision-memory.kicad_sch,C322,10uF 10V X7R,Capacitor_SMD:C_0603_1608Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod,GRM188Z71A106MA73D,NO
 06-vision-memory.kicad_sch,C323,120pF C0G,Capacitor_SMD:C_0603_1608Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod,GRM1885C1H121JA01D,NO
-06-vision-memory.kicad_sch,C324,100nF,,1,1,4,0,MISSING_FOOTPRINT,,,NO
-06-vision-memory.kicad_sch,C325,1uF,,1,1,4,0,MISSING_FOOTPRINT,,,NO
+06-vision-memory.kicad_sch,C324,100nF,Capacitor_SMD:C_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod,GRM155R71C104KA88D,NO
+06-vision-memory.kicad_sch,C325,1uF,Capacitor_SMD:C_0603_1608Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod,GRM188R71A105KA61D,NO
 04-flow-tof.kicad_sch,C501,2.2uF / 10V,Capacitor_SMD:C_0603_1608Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod,,NO
 04-flow-tof.kicad_sch,C502,2.2uF / 10V,Capacitor_SMD:C_0603_1608Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod,,NO
 04-flow-tof.kicad_sch,C503,2.2uF / 10V,Capacitor_SMD:C_0603_1608Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod,,NO
@@ -192,11 +197,11 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 09-analogue-video.kicad_sch,C903,10uF local camera / DNP,Capacitor_SMD:C_0603_1608Metric,1,0,0,1,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod,,NO
 09-analogue-video.kicad_sch,C904,100nF local camera / DNP,Capacitor_SMD:C_0402_1005Metric,1,0,0,1,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0402_1005Metric.kicad_mod,,NO
 10-elrs-rf.kicad_sch,D1001,LED,LED_SMD:LED_0603_1608Metric,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
-11-gnss.kicad_sch,FB1101,GNSS VCC ferrite low DCR,Inductor_SMD:L_0805_2012Metric,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
+11-gnss.kicad_sch,FB1101,220R at 100MHz; 45mR max DCR,Inductor_SMD:L_0805_2012Metric,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,BLM21PG221SN1D,NO
 13-ai-n657-bga.kicad_sch,FB1301,EMI bead (PMU),DRAFT:RF_BEAD,1,1,4,0,DRAFT_LAND_PATTERN,,,NO
 13-ai-n657-bga.kicad_sch,FB1302,EMI bead (analogue 1V8),DRAFT:RF_BEAD,1,1,4,0,DRAFT_LAND_PATTERN,,,NO
 02-regulated-power.kicad_sch,FB620,"Power ferrite >=1A, impedance TBD",Inductor_SMD:L_0805_2012Metric,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
-02-regulated-power.kicad_sch,FB630,3V3 video bead 1A / DCR TBD,Inductor_SMD:L_0805_2012Metric,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
+02-regulated-power.kicad_sch,FB630,220R at 100MHz; 45mR max DCR,Inductor_SMD:L_0805_2012Metric,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,BLM21PG221SN1D,NO
 09-analogue-video.kicad_sch,FB903,3V3 camera ferrite OPTIONAL DNP,Inductor_SMD:L_0805_2012Metric,1,0,0,1,MISSING_BUNDLED_GEOMETRY,,,NO
 04-flow-tof.kicad_sch,IF1,FC interface — not a fitted part,,0,0,0,0,NOT_APPLICABLE,,,NO
 10-elrs-rf.kicad_sch,J1001,Conn_Coaxial,Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
@@ -223,33 +228,33 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 06-vision-memory.kicad_sch,L320,470nH TFM201610ALM-R47MTAA,the1darkj-B0-Power010:TDK_TFM201610ALM_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/the1darkj-B0-Power010.pretty/TDK_TFM201610ALM_DRAFT.kicad_mod,TFM201610ALM-R47MTAA,NO
 02-regulated-power.kicad_sch,L610,0.47uH; Isat>=5.4A; 4x4x2mm,Inductor_SMD:L_Coilcraft_XFL4015,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,XFL4015-471ME,NO
 02-regulated-power.kicad_sch,L620,1uH Isat>=7A,Inductor_SMD:L_Coilcraft_XEL4030,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,XEL4030-102ME,NO
-02b-elrs-supply.kicad_sch,L670,0.47uH,,1,1,4,0,MISSING_FOOTPRINT,,DFE201612E-R47M=P2,NO
-07-four-esc.kicad_sch,Q101,AO3401A P-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,AO3401A,NO
-07-four-esc.kicad_sch,Q102,IRLML6244 N-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,IRLML6244TRPBF,NO
-07-four-esc.kicad_sch,Q111,AO3401A P-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,AO3401A,NO
-07-four-esc.kicad_sch,Q112,IRLML6244 N-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,IRLML6244TRPBF,NO
-07-four-esc.kicad_sch,Q121,AO3401A P-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,AO3401A,NO
-07-four-esc.kicad_sch,Q122,IRLML6244 N-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,IRLML6244TRPBF,NO
-07-four-esc.kicad_sch,Q201,AO3401A P-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,AO3401A,NO
-07-four-esc.kicad_sch,Q202,IRLML6244 N-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,IRLML6244TRPBF,NO
-07-four-esc.kicad_sch,Q211,AO3401A P-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,AO3401A,NO
-07-four-esc.kicad_sch,Q212,IRLML6244 N-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,IRLML6244TRPBF,NO
-07-four-esc.kicad_sch,Q221,AO3401A P-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,AO3401A,NO
-07-four-esc.kicad_sch,Q222,IRLML6244 N-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,IRLML6244TRPBF,NO
+02b-elrs-supply.kicad_sch,L670,0.47uH,the1darkj-B0-Primary011:Murata_DFE201612E_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/primary011/the1darkj-B0-Primary011.pretty/Murata_DFE201612E_DRAFT.kicad_mod,DFE201612E-R47M=P2,NO
+07-four-esc.kicad_sch,Q101,AO3401A P-CH,WhoopAIO:AOS_AO3401A_SOT23_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/AOS_AO3401A_SOT23_DRAFT.kicad_mod,AO3401A,NO
+07-four-esc.kicad_sch,Q102,IRLML6244 N-CH,WhoopAIO:Infineon_IRLML6244_Micro3_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/Infineon_IRLML6244_Micro3_DRAFT.kicad_mod,IRLML6244TRPBF,NO
+07-four-esc.kicad_sch,Q111,AO3401A P-CH,WhoopAIO:AOS_AO3401A_SOT23_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/AOS_AO3401A_SOT23_DRAFT.kicad_mod,AO3401A,NO
+07-four-esc.kicad_sch,Q112,IRLML6244 N-CH,WhoopAIO:Infineon_IRLML6244_Micro3_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/Infineon_IRLML6244_Micro3_DRAFT.kicad_mod,IRLML6244TRPBF,NO
+07-four-esc.kicad_sch,Q121,AO3401A P-CH,WhoopAIO:AOS_AO3401A_SOT23_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/AOS_AO3401A_SOT23_DRAFT.kicad_mod,AO3401A,NO
+07-four-esc.kicad_sch,Q122,IRLML6244 N-CH,WhoopAIO:Infineon_IRLML6244_Micro3_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/Infineon_IRLML6244_Micro3_DRAFT.kicad_mod,IRLML6244TRPBF,NO
+07-four-esc.kicad_sch,Q201,AO3401A P-CH,WhoopAIO:AOS_AO3401A_SOT23_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/AOS_AO3401A_SOT23_DRAFT.kicad_mod,AO3401A,NO
+07-four-esc.kicad_sch,Q202,IRLML6244 N-CH,WhoopAIO:Infineon_IRLML6244_Micro3_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/Infineon_IRLML6244_Micro3_DRAFT.kicad_mod,IRLML6244TRPBF,NO
+07-four-esc.kicad_sch,Q211,AO3401A P-CH,WhoopAIO:AOS_AO3401A_SOT23_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/AOS_AO3401A_SOT23_DRAFT.kicad_mod,AO3401A,NO
+07-four-esc.kicad_sch,Q212,IRLML6244 N-CH,WhoopAIO:Infineon_IRLML6244_Micro3_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/Infineon_IRLML6244_Micro3_DRAFT.kicad_mod,IRLML6244TRPBF,NO
+07-four-esc.kicad_sch,Q221,AO3401A P-CH,WhoopAIO:AOS_AO3401A_SOT23_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/AOS_AO3401A_SOT23_DRAFT.kicad_mod,AO3401A,NO
+07-four-esc.kicad_sch,Q222,IRLML6244 N-CH,WhoopAIO:Infineon_IRLML6244_Micro3_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/Infineon_IRLML6244_Micro3_DRAFT.kicad_mod,IRLML6244TRPBF,NO
 27-ai-switched-discharge.kicad_sch,Q2801,DMN3200U-7,The1DarkJ_B0_Discharge035:SOT23_DMN3200U_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/discharge035/The1DarkJ_B0_Discharge035.pretty/SOT23_DMN3200U_DRAFT.kicad_mod,DMN3200U-7,NO
 27-ai-switched-discharge.kicad_sch,Q2802,DMN3200U-7,The1DarkJ_B0_Discharge035:SOT23_DMN3200U_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/discharge035/The1DarkJ_B0_Discharge035.pretty/SOT23_DMN3200U_DRAFT.kicad_mod,DMN3200U-7,NO
-07-four-esc.kicad_sch,Q301,AO3401A P-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,AO3401A,NO
-07-four-esc.kicad_sch,Q302,IRLML6244 N-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,IRLML6244TRPBF,NO
-07-four-esc.kicad_sch,Q311,AO3401A P-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,AO3401A,NO
-07-four-esc.kicad_sch,Q312,IRLML6244 N-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,IRLML6244TRPBF,NO
-07-four-esc.kicad_sch,Q321,AO3401A P-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,AO3401A,NO
-07-four-esc.kicad_sch,Q322,IRLML6244 N-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,IRLML6244TRPBF,NO
-07-four-esc.kicad_sch,Q401,AO3401A P-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,AO3401A,NO
-07-four-esc.kicad_sch,Q402,IRLML6244 N-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,IRLML6244TRPBF,NO
-07-four-esc.kicad_sch,Q411,AO3401A P-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,AO3401A,NO
-07-four-esc.kicad_sch,Q412,IRLML6244 N-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,IRLML6244TRPBF,NO
-07-four-esc.kicad_sch,Q421,AO3401A P-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,AO3401A,NO
-07-four-esc.kicad_sch,Q422,IRLML6244 N-CH,Package_TO_SOT_SMD:SOT-23,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,IRLML6244TRPBF,NO
+07-four-esc.kicad_sch,Q301,AO3401A P-CH,WhoopAIO:AOS_AO3401A_SOT23_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/AOS_AO3401A_SOT23_DRAFT.kicad_mod,AO3401A,NO
+07-four-esc.kicad_sch,Q302,IRLML6244 N-CH,WhoopAIO:Infineon_IRLML6244_Micro3_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/Infineon_IRLML6244_Micro3_DRAFT.kicad_mod,IRLML6244TRPBF,NO
+07-four-esc.kicad_sch,Q311,AO3401A P-CH,WhoopAIO:AOS_AO3401A_SOT23_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/AOS_AO3401A_SOT23_DRAFT.kicad_mod,AO3401A,NO
+07-four-esc.kicad_sch,Q312,IRLML6244 N-CH,WhoopAIO:Infineon_IRLML6244_Micro3_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/Infineon_IRLML6244_Micro3_DRAFT.kicad_mod,IRLML6244TRPBF,NO
+07-four-esc.kicad_sch,Q321,AO3401A P-CH,WhoopAIO:AOS_AO3401A_SOT23_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/AOS_AO3401A_SOT23_DRAFT.kicad_mod,AO3401A,NO
+07-four-esc.kicad_sch,Q322,IRLML6244 N-CH,WhoopAIO:Infineon_IRLML6244_Micro3_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/Infineon_IRLML6244_Micro3_DRAFT.kicad_mod,IRLML6244TRPBF,NO
+07-four-esc.kicad_sch,Q401,AO3401A P-CH,WhoopAIO:AOS_AO3401A_SOT23_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/AOS_AO3401A_SOT23_DRAFT.kicad_mod,AO3401A,NO
+07-four-esc.kicad_sch,Q402,IRLML6244 N-CH,WhoopAIO:Infineon_IRLML6244_Micro3_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/Infineon_IRLML6244_Micro3_DRAFT.kicad_mod,IRLML6244TRPBF,NO
+07-four-esc.kicad_sch,Q411,AO3401A P-CH,WhoopAIO:AOS_AO3401A_SOT23_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/AOS_AO3401A_SOT23_DRAFT.kicad_mod,AO3401A,NO
+07-four-esc.kicad_sch,Q412,IRLML6244 N-CH,WhoopAIO:Infineon_IRLML6244_Micro3_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/Infineon_IRLML6244_Micro3_DRAFT.kicad_mod,IRLML6244TRPBF,NO
+07-four-esc.kicad_sch,Q421,AO3401A P-CH,WhoopAIO:AOS_AO3401A_SOT23_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/AOS_AO3401A_SOT23_DRAFT.kicad_mod,AO3401A,NO
+07-four-esc.kicad_sch,Q422,IRLML6244 N-CH,WhoopAIO:Infineon_IRLML6244_Micro3_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/../esc/WhoopAIO.pretty/Infineon_IRLML6244_Micro3_DRAFT.kicad_mod,IRLML6244TRPBF,NO
 02-regulated-power.kicad_sch,Q620,"2N7002, DNP",Package_TO_SOT_SMD:SOT-23,1,0,0,1,MISSING_BUNDLED_GEOMETRY,,2N7002,NO
 10-elrs-rf.kicad_sch,R1001,100k,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,,NO
 10-elrs-rf.kicad_sch,R1002,10k,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,,NO
@@ -329,9 +334,9 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 06-vision-memory.kicad_sch,R321,100k 0.1%,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,RT0402BRD07100KL,NO
 06-vision-memory.kicad_sch,R322,100k,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,RC0402FR-07100KL,NO
 06-vision-memory.kicad_sch,R323,470k,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,RC0402FR-07470KL,NO
-06-vision-memory.kicad_sch,R324,10k,,1,1,4,0,MISSING_FOOTPRINT,,,NO
-06-vision-memory.kicad_sch,R325,10k,,1,1,4,0,MISSING_FOOTPRINT,,,NO
-06-vision-memory.kicad_sch,R326,10k,,1,1,4,0,MISSING_FOOTPRINT,,,NO
+06-vision-memory.kicad_sch,R324,10k,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,RC0402FR-0710KL,NO
+06-vision-memory.kicad_sch,R325,10k,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,RC0402FR-0710KL,NO
+06-vision-memory.kicad_sch,R326,10k,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,RC0402FR-0710KL,NO
 04-flow-tof.kicad_sch,R501,3R / 1%,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,,NO
 04-flow-tof.kicad_sch,R502,10k,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,,NO
 04-flow-tof.kicad_sch,R503,10k,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,,NO
@@ -372,7 +377,7 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 07-four-esc.kicad_sch,R7124,100k NMOS gate pulldown,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,100k NMOS gate pulldown,NO
 07-four-esc.kicad_sch,R7125,33k BEMF series,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,33k BEMF series,NO
 07-four-esc.kicad_sch,R7126,10k BEMF return,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,10k BEMF return,NO
-07-four-esc.kicad_sch,R7160,0R VDD link,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,0R,NO
+07-four-esc.kicad_sch,R7160,0R VDD link,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,ERJ2GE0R00X,NO
 07-four-esc.kicad_sch,R7161,100R DShot,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,100R DShot,NO
 07-four-esc.kicad_sch,R7190,33k neutral top,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,33k neutral top,NO
 07-four-esc.kicad_sch,R7191,10k neutral bottom,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,10k neutral bottom,NO
@@ -394,7 +399,7 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 07-four-esc.kicad_sch,R7224,100k NMOS gate pulldown,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,100k NMOS gate pulldown,NO
 07-four-esc.kicad_sch,R7225,33k BEMF series,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,33k BEMF series,NO
 07-four-esc.kicad_sch,R7226,10k BEMF return,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,10k BEMF return,NO
-07-four-esc.kicad_sch,R7260,0R VDD link,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,0R,NO
+07-four-esc.kicad_sch,R7260,0R VDD link,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,ERJ2GE0R00X,NO
 07-four-esc.kicad_sch,R7261,100R DShot,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,100R DShot,NO
 07-four-esc.kicad_sch,R7290,33k neutral top,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,33k neutral top,NO
 07-four-esc.kicad_sch,R7291,10k neutral bottom,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,10k neutral bottom,NO
@@ -416,7 +421,7 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 07-four-esc.kicad_sch,R7324,100k NMOS gate pulldown,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,100k NMOS gate pulldown,NO
 07-four-esc.kicad_sch,R7325,33k BEMF series,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,33k BEMF series,NO
 07-four-esc.kicad_sch,R7326,10k BEMF return,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,10k BEMF return,NO
-07-four-esc.kicad_sch,R7360,0R VDD link,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,0R,NO
+07-four-esc.kicad_sch,R7360,0R VDD link,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,ERJ2GE0R00X,NO
 07-four-esc.kicad_sch,R7361,100R DShot,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,100R DShot,NO
 07-four-esc.kicad_sch,R7390,33k neutral top,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,33k neutral top,NO
 07-four-esc.kicad_sch,R7391,10k neutral bottom,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,10k neutral bottom,NO
@@ -438,7 +443,7 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 07-four-esc.kicad_sch,R7424,100k NMOS gate pulldown,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,100k NMOS gate pulldown,NO
 07-four-esc.kicad_sch,R7425,33k BEMF series,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,33k BEMF series,NO
 07-four-esc.kicad_sch,R7426,10k BEMF return,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,10k BEMF return,NO
-07-four-esc.kicad_sch,R7460,0R VDD link,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,0R,NO
+07-four-esc.kicad_sch,R7460,0R VDD link,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,ERJ2GE0R00X,NO
 07-four-esc.kicad_sch,R7461,100R DShot,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,100R DShot,NO
 07-four-esc.kicad_sch,R7490,33k neutral top,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,33k neutral top,NO
 07-four-esc.kicad_sch,R7491,10k neutral bottom,Resistor_SMD:R_0402_1005Metric,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod,10k neutral bottom,NO
@@ -492,14 +497,14 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 10-elrs-rf.kicad_sch,U1003,ESP8285,Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
 10-elrs-rf.kicad_sch,U1004,2450FM07D0034T,Anyleaf_Shared:2450FM07D0034,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
 10-elrs-rf.kicad_sch,U1006,SE2431L,Package_DFN_QFN:QFN-24-1EP_3x4mm_P0.4mm_EP1.65x2.65mm,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
-03-flight-imu.kicad_sch,U101,AT32F435CGU7,AIO_FC:AT32F435CGU7_QFN48_6x6_P0.4_EP3.17,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/AIO_FC.pretty/AT32F435CGU7_QFN48_6x6_P0.4_EP3.17.kicad_mod,,NO
-03-flight-imu.kicad_sch,U102,ICM-42688-P,Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/flight/subsection/vendor/Package_LGA.pretty/LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y.kicad_mod,,NO
+03-flight-imu.kicad_sch,U101,AT32F435CGU7,The1DarkJ_B0_Flight016:Artery_AT32F435CxU7_QFN48_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/flightland016/The1DarkJ_B0_Flight016.pretty/Artery_AT32F435CxU7_QFN48_DRAFT.kicad_mod,AT32F435CGU7,NO
+03-flight-imu.kicad_sch,U102,ICM-42688-P,The1DarkJ_B0_Flight016:TDK_ICM42688P_LGA14_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/flightland016/The1DarkJ_B0_Flight016.pretty/TDK_ICM42688P_LGA14_DRAFT.kicad_mod,ICM-42688-P,NO
 11-gnss.kicad_sch,U1101,MIA-M10Q,DRAFT:UBLOX_MIA-M10Q_LGA,1,1,4,0,DRAFT_LAND_PATTERN,,,NO
 13-ai-n657-bga.kicad_sch,U1301,STM32N657Z0H3Q,the1darkj-RevB0-AI:STM32N657Z0H3Q_VFBGA142_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/the1darkj-RevB0-AI.pretty/STM32N657Z0H3Q_VFBGA142_DRAFT.kicad_mod,,NO
 14-ai-uart-isolation.kicad_sch,U1401,TXU0202DCUR,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,1,1,4,0,MISSING_BUNDLED_GEOMETRY,,,NO
 15-ai-smps-supply.kicad_sch,U1501,TPS6282618DMQR,the1darkj-B0-Power010:TI_DMQ0006A_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/the1darkj-B0-Power010.pretty/TI_DMQ0006A_DRAFT.kicad_mod,TPS6282618DMQR,NO
 16-ai-main-supply.kicad_sch,U1601,TPS63802DLAR,the1darkj-B0-Primary011:TI_DLA0010A_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/primary011/the1darkj-B0-Primary011.pretty/TI_DLA0010A_DRAFT.kicad_mod,TPS63802DLAR,NO
-17-ai-aon-supply.kicad_sch,U1701,LD39020ADTPU18R,the1darkj-B0-AON:ST_DFN4_1x1_LD39020_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/aon013/the1darkj-B0-AON.pretty/ST_DFN4_1x1_LD39020_DRAFT.kicad_mod,LD39020ADTPU18R,NO
+17-ai-aon-supply.kicad_sch,U1701,LP5907MFX-1.8/NOPB,the1darkj-B0-AON:TI_DBV0005A_LP5907_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/aon013/the1darkj-B0-AON.pretty/TI_DBV0005A_LP5907_DRAFT.kicad_mod,LP5907MFX-1.8/NOPB,NO
 18-ai-discharge-monitor.kicad_sch,U1801,TLV6700DDCR,The1DarkJ_B0_Discharge:TI_DDC0006A_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/discharge014/The1DarkJ_B0_Discharge.pretty/TI_DDC0006A_DRAFT.kicad_mod,TLV6700DDCR,NO
 19-ai-primary-monitor.kicad_sch,U1901,TPS3808G33DBVR,The1DarkJ_B0_Valid:TI_DBV0006A_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/valid015/The1DarkJ_B0_Valid.pretty/TI_DBV0006A_DRAFT.kicad_mod,TPS3808G33DBVR,NO
 19-ai-primary-monitor.kicad_sch,U1902,TPS3808G33DBVR,The1DarkJ_B0_Valid:TI_DBV0006A_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/valid015/The1DarkJ_B0_Valid.pretty/TI_DBV0006A_DRAFT.kicad_mod,TPS3808G33DBVR,NO
@@ -517,11 +522,11 @@ sheet,reference,value,footprint,on_board,fitted_per_board,quantity_four_boards,d
 28-ai-discharge-veto.kicad_sch,U2902,74LVC1G97GW,The1DarkJ_B0_Interlock036:Nexperia_SOT363-2_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/interlock036/The1DarkJ_B0_Interlock036.pretty/Nexperia_SOT363-2_DRAFT.kicad_mod,"74LVC1G97GW,125",NO
 28-ai-discharge-veto.kicad_sch,U2903,74LVC1G97GW,The1DarkJ_B0_Interlock036:Nexperia_SOT363-2_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/interlock036/The1DarkJ_B0_Interlock036.pretty/Nexperia_SOT363-2_DRAFT.kicad_mod,"74LVC1G97GW,125",NO
 05-camera-tap.kicad_sch,U301,THS7314D,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/vision/native/vendor/Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod,,NO
-05-camera-tap.kicad_sch,U302,TMUX1072RUTR,,1,1,4,0,MISSING_FOOTPRINT,,,NO
+05-camera-tap.kicad_sch,U302,TMUX1072RUTR,The1DarkJ_B0_Tap016:TI_RUT0012A_TMUX1072_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/tap016/The1DarkJ_B0_Tap016.pretty/TI_RUT0012A_TMUX1072_DRAFT.kicad_mod,TMUX1072RUTR,NO
 05-camera-tap.kicad_sch,U303,TVP5150AM1IPBS,Package_QFP:TQFP-32_5x5mm_P0.5mm,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/vision/native/vendor/Package_QFP.pretty/TQFP-32_5x5mm_P0.5mm.kicad_mod,,NO
 05-camera-tap.kicad_sch,U304,74AUP1G125GW,The1DarkJ_B0_Clock015:Nexperia_SOT353-1_74AUP1G125GW_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/clock015/The1DarkJ_B0_Clock015.pretty/Nexperia_SOT353-1_74AUP1G125GW_DRAFT.kicad_mod,"74AUP1G125GW,125",NO
 06-vision-memory.kicad_sch,U320,TPS62823DLCR,Package_SON:Texas_VSON-HR-8_1.5x2mm_P0.5mm,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/vision/native/vendor/Package_SON.pretty/Texas_VSON-HR-8_1.5x2mm_P0.5mm.kicad_mod,TPS62823DLCR,NO
-06-vision-memory.kicad_sch,U321,W25Q256JVEIQ PROTOTYPE ONLY,,1,1,4,0,MISSING_FOOTPRINT,,,NO
+06-vision-memory.kicad_sch,U321,W25Q256JVEIQ PROTOTYPE ONLY,The1DarkJ_B0_Flash016:Winbond_WSON8_8x6mm_E_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/flash016/The1DarkJ_B0_Flash016.pretty/Winbond_WSON8_8x6mm_E_DRAFT.kicad_mod,W25Q256JVEIQ,NO
 04-flow-tof.kicad_sch,U501,TPS7A0220PDBVR,Package_TO_SOT_SMD:SOT-23-5,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod,TPS7A0220PDBVR,NO
 04-flow-tof.kicad_sch,U502,TPS7A0228PDBVR,Package_TO_SOT_SMD:SOT-23-5,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/vendor/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod,TPS7A0228PDBVR,NO
 04-flow-tof.kicad_sch,U503,PMW3901MB-TXQT + L214-ZSZ,Whoop_Sensors:PMW3901MB_LGA28_EP_6x6mm,1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,integrated/../rev-a5-source/sensors/Whoop_Sensors.pretty/PMW3901MB_LGA28_EP_6x6mm.kicad_mod,PMW3901MB-TXQT,NO

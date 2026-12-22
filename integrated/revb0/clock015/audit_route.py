@@ -108,7 +108,7 @@ def preserved(old, new, schema):
                 continue
             numbered += 1
             check(q.GetNetname() == nets.get((ref, pin)), 'XML mismatch '+ref+'.'+pin)
-    check((numbered, loaded, blank) == (676, 123, 28), 'placed pad or MPN total')
+    check((numbered, loaded, blank) == (676, 125, 28), 'placed pad or MPN total')
     renamed = 0
     for ref, before in a.items():
         after = b[ref]
@@ -125,7 +125,7 @@ def preserved(old, new, schema):
         u = restored
         check(normalized(u) == normalized(v), 'pad or net changed '+ref)
         renamed += sum((u-v).values())
-    check(len(migrated) == 96, 'expected exactly 96 singleton no-connect names')
+    check(len(migrated) == 97, 'expected exactly 97 singleton no-connect names')
     print(f'Native XML matches {numbered} numbered pads including {len(migrated)} '
           f'formerly blank no-connects, 14 unnumbered pads remain blank, {loaded} MPNs '
           f'and {blank} empty MPN fields.')

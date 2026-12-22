@@ -84,8 +84,13 @@ class ClockView(StudyInputs):
         with self.assertRaisesRegex(ValueError,'Track on a no-connect pad'):
             build.public_placement()
 
+    def test_aon_nc_missing_after_rehash(self):
+        self.change(self.pcb,b'(net 255 "unconnected-(U1701-NC-Pad4)"))',b')','board_sha256')
+        with self.assertRaisesRegex(ValueError,'No-connect pad missing or shared'):
+            build.public_placement()
+
     def test_no_connect_count(self):
-        self.change(self.report,b'"single_pin_no_connects": 96',b'"single_pin_no_connects": 95')
+        self.change(self.report,b'"single_pin_no_connects": 97',b'"single_pin_no_connects": 96')
         with self.assertRaisesRegex(ValueError,'Net list changed'):
             build.public_placement()
 
@@ -129,6 +134,16 @@ class HDIView(StudyInputs):
                 with self.assertRaisesRegex(ValueError,'Stale HDI study '+key):
                     build.hdi_view(self.parent)
                 path.write_bytes(original)
+
+    def test_stack_thickness_even_after_rehash(self):
+        self.change(self.hdi,b'(thickness 0.0784)',b'(thickness 0.086)', 'board_sha256')
+        with self.assertRaisesRegex(ValueError,'board setup'):
+            build.hdi_view(self.parent)
+
+    def test_inherited_setup_even_after_rehash(self):
+        self.change(self.hdi,b'(pad_to_mask_clearance 0)',b'(pad_to_mask_clearance 0.1)', 'board_sha256')
+        with self.assertRaisesRegex(ValueError,'board setup'):
+            build.hdi_view(self.parent)
 
     def test_plan_mismatch_even_after_rehash(self):
         self.change(self.escape,b'0.12, "F.Cu"',b'0.13, "F.Cu"','plan_sha256')

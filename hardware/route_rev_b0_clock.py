@@ -175,7 +175,7 @@ def project_schematic(g, board, xml):
             counts[key] += 1
         board = board.replace(fp,edited,1)
     require({key:n for key,n in checked.items() if n>1}=={("U504","1"):2}, "Check multi-land pins")
-    require(sum(checked.values())==676 and len(ids)==96, 'Unexpected numbered or no-connect pads')
+    require(sum(checked.values())==676 and len(ids)==97, 'Unexpected numbered or no-connect pads')
     k = board.index('(net 0 "")') + len('(net 0 "")')
     board = board[:k]+''.join(f'\n(net {i} {q(n)})' for n,i in ids.items())+board[k:]
     return board, {'numbered_pads':sum(checked.values()), 'single_pin_no_connects':len(ids),

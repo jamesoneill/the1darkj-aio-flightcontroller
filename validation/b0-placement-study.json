@@ -1,7 +1,7 @@
 {
   "status": "PARTIAL / UNROUTED / NOT FOR FABRICATION",
   "placed_electrical_footprints": 158,
-  "named_nets": 163,
+  "named_nets": 162,
   "tracks": 0,
   "vias": 0,
   "all_on_board_symbols": 533,
@@ -24,7 +24,7 @@
       "y_mm": 118,
       "pin_count": 49,
       "connected_named_pads": 49,
-      "source_footprint": "integrated/../rev-a5-source/flight/subsection/AIO_FC.pretty/AT32F435CGU7_QFN48_6x6_P0.4_EP3.17.kicad_mod"
+      "source_footprint": "integrated/revb0/flightland016/The1DarkJ_B0_Flight016.pretty/Artery_AT32F435CxU7_QFN48_DRAFT.kicad_mod"
     },
     {
       "reference": "U102",
@@ -34,7 +34,7 @@
       "y_mm": 115,
       "pin_count": 14,
       "connected_named_pads": 14,
-      "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Package_LGA.pretty/LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y.kicad_mod"
+      "source_footprint": "integrated/revb0/flightland016/The1DarkJ_B0_Flight016.pretty/TDK_ICM42688P_LGA14_DRAFT.kicad_mod"
     },
     {
       "reference": "Y101",
@@ -888,20 +888,20 @@
     },
     {
       "reference": "U1701",
-      "value": "LD39020ADTPU18R",
+      "value": "LP5907MFX-1.8/NOPB",
       "side": "F",
-      "x_mm": 106.25,
-      "y_mm": 111.25,
+      "x_mm": 112.5,
+      "y_mm": 129.75,
       "pin_count": 5,
-      "connected_named_pads": 5,
-      "source_footprint": "integrated/revb0/aon013/the1darkj-B0-AON.pretty/ST_DFN4_1x1_LD39020_DRAFT.kicad_mod"
+      "connected_named_pads": 4,
+      "source_footprint": "integrated/revb0/aon013/the1darkj-B0-AON.pretty/TI_DBV0005A_LP5907_DRAFT.kicad_mod"
     },
     {
       "reference": "C1701",
       "value": "1uF 10V X7R",
       "side": "F",
-      "x_mm": 102.5,
-      "y_mm": 110.0,
+      "x_mm": 112.5,
+      "y_mm": 132.5,
       "pin_count": 2,
       "connected_named_pads": 2,
       "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod"
@@ -910,8 +910,8 @@
       "reference": "C1702",
       "value": "1uF 10V X7R",
       "side": "F",
-      "x_mm": 102.5,
-      "y_mm": 108.25,
+      "x_mm": 108.75,
+      "y_mm": 128.75,
       "pin_count": 2,
       "connected_named_pads": 2,
       "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod"
@@ -920,8 +920,8 @@
       "reference": "R1701",
       "value": "100k 1%",
       "side": "F",
-      "x_mm": 108.25,
-      "y_mm": 111.25,
+      "x_mm": 109.25,
+      "y_mm": 127.25,
       "pin_count": 2,
       "connected_named_pads": 2,
       "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"

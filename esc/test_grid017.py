@@ -13,18 +13,20 @@ from sexpr_audit import parse, children, one
 # Independent fingerprint of 89fda76 after moving only the four small bypass capacitors 13 mm down.
 # Absolute origins are quantised to a 50 mil grid. All relative offsets, UUIDs,
 # names, pin numbers, label classes and drawing primitives must remain identical.
+# The B0 fingerprint additionally records the four reviewed #15 supply indicators
+# and fitted jumper part codes, plus the 24 manufacturer-specific switch lands. The two historical sheets keep their original digests.
 ORIGINS = {
     'esc/the1darkj-esc4-rev-a6.kicad_sch': '046d87fd32aaf2f7ee12ae4db6a9d5d664e2e5cf625aa4f84643647616a3be49',
     'integrated/07-four-esc.kicad_sch': 'f18b252dfdb0ce9877941d6cef237a5bbcb61ba32408128f19eab9190961e8e9',
-    'hardware/rev-b0/sheets/07-four-esc.kicad_sch': '400016664b520d004b378a3c26f8020d8cf1d33ea4c87f7506a69aa939573cc5',
+    'hardware/rev-b0/sheets/07-four-esc.kicad_sch': '4b29a682f1b0cd6b940d45886580e7614131a77880ea90c460c4a193b1746b45',
 }
 
-def fingerprint(text, enforce_grid=True):
+def fingerprint(text, source_flags=0, enforce_grid=True):
     tree = parse(text)
     counts = (len(children(tree, 'symbol')), len(children(tree, 'wire')),
               len(children(tree, 'label')) + len(children(tree, 'global_label')),
               len(children(tree, 'no_connect')))
-    if counts != (168, 392, 392, 16):
+    if counts != (168 + source_flags, 392, 392, 16):
         raise ValueError('incomplete ESC drawing')
     for item in tree[1:]:
         tag = item[0]
@@ -53,14 +55,14 @@ def fingerprint(text, enforce_grid=True):
 class Grid017(unittest.TestCase):
     def test_rigid_relocation_only(self):
         for path, digest in ORIGINS.items():
-            self.assertEqual(fingerprint((ROOT/path).read_text()), digest, path)
+            self.assertEqual(fingerprint((ROOT/path).read_text(), 4 if path.startswith('hardware/') else 0), digest, path)
 
     def test_reject_detached_stub(self):
         text = (ROOT/list(ORIGINS)[2]).read_text()
         self.assertIn('(xy 60.96 68.58)', text)
         with self.assertRaisesRegex(ValueError, 'off-grid'):
-            fingerprint(text.replace('(xy 60.96 68.58)', '(xy 60.97 68.58)', 1))
-        self.assertNotEqual(fingerprint(text.replace('(xy 60.96 68.58)', '(xy 62.23 68.58)', 1)), list(ORIGINS.values())[2])
+            fingerprint(text.replace('(xy 60.96 68.58)', '(xy 60.97 68.58)', 1), 4)
+        self.assertNotEqual(fingerprint(text.replace('(xy 60.96 68.58)', '(xy 62.23 68.58)', 1), 4), list(ORIGINS.values())[2])
 
 if __name__=='__main__':
     unittest.main(verbosity=2)

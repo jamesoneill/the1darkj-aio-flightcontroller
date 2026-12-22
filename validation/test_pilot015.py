@@ -51,8 +51,12 @@ class Pilot(unittest.TestCase):
         for name in (pilot.POWER, pilot.FC):
             path = 'hardware/rev-b0/sheets/' + name
             original = subprocess.check_output(['git', 'show', BASE + ':' + path], cwd=ROOT)
-            # This branch assumes the issue 3 migration, so use the later fixture directly.
-            self.assertEqual(_migrate_sheet(name, original, '015pilot'), (ROOT / path).read_text().encode())
+            # The historical pilot, flight-land and grid patches each apply
+            # only to the sheets recorded by their exact migration fixture.
+            expected = original
+            for change in ('015pilot', '016flight', '003grid', '015sources', '003gyro'):
+                expected = _migrate_sheet(name, expected, change)
+            self.assertEqual(expected, (ROOT / path).read_text().encode())
         with self.assertRaises(AssertionError):
             after_power003_pads({'U101': {'45': 'OTHER'}})
 
@@ -66,7 +70,39 @@ class Pilot(unittest.TestCase):
                'integrated/revb0/clock015/The1DarkJ_B0_Clock015.pretty/'
                'Nexperia_SOT353-1_74AUP1G125GW_DRAFT.kicad_mod,"74AUP1G125GW,125",NO')
         self.assertEqual(original.decode().splitlines().count(old), 1)
-        self.assertEqual(original.decode().replace(old,new).splitlines(), (ROOT / path).read_text().splitlines())
+        expected = original.decode().replace(old, new)
+        old_tap = '05-camera-tap.kicad_sch,U302,TMUX1072RUTR,,1,1,4,0,MISSING_FOOTPRINT,,,NO'
+        new_tap = ('05-camera-tap.kicad_sch,U302,TMUX1072RUTR,The1DarkJ_B0_Tap016:'
+                   'TI_RUT0012A_TMUX1072_DRAFT,1,1,4,0,DRAFT_LAND_PATTERN,'
+                   'integrated/revb0/tap016/The1DarkJ_B0_Tap016.pretty/'
+                   'TI_RUT0012A_TMUX1072_DRAFT.kicad_mod,TMUX1072RUTR,NO')
+        self.assertEqual(expected.splitlines().count(old_tap), 1)
+        expected = expected.replace(old_tap, new_tap)
+        for ref, old_land, old_path, new_land, mpn in (
+            ('U101', 'AIO_FC:AT32F435CGU7_QFN48_6x6_P0.4_EP3.17',
+             'integrated/../rev-a5-source/flight/subsection/AIO_FC.pretty/AT32F435CGU7_QFN48_6x6_P0.4_EP3.17',
+             'Artery_AT32F435CxU7_QFN48_DRAFT', 'AT32F435CGU7'),
+            ('U102', 'Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y',
+             'integrated/../rev-a5-source/flight/subsection/vendor/Package_LGA.pretty/LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y',
+             'TDK_ICM42688P_LGA14_DRAFT', 'ICM-42688-P'),
+        ):
+            prefix = f'03-flight-imu.kicad_sch,{ref},{mpn},'
+            old_row = f'{prefix}{old_land},1,1,4,0,BUNDLED_GEOMETRY_UNAPPROVED,{old_path}.kicad_mod,,NO'
+            new_row = (f'{prefix}The1DarkJ_B0_Flight016:{new_land},1,1,4,0,DRAFT_LAND_PATTERN,'
+                       f'integrated/revb0/flightland016/The1DarkJ_B0_Flight016.pretty/{new_land}.kicad_mod,{mpn},NO')
+            self.assertEqual(expected.splitlines().count(old_row), 1)
+            expected = expected.replace(old_row, new_row)
+        expected = _migrate_sheet(Path(path).name, expected.encode(), '015sources').decode()
+        aon_row = ('17-ai-aon-supply.kicad_sch,U1701,{part},the1darkj-B0-AON:{land},'
+                   '1,1,4,0,DRAFT_LAND_PATTERN,integrated/revb0/aon013/the1darkj-B0-AON.pretty/'
+                   '{land}.kicad_mod,{part},NO')
+        old_aon = aon_row.format(part='LD39020ADTPU18R', land='ST_DFN4_1x1_LD39020_DRAFT')
+        self.assertEqual(expected.splitlines().count(old_aon), 1)
+        expected = expected.replace(old_aon, aon_row.format(part='LP5907MFX-1.8/NOPB', land='TI_DBV0005A_LP5907_DRAFT'))
+        expected = _migrate_sheet(Path(path).name, expected.encode(), '016flash').decode()
+        expected = _migrate_sheet(Path(path).name, expected.encode(), '003gyro').decode()
+        expected = _migrate_sheet(Path(path).name, expected.encode(), '016esc').decode()
+        self.assertEqual(expected.splitlines(), (ROOT / path).read_text().splitlines())
         with (ROOT / path).open(newline='') as f:
             items = {row['reference']: row for row in csv.DictReader(f)}
         for ref in (*pilot.DNP, 'U620', 'R622', 'R105'):

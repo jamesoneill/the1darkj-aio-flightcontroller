@@ -1,11 +1,11 @@
 {
   "status": "PARTIAL CLOCK STUDY / DO NOT FABRICATE",
-  "base_sha256": "a5c398ca5a882c6ac6c6921174edd4afc9e7215984fb632fffc4b1d48ac4415e",
+  "base_sha256": "da254109887c25f41d2c91177d2e2095e04a88ce8b36a0c2b56a8e923f32e6f1",
   "plan_sha256": "18b3441021c39418624225bae5e58d5c73b78f9161d13599399429b583963b60",
-  "board_sha256": "ec412a7997a08d77c1fa073a832ea27338bd514ec76f2ba3371f5a5864b8db90",
+  "board_sha256": "85aee14f8b24e36ececef77ea29724d2de1e9da8e48bac0a329bf709d6a59f60",
   "placed_electrical_footprints": 162,
   "all_on_board_symbols": 533,
-  "named_nets": 163,
+  "named_nets": 162,
   "tracks": 43,
   "vias": 0,
   "local_path_changes": {
@@ -36,13 +36,13 @@
   },
   "native_xml": {
     "numbered_pads": 676,
-    "single_pin_no_connects": 96,
+    "single_pin_no_connects": 97,
     "fields_copied": {
-      "Datasheet": 8,
+      "Datasheet": 9,
       "Engineering note": 3,
-      "MPN": 151,
+      "MPN": 153,
       "Manufacturer": 1,
-      "Manufacturer Part Number": 3
+      "Manufacturer Part Number": 1
     }
   },
   "references_moved_to_fab": [
@@ -74,7 +74,7 @@
       "y_mm": 118,
       "pin_count": 49,
       "connected_named_pads": 49,
-      "source_footprint": "integrated/../rev-a5-source/flight/subsection/AIO_FC.pretty/AT32F435CGU7_QFN48_6x6_P0.4_EP3.17.kicad_mod"
+      "source_footprint": "integrated/revb0/flightland016/The1DarkJ_B0_Flight016.pretty/Artery_AT32F435CxU7_QFN48_DRAFT.kicad_mod"
     },
     {
       "reference": "U102",
@@ -84,7 +84,7 @@
       "y_mm": 115,
       "pin_count": 14,
       "connected_named_pads": 14,
-      "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Package_LGA.pretty/LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y.kicad_mod"
+      "source_footprint": "integrated/revb0/flightland016/The1DarkJ_B0_Flight016.pretty/TDK_ICM42688P_LGA14_DRAFT.kicad_mod"
     },
     {
       "reference": "Y101",
@@ -938,20 +938,20 @@
     },
     {
       "reference": "U1701",
-      "value": "LD39020ADTPU18R",
+      "value": "LP5907MFX-1.8/NOPB",
       "side": "F",
-      "x_mm": 106.25,
-      "y_mm": 111.25,
+      "x_mm": 112.5,
+      "y_mm": 129.75,
       "pin_count": 5,
-      "connected_named_pads": 5,
-      "source_footprint": "integrated/revb0/aon013/the1darkj-B0-AON.pretty/ST_DFN4_1x1_LD39020_DRAFT.kicad_mod"
+      "connected_named_pads": 4,
+      "source_footprint": "integrated/revb0/aon013/the1darkj-B0-AON.pretty/TI_DBV0005A_LP5907_DRAFT.kicad_mod"
     },
     {
       "reference": "C1701",
       "value": "1uF 10V X7R",
       "side": "F",
-      "x_mm": 102.5,
-      "y_mm": 110.0,
+      "x_mm": 112.5,
+      "y_mm": 132.5,
       "pin_count": 2,
       "connected_named_pads": 2,
       "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod"
@@ -960,8 +960,8 @@
       "reference": "C1702",
       "value": "1uF 10V X7R",
       "side": "F",
-      "x_mm": 102.5,
-      "y_mm": 108.25,
+      "x_mm": 108.75,
+      "y_mm": 128.75,
       "pin_count": 2,
       "connected_named_pads": 2,
       "source_footprint": "integrated/../rev-a5-source/sensors/vendor/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod"
@@ -970,8 +970,8 @@
       "reference": "R1701",
       "value": "100k 1%",
       "side": "F",
-      "x_mm": 108.25,
-      "y_mm": 111.25,
+      "x_mm": 109.25,
+      "y_mm": 127.25,
       "pin_count": 2,
       "connected_named_pads": 2,
       "source_footprint": "integrated/../rev-a5-source/flight/subsection/vendor/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"

@@ -3,6 +3,121 @@
  (comment 1 "CONNECTED SUBSECTION; NOT MERGED, ROUTED, OR FABRICATION-READY")
  (comment 2 "TI datasheet pin maps checked; exact production footprints and ERC require KiCad"))
 (lib_symbols
+(symbol "power:PWR_FLAG"
+		(power global)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 (symbol "The1DarkJ_A5_Power:C" (pin_names (offset 0.508)) (in_bom yes) (on_board yes)
 (property "Reference" "C" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
 (property "Value" "C" (at 0 5.08 0) (effects (font (size 1.27 1.27))))
@@ -383,18 +498,18 @@
 (global_label "+5V_VIDEO_RAW" (shape passive) (at 50.800000000000004 165.1 0) (effects (font (size 0.88 0.88)) (justify right bottom)) (uuid 3631635d-2a1a-552d-b413-a4ea35da2c44))
 (wire (pts (xy 66.04 165.1) (xy 71.12 165.1)) (stroke (width 0) (type default)) (uuid f184fca0-b814-52e5-91b2-f91b9f850a79))
 (global_label "GND" (shape passive) (at 71.12 165.1 0) (effects (font (size 0.88 0.88)) (justify left bottom)) (uuid 34ada436-c3f0-5c5c-991f-55029aa0276a))
-(symbol (lib_id "The1DarkJ_A5_Power:C") (at 272 166.37 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 70aadf82-a7a2-5cb1-b37f-e21b9b89ffdc)
-(property "Reference" "C624" (at 272 160.02 0) (effects (font (size 1.0 1.0)) ))
-(property "Value" "22uF 10V after ferrite" (at 272 162.56 0) (effects (font (size 1.0 1.0)) ))
-(property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 272 166.37 0) (effects (font (size 1.0 1.0)) (hide yes)))
-(property "MPN" "" (at 272 166.37 0) (effects (font (size 1.0 1.0)) (hide yes)))
+(symbol (lib_id "The1DarkJ_A5_Power:C") (at 271.78 166.37 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 70aadf82-a7a2-5cb1-b37f-e21b9b89ffdc)
+(property "Reference" "C624" (at 271.78 160.02 0) (effects (font (size 1.0 1.0)) ))
+(property "Value" "22uF 10V after ferrite" (at 271.78 162.56 0) (effects (font (size 1.0 1.0)) ))
+(property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 271.78 166.37 0) (effects (font (size 1.0 1.0)) (hide yes)))
+(property "MPN" "" (at 271.78 166.37 0) (effects (font (size 1.0 1.0)) (hide yes)))
 (pin "1" (uuid 4bbc609d-7d92-5b9f-95d6-efaea5405fbd))
 (pin "2" (uuid 624a366e-36e9-527e-aa56-5612db686da2))
 (instances (project "the1darkj-whoop-aio" (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6/2ab7d6c2-4b60-5ccc-bfe4-107a4d67f609" (reference "C624") (unit 1)))))
-(wire (pts (xy 266.92 166.37) (xy 261.84000000000003 166.37)) (stroke (width 0) (type default)) (uuid f659c144-2445-58a4-8c8e-bc2f76699074))
-(global_label "+5V_VIDEO" (shape passive) (at 261.84000000000003 166.37 0) (effects (font (size 0.88 0.88)) (justify right bottom)) (uuid 25b07fd0-3308-5167-8011-79f3ef6ded1e))
-(wire (pts (xy 277.08 166.37) (xy 282.15999999999997 166.37)) (stroke (width 0) (type default)) (uuid aca51444-7ec6-5101-b582-adefc7f7c97a))
-(global_label "GND" (shape passive) (at 282.15999999999997 166.37 0) (effects (font (size 0.88 0.88)) (justify left bottom)) (uuid 0723209c-b0bc-5c8e-8fcd-b0fbed0bcdb5))
+(wire (pts (xy 266.7 166.37) (xy 261.62 166.37)) (stroke (width 0) (type default)) (uuid f659c144-2445-58a4-8c8e-bc2f76699074))
+(global_label "+5V_VIDEO" (shape passive) (at 261.62 166.37 0) (effects (font (size 0.88 0.88)) (justify right bottom)) (uuid 25b07fd0-3308-5167-8011-79f3ef6ded1e))
+(wire (pts (xy 276.85999999999996 166.37) (xy 281.93999999999994 166.37)) (stroke (width 0) (type default)) (uuid aca51444-7ec6-5101-b582-adefc7f7c97a))
+(global_label "GND" (shape passive) (at 281.93999999999994 166.37 0) (effects (font (size 0.88 0.88)) (justify left bottom)) (uuid 0723209c-b0bc-5c8e-8fcd-b0fbed0bcdb5))
 (symbol (lib_id "The1DarkJ_A5_Power:C") (at 254 194.31 0) (unit 1) (in_bom no) (on_board yes) (dnp yes) (uuid 5c51e03b-6675-5bb1-beee-ab7270e36020)
 (property "Reference" "C625" (at 254 187.96 0) (effects (font (size 1.0 1.0)) ))
 (property "Value" "220pF feedforward DNP" (at 254 190.5 0) (effects (font (size 1.0 1.0)) ))
@@ -409,9 +524,9 @@
 (global_label "VIDEO_FB" (shape passive) (at 264.15999999999997 194.31 0) (effects (font (size 0.88 0.88)) (justify left bottom)) (uuid bcddc70c-b85f-5a65-b3d9-80e50b5d4025))
 (symbol (lib_id "The1DarkJ_A5_Power:FB") (at 285.75 270.51 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid cf9c59b6-665b-55b5-ac16-cbd0890cfad8)
 (property "Reference" "FB630" (at 285.75 264.15999999999997 0) (effects (font (size 1.0 1.0)) ))
-(property "Value" "3V3 video bead 1A / DCR TBD" (at 285.75 266.7 0) (effects (font (size 1.0 1.0)) ))
+(property "Value" "220R at 100MHz; 45mR max DCR" (at 285.75 266.7 0) (effects (font (size 1.0 1.0)) ))
 (property "Footprint" "Inductor_SMD:L_0805_2012Metric" (at 285.75 270.51 0) (effects (font (size 1.0 1.0)) (hide yes)))
-(property "MPN" "" (at 285.75 270.51 0) (effects (font (size 1.0 1.0)) (hide yes)))
+(property "MPN" "BLM21PG221SN1D" (at 285.75 270.51 0) (effects (font (size 1.0 1.0)) (hide yes)))
 (pin "1" (uuid e9b89584-49e5-588d-8fb3-a5a5543828bb))
 (pin "2" (uuid 071dac2f-953e-5424-9536-2a3f0c33e9f1))
 (instances (project "the1darkj-whoop-aio" (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6/2ab7d6c2-4b60-5ccc-bfe4-107a4d67f609" (reference "FB630") (unit 1)))))
@@ -419,6 +534,11 @@
 (global_label "+3V3_FC" (shape passive) (at 275.59000000000003 270.51 0) (effects (font (size 0.88 0.88)) (justify right bottom)) (uuid f865651b-42f6-5499-bb6f-f1bc54d15c58))
 (wire (pts (xy 290.83 270.51) (xy 295.90999999999997 270.51)) (stroke (width 0) (type default)) (uuid dafefe0a-d5a2-5702-88b1-da7246f0ff9c))
 (global_label "3V3_VIDEO" (shape passive) (at 295.90999999999997 270.51 0) (effects (font (size 0.88 0.88)) (justify left bottom)) (uuid e8a9f69f-0c28-5bc4-bcd8-27b8246c996b))
+(symbol (lib_id "power:PWR_FLAG") (at 295.90999999999997 270.51 0) (unit 1) (in_bom no) (on_board no) (dnp no) (uuid 2a843e75-9488-57db-9af4-b40bebb8fb9e)
+(property "Reference" "#FLG630" (at 295.90999999999997 270.51 0) (effects (font (size 1 1)) (hide yes)))
+(property "Value" "PWR_FLAG" (at 295.90999999999997 270.51 0) (effects (font (size 1 1)) (hide yes)))
+(pin "1" (uuid 567475de-d081-5e63-8020-698cc0f2475f))
+(instances (project "the1darkj-whoop-aio" (path "/b708058e-10a5-51c5-8dd8-bfb2f556baf6/2ab7d6c2-4b60-5ccc-bfe4-107a4d67f609" (reference "#FLG630") (unit 1)))))
 (symbol (lib_id "The1DarkJ_A5_Power:C") (at 321.31 270.51 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid f1dad864-1045-568c-8979-9f6a5a5146c3)
 (property "Reference" "C632" (at 321.31 264.15999999999997 0) (effects (font (size 1.0 1.0)) ))
 (property "Value" "10uF 6.3V X7R" (at 321.31 266.7 0) (effects (font (size 1.0 1.0)) ))

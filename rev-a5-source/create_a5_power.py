@@ -78,7 +78,7 @@ for ref,value,net,x,y in [('C620','10uF 10V X7R input','VBAT',33.02,142.24),
                         ('C621','100nF 10V input','VBAT',60.96,142.24),
                         ('C622','22uF 10V X7R output','+5V_VIDEO_RAW',33.02,165.10),
                         ('C623','22uF 10V X7R output','+5V_VIDEO_RAW',60.96,165.10),
-                        ('C624','22uF 10V after ferrite','+5V_VIDEO',272,166.37)]:
+                        ('C624','22uF 10V after ferrite','+5V_VIDEO',271.78,166.37)]:
     c(ref,'C',value,x,y,{1:net,2:'GND'},'Capacitor_SMD:C_0805_2012Metric' if value.startswith('22') else 'Capacitor_SMD:C_0603_1608Metric')
 c('C625','C','220pF feedforward DNP',254,194.31,{1:'+5V_VIDEO_RAW',2:'VIDEO_FB'},'Capacitor_SMD:C_0402_1005Metric',dnp=True,note='Tune only after transient and stability checks (not a default populated value).')
 # Analogue CVBS buffer supply is a filtered branch of the always-on flight 3V3.

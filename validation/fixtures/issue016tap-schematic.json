@@ -1,0 +1,16 @@
+[
+  "diff --git a/hardware/rev-b0/sheets/05-camera-tap.kicad_sch b/hardware/rev-b0/sheets/05-camera-tap.kicad_sch\n",
+  "index c84e465..03c00f4 100644\n",
+  "--- a/hardware/rev-b0/sheets/05-camera-tap.kicad_sch\n",
+  "+++ b/hardware/rev-b0/sheets/05-camera-tap.kicad_sch\n",
+  "@@ -139,7 +139,8 @@\n",
+  " (symbol (lib_id \"WhoopVision:TMUX1072RUT\") (at 224.79 59.69 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 3a9ad40a-52e9-5f06-8773-1761d083385a)\n",
+  " (property \"Reference\" \"U302\" (at 224.79 46.339999999999996 0) (effects (font (size 1.2 1.2)) ))\n",
+  " (property \"Value\" \"TMUX1072RUTR\" (at 224.79 48.839999999999996 0) (effects (font (size 1.2 1.2)) ))\n",
+  "-(property \"Footprint\" \"\" (at 224.79 59.69 0) (effects (font (size 1 1)) (hide yes)))\n",
+  "+(property \"Footprint\" \"The1DarkJ_B0_Tap016:TI_RUT0012A_TMUX1072_DRAFT\" (at 224.79 59.69 0) (effects (font (size 1 1)) (hide yes)))\n",
+  "+(property \"MPN\" \"TMUX1072RUTR\" (at 224.79 59.69 0) (effects (font (size 1 1)) (hide yes)))\n",
+  " (property \"Datasheet\" \"https://www.ti.com/lit/ds/symlink/tmux1072.pdf\" (at 224.79 59.69 0) (effects (font (size 1 1)) (hide yes)))\n",
+  " (pin \"11\" (uuid 77130d3a-205c-5b44-920c-a61f42abc779))\n",
+  " (pin \"7\" (uuid ac0639b1-fd95-51dd-8cb4-88a4e954cdb5))\n"
+]

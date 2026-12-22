@@ -44,6 +44,9 @@ def build():
         if ref in large:x,y=large[ref]
         else:
             x=75+(small%5)*150;y=169+(small//5)*37;small+=1
+        # Snap each symbol origin once. Its wires, labels and NC markers follow
+        # the same local pin offsets on the KiCad 50 mil connection grid.
+        x, y = (round(round(v / 1.27) * 1.27, 2) for v in (x, y))
         base=[f'(symbol {Q(ident)} (pin_names (offset 0.508)) (in_bom yes) (on_board yes)',
             f'(property "Reference" {Q(re.sub(r"[0-9]+","",ref))} (at 0 {h+5.08:.2f} 0) (effects (font (size 1 1))))',
             f'(property "Value" {Q(name)} (at 0 {h+2.54:.2f} 0) (effects (font (size 1 1))))',

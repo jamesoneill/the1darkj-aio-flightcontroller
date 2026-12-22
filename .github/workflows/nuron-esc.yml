@@ -41,6 +41,20 @@ jobs:
           kicad sch export netlist --format kicadxml -o /evidence/native.xml hardware/rev-b0/the1darkj-whoop-aio.kicad_sch
           python3 -B hardware/audit_esc_layout.py evidence/native.xml evidence/layout.json
           python3 -B esc/bluejay018/test_hex.py -v
+      - name: Verify local routes against schematic, native copper and parent DRC
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B hardware/routing017/route_controls.py --check
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
+            -v "$PWD:/source:ro" -v "$PWD/evidence:/evidence" -w /source \
+            --entrypoint /usr/bin/python3 "$KICAD" -B hardware/routing017/audit.py /evidence/native.xml
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
+            -v "$PWD:/source:ro" -v "$PWD/evidence:/evidence" -w /source \
+            --entrypoint /usr/bin/python3 "$KICAD" -B hardware/routing017/check_legend.py
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
+            -v "$PWD:/source:ro" -v "$PWD/evidence:/evidence" -w /source \
+            --entrypoint /usr/bin/python3 "$KICAD" -B hardware/routing017/compare_drc.py /evidence/control-drc
       - name: Rebuild four pinned comparison tuples in clean directories twice
         shell: bash
         run: |

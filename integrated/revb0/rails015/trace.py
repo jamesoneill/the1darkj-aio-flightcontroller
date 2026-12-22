@@ -22,8 +22,8 @@ def bridge(name,value,source,target,pins='1 2',types='passive passive',mode='ser
 
 bridge('R801','1mR 1% 2W shunt','BAT_CELL','VBAT')
 bridge('U610','TPS63802DLAR','VBAT','+3V3_FC','10 6','power_in power_out','buck-boost')
-bridge('FB630','3V3 video bead 1A / DCR TBD','+3V3_FC','3V3_VIDEO')
-bridge('FB1101','GNSS VCC ferrite low DCR','+3V3_FC','+3V3_GPS')
+bridge('FB630','220R at 100MHz; 45mR max DCR','+3V3_FC','3V3_VIDEO')
+bridge('FB1101','220R at 100MHz; 45mR max DCR','+3V3_FC','+3V3_GPS')
 for i in range(1,5):
     bridge(f'R7{i}60','0R VDD link','VBAT',f'E{i}_VDD')
 bridge('R2601','220R 1%','VBAT',MID)
@@ -48,11 +48,32 @@ LOADS={'3V3_VIDEO':'U301.4', '1V8_DEC_PLL':'U303.4','1V8_DEC_ANA':'U303.32',
        'AI_1V8_SMPS_INPUT':'U1301.J1 U1301.J2 U1301.J3',
        'AI_CORE':'U1301.M5 U1301.M6 U1301.M7 U1301.M8 U1301.M9',DIODE:'U2601.1',
        **{f'E{i}_VDD':f'U70{i}.4' for i in range(1,5)}}
+# Independent specifications for the six reviewed passive DC supply paths.
+PASSIVES = {
+    '3V3_VIDEO': ('FB630', 'BLM21PG221SN1D', 'Inductor_SMD:L_0805_2012Metric',
+                  'C312.1 C315.1 C632.1 C633.1 FB630.2 U301.4'),
+    '+3V3_GPS': ('FB1101', 'BLM21PG221SN1D', 'Inductor_SMD:L_0805_2012Metric',
+                 'C1101.1 C1102.1 FB1101.2 R1101.1 U1101.B1 U1101.J4'),
+    **{f'E{i}_VDD': (f'R7{i}60', 'ERJ2GE0R00X', 'Resistor_SMD:R_0402_1005Metric',
+                     f'C7{i}60.1 C7{i}61.1 R7{i}60.2 TP{i}94.1 U70{i}.4') for i in range(1, 5)},
+}
+BYPASS_CAPS = {'C312':'100nF', 'C315':'10uF', 'C632':'10uF 6.3V X7R', 'C633':'100nF 10V X7R',
+               'C1101':'4.7uF GNSS decouple', 'C1102':'100nF GNSS decouple',
+               **{f'C7{i}60':'4.7uF 10V X7R' for i in range(1, 5)},
+               **{f'C7{i}61':'100nF 10V X7R' for i in range(1, 5)}}
 PULLS={'AI_CHARGE_REQUEST':('R2404','10k 1% request pull-down','U2402.1 U2403.1'),
        'AI_AON_EN':('R1701','100k 1%','U1701.3'),'AI_MAIN_EN':('R1604','100k EN pull-down','U1601.1'),
        'AI_SMPS_EN':('R1501','100k 1%','U1501.1'),'AI_AUX33_EN':('R2301','100k 1%','U2301.3 U2903.6'),
        'AI_AUX_ENABLE_FROM_SEQUENCER':('R323','470k','U320.1 U2902.6'),
        'AI_UART_ISO_EN':('R1401','47k','U1401.6')}
+
+# Native pin UUIDs identify the two reviewed unused ST connections and the
+# same nonphysical ground flag in KiCad's report. Keep every raw ERC marker.
+STATUS_SHEETS = {
+    'U2001': ('/20-AI-HOLDUP-INPUT/', 'f6c7fa18-b231-5ffa-b429-376deff6ffe4'),
+    'U2601': ('/25-AI-CONTROL-RESERVOIR/', '832aa2f2-8132-5157-acd7-a978429b611a'),
+}
+GROUND_FLAG_PIN = '7c156c94-9cb5-51c6-a751-876102a43851'
 
 def need(ok,message):
     if not ok:
@@ -134,6 +155,18 @@ def inspect(root,erc,inventory):
     for i in range(1,5):
         for p in (3,12,21):
             check(f'U70{i}.{p}','GND','power_in')
+    for net,(ref,mpn,land,members) in PASSIVES.items():
+        row,component=inventory[ref],comps[ref]
+        codes=[field.text for field in component.findall("./fields/field[@name='MPN']")]
+        need(row['candidate_mpn']==mpn and codes==[mpn],ref+' candidate MPN')
+        need(row['footprint']==component.findtext('footprint')==land,ref+' package')
+        need(component.find("property[@name='exclude_from_bom']") is None,ref+' BOM exclusion')
+        need({pin for pin,(rail,_) in pins.items() if rail==net}==set(members.split()),'site membership '+net)
+        for pin in members.split():
+            cap=pin.split('.')[0]
+            if cap in BYPASS_CAPS:
+                passive(cap,BYPASS_CAPS[cap],net,'GND')
+    status_connections = []
     errors=[]
     for sheet in erc['sheets']:
         for item in sheet['violations']:
@@ -144,10 +177,26 @@ def inspect(root,erc,inventory):
                 match=re.match(r'Symbol (\S+) Pin (\S+) ',obj['description'])
                 need(match,'unknown ERC error')
                 ids.append('.'.join(match.groups()))
+            need(not item.get('excluded',False),'excluded ERC error')
             errors.append((item['type'],tuple(sorted(ids))))
-    wanted=[('power_pin_not_driven',(loads.split()[0],)) for loads in LOADS.values()]
+            if item['type'] == 'pin_to_pin':
+                status_id, = [key for key in ids if key != '#FLG602.1']
+                ref = status_id.split('.')[0]
+                need(ref in STATUS_SHEETS and status_id == ref+'.5','unreviewed pin conflict')
+                path, uid = STATUS_SHEETS[ref]
+                pin_ids = dict(zip(ids, (o['uuid'] for o in item['items'])))
+                need(sheet['path'] == path and comps[ref].find('sheetpath').get('names') == path,
+                     ref+' status sheet')
+                need(pin_ids == {status_id:uid, '#FLG602.1':GROUND_FLAG_PIN},ref+' status pins')
+                need(comps[ref].findtext("./fields/field[@name='MPN']") ==
+                     inventory[ref]['candidate_mpn'] == 'LM66100DCKR',ref+' status MPN')
+                node = root.find(f"./nets/net[@name='GND']/node[@ref='{ref}'][@pin='5']")
+                need(node is not None and node.get('pinfunction') == 'ST_5',ref+' unused ST')
+                status_connections.append(status_id)
+    wanted=[('power_pin_not_driven',(loads.split()[0],)) for rail,loads in LOADS.items() if rail not in PASSIVES]
     wanted.extend(('pin_to_pin',('#FLG602.1',ref+'.5')) for ref in ('U2001','U2601'))
     need(Counter(wanted)==Counter(errors),'unexpected native error set')
+    need(sorted(status_connections) == ['U2001.5','U2601.5'],'grounded status markers')
     paths=[]
     for rail,loads in LOADS.items():
         for key in loads.split():
@@ -163,10 +212,12 @@ def inspect(root,erc,inventory):
         for stage in reversed(chain):
             blocks.extend({'U2201.1':['AI_CHARGE_REQUEST'],'U320.7':['AI_AUX_ENABLE_FROM_SEQUENCER'],
                            'U1501.6':['AI_SMPS_EN'],'U1301.J1':['AI_AUX_ENABLE_FROM_SEQUENCER']}.get(stage[1],[]))
-        paths.append(dict(rail=rail,erc_pin=loads.split()[0],consumers=loads.split(),missing_controls=blocks,
+        paths.append(dict(rail=rail,erc_pin=None if rail in PASSIVES else loads.split()[0],consumers=loads.split(),missing_controls=blocks,
                           source_pad='J601.2',supply_order=chain[::-1]))
-    return dict(paths=paths,errors_retained=len(errors),pin_checks=len(checked),missing_control_drivers=list(PULLS),
-                reset_endpoints=['U1301.C2'],st_ground=['U2001.5','U2601.5'],
+    return dict(paths=paths,verified_passive_sources=sorted(PASSIVES),errors_retained=len(errors),pin_checks=len(checked),missing_control_drivers=list(PULLS),
+                reset_endpoints=['U1301.C2'],st_ground=sorted(status_connections),
+                erc_disposition=dict(unresolved_supply_inputs=len(errors)-len(status_connections),
+                                     datasheet_grounded_unused_st=sorted(status_connections)),
                 pwm_divider_only_min_nom_max_volts={'FC':divider(.5,511,91,.01),'AUX':divider(.6,200,100,.001)},
                 unresolved_geometry={p:inventory[p]['footprint_check'] for p in sorted(parts)
                                      if inventory[p]['footprint_check']!='BUNDLED_GEOMETRY_UNAPPROVED'},

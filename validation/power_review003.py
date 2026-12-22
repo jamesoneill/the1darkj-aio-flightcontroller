@@ -1,7 +1,7 @@
-"""Exact, reviewable migrations of historical expectations for issues #3, #15 and #17.
+"""Exact, reviewable migrations of historical expectations for issues #3, #15, #16 and #17.
 
 Never apply these helpers to the current board/schematic under test. They
-advance old expected fixtures by the specific electrical fixes in issues #3, #15 and #17;
+advance old expected fixtures by the specific electrical fixes in issues #3, #15, #16 and #17;
 all remaining historical bytes and pad nets must continue to compare exactly.
 """
 from copy import deepcopy
@@ -24,11 +24,20 @@ def after_power003_pads(expected):
     if 'U101' in result:
         assert result['U101']['45'] == 'VIDEO_EN', 'unexpected historical PB8 net'
         result['U101']['45'] = 'FC_VIDEO_DISABLE'
+    if 'U102' in result:
+        for pin in ('5', '8'):
+            assert result['U102'][pin] == '+3V3_IMU', 'unexpected historical gyro supply'
+            result['U102'][pin] = '+3V3_FC'
+    if 'U1701' in result:
+        before = {'1': '1V8_AI_AON', '2': 'GND', '3': 'AI_AON_EN', '4': 'AI_PRIMARY_VIN', '5': 'GND'}
+        assert result['U1701'] == before, 'unexpected historical ST regulator pinout'
+        result['U1701'] = {'1': 'AI_PRIMARY_VIN', '2': 'GND', '3': 'AI_AON_EN', '4': None, '5': '1V8_AI_AON'}
     return result
 
 
 def after_power003_sheet(name, expected):
-    for issue in ('003', '017', '015pilot', '015', '015clock'):
+    for issue in ('003', '017', '015pilot', '015', '015clock', '016tap', '016flight',
+                  '016aon', '003grid', '015sources', '016flash', '003gyro', '016esc'):
         expected = _migrate_sheet(name, expected, issue)
     return expected
 
