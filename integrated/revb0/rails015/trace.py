@@ -50,9 +50,9 @@ LOADS={'3V3_VIDEO':'U301.4', '1V8_DEC_PLL':'U303.4','1V8_DEC_ANA':'U303.32',
        **{f'E{i}_VDD':f'U70{i}.4' for i in range(1,5)}}
 # Independent specifications for the six reviewed passive DC supply paths.
 PASSIVES = {
-    '3V3_VIDEO': ('FB630', 'BLM21PG221SN1D', 'Inductor_SMD:L_0805_2012Metric',
+    '3V3_VIDEO': ('FB630', 'BLM21PG221SN1D', 'Nuron_KiCad016:L_0805_2012Metric',
                   'C312.1 C315.1 C632.1 C633.1 FB630.2 U301.4'),
-    '+3V3_GPS': ('FB1101', 'BLM21PG221SN1D', 'Inductor_SMD:L_0805_2012Metric',
+    '+3V3_GPS': ('FB1101', 'BLM21PG221SN1D', 'Nuron_KiCad016:L_0805_2012Metric',
                  'C1101.1 C1102.1 FB1101.2 R1101.1 U1101.B1 U1101.J4'),
     **{f'E{i}_VDD': (f'R7{i}60', 'ERJ2GE0R00X', 'Resistor_SMD:R_0402_1005Metric',
                      f'C7{i}60.1 C7{i}61.1 R7{i}60.2 TP{i}94.1 U70{i}.4') for i in range(1, 5)},
