@@ -1,5 +1,7 @@
 # Local control routing for the 40 × 40 mm study
 
+**[Board-wide capacity check](capacity/)** shows that 454 known components alone exceed the current two-face rectangular placement budget by at least 93.03 mm². Repositioning those parts alone cannot close the gap.
+
 Open the [cumulative PCB](../rev-b0/control-routing/DRAFT-control-routing-NOT-FOR-FABRICATION.kicad_pcb) and [matching KiCad project](../rev-b0/control-routing/DRAFT-control-routing-NOT-FOR-FABRICATION.kicad_pro). The layout inherits the six-layer HDI study, four L1–L2 laser vias and its original scoped rules. [The control traces](control-paths.csv) connect 19 local control nets with 25 connections and add four ground ties, all at 0.20 mm width. AI_MAIN_EN remains open to preserve space for the U1601 output capacitor and converter current loops. Missing active sequencer drivers still prevent the control circuits from operating. [Native power-path review](../../integrated/revb0/rails015/README.md)
 
 U2001 on the front and U2601 on the rear each have a 2.20 mm trace from device ground (pin 2) to the unused open-drain status output (pin 5), plus 0.65 mm of copper to the adjacent unused pin 4. These four traces use the pad face and need no vias. TI requires grounding the unused status output and allows pin 4 to be grounded. These are local ground islands. Connection to the board return and the VIN/VOUT current paths remains open. Raw ERC retains both ST/GND diagnostics. [TI LM66100 pin functions, p. 3](https://www.ti.com/lit/ds/symlink/lm66100.pdf#page=3)
