@@ -75,7 +75,7 @@ def projection(board):
     corridors = escape_corridors(gyro)
     # Report foreign surface copper separately from the IMU's own lands.
     # Each new component, via/track or filled zone is tested on its actual
-    # layers. The routing study currently contains no top-side pin fanout.
+    # layers. Only outward fanout on the actual terminal net may cross the body.
     def inspect(item, name):
         if not item.GetBoundingBox().Intersects(body.BBox()):
             return

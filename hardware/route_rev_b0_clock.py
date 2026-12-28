@@ -122,7 +122,7 @@ def project_schematic(g, board, xml):
                             'JTDO/TRACESWO' in name, 'Review new identifier encoding')
                     name = name.replace('/', '{slash}')
                 unused[pin] = name
-    require(len(pins)==1695 and len(parts)==534, 'Review schematic population')
+    require(len(pins)==1699 and len(parts)==536, 'Review schematic population')
     ids = {}
     counts = Counter()
     checked = Counter()

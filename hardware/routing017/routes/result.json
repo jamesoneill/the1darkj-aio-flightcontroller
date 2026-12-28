@@ -1,0 +1,1834 @@
+{
+  "added": {
+    "track": 1778,
+    "via": 534
+  },
+  "after": {
+    "closed_multiple_land": 78,
+    "copper_groups_without_lands": 0,
+    "ground": {
+      "island_land_counts": [
+        [
+          1,
+          32
+        ],
+        [
+          393,
+          1
+        ]
+      ],
+      "islands": 33,
+      "lands": 425,
+      "largest_lands": 393,
+      "largest_zone_contacts": {
+        "In1.Cu": 13,
+        "In2.Cu": 1,
+        "In4.Cu": 5
+      },
+      "other_islands_touching_zones": 2
+    },
+    "native_opens": 571,
+    "nets": 462,
+    "open_nets": 219,
+    "physical_lands": 1714,
+    "single_land": 165
+  },
+  "before": {
+    "closed_multiple_land": 26,
+    "copper_groups_without_lands": 0,
+    "ground": {
+      "island_land_counts": [
+        [
+          1,
+          394
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          7,
+          1
+        ]
+      ],
+      "islands": 402,
+      "lands": 425,
+      "largest_lands": 7,
+      "largest_zone_contacts": {},
+      "other_islands_touching_zones": 0
+    },
+    "native_opens": 1175,
+    "nets": 462,
+    "open_nets": 271,
+    "physical_lands": 1714,
+    "single_land": 165
+  },
+  "by_net": {
+    "+2V0_FLOW": [
+      3,
+      2,
+      2
+    ],
+    "+2V8_TOF": [
+      12,
+      10,
+      8
+    ],
+    "+3V3_ELRS": [
+      31,
+      30,
+      19
+    ],
+    "+3V3_FC": [
+      46,
+      39,
+      33
+    ],
+    "+3V3_FC_A": [
+      4,
+      3,
+      3
+    ],
+    "+3V3_GPS": [
+      6,
+      5,
+      5
+    ],
+    "+5V_VIDEO": [
+      5,
+      4,
+      3
+    ],
+    "+5V_VIDEO_RAW": [
+      6,
+      5,
+      4
+    ],
+    "/02B-ELRS-SUPPLY/ELRS_FB": [
+      3,
+      2,
+      1
+    ],
+    "/02B-ELRS-SUPPLY/ELRS_PG": [
+      3,
+      2,
+      2
+    ],
+    "/02B-ELRS-SUPPLY/ELRS_SW1": [
+      2,
+      1,
+      0
+    ],
+    "/02B-ELRS-SUPPLY/ELRS_SW2": [
+      2,
+      1,
+      1
+    ],
+    "/11-GNSS/GPS_F9_LINK": [
+      2,
+      1,
+      0
+    ],
+    "/11-GNSS/GPS_G7_LINK": [
+      2,
+      1,
+      0
+    ],
+    "/11-GNSS/GPS_RESERVED_D2_E2": [
+      2,
+      1,
+      0
+    ],
+    "/15-AI-SMPS-SUPPLY/AI_1V8_BUCK_SW": [
+      2,
+      1,
+      0
+    ],
+    "/15-AI-SMPS-SUPPLY/AI_SMPS_PG_TEST": [
+      3,
+      2,
+      1
+    ],
+    "/16-AI-MAIN-SUPPLY/AI_MAIN_FB": [
+      3,
+      2,
+      0
+    ],
+    "/16-AI-MAIN-SUPPLY/AI_MAIN_PG_TEST": [
+      3,
+      2,
+      2
+    ],
+    "/16-AI-MAIN-SUPPLY/AI_MAIN_SW1": [
+      2,
+      1,
+      0
+    ],
+    "/16-AI-MAIN-SUPPLY/AI_MAIN_SW2": [
+      2,
+      1,
+      0
+    ],
+    "/20-AI-HOLDUP-INPUT/AI_CHARGE_LOCAL": [
+      3,
+      2,
+      0
+    ],
+    "/20-AI-HOLDUP-INPUT/AI_ILIM_LOCAL": [
+      2,
+      0,
+      0
+    ],
+    "/21-AI-BATTERY-MONITOR/BAT_SENSE_LOCAL": [
+      4,
+      3,
+      2
+    ],
+    "/23-AI-STARTUP-PERMISSION/START_ARMED_LOCAL": [
+      2,
+      0,
+      0
+    ],
+    "/23-AI-STARTUP-PERMISSION/START_BAT_VALID_LOCAL": [
+      3,
+      0,
+      0
+    ],
+    "/23-AI-STARTUP-PERMISSION/START_SENSE_LOCAL": [
+      4,
+      0,
+      0
+    ],
+    "/24-AI-AUX-DISCHARGE-MONITOR/AUX18_SENSE_LOCAL": [
+      2,
+      0,
+      0
+    ],
+    "/24-AI-AUX-DISCHARGE-MONITOR/AUX33_SENSE_LOCAL": [
+      2,
+      0,
+      0
+    ],
+    "/25-AI-CONTROL-RESERVOIR/CTRL_DIODE_IN": [
+      3,
+      2,
+      1
+    ],
+    "/25-AI-CONTROL-RESERVOIR/CTRL_LIMIT_MID": [
+      2,
+      1,
+      0
+    ],
+    "/28-AI-DISCHARGE-VETO/AI_DISCHARGE_QUALIFIED_LOCAL": [
+      3,
+      2,
+      0
+    ],
+    "1V8_AI_AON": [
+      6,
+      4,
+      4
+    ],
+    "1V8_AI_AUX": [
+      18,
+      13,
+      12
+    ],
+    "1V8_DEC_ANA": [
+      4,
+      3,
+      3
+    ],
+    "1V8_DEC_PLL": [
+      4,
+      3,
+      3
+    ],
+    "3V3_AI_AUX": [
+      23,
+      22,
+      16
+    ],
+    "3V3_AI_MAIN": [
+      28,
+      24,
+      16
+    ],
+    "3V3_CAM_FILTERED": [
+      4,
+      3,
+      3
+    ],
+    "3V3_VIDEO": [
+      6,
+      5,
+      4
+    ],
+    "AI_1V8_ANALOG": [
+      5,
+      4,
+      4
+    ],
+    "AI_1V8_FB": [
+      4,
+      0,
+      0
+    ],
+    "AI_1V8_PG": [
+      2,
+      0,
+      0
+    ],
+    "AI_1V8_PMU_FILTERED": [
+      3,
+      2,
+      2
+    ],
+    "AI_1V8_SMPS_INPUT": [
+      15,
+      14,
+      12
+    ],
+    "AI_1V8_SW": [
+      2,
+      0,
+      0
+    ],
+    "AI_AON_EN": [
+      2,
+      0,
+      0
+    ],
+    "AI_AUX18_ABOVE_RAW": [
+      2,
+      0,
+      0
+    ],
+    "AI_AUX18_DISCHARGE_DRAIN": [
+      2,
+      1,
+      1
+    ],
+    "AI_AUX18_DISCHARGE_EN": [
+      3,
+      0,
+      0
+    ],
+    "AI_AUX33_BELOW_RAW": [
+      2,
+      0,
+      0
+    ],
+    "AI_AUX33_CT": [
+      2,
+      0,
+      0
+    ],
+    "AI_AUX33_DISCHARGE_DRAIN": [
+      2,
+      1,
+      1
+    ],
+    "AI_AUX33_DISCHARGE_EN": [
+      3,
+      0,
+      0
+    ],
+    "AI_AUX33_EN": [
+      3,
+      2,
+      1
+    ],
+    "AI_AUX_ENABLE_FROM_SEQUENCER": [
+      3,
+      1,
+      0
+    ],
+    "AI_BATTERY_OK_RAW": [
+      2,
+      0,
+      0
+    ],
+    "AI_BOOT0": [
+      2,
+      1,
+      1
+    ],
+    "AI_BUFFER_OUT": [
+      2,
+      1,
+      0
+    ],
+    "AI_BUFFER_SOURCE": [
+      2,
+      1,
+      1
+    ],
+    "AI_CHARGE_REQUEST": [
+      3,
+      2,
+      1
+    ],
+    "AI_CONTROL_VALID_RAW": [
+      3,
+      0,
+      0
+    ],
+    "AI_CONTROL_VIN": [
+      19,
+      18,
+      13
+    ],
+    "AI_CORE": [
+      17,
+      16,
+      10
+    ],
+    "AI_CORE_ABOVE_RAW": [
+      2,
+      1,
+      0
+    ],
+    "AI_CORE_SENSE": [
+      2,
+      0,
+      0
+    ],
+    "AI_CVBS_CONNECTED": [
+      2,
+      1,
+      1
+    ],
+    "AI_CVBS_DIV": [
+      3,
+      2,
+      2
+    ],
+    "AI_DISCHARGE_REQUEST": [
+      2,
+      1,
+      1
+    ],
+    "AI_EN": [
+      2,
+      1,
+      1
+    ],
+    "AI_MAIN_EN": [
+      2,
+      1,
+      1
+    ],
+    "AI_MAIN_VALID_RAW": [
+      2,
+      0,
+      0
+    ],
+    "AI_PRIMARY_VIN": [
+      32,
+      29,
+      22
+    ],
+    "AI_RESERVOIR_EN": [
+      3,
+      2,
+      0
+    ],
+    "AI_RESERVOIR_VALID_RAW": [
+      2,
+      0,
+      0
+    ],
+    "AI_SMPS_BELOW_RAW": [
+      2,
+      0,
+      0
+    ],
+    "AI_SMPS_EN": [
+      2,
+      0,
+      0
+    ],
+    "AI_SMPS_SENSE": [
+      2,
+      0,
+      0
+    ],
+    "AI_SMPS_SW": [
+      4,
+      3,
+      1
+    ],
+    "AI_TAP_DISABLE": [
+      3,
+      2,
+      2
+    ],
+    "AI_UART_ISO_EN": [
+      2,
+      1,
+      1
+    ],
+    "AI_V08CAP": [
+      2,
+      1,
+      1
+    ],
+    "BAT_ADC": [
+      4,
+      3,
+      3
+    ],
+    "BAT_CELL": [
+      3,
+      2,
+      2
+    ],
+    "CAM_CLK_DISABLE": [
+      3,
+      0,
+      0
+    ],
+    "CAM_CVBS": [
+      4,
+      3,
+      3
+    ],
+    "CAM_D0": [
+      2,
+      1,
+      1
+    ],
+    "CAM_D1": [
+      2,
+      1,
+      1
+    ],
+    "CAM_D2": [
+      2,
+      1,
+      1
+    ],
+    "CAM_D3": [
+      2,
+      1,
+      0
+    ],
+    "CAM_D4": [
+      2,
+      1,
+      1
+    ],
+    "CAM_D5": [
+      2,
+      1,
+      1
+    ],
+    "CAM_D6": [
+      2,
+      1,
+      1
+    ],
+    "CAM_D7": [
+      3,
+      2,
+      1
+    ],
+    "CAM_HSYNC": [
+      2,
+      1,
+      0
+    ],
+    "CAM_PCLK": [
+      3,
+      0,
+      0
+    ],
+    "CAM_PWR_SELECTED": [
+      3,
+      2,
+      2
+    ],
+    "CAM_VSYNC": [
+      2,
+      1,
+      1
+    ],
+    "CURR_ADC": [
+      3,
+      2,
+      1
+    ],
+    "DEC_AIP1A": [
+      2,
+      1,
+      1
+    ],
+    "DEC_AIP1B": [
+      2,
+      1,
+      1
+    ],
+    "DEC_INT_DISABLED": [
+      2,
+      1,
+      1
+    ],
+    "DEC_PDN": [
+      3,
+      2,
+      2
+    ],
+    "DEC_REFM": [
+      3,
+      2,
+      2
+    ],
+    "DEC_REFP": [
+      3,
+      2,
+      1
+    ],
+    "DEC_RESET_N": [
+      3,
+      2,
+      1
+    ],
+    "DEC_SCL": [
+      3,
+      2,
+      2
+    ],
+    "DEC_SCLK": [
+      2,
+      0,
+      0
+    ],
+    "DEC_SDA": [
+      3,
+      2,
+      2
+    ],
+    "DEC_XTAL1": [
+      4,
+      3,
+      1
+    ],
+    "DEC_XTAL2": [
+      4,
+      3,
+      1
+    ],
+    "DSHOT1": [
+      2,
+      1,
+      0
+    ],
+    "DSHOT2": [
+      2,
+      1,
+      0
+    ],
+    "DSHOT3": [
+      2,
+      1,
+      0
+    ],
+    "DSHOT4": [
+      2,
+      1,
+      0
+    ],
+    "E1_A_COM": [
+      2,
+      1,
+      1
+    ],
+    "E1_A_PWM": [
+      2,
+      1,
+      1
+    ],
+    "E1_BEMF_A": [
+      4,
+      3,
+      1
+    ],
+    "E1_BEMF_B": [
+      4,
+      3,
+      1
+    ],
+    "E1_BEMF_C": [
+      4,
+      3,
+      1
+    ],
+    "E1_B_COM": [
+      2,
+      1,
+      1
+    ],
+    "E1_B_PWM": [
+      2,
+      1,
+      1
+    ],
+    "E1_C2CK": [
+      2,
+      1,
+      0
+    ],
+    "E1_C2D": [
+      2,
+      1,
+      1
+    ],
+    "E1_C_COM": [
+      2,
+      1,
+      1
+    ],
+    "E1_C_PWM": [
+      2,
+      1,
+      1
+    ],
+    "E1_GATE_A_H": [
+      3,
+      2,
+      1
+    ],
+    "E1_GATE_A_L": [
+      3,
+      2,
+      1
+    ],
+    "E1_GATE_B_H": [
+      3,
+      2,
+      0
+    ],
+    "E1_GATE_B_L": [
+      3,
+      2,
+      0
+    ],
+    "E1_GATE_C_H": [
+      3,
+      2,
+      1
+    ],
+    "E1_GATE_C_L": [
+      3,
+      2,
+      1
+    ],
+    "E1_PHASE_A": [
+      6,
+      5,
+      2
+    ],
+    "E1_PHASE_B": [
+      6,
+      5,
+      1
+    ],
+    "E1_PHASE_C": [
+      6,
+      5,
+      0
+    ],
+    "E1_RX": [
+      2,
+      1,
+      0
+    ],
+    "E1_VDD": [
+      5,
+      4,
+      4
+    ],
+    "E1_VNEUT": [
+      4,
+      3,
+      2
+    ],
+    "E2_A_COM": [
+      2,
+      1,
+      1
+    ],
+    "E2_A_PWM": [
+      2,
+      1,
+      1
+    ],
+    "E2_BEMF_A": [
+      4,
+      3,
+      1
+    ],
+    "E2_BEMF_B": [
+      4,
+      3,
+      3
+    ],
+    "E2_BEMF_C": [
+      4,
+      3,
+      1
+    ],
+    "E2_B_COM": [
+      2,
+      1,
+      1
+    ],
+    "E2_B_PWM": [
+      2,
+      1,
+      1
+    ],
+    "E2_C2CK": [
+      2,
+      1,
+      1
+    ],
+    "E2_C2D": [
+      2,
+      1,
+      1
+    ],
+    "E2_C_COM": [
+      2,
+      1,
+      1
+    ],
+    "E2_C_PWM": [
+      2,
+      1,
+      1
+    ],
+    "E2_GATE_A_H": [
+      3,
+      2,
+      2
+    ],
+    "E2_GATE_A_L": [
+      3,
+      2,
+      2
+    ],
+    "E2_GATE_B_H": [
+      3,
+      2,
+      2
+    ],
+    "E2_GATE_B_L": [
+      3,
+      2,
+      1
+    ],
+    "E2_GATE_C_H": [
+      3,
+      2,
+      1
+    ],
+    "E2_GATE_C_L": [
+      3,
+      2,
+      1
+    ],
+    "E2_PHASE_A": [
+      6,
+      5,
+      1
+    ],
+    "E2_PHASE_B": [
+      6,
+      5,
+      2
+    ],
+    "E2_PHASE_C": [
+      6,
+      5,
+      2
+    ],
+    "E2_RX": [
+      2,
+      1,
+      0
+    ],
+    "E2_VDD": [
+      5,
+      4,
+      4
+    ],
+    "E2_VNEUT": [
+      4,
+      3,
+      1
+    ],
+    "E3_A_COM": [
+      2,
+      1,
+      1
+    ],
+    "E3_A_PWM": [
+      2,
+      1,
+      1
+    ],
+    "E3_BEMF_A": [
+      4,
+      3,
+      0
+    ],
+    "E3_BEMF_B": [
+      4,
+      3,
+      1
+    ],
+    "E3_BEMF_C": [
+      4,
+      3,
+      2
+    ],
+    "E3_B_COM": [
+      2,
+      1,
+      1
+    ],
+    "E3_B_PWM": [
+      2,
+      1,
+      1
+    ],
+    "E3_C2CK": [
+      2,
+      1,
+      1
+    ],
+    "E3_C2D": [
+      2,
+      1,
+      0
+    ],
+    "E3_C_COM": [
+      2,
+      1,
+      1
+    ],
+    "E3_C_PWM": [
+      2,
+      1,
+      1
+    ],
+    "E3_GATE_A_H": [
+      3,
+      2,
+      2
+    ],
+    "E3_GATE_A_L": [
+      3,
+      2,
+      1
+    ],
+    "E3_GATE_B_H": [
+      3,
+      2,
+      1
+    ],
+    "E3_GATE_B_L": [
+      3,
+      2,
+      2
+    ],
+    "E3_GATE_C_H": [
+      3,
+      2,
+      2
+    ],
+    "E3_GATE_C_L": [
+      3,
+      2,
+      1
+    ],
+    "E3_PHASE_A": [
+      6,
+      5,
+      2
+    ],
+    "E3_PHASE_B": [
+      6,
+      5,
+      2
+    ],
+    "E3_PHASE_C": [
+      6,
+      5,
+      2
+    ],
+    "E3_RX": [
+      2,
+      1,
+      0
+    ],
+    "E3_VDD": [
+      5,
+      4,
+      4
+    ],
+    "E3_VNEUT": [
+      4,
+      3,
+      2
+    ],
+    "E4_A_COM": [
+      2,
+      1,
+      1
+    ],
+    "E4_A_PWM": [
+      2,
+      1,
+      1
+    ],
+    "E4_BEMF_A": [
+      4,
+      3,
+      1
+    ],
+    "E4_BEMF_B": [
+      4,
+      3,
+      2
+    ],
+    "E4_BEMF_C": [
+      4,
+      3,
+      2
+    ],
+    "E4_B_COM": [
+      2,
+      1,
+      1
+    ],
+    "E4_B_PWM": [
+      2,
+      1,
+      1
+    ],
+    "E4_C2CK": [
+      2,
+      1,
+      0
+    ],
+    "E4_C2D": [
+      2,
+      1,
+      0
+    ],
+    "E4_C_COM": [
+      2,
+      1,
+      1
+    ],
+    "E4_C_PWM": [
+      2,
+      1,
+      1
+    ],
+    "E4_GATE_A_H": [
+      3,
+      2,
+      2
+    ],
+    "E4_GATE_A_L": [
+      3,
+      2,
+      1
+    ],
+    "E4_GATE_B_H": [
+      3,
+      2,
+      0
+    ],
+    "E4_GATE_B_L": [
+      3,
+      2,
+      1
+    ],
+    "E4_GATE_C_H": [
+      3,
+      2,
+      1
+    ],
+    "E4_GATE_C_L": [
+      3,
+      2,
+      1
+    ],
+    "E4_PHASE_A": [
+      6,
+      5,
+      2
+    ],
+    "E4_PHASE_B": [
+      6,
+      5,
+      2
+    ],
+    "E4_PHASE_C": [
+      6,
+      5,
+      2
+    ],
+    "E4_RX": [
+      2,
+      1,
+      0
+    ],
+    "E4_VDD": [
+      5,
+      4,
+      4
+    ],
+    "E4_VNEUT": [
+      4,
+      3,
+      2
+    ],
+    "ELRS_ANT1": [
+      3,
+      2,
+      2
+    ],
+    "ELRS_ANT2": [
+      3,
+      2,
+      2
+    ],
+    "ELRS_ANT_SEL": [
+      2,
+      1,
+      1
+    ],
+    "ELRS_BOOT": [
+      3,
+      2,
+      2
+    ],
+    "ELRS_BUSY": [
+      2,
+      1,
+      1
+    ],
+    "ELRS_CS": [
+      3,
+      2,
+      2
+    ],
+    "ELRS_DIO": [
+      2,
+      1,
+      1
+    ],
+    "ELRS_ELRS_LED": [
+      2,
+      1,
+      1
+    ],
+    "ELRS_FRONTEND_IN": [
+      2,
+      1,
+      1
+    ],
+    "ELRS_MISO": [
+      2,
+      1,
+      0
+    ],
+    "ELRS_MOSI": [
+      2,
+      1,
+      0
+    ],
+    "ELRS_NET_C10_PAD1": [
+      3,
+      2,
+      2
+    ],
+    "ELRS_NET_C16_PAD1": [
+      3,
+      2,
+      2
+    ],
+    "ELRS_NET_C20_PAD1": [
+      3,
+      2,
+      2
+    ],
+    "ELRS_NET_C3_PAD2": [
+      2,
+      1,
+      0
+    ],
+    "ELRS_NET_C8_PAD2": [
+      3,
+      2,
+      1
+    ],
+    "ELRS_NET_C9_PAD2": [
+      3,
+      2,
+      2
+    ],
+    "ELRS_NET_D1_PAD2": [
+      2,
+      1,
+      1
+    ],
+    "ELRS_NET_R3_PAD1": [
+      2,
+      1,
+      1
+    ],
+    "ELRS_NET_R3_PAD2": [
+      3,
+      2,
+      1
+    ],
+    "ELRS_NET_R4_PAD1": [
+      2,
+      1,
+      1
+    ],
+    "ELRS_NET_R6_PAD1": [
+      2,
+      1,
+      1
+    ],
+    "ELRS_NET_U2_PAD4": [
+      2,
+      1,
+      1
+    ],
+    "ELRS_NET_U2_PAD6": [
+      2,
+      1,
+      1
+    ],
+    "ELRS_PWR_TXEN": [
+      3,
+      2,
+      1
+    ],
+    "ELRS_RADIO_OUT": [
+      2,
+      1,
+      1
+    ],
+    "ELRS_RST": [
+      3,
+      2,
+      1
+    ],
+    "ELRS_SCK": [
+      2,
+      1,
+      0
+    ],
+    "ELRS_V_DCC": [
+      5,
+      4,
+      2
+    ],
+    "ELRS_V_DCC2": [
+      2,
+      1,
+      1
+    ],
+    "FC_AI_RX": [
+      3,
+      2,
+      0
+    ],
+    "FC_AI_TX": [
+      2,
+      1,
+      1
+    ],
+    "FC_BOOT0": [
+      3,
+      2,
+      1
+    ],
+    "FC_ELRS_RX": [
+      3,
+      2,
+      0
+    ],
+    "FC_ELRS_TX": [
+      3,
+      2,
+      0
+    ],
+    "FC_FB": [
+      3,
+      2,
+      1
+    ],
+    "FC_GPS_RX": [
+      2,
+      1,
+      0
+    ],
+    "FC_GPS_TX": [
+      2,
+      1,
+      0
+    ],
+    "FC_NRST": [
+      5,
+      4,
+      4
+    ],
+    "FC_PG_N": [
+      2,
+      1,
+      0
+    ],
+    "FC_SW_L": [
+      2,
+      1,
+      1
+    ],
+    "FC_SW_R": [
+      2,
+      1,
+      1
+    ],
+    "FC_VIDEO_DISABLE": [
+      3,
+      2,
+      1
+    ],
+    "FLASH_CLK": [
+      2,
+      1,
+      1
+    ],
+    "FLASH_IO0": [
+      2,
+      1,
+      1
+    ],
+    "FLASH_IO1": [
+      2,
+      1,
+      1
+    ],
+    "FLASH_IO2": [
+      3,
+      2,
+      2
+    ],
+    "FLASH_IO3": [
+      3,
+      2,
+      1
+    ],
+    "FLASH_nCS": [
+      3,
+      2,
+      2
+    ],
+    "GND": [
+      425,
+      401,
+      32
+    ],
+    "GPS_RESET_N": [
+      2,
+      1,
+      1
+    ],
+    "GPS_RF_COAX": [
+      2,
+      1,
+      1
+    ],
+    "GPS_RF_IN": [
+      2,
+      1,
+      1
+    ],
+    "GYRO_CS_N": [
+      3,
+      2,
+      0
+    ],
+    "GYRO_INT1": [
+      2,
+      1,
+      0
+    ],
+    "HSE_IN": [
+      3,
+      2,
+      2
+    ],
+    "HSE_OUT": [
+      3,
+      2,
+      1
+    ],
+    "I2C2_SCL": [
+      4,
+      3,
+      1
+    ],
+    "I2C2_SDA": [
+      4,
+      3,
+      2
+    ],
+    "MONITOR_OUT": [
+      2,
+      1,
+      1
+    ],
+    "N657_UART_RX": [
+      3,
+      2,
+      1
+    ],
+    "N657_UART_TX": [
+      2,
+      1,
+      1
+    ],
+    "PILOT_BUFFER_OUT": [
+      2,
+      1,
+      1
+    ],
+    "PILOT_TO_OSD": [
+      3,
+      2,
+      2
+    ],
+    "PMW_CORE": [
+      5,
+      4,
+      3
+    ],
+    "PMW_CS_N": [
+      3,
+      2,
+      2
+    ],
+    "PMW_MOTION_N": [
+      2,
+      1,
+      1
+    ],
+    "PMW_RESET_N": [
+      3,
+      2,
+      2
+    ],
+    "PMW_VREG": [
+      3,
+      2,
+      2
+    ],
+    "SPI1_MISO": [
+      2,
+      1,
+      0
+    ],
+    "SPI1_MOSI": [
+      2,
+      1,
+      0
+    ],
+    "SPI1_SCK": [
+      2,
+      1,
+      0
+    ],
+    "SPI2_MISO": [
+      3,
+      2,
+      1
+    ],
+    "SPI2_MOSI": [
+      2,
+      1,
+      1
+    ],
+    "SPI2_SCK": [
+      3,
+      2,
+      2
+    ],
+    "SWCLK": [
+      3,
+      2,
+      2
+    ],
+    "SWDIO": [
+      3,
+      2,
+      1
+    ],
+    "TAP_AI_IN": [
+      2,
+      1,
+      1
+    ],
+    "TAP_PILOT_IN": [
+      2,
+      1,
+      1
+    ],
+    "TOF_DOWN_XSHUT": [
+      3,
+      2,
+      0
+    ],
+    "TOF_FRONT_XSHUT": [
+      3,
+      2,
+      2
+    ],
+    "USB_DM": [
+      2,
+      1,
+      1
+    ],
+    "USB_DP": [
+      2,
+      1,
+      1
+    ],
+    "VBAT": [
+      67,
+      66,
+      66
+    ],
+    "VIDEO_EN": [
+      3,
+      2,
+      1
+    ],
+    "VIDEO_FB": [
+      4,
+      3,
+      0
+    ],
+    "VIDEO_GATE": [
+      3,
+      2,
+      2
+    ],
+    "VIDEO_SW": [
+      2,
+      1,
+      0
+    ],
+    "VTX_CTRL": [
+      2,
+      1,
+      1
+    ],
+    "VTX_CVBS": [
+      2,
+      1,
+      1
+    ]
+  },
+  "columns": [
+    "lands",
+    "opens_before",
+    "opens_after"
+  ],
+  "footprints": 527,
+  "ground_outside_largest": [
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "C1018.2"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "C109.2"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "C1306.2"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "C1312.2"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "C1902.2"
+      ]
+    },
+    {
+      "contacts": {
+        "In4.Cu": 1
+      },
+      "lands": 1,
+      "pads": [
+        "C2701.2"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "C512.2"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "C7311.2"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "C7321.2"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "C7490.2"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "Q121.1"
+      ]
+    },
+    {
+      "contacts": {
+        "In4.Cu": 1
+      },
+      "lands": 1,
+      "pads": [
+        "Q411.1"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "R2202.2"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "R624.2"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "R631.2"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "R7214.2"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "R7304.2"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "R7314.2"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "R7404.2"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "R7491.2"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "U1003.33"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "U1004.2"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "U1004.4"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "U1101.A9"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "U1101.C9"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "U1301.A15"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "U1301.D9"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "U1301.P3"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "U2403.3"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "U302.1"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "U302.3"
+      ]
+    },
+    {
+      "contacts": {},
+      "lands": 1,
+      "pads": [
+        "U504.12"
+      ]
+    }
+  ],
+  "ground_planes": {
+    "In1.Cu": {
+      "isolated": 0,
+      "mm2": 1005.747978,
+      "regions": 13
+    },
+    "In2.Cu": {
+      "isolated": 0,
+      "mm2": 1296.447842,
+      "regions": 1
+    },
+    "In4.Cu": {
+      "isolated": 0,
+      "mm2": 1114.277643,
+      "regions": 7
+    }
+  },
+  "gyro_buck_overlap_mm2": 0.0,
+  "gyro_conflicts": [],
+  "inherited": {
+    "PCB_TRACK": 255,
+    "PCB_VIA": 4
+  },
+  "layers": 6,
+  "missing_bypasses": [],
+  "parent_copper": 259,
+  "retained_copper": 259,
+  "via_mask": {
+    "conflicts": [],
+    "limit_nm": 90000,
+    "minimum_nm": 99200,
+    "vias_checked": 534
+  }
+}

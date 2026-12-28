@@ -1,0 +1,64 @@
+{
+  "board_mm": [
+    40,
+    40
+  ],
+  "dnp": 24,
+  "drc": {
+    "U1004_clearance": 4,
+    "listed_opens": 499,
+    "parity": 0
+  },
+  "erc": {
+    "error": 10,
+    "warning": 11
+  },
+  "faces": {
+    "B.Cu": 255,
+    "F.Cu": 268
+  },
+  "fixed": 23,
+  "front_mount_gaps_under_0.15_mm": [
+    [
+      "H1",
+      "U303"
+    ],
+    [
+      "H3",
+      "R2103"
+    ]
+  ],
+  "gyro": {
+    "buck_overlap_mm2": 0.0,
+    "foreign_copper_hits": 0,
+    "missing_bypasses": []
+  },
+  "min_box_gap_mm": 0.1515,
+  "mounts": 4,
+  "nets": 462,
+  "numbered_lands": 1714,
+  "on_board": 535,
+  "passives": {
+    "baseline": 53,
+    "conditional": 78,
+    "family_land": 22,
+    "larger_case_hold": 7,
+    "open": 9,
+    "part_land": 8,
+    "trial": 208
+  },
+  "pins": 1687,
+  "status": "HOLD / geometry study only",
+  "tracks": {
+    "original": 255,
+    "retained": 255,
+    "trial": 255
+  },
+  "trial_electrical": 523,
+  "unconnected": 1175,
+  "vias": {
+    "original": 4,
+    "retained": 4,
+    "trial": 4
+  }
+}

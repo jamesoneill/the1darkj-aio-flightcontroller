@@ -2,6 +2,8 @@
 
 Unfinished source. [Receiver replay](NURON-RX-19.md) covers the selected upstream profile. The extra interface check reads the same KiCad 10.0.8 XML, checks population flags on the startup path and rejects duplicate package pins, pin names, serial functions or nets in the flight allocation. It does not determine which pin mux the flight binary enables at runtime.
 
+The [U1101 revision](../integrated/revb0/gnss067/) adds the isolated D2–E2 pair and separate fitted F9 and G7 ground links. The native interface check now covers all three nets, link population, part numbers, module variant and footprints.
+
 ## Flight serial contract
 
 | FC endpoint | Direction seen by FC | Other endpoint | Expected use |
