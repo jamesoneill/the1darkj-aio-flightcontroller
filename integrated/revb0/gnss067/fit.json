@@ -1,0 +1,48 @@
+{
+  "board_sha256": "00dea2fc4904c7316f1662116070df6b7ae6005dc72445751ffd798ec75c2dd8",
+  "envelopes_mm": {
+    "U1101": [
+      -2.595,
+      -2.595,
+      2.595,
+      2.595
+    ],
+    "J1101": [
+      -2.595,
+      -2.545,
+      1.845,
+      2.545
+    ]
+  },
+  "grid_mm": 0.25,
+  "courtyard_gap_mm": 0.15,
+  "proves_fit": false,
+  "front": {
+    "module_centres": 46,
+    "socket_poses": 368,
+    "minimum_same_side_centre_distance_mm": 4.75,
+    "opposite_envelope_hits_by_ref": {
+      "C3001": 46,
+      "C3002": 14
+    },
+    "module_centres_without_opposite_hits": []
+  },
+  "rear": {
+    "module_centres": 283,
+    "socket_poses": 1534,
+    "minimum_same_side_centre_distance_mm": 4.75,
+    "opposite_envelope_hits_by_ref": {
+      "C601": 193,
+      "J601": 60,
+      "L1601": 70,
+      "R1601": 4,
+      "R2102": 54,
+      "R2103": 24,
+      "TP1601": 136,
+      "TP200": 81,
+      "TP210": 81,
+      "TP220": 54
+    },
+    "module_centres_without_opposite_hits": []
+  }
+}

@@ -19,6 +19,49 @@ class Interface(unittest.TestCase):
     def test_baseline(self):
         self.assertFalse(inspect(XML)['hardware_qualified'])
 
+    def test_gnss_reserved_terminals(self):
+        for pin in ('D2', 'E2', 'F9', 'G7'):
+            for wrong in (None, 'GND', '+3V3_GPS'):
+                with self.subTest(pin=pin, wrong=wrong):
+                    model = native_model(XML)
+                    model['nets']['U1101', pin] = wrong
+                    with self.assertRaisesRegex(ValueError, 'missing or extra endpoints'):
+                        check_boot(model, self.root)
+        for name in ('GPS_F9_LINK', 'GPS_G7_LINK', 'GPS_RESERVED_D2_E2'):
+            model = native_model(XML)
+            model['nets']['EXTRA', '1'] = '/11-GNSS/' + name
+            with self.assertRaisesRegex(ValueError, 'missing or extra endpoints'):
+                check_boot(model, self.root)
+
+    def test_gnss_ground_links(self):
+        for ref in ('R1103', 'R1104'):
+            with self.subTest(ref=ref):
+                model = native_model(XML)
+                model['nets'][ref, '2'] = None
+                with self.assertRaisesRegex(ValueError, ref + '.2 wrong'):
+                    check_boot(model, self.root)
+                model = native_model(XML)
+                model['values'][ref] = '100k'
+                with self.assertRaisesRegex(ValueError, 'Component value drift'):
+                    check_boot(model, self.root)
+                for flag in ('dnp', 'exclude_from_board', 'exclude_from_bom'):
+                    root = ET.parse(XML).getroot()
+                    ET.SubElement(root.find(f"components/comp[@ref='{ref}']"), 'property', name=flag)
+                    with self.assertRaisesRegex(ValueError, 'Unfitted ' + ref):
+                        check_boot(self.model, root)
+
+    def test_gnss_identity_and_lands(self):
+        for ref in ('U1101', 'R1103', 'R1104'):
+            tags = ['footprint', "fields/field[@name='MPN']"]
+            if ref == 'U1101':
+                tags.append("fields/field[@name='Candidate type']")
+            for tag in tags:
+                with self.subTest(ref=ref, tag=tag):
+                    root = ET.parse(XML).getroot()
+                    root.find(f"components/comp[@ref='{ref}']/" + tag).text = 'unexpected'
+                    with self.assertRaisesRegex(ValueError, 'wrong land|wrong part|Unexpected GNSS'):
+                        check_boot(self.model, root)
+
     def test_wrong_mux(self):
         row = next(row for row in self.rows if row['Net'] == 'FC_GPS_RX')
         row['GPIO MUX'] = '7'

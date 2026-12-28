@@ -20,7 +20,7 @@ with sync_playwright() as pw:
         print(width, page.inner_text('#part'),page.inner_text('#cadinfo'),issues)
         assert 'AT32' in page.inner_text('#part') and '162' in page.inner_text('#cadinfo')
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),page.evaluate('document.documentElement.scrollWidth')
-        assert '162 of 533' in page.inner_text('#copperNote')
+        assert '162 of 535' in page.inner_text('#copperNote')
         assert page.input_value('#study')=='hdi'
         assert '48 F.Cu + 5 In1.Cu segments · 4 microvias' in page.inner_text('#copperNote')
         assert 'PF5 and PA6 traced' in page.inner_text('#routingNote')

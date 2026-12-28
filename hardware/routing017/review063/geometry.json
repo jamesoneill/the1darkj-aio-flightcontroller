@@ -1,0 +1,321 @@
+{
+  "buck_copper": {
+    "U320.1": [
+      "R323.1",
+      "U320.1"
+    ],
+    "U320.2": [
+      "C323.2",
+      "R320.2",
+      "R321.1",
+      "U320.2"
+    ],
+    "U320.3": [
+      "C320.2",
+      "C321.2",
+      "C322.2",
+      "R321.2",
+      "R323.2",
+      "U320.3",
+      "U320.5"
+    ],
+    "U320.5": [
+      "C320.2",
+      "C321.2",
+      "C322.2",
+      "R321.2",
+      "R323.2",
+      "U320.3",
+      "U320.5"
+    ],
+    "U320.6": [
+      "L320.1",
+      "U320.6"
+    ],
+    "U320.7": [
+      "C320.1",
+      "U320.7"
+    ],
+    "U320.8": [
+      "R322.1",
+      "U320.8"
+    ],
+    "L320.2": [
+      "C321.1",
+      "C322.1",
+      "C323.1",
+      "L320.2",
+      "R320.1"
+    ],
+    "R321.2": [
+      "C320.2",
+      "C321.2",
+      "C322.2",
+      "R321.2",
+      "R323.2",
+      "U320.3",
+      "U320.5"
+    ],
+    "R323.1": [
+      "R323.1",
+      "U320.1"
+    ],
+    "R323.2": [
+      "C320.2",
+      "C321.2",
+      "C322.2",
+      "R321.2",
+      "R323.2",
+      "U320.3",
+      "U320.5"
+    ]
+  },
+  "buck_path_lengths_mm": {
+    "U320.7 to C320.1": 2.697904,
+    "U320.3 to C320.2": 3.226777,
+    "U320.5 to C320.2": 3.624264,
+    "U320.6 to L320.1": 1.625,
+    "U320.2 to R321.1": 3.28632
+  },
+  "local_path_length_mm": {
+    "C201.1 to U102.8": 1.1875,
+    "C202.1 to U102.8": 2.922424,
+    "C203.1 to U102.5": 1.361764,
+    "C201.2 to U102.6": 3.836028,
+    "C202.2 to U102.6": 5.322424,
+    "C203.2 to U102.6": 1.2375
+  },
+  "buck_straight_line_baseline_mm": {
+    "U320.7 to C320.1": 2.54951,
+    "U320.3 to C320.2": 3.905125,
+    "U320.5 to C320.2": 3.654107,
+    "U320.6 to L320.1": 1.625,
+    "U320.2 to R321.1": 2.327815
+  },
+  "buck_straight_line_candidate_mm": {
+    "U320.7 to C320.1": 2.169101,
+    "U320.3 to C320.2": 2.59326,
+    "U320.5 to C320.2": 3.010399,
+    "U320.6 to L320.1": 1.625,
+    "U320.2 to R321.1": 3.039856
+  },
+  "kicad": "10.0.8",
+  "baseline": "90d493bdcd3d8f4b86d0b6ff80dbd6418f3625cad9484d2ed5186ebbdeaa6652",
+  "candidate": "00dea2fc4904c7316f1662116070df6b7ae6005dc72445751ffd798ec75c2dd8",
+  "xml": "12a17243dcf712542efd6e3ceeb3e3269cf101eb705216a529455d3d48ddeccc",
+  "preserved_tracks_and_vias": 175,
+  "original_count": 175,
+  "new_copper_count": 84,
+  "new_trace_length_mm": {
+    "+3V3_FC": 14.081025,
+    "GND": 24.603385,
+    "AI_1V8_SW": 1.625,
+    "AI_PRIMARY_VIN": 2.697904,
+    "1V8_AI_AUX": 15.443702,
+    "AI_1V8_FB": 4.941062,
+    "AI_1V8_PG": 3.97398,
+    "AI_AUX_ENABLE_FROM_SEQUENCER": 2.39767
+  },
+  "native_opens": [
+    370,
+    346
+  ],
+  "moved": [
+    "C1314",
+    "C1317",
+    "C1319",
+    "C1327",
+    "C1332",
+    "C2101",
+    "C320",
+    "C321",
+    "C322",
+    "C323",
+    "L320",
+    "R2101",
+    "R320",
+    "R321",
+    "R322",
+    "R323",
+    "U102",
+    "U320"
+  ],
+  "added": [
+    "C201",
+    "C202",
+    "C203"
+  ],
+  "geometry_before": {
+    "gyro_mm": [
+      121.0,
+      115.0
+    ],
+    "checked_layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "B.Cu"
+    ],
+    "buck_overlap_mm2": 1.5625,
+    "rear_fab_or_envelope_hits": [
+      [
+        "U320",
+        1.5625
+      ],
+      [
+        "R320",
+        0.33075
+      ],
+      [
+        "R321",
+        0.6615
+      ]
+    ],
+    "rear_courtyard_overlaps": [
+      "U320",
+      "C320",
+      "R320",
+      "R321"
+    ],
+    "copper_hits": [
+      [
+        "U320.1",
+        "B.Cu",
+        "AI_AUX_ENABLE_FROM_SEQUENCER",
+        0.19665237
+      ],
+      [
+        "U320.2",
+        "B.Cu",
+        "AI_1V8_FB",
+        0.19665237
+      ],
+      [
+        "U320.3",
+        "B.Cu",
+        "GND",
+        0.09832619
+      ],
+      [
+        "U320.6",
+        "B.Cu",
+        "AI_1V8_SW",
+        0.02103824
+      ],
+      [
+        "U320.7",
+        "B.Cu",
+        "AI_PRIMARY_VIN",
+        0.04207641
+      ],
+      [
+        "U320.8",
+        "B.Cu",
+        "AI_1V8_PG",
+        0.04207641
+      ],
+      [
+        "R320.2",
+        "B.Cu",
+        "AI_1V8_FB",
+        0.29928264
+      ],
+      [
+        "R321.1",
+        "B.Cu",
+        "AI_1V8_FB",
+        0.28484338
+      ],
+      [
+        "R321.2",
+        "B.Cu",
+        "GND",
+        0.29928264
+      ]
+    ]
+  },
+  "geometry_after": {
+    "gyro_mm": [
+      120.85,
+      112.3
+    ],
+    "checked_layers": [
+      "F.Cu",
+      "In1.Cu",
+      "In2.Cu",
+      "In3.Cu",
+      "In4.Cu",
+      "B.Cu"
+    ],
+    "buck_overlap_mm2": 0.0,
+    "rear_fab_or_envelope_hits": [],
+    "rear_courtyard_overlaps": [],
+    "copper_hits": []
+  },
+  "placement": {
+    "m2_courtyard_from_gyro_body_mm": {
+      "TP200": 14.055,
+      "TP210": 14.055,
+      "TP220": 14.267798
+    },
+    "mounting_keepout_gap_mm": [
+      0.325,
+      "R2101",
+      "H3"
+    ],
+    "min_same_side_gap_mm": [
+      0.16,
+      "C201",
+      "U102"
+    ],
+    "conflicts": [],
+    "gyro_to_neighbours_mm": {
+      "U101": 2.015564,
+      "Y101": 9.061043,
+      "U320": 2.0,
+      "L320": 2.926175,
+      "U503": 8.65,
+      "U504": 16.5
+    }
+  },
+  "local_copper": {
+    "U102.5": [
+      "C201.1",
+      "C202.1",
+      "C203.1",
+      "U101.1",
+      "U101.48",
+      "U102.5",
+      "U102.8"
+    ],
+    "U102.6": [
+      "C201.2",
+      "C202.2",
+      "C203.2",
+      "U102.6",
+      "U102.7"
+    ],
+    "U102.8": [
+      "C201.1",
+      "C202.1",
+      "C203.1",
+      "U101.1",
+      "U101.48",
+      "U102.5",
+      "U102.8"
+    ]
+  },
+  "holds": [
+    "U102.5 has no physical feed from U610.6",
+    "U102.8 has no physical feed from U610.6",
+    "Full +3V3_FC regulator and test point not both placed",
+    "M2 phase copper not routed",
+    "Flight SPI clock not routed",
+    "U320 VIN lacks bulk feed",
+    "U320 PG pull-up lacks feed",
+    "Separate local ground islands, no board-wide return"
+  ],
+  "errors": []
+}

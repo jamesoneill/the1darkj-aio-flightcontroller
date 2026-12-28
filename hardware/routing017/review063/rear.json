@@ -1,0 +1,15 @@
+{
+  "board_sha256": "00dea2fc4904c7316f1662116070df6b7ae6005dc72445751ffd798ec75c2dd8",
+  "old_sha256": "3956a663c7ef4aca2b0f70a7543439981857c57a5e3f7e493721008fbde230f4",
+  "kicad": "10.0.8",
+  "footprints": 169,
+  "rear_reexpressed": 77,
+  "absolute_pads_same": 696,
+  "rear_pad_copper_polygons_same": 260,
+  "courtyards_preserved": 165,
+  "restored_mounts": 4,
+  "mount_module_sha256": "b22843642089523cb37c1bc83375129fd9986250a9ea30142a290498304932e2",
+  "tp_flags_reconciled": 14,
+  "tracks_vias_preserved": 259,
+  "fresh_library_placements_matched": 81
+}

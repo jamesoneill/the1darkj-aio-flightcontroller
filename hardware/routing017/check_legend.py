@@ -7,6 +7,16 @@ from route_controls import BOARD, CAD, PARENT
 from legend import SOURCES
 from sexpr_audit import parse, children, one
 from u1701_cluster import apply
+from gyro_cluster import place
+from assembly_legend import finish
+from rear import canonical_rear
+from audit_rear import compare
+from route_controls import placement, ROOT
+import tempfile
+import sys
+
+sys.path.insert(0, str(ROOT / 'mechanical/corner017'))
+from frame import extract
 
 
 def need(ok, reason):
@@ -28,6 +38,9 @@ def check_libraries():
     for filename in ('fp-lib-table', 'sym-lib-table'):
         original = resolved(CAD / filename)
         child = resolved(BOARD.parent / filename)
+        if filename == 'fp-lib-table':
+            need(child.pop('MountingHole') == (BOARD.parent / 'footprints/MountingHole.pretty').resolve(),
+                 'Missing local NPTH geometry')
         need(original.keys() == child.keys(), f'Changed aliases in {filename}')
         for alias, directory in original.items():
             if filename == 'sym-lib-table' or not any(key.startswith(alias + ':') for key in SOURCES):
@@ -53,7 +66,7 @@ def by_ref(source):
 
 
 def check_physical():
-    parent = by_ref(apply(PARENT.read_text(encoding='utf-8')))
+    parent = by_ref(canonical_rear(finish(place(apply(PARENT.read_text(encoding='utf-8'))))))
     child = by_ref(BOARD.read_text(encoding='utf-8'))
     need(parent.keys() == child.keys(), 'Changed footprint population')
     for ref, old in parent.items():
@@ -126,5 +139,15 @@ def check_print(board):
 if __name__ == '__main__':
     check_libraries()
     check_physical()
-    check_print(k.LoadBoard(str(BOARD)))
+    board = k.LoadBoard(str(BOARD))
+    check_print(board)
+    with tempfile.TemporaryDirectory() as tmp:
+        before = Path(tmp) / 'original-axes.kicad_pcb'
+        before.write_text(placement(PARENT.read_text(encoding='utf-8')), encoding='utf-8')
+        compare(k.LoadBoard(str(before)), board)
+    original, child = extract(PARENT), extract(BOARD)
+    for key in ('outline', 'mounts', 'optics', 'phase_pads'):
+        need(original[key] == child[key], 'Changed mechanical interface ' + key)
+    need(len(child['arrows']) == 2 and child['front_offset_deg'] == 0, 'Review H1 arrows')
+    print('Both FRONT arrows point to H1. Outline, mounts, optics and phase pads preserved.')
     print(f'KiCad {k.GetBuildVersion()}. Project libraries resolve, schematic assignments and footprint copper preserved.')
