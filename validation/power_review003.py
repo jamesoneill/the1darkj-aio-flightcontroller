@@ -39,7 +39,7 @@ def after_power003_sheet(name, expected):
     for issue in ('003', '017', '015pilot', '015', '015clock', '016tap', '016flight',
                   '016aon', '003grid', '015sources', '016flash', '003gyro', '016esc', '063gyro'):
         expected = _migrate_sheet(name, expected, issue)
-    return expected
+    return _migrate_sheet(name, expected, "016lands")
 
 
 def _migrate_sheet(name, expected, issue):

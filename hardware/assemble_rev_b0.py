@@ -7,6 +7,7 @@ import csv, json, re, sys, uuid, os, collections
 R=Path(__file__).resolve().parents[1]; I=R/'integrated'; O=R/'hardware/rev-b0'; O.mkdir(exist_ok=True); (O/'sheets').mkdir(exist_ok=True); (O/'libraries').mkdir(exist_ok=True)
 sys.path.insert(0,str(I)); from sexpr_audit import parse,children,one,audit
 from pin_connect_audit import audit as pins
+from revb0.lands016 import assign
 from revb0.clock015.buffer import apply as clock_buffer, LIB as CLOCK_LIB
 from revb0.rails015.passives import apply as passive_sources
 from revb0.pilot015 import apply as isolate_pilot
@@ -74,6 +75,11 @@ for sub in ('primary011','holdup018','brownout019','aon013','discharge014','vali
 # Register real bundled geometry where original library table omitted it; no guessed land patterns.
 for k,v in {'Inductor_SMD':'../rev-a5-source/power-core-a5/Inductor_SMD.pretty'}.items():
  if (I/v).is_dir():fp_paths[k]=v
+land_plan = assign.sites()
+if fp_paths.keys() & assign.LIBS.keys() or {s['sheet'] for s in land_plan.values()} - {Path(f).name for f in files}:
+ raise ValueError('Review B0 footprint libraries and target sheets')
+fp_paths.update(assign.LIBS)
+assign.verify(fp_paths, land_plan)
 for idx,f in enumerate(files):
  source=I/f; raw=source.read_text(); name=source.name
  if name=='06-vision-memory.kicad_sch':raw=aux_overlay(raw)
@@ -81,6 +87,7 @@ for idx,f in enumerate(files):
  raw=isolate_pilot(raw,name)
  raw=clock_buffer(raw,name)
  raw=passive_sources(raw,name,I,blocks,uid)
+ raw=assign.apply(raw,name,land_plan)
  if name == '07-four-esc.kicad_sch':
   # Each motor has three high-side AO3401As and three low-side IRLML6244s.
   for kind, digit, mpn, land in (
@@ -192,7 +199,8 @@ write_table('sym-lib-table',syms); write_table('fp-lib-table',{k:Path(os.path.re
 rows=[]
 for ref,(name,p,inst,path) in sorted(refs.items()):
  on_board=one(inst,'on_board')!=['on_board','no']; in_bom=one(inst,'in_bom')!=['in_bom','no']; dnp=one(inst,'dnp')==['dnp','yes']; fp=p.get('Footprint',''); prefix,_,short=fp.partition(':'); footprint_file=(I/fp_paths[prefix]/(short+'.kicad_mod')) if prefix in fp_paths and short else None
- status='NOT_APPLICABLE' if not on_board else 'MISSING_FOOTPRINT' if not fp else 'DRAFT_LAND_PATTERN' if 'DRAFT' in fp.upper() else 'BUNDLED_GEOMETRY_UNAPPROVED' if footprint_file and footprint_file.is_file() else 'MISSING_BUNDLED_GEOMETRY'
+ # A name containing DRAFT is not proof that the named KiCad file exists.
+ status = assign.inventory_status(on_board, fp, footprint_file)
  rows.append({'sheet':name,'reference':ref,'value':p['Value'],'footprint':fp,'on_board':int(on_board),'fitted_per_board':int(on_board and in_bom and not dnp),'quantity_four_boards':4*int(on_board and in_bom and not dnp),'dnp':int(dnp),'footprint_check':status,'footprint_path':footprint_file.relative_to(R).as_posix() if footprint_file and footprint_file.is_file() and footprint_file.is_relative_to(R) else (Path(os.path.relpath(footprint_file,R)).as_posix() if footprint_file and footprint_file.is_file() else ''),'candidate_mpn':p.get('MPN',''),'production_approved':'NO'})
 with (R/'manufacturing/b0-component-inventory-DRAFT.csv').open('w',newline='') as f:
  w=csv.DictWriter(f,fieldnames=rows[0].keys());w.writeheader();w.writerows(rows)
