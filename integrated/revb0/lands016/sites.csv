@@ -1,0 +1,38 @@
+ref,sheet,value,mpn,previous,candidate,dnp
+D1001,10-elrs-rf.kicad_sch,LED,,LED_SMD:LED_0603_1608Metric,Nuron_KiCad016:LED_0603_1608Metric,0
+FB1101,11-gnss.kicad_sch,220R at 100MHz; 45mR max DCR,BLM21PG221SN1D,Inductor_SMD:L_0805_2012Metric,Nuron_KiCad016:L_0805_2012Metric,0
+FB620,02-regulated-power.kicad_sch,"Power ferrite >=1A, impedance TBD",,Inductor_SMD:L_0805_2012Metric,Nuron_KiCad016:L_0805_2012Metric,0
+FB630,02-regulated-power.kicad_sch,220R at 100MHz; 45mR max DCR,BLM21PG221SN1D,Inductor_SMD:L_0805_2012Metric,Nuron_KiCad016:L_0805_2012Metric,0
+FB903,09-analogue-video.kicad_sch,3V3 camera ferrite OPTIONAL DNP,,Inductor_SMD:L_0805_2012Metric,Nuron_KiCad016:L_0805_2012Metric,1
+J1001,10-elrs-rf.kicad_sch,Conn_Coaxial,,Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical,Nuron_KiCad016:U.FL_Hirose_U.FL-R-SMT-1_Vertical,0
+J1003,10-elrs-rf.kicad_sch,Conn_01x01_Female,,TestPoint:TestPoint_Pad_2.5x2.5mm,Nuron_KiCad016:TestPoint_Pad_2.5x2.5mm,0
+J1004,10-elrs-rf.kicad_sch,Conn_01x01_Female,,TestPoint:TestPoint_Pad_2.5x2.5mm,Nuron_KiCad016:TestPoint_Pad_2.5x2.5mm,0
+J1005,10-elrs-rf.kicad_sch,Conn_01x01_Female,,TestPoint:TestPoint_Pad_2.5x2.5mm,Nuron_KiCad016:TestPoint_Pad_2.5x2.5mm,0
+J1006,10-elrs-rf.kicad_sch,Conn_01x01_Female,,TestPoint:TestPoint_Pad_2.5x2.5mm,Nuron_KiCad016:TestPoint_Pad_2.5x2.5mm,0
+J1008,10-elrs-rf.kicad_sch,Conn_Coaxial,,Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical,Nuron_KiCad016:U.FL_Hirose_U.FL-R-SMT-1_Vertical,0
+J1010,10-elrs-rf.kicad_sch,Conn_01x01_Female,,TestPoint:TestPoint_Pad_1.0x1.0mm,Nuron_KiCad016:TestPoint_Pad_1.0x1.0mm,0
+J1011,10-elrs-rf.kicad_sch,Conn_01x01_Female,,TestPoint:TestPoint_Pad_1.0x1.0mm,Nuron_KiCad016:TestPoint_Pad_1.0x1.0mm,0
+J1101,11-gnss.kicad_sch,GPS PASSIVE ANT,,DRAFT:UFL_RF_COAX,Nuron_Packages016:UFL_Separate_Grounds_DRAFT,0
+J901,09-analogue-video.kicad_sch,FPV CAM 3 pads,,WhoopAIO:Camera_3_Pads_DRAFT,Nuron_Packages016:Camera_3_Pads_DRAFT,0
+L1001,10-elrs-rf.kicad_sch,15u,,Inductor_SMD:L_0805_2012Metric,Nuron_KiCad016:L_0805_2012Metric,0
+L1002,10-elrs-rf.kicad_sch,3n,,Inductor_SMD:L_0402_1005Metric,Nuron_KiCad016:L_0402_1005Metric,0
+L1003,10-elrs-rf.kicad_sch,3n,,Inductor_SMD:L_0402_1005Metric,Nuron_KiCad016:L_0402_1005Metric,0
+L610,02-regulated-power.kicad_sch,0.47uH; Isat>=5.4A; 4x4x2mm,XFL4015-471ME,Inductor_SMD:L_Coilcraft_XFL4015,Nuron_Packages016:Coilcraft_XFL4015_FC_DRAFT,0
+L620,02-regulated-power.kicad_sch,1uH Isat>=7A,XEL4030-102ME,Inductor_SMD:L_Coilcraft_XEL4030,Nuron_Packages016:Coilcraft_XEL4030_DRAFT,0
+Q620,02-regulated-power.kicad_sch,"2N7002, DNP",2N7002,Package_TO_SOT_SMD:SOT-23,Nuron_KiCad016:SOT-23,1
+R801,08-current-monitor.kicad_sch,1mR 1% 2W shunt,,Resistor_SMD:R_2512_6332Metric,Nuron_KiCad016:R_2512_6332Metric,0
+U1002,10-elrs-rf.kicad_sch,SX1281,,Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm,Nuron_KiCad016:QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm,0
+U1003,10-elrs-rf.kicad_sch,ESP8285,,Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm,Nuron_KiCad016:QFN-32-1EP_5x5mm_P0.5mm_EP3.45x3.45mm,0
+U1004,10-elrs-rf.kicad_sch,2450FM07D0034T,,Anyleaf_Shared:2450FM07D0034,Nuron_Packages016:Johanson_2450FM07D0034_DRAFT,0
+U1006,10-elrs-rf.kicad_sch,SE2431L,,Package_DFN_QFN:QFN-24-1EP_3x4mm_P0.4mm_EP1.65x2.65mm,Nuron_Packages016:Skyworks_SE2431L_DRAFT,0
+U1101,11-gnss.kicad_sch,MIA-M10Q,,DRAFT:UBLOX_MIA-M10Q_LGA,Nuron_Packages016:UBLOX_MIA-M10Q_LGA_DRAFT,0
+U1401,14-ai-uart-isolation.kicad_sch,TXU0202DCUR,,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,Nuron_Packages016:TI_DCU0008A_TXU0202_DRAFT,0
+U610,02-regulated-power.kicad_sch,TPS63802DLAR,TPS63802DLAR,Package_DFN_QFN:Texas_DLA0010A_3x2mm_P0.5mm,the1darkj-B0-Primary011:TI_DLA0010A_DRAFT,0
+U620,02-regulated-power.kicad_sch,TPS61023DRLR,TPS61023DRLR,Package_TO_SOT_SMD:SOT-563,Nuron_Packages016:TI_DRL0006A_TPS61023_DRAFT,0
+U670,02b-elrs-supply.kicad_sch,TPS63802DLAR,TPS63802DLAR,Package_DFN_QFN:Texas_DLA0010A_3x2mm_P0.5mm,the1darkj-B0-Primary011:TI_DLA0010A_DRAFT,0
+U701,07-four-esc.kicad_sch,EFM8BB51F16G-C-QFN20,EFM8BB51F16G-C-QFN20,The1DarkJ_ESC4:EFM8BB51_QFN20_EP,Nuron_Packages016:EFM8BB51_QFN20_EP_DRAFT,0
+U702,07-four-esc.kicad_sch,EFM8BB51F16G-C-QFN20,EFM8BB51F16G-C-QFN20,The1DarkJ_ESC4:EFM8BB51_QFN20_EP,Nuron_Packages016:EFM8BB51_QFN20_EP_DRAFT,0
+U703,07-four-esc.kicad_sch,EFM8BB51F16G-C-QFN20,EFM8BB51F16G-C-QFN20,The1DarkJ_ESC4:EFM8BB51_QFN20_EP,Nuron_Packages016:EFM8BB51_QFN20_EP_DRAFT,0
+U704,07-four-esc.kicad_sch,EFM8BB51F16G-C-QFN20,EFM8BB51F16G-C-QFN20,The1DarkJ_ESC4:EFM8BB51_QFN20_EP,Nuron_Packages016:EFM8BB51_QFN20_EP_DRAFT,0
+Y1001,10-elrs-rf.kicad_sch,26M,,Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm,Nuron_KiCad016:Crystal_SMD_2016-4Pin_2.0x1.6mm,0
+Y1002,10-elrs-rf.kicad_sch,"52Mhz, 8pF",,Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm,Nuron_KiCad016:Crystal_SMD_2016-4Pin_2.0x1.6mm,0

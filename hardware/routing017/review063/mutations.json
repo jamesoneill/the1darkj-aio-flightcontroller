@@ -1,0 +1,38 @@
+{
+  "board_sha256": "00dea2fc4904c7316f1662116070df6b7ae6005dc72445751ffd798ec75c2dd8",
+  "baseline_accepted": true,
+  "controls": {
+    "missing_opposite_face_rotation": {
+      "rejected": true
+    },
+    "switch_pin_shift": {
+      "rejected": true,
+      "drc_findings": {
+        "clearance": 6,
+        "lib_footprint_mismatch": 1
+      }
+    },
+    "non_symmetric_pad_rotation": {
+      "rejected": true,
+      "drc_findings": {
+        "shorting_items": 6,
+        "clearance": 1,
+        "solder_mask_bridge": 5,
+        "lib_footprint_mismatch": 1
+      }
+    },
+    "test_pad_excluded_from_inventory": {
+      "rejected": true
+    },
+    "test_pad_enabled_for_pick_place": {
+      "rejected": true
+    },
+    "mount_drill_size": {
+      "rejected": true
+    },
+    "mount_courtyard_size": {
+      "rejected": true
+    }
+  },
+  "restored_accepted": true
+}
