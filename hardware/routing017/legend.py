@@ -133,7 +133,9 @@ def library_files(cad, child):
         new_table = new_table.replace(lib, lib.replace(f'"{uri}"', f'"{new_uri}"'), 1)
     if selected != SOURCES.keys():
         raise ValueError(f'Missing original libraries: {SOURCES.keys() - selected}')
-    out[child / 'fp-lib-table'] = new_table
+    mount = (' (lib (name "MountingHole") (type "KiCad") '
+             '(uri "${KIPRJMOD}/footprints/MountingHole.pretty") (options "") (descr "KiCad NPTH"))')
+    out[child / 'fp-lib-table'] = new_table.rstrip()[:-1] + mount + '\n)\n'
     symbols = (cad / 'sym-lib-table').read_text(encoding='utf-8')
     out[child / 'sym-lib-table'] = symbols.replace(prefix, prefix + '../')
     return out

@@ -1,0 +1,168 @@
+{
+  "board_sha256": "00dea2fc4904c7316f1662116070df6b7ae6005dc72445751ffd798ec75c2dd8",
+  "inventory_sha256": "ed7c2a93ea372c21bc48b826034f62092bb1f26a62c3e8eea8778b8729a83271",
+  "missing_files": [
+    "FB1301",
+    "FB1302",
+    "J1201",
+    "J1202",
+    "J902",
+    "L1301",
+    "Y301"
+  ],
+  "no_courtyard": [
+    "J501",
+    "J601"
+  ],
+  "two_face_study_mm2": 2599.0,
+  "rectangle_gap_mm": 0.15,
+  "expanded_box_capacity_upper_mm2": 2608.265,
+  "upper_without_mount_gap_mm2": 2622.845,
+  "groups": {
+    "all_contours": {
+      "count": 526,
+      "polygon_mm2": 2686.140873,
+      "expanded_box_mm2": 3081.508138,
+      "rotation_independent_lower_mm2": 3004.784073
+    },
+    "components": {
+      "count": 454,
+      "polygon_mm2": 2423.7775,
+      "expanded_box_mm2": 2746.51055,
+      "rotation_independent_lower_mm2": 2701.293529
+    },
+    "components_except_J_TP": {
+      "count": 451,
+      "polygon_mm2": 2367.2377,
+      "expanded_box_mm2": 2677.27475,
+      "rotation_independent_lower_mm2": 2640.779089
+    },
+    "fitted": {
+      "count": 496,
+      "polygon_mm2": 2613.068394,
+      "expanded_box_mm2": 2984.270679,
+      "rotation_independent_lower_mm2": 2917.482307
+    },
+    "fitted_excluded_from_positions": {
+      "count": 42,
+      "polygon_mm2": 189.290894,
+      "expanded_box_mm2": 237.760129,
+      "rotation_independent_lower_mm2": 216.188778
+    },
+    "fitted_pending": {
+      "count": 332,
+      "polygon_mm2": 1510.536327,
+      "expanded_box_mm2": 1749.247706,
+      "rotation_independent_lower_mm2": 1704.322337
+    },
+    "fitted_placed": {
+      "count": 164,
+      "polygon_mm2": 1102.532067,
+      "expanded_box_mm2": 1235.022974,
+      "rotation_independent_lower_mm2": 1213.159969
+    },
+    "unfitted": {
+      "count": 30,
+      "polygon_mm2": 73.072479,
+      "expanded_box_mm2": 97.237459,
+      "rotation_independent_lower_mm2": 87.301766
+    }
+  },
+  "fitted_area_by_sheet_mm2": {
+    "07-four-esc.kicad_sch": 688.216478,
+    "10-elrs-rf.kicad_sch": 255.1394,
+    "05-camera-tap.kicad_sch": 173.5167,
+    "13-ai-n657-bga.kicad_sch": 161.1605,
+    "02-regulated-power.kicad_sch": 160.302319,
+    "04-flow-tof.kicad_sch": 148.0228,
+    "06-vision-memory.kicad_sch": 116.1724,
+    "03-flight-imu.kicad_sch": 110.793,
+    "29-ai-main-retention.kicad_sch": 92.7398,
+    "01-battery-reservoir.kicad_sch": 78.1687,
+    "11-gnss.kicad_sch": 63.9982,
+    "27-ai-switched-discharge.kicad_sch": 47.6454,
+    "15-ai-smps-supply.kicad_sch": 47.317834,
+    "08-current-monitor.kicad_sch": 46.7423,
+    "23-ai-startup-permission.kicad_sch": 46.7382,
+    "16-ai-main-supply.kicad_sch": 40.221834,
+    "20-ai-holdup-input.kicad_sch": 39.9894,
+    "02b-elrs-supply.kicad_sch": 38.50133,
+    "19-ai-primary-monitor.kicad_sch": 36.8194,
+    "28-ai-discharge-veto.kicad_sch": 26.9496,
+    "17-ai-aon-supply.kicad_sch": 25.3176,
+    "21-ai-battery-monitor.kicad_sch": 23.4978,
+    "25-ai-control-reservoir.kicad_sch": 23.3002,
+    "18-ai-discharge-monitor.kicad_sch": 23.0722,
+    "24-ai-aux-discharge-monitor.kicad_sch": 23.0722,
+    "22-ai-aux33-supply.kicad_sch": 22.6872,
+    "14-ai-uart-isolation.kicad_sch": 22.1798,
+    "26-ai-control-validity.kicad_sch": 18.4097,
+    "09-analogue-video.kicad_sch": 12.3761
+  },
+  "largest_fitted_patterns_by_total": [
+    {
+      "pattern": "Resistor_SMD:R_0402_1005Metric",
+      "count": 190,
+      "polygon_mm2": 326.895
+    },
+    {
+      "pattern": "Capacitor_SMD:C_0603_1608Metric",
+      "count": 45,
+      "polygon_mm2": 192.4875
+    },
+    {
+      "pattern": "WhoopAIO:AOS_AO3401A_SOT23_DRAFT",
+      "count": 12,
+      "polygon_mm2": 176.9172
+    },
+    {
+      "pattern": "Capacitor_SMD:C_0402_1005Metric",
+      "count": 105,
+      "polygon_mm2": 172.9455
+    },
+    {
+      "pattern": "WhoopAIO:Infineon_IRLML6244_Micro3_DRAFT",
+      "count": 12,
+      "polygon_mm2": 153.5772
+    },
+    {
+      "pattern": "The1DarkJ_B0_Retention037:KEMET_W_7343-15_DRAFT",
+      "count": 2,
+      "polygon_mm2": 92.7398
+    },
+    {
+      "pattern": "Nuron_Packages016:EFM8BB51_QFN20_EP_DRAFT",
+      "count": 4,
+      "polygon_mm2": 80.6404
+    },
+    {
+      "pattern": "Capacitor_SMD:C_0805_2012Metric",
+      "count": 12,
+      "polygon_mm2": 79.326
+    },
+    {
+      "pattern": "the1darkj-RevB0-AI:STM32N657Z0H3Q_VFBGA142_DRAFT",
+      "count": 1,
+      "polygon_mm2": 72.0801
+    },
+    {
+      "pattern": "TestPoint:TestPoint_Pad_D1.0mm",
+      "count": 23,
+      "polygon_mm2": 71.417994
+    },
+    {
+      "pattern": "Whoop_PowerEntry:Panasonic_SVPC_C6",
+      "count": 1,
+      "polygon_mm2": 69.9111
+    },
+    {
+      "pattern": "The1DarkJ_B0_Flash016:Winbond_WSON8_8x6mm_E_DRAFT",
+      "count": 1,
+      "polygon_mm2": 67.8111
+    }
+  ],
+  "fitted_polygon_excess_mm2": 14.068394,
+  "components_min_excess_mm2": 93.028529,
+  "min_excess_omitting_J_TP_and_mount_gap_mm2": 17.934089,
+  "proves_fit": false
+}

@@ -47,7 +47,7 @@
 (symbol (lib_id "The1DarkJ_B0_ELRS_Power:TPS63802DLA") (at 76.2 63.5 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 9ebffe2c-b0d2-5d77-bb06-5c169ab305f9)
 (property "Reference" "U670" (at 76.2 50.8 0) (effects (font (size 1 1)) ))
 (property "Value" "TPS63802DLAR" (at 76.2 53.34 0) (effects (font (size 1 1)) ))
-(property "Footprint" "Package_DFN_QFN:Texas_DLA0010A_3x2mm_P0.5mm" (at 76.2 63.5 0) (effects (font (size 1 1)) (hide yes)))
+(property "Footprint" "the1darkj-B0-Primary011:TI_DLA0010A_DRAFT" (at 76.2 63.5 0) (effects (font (size 1 1)) (hide yes)))
 (property "MPN" "TPS63802DLAR" (at 76.2 63.5 0) (effects (font (size 1 1)) (hide yes)))
 (pin "10" (uuid b23b8d96-3824-588f-8cf2-0c085dce464a))
 (pin "1" (uuid 19ee6f22-5b31-58eb-ace2-1290724d927f))

@@ -29,7 +29,7 @@
 (symbol (lib_id "The1DarkJ_Current:R") (at 50.8 66.04 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 076ce596-0464-5271-a524-e2f186775946)
 (property "Reference" "R801" (at 50.8 54.040000000000006 0) (effects (font (size 0.85 0.85)) ))
 (property "Value" "1mR 1% 2W shunt" (at 50.8 54.040000000000006 0) (effects (font (size 0.85 0.85)) ))
-(property "Footprint" "Resistor_SMD:R_2512_6332Metric" (at 50.8 54.040000000000006 0) (effects (font (size 0.85 0.85)) (hide yes)))
+(property "Footprint" "Nuron_KiCad016:R_2512_6332Metric" (at 50.8 54.040000000000006 0) (effects (font (size 0.85 0.85)) (hide yes)))
 (property "DesignNote" "VERIFY: selected 4-terminal/Kelvin construction, burst temperature, PCB copper and layout" (at 50.8 54.040000000000006 0) (effects (font (size 0.85 0.85)) (hide yes)))
 (pin "1" (uuid 317122ec-1e41-5320-abd2-fc38368280e8))
 (pin "2" (uuid 200ec499-170a-5177-b4ba-ad5fac395e26))

@@ -21,6 +21,9 @@ PATHS = {
     'FC_GPS_TX': 'U101.12 U1101.H1',
     'FC_GPS_RX': 'U101.18 U1101.G1',
     'GPS_RESET_N': 'R1101.2 U1101.C4',
+    '/11-GNSS/GPS_RESERVED_D2_E2': 'U1101.D2 U1101.E2',
+    '/11-GNSS/GPS_F9_LINK': 'U1101.F9 R1103.1',
+    '/11-GNSS/GPS_G7_LINK': 'U1101.G7 R1104.1',
     'ELRS_NET_C10_PAD1': 'U1003.7 C1010.1 R1002.1',
     'ELRS_NET_R6_PAD1': 'U1003.31 R1006.1',
 }
@@ -28,6 +31,7 @@ PATHS = {
 VALUES = {
     'C1010': '1u 25v', 'R1002': '10k', 'R1006': '12k',
     'R1001': '100k', 'R1007': '10k', 'R1008': '10k', 'R1009': '10k',
+    'U1101': 'MIA-M10Q', 'R1103': '0R', 'R1104': '0R',
     'R1101': '10k RESET_N pullup', 'J1101': 'GPS PASSIVE ANT',
 }
 FITTED = set(VALUES) | {'FB1101', 'J1005', 'J1006', 'J1010'}
@@ -47,6 +51,17 @@ def check_boot(model, root):
         part = root.find(f"components/comp[@ref='{ref}']")
         require(part is not None and all(q.get('name') not in {'dnp', 'exclude_from_bom',
                 'exclude_from_board'} for q in part.findall('property')), 'Unfitted ' + ref)
+    # The old A7 sheet is deliberately preserved. Check only the actual B0 export here.
+    for ref, code, land in [('U1101', 'MIA-M10Q-00B', 'UBLOX_MIA-M10Q_LGA_DRAFT'),
+                            ('R1103', 'ERJ2GE0R00X', 'Panasonic_ERJ2G_Jumper_DRAFT'),
+                            ('R1104', 'ERJ2GE0R00X', 'Panasonic_ERJ2G_Jumper_DRAFT')]:
+        part, = root.findall(f"components/comp[@ref='{ref}']")
+        require(part.findtext('footprint') == 'Nuron_Packages016:' + land, ref + ' wrong land')
+        codes = [x.text for x in part.findall("./fields/field[@name='MPN']")]
+        require(codes == [code], ref + ' wrong part')
+        if ref == 'U1101':
+            versions = [x.text for x in part.findall("./fields/field[@name='Candidate type']")]
+            require(versions == ['MIA-M10Q-00B-02'], 'Unexpected GNSS variant')
     for ref, expected in VALUES.items():
         require(model['values'].get(ref) == expected, 'Component value drift ' + ref)
     nets = model['nets']
@@ -54,10 +69,11 @@ def check_boot(model, root):
         found = {f'{ref}.{pin}' for (ref, pin), label in nets.items() if label == name}
         require(found == set(endpoints.split()), name + ' missing or extra endpoints ' + str(sorted(found)))
     for name, endpoints in {
-        'GND': 'C1010.2 R1006.2',
+        'GND': 'C1010.2 R1006.2 R1103.2 R1104.2',
         '+3V3_ELRS': 'R1002.2 U1003.32',
         '+3V3_GPS': 'R1101.1 U1101.B1 U1101.J4',
-        None: 'U1101.C7 U1101.J5 U1101.J6',
+        None: ('U1101.C7 U1101.J5 U1101.J6 U1101.C1 U1101.C5 U1101.D9 '
+               'U1101.E7 U1101.G9 U1101.J1 U1101.J2 U1101.J3 U1101.J7'),
     }.items():
         for endpoint in endpoints.split():
             require(nets.get(tuple(endpoint.split('.')), 'missing') == name,

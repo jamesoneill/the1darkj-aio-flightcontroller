@@ -108,7 +108,7 @@ def public_placement():
             pads[key] = [net[2],*pos]
     if sorted(singleton_pads) != sorted(unused):
         raise ValueError('No-connect pad missing or shared')
-    if (len(rows),len(holes),report['all_on_board_symbols'],len(pads)) != (162,4,533,15):
+    if (len(rows),len(holes),report['all_on_board_symbols'],len(pads)) != (162,4,535,15):
         raise ValueError('Review the updated placement before packaging')
     if len(rows) != report['placed_electrical_footprints'] or sorted(rows) != sorted(
             item['reference'] for item in report['placed']):
