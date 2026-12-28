@@ -105,6 +105,7 @@ class Pilot(unittest.TestCase):
         expected = _migrate_sheet(Path(path).name, expected.encode(), '016esc').decode()
         expected = _migrate_sheet(Path(path).name, expected.encode(), '063gyro').decode()
         expected = _migrate_sheet(Path(path).name, expected.encode(), '016lands').decode()
+        expected = _migrate_sheet(Path(path).name, expected.encode(), '067gnss').decode()
         self.assertEqual(expected.splitlines(), (ROOT / path).read_text().splitlines())
         with (ROOT / path).open(newline='') as f:
             items = {row['reference']: row for row in csv.DictReader(f)}

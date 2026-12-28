@@ -2,6 +2,8 @@
 
 **Issue 16 · fabrication blocked.** This work builds on the [gyro routing draft](https://github.com/jamesoneill/the1darkj-aio-flightcontroller/pull/65). The layout, power, flight, RF, ESC and validation workstreams share this B0-only assignment change. The archived sheets, original vendor files, upstream RF hardware, physical board and project copper rules are unchanged.
 
+These measurements cover the land revision before [the GNSS correction](../gnss067/). With the two new links, 496 of 503 fitted entries now have local files.
+
 The [assignment list](sites.csv) covers 35 fitted and two DNP sites. The [assembly overlay](assign.py) checks reference, value, MPN, original footprint and population before replacing only the footprint field. All 463 native nets and 1,695 endpoints retain their names, functions and types. No part ratings, production MPNs or assembly approvals follow from the new library entries.
 
 | Check | Before | After |
@@ -34,7 +36,7 @@ The first check with generic DRL and DCU footprints reported 14 clearance errors
 - [U1004, Johanson](https://www.johansontechnology.com/docs/4909/IPD-2450FM07D0034001T.pdf#page=3) uses the marked input toward the SX1281. The four numbered pads agree with the legacy [2450FM07D0034 drawing](https://www.johansontechnology.com/datasheets/2450FM07D0034/2450FM07D0034.pdf#page=2). Resolve the spacing error above, ground via pattern, controlled output and exact order suffix. The chip-side interface has its own impedance match.
 - [U1006, Skyworks Figure 6](https://www.skyworksinc.com/-/media/SkyWorks/Documents/Products/1801-1900/SE2431L_202410L.pdf#page=11) uses a 4 × 3 mm top view with pin 1 at lower left. The ground paddle is 2.70 × 1.70 mm. Its 2.50 × 1.50 mm mask opening and four 1.03 × 0.53 mm paste windows give about 58.2% aperture area relative to the opening. Confirm the drawing's nominal 57% coverage target. Board layout must still join pins 9–12, 14, 18 and 25 and resolve the fifteen 0.254 mm filled and plated-over vias against the 0.30 mm through-drill rule. Verify orientation before using prior coordinates.
 - J1101 uses a separate ground number for each of the two shell pads on the [Hirose U.FL candidate](https://www.hirose.com/product/p/CL0331-0472-2-01). Keep both on GND. Check the assembly stencil, cable direction and plug clearance. Compared with AnyLeaf, the stock J1001/J1008 local origins differ by 0.475 mm. Recheck rounded land corners on those and Y1001/Y1002. Keep upstream placement separate.
-- [U1101, u-blox](MIA-M10Q.md) has 53 matching terminals. **D2 and E2 must connect to one another. F9 and G7 require grounding.** The existing netlist leaves them open. Review the software and hardware variant, link population and routing in the GNSS workstream before approval. No footprint shorts have been used to hide these omissions.
+- [U1101, u-blox](MIA-M10Q.md) has 53 matching terminals. **D2 and E2 must connect to one another. F9 and G7 require grounding.** The original netlist left them open. The [B0 correction](../gnss067/) adds those paths. Hardware variant confirmation, placement and routing remain open. No footprint shorts have been used to hide these omissions.
 
 ## Seven fitted sites still lack files
 

@@ -28,6 +28,10 @@ The [18 moved sites](gyro_cluster.py) include five provisional BGA capacitors an
 
 ## Native results and remaining work
 
+**Current inventory after [the GNSS change](../../integrated/revb0/gnss067/)** has 165 of 535 electrical sites placed and 164 of 503 fitted entries placed. Of 370 missing sites, 339 are fitted. The two extra links have no copper yet. The native board counts for opens, parity and ordinary rules remain unchanged.
+
+The following comparison records the earlier routing and footprint revisions, before the GNSS schematic update.
+
 | KiCad 10.0.8 check | Previous cumulative board | Revised cumulative board |
 |---|---:|---:|
 | Placed electrical sites / 533 | 162 | 165 |
@@ -39,7 +43,7 @@ The [18 moved sites](gyro_cluster.py) include five provisional BGA capacitors an
 
 The original gyro review below records 41 ERC warnings. The subsequent footprint assignments reduced this to 17 without changing the board. The full native ERC and DRC both return **5**. The candidate has 255 track segments and four vias. All 175 previous copper objects remain, with 84 new segments. Adding six lands and making 30 local connections reduces opens by 24. The cumulative comparison to the HDI parent is 405 opens plus six new lands minus 65 connections on 29 nets. The separate studies must not be added together.
 
-KiCad lists the first 199 missing footprints and four mechanical extras, H1–H4. Adding C201–C203 exposes R7123–R7125 in the capped list. Direct inventory comparison finds 368 absent board references, 337 of them fitted, including 140 fitted ESC sites. The [follow-up library review](../../integrated/revb0/lands016/) resolved 35 fitted sites and two DNP sites. Six fitted references still lack geometry and Y301 lacks a footprint assignment. The 12 motor pads and TP1501/TP1601 now follow their symbols' engineering inventory flags. They remain bare PCB features excluded from pick-and-place.
+KiCad lists the first 199 missing footprints and four mechanical extras, H1–H4. Adding C201–C203 exposes R7123–R7125 in the capped list. The earlier inventory comparison found 368 absent board references, 337 of them fitted, including 140 fitted ESC sites. The [follow-up library review](../../integrated/revb0/lands016/) resolved 35 fitted sites and two DNP sites. Six fitted references still lack geometry and Y301 lacks a footprint assignment. The 12 motor pads and TP1501/TP1601 now follow their symbols' engineering inventory flags. They remain bare PCB features excluded from pick-and-place.
 
 Both FRONT arrows point to H1. Confirm actual gyro, camera and optical axes before accepting firmware orientation. Mirrored rear artwork and assembly designators keep the legend off exposed pads. The [rear conversion](rear.py) expresses the old X reflection using KiCad's Y reflection and a half turn. Native checks compare physical coordinates of 260 pads, 337 graphics and 491 text items on 77 rear footprints. The four mounting holes recover the stock 3.25 mm courtyard, drawing and reference with unchanged 3 mm NPTH drills. The gyro revision resolved 31 footprint aliases, including a local unmodified [KiCad mounting hole](../rev-b0/control-routing/footprints/MountingHole.pretty/MountingHole_3mm.kicad_mod) from the KiCad 10.0.8 environment. © KiCad Library contributors, [CC BY-SA 4.0 with library exception](../../rev-a5-source/sensors/vendor/LICENSE-kicad.md). Supplier mask growth still needs checking, particularly beside the U1701 pin-one dot.
 

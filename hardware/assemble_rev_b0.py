@@ -8,6 +8,7 @@ R=Path(__file__).resolve().parents[1]; I=R/'integrated'; O=R/'hardware/rev-b0'; 
 sys.path.insert(0,str(I)); from sexpr_audit import parse,children,one,audit
 from pin_connect_audit import audit as pins
 from revb0.lands016 import assign
+from revb0.gnss067.overlay import apply as gnss_links
 from revb0.clock015.buffer import apply as clock_buffer, LIB as CLOCK_LIB
 from revb0.rails015.passives import apply as passive_sources
 from revb0.pilot015 import apply as isolate_pilot
@@ -88,6 +89,7 @@ for idx,f in enumerate(files):
  raw=clock_buffer(raw,name)
  raw=passive_sources(raw,name,I,blocks,uid)
  raw=assign.apply(raw,name,land_plan)
+ raw=gnss_links(raw,name,uid)
  if name == '07-four-esc.kicad_sch':
   # Each motor has three high-side AO3401As and three low-side IRLML6244s.
   for kind, digit, mpn, land in (

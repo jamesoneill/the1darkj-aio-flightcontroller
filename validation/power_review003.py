@@ -1,4 +1,4 @@
-"""Exact, reviewable migrations of historical expectations for issues #3, #15, #16, #17 and #63.
+"""Exact, reviewable migrations of historical expectations for issues #3, #15, #16, #17 and #63, plus the GNSS straps in #67.
 
 Never apply these helpers to the current board/schematic under test. They
 advance old expected fixtures by the specific electrical fixes in those issues.
@@ -39,7 +39,8 @@ def after_power003_sheet(name, expected):
     for issue in ('003', '017', '015pilot', '015', '015clock', '016tap', '016flight',
                   '016aon', '003grid', '015sources', '016flash', '003gyro', '016esc', '063gyro'):
         expected = _migrate_sheet(name, expected, issue)
-    return _migrate_sheet(name, expected, "016lands")
+    expected = _migrate_sheet(name, expected, "016lands")
+    return _migrate_sheet(name, expected, "067gnss")
 
 
 def _migrate_sheet(name, expected, issue):
