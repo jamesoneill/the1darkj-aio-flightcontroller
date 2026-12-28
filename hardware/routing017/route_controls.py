@@ -10,6 +10,9 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'integrated'))
 from sexpr_audit import children, parse
 from u1701_cluster import apply
+from gyro_cluster import place
+from assembly_legend import finish
+from rear import canonical_rear
 from legend import board_artwork, library_files
 
 CAD = ROOT / 'hardware/rev-b0'
@@ -21,21 +24,26 @@ REGULATOR = PLAN.with_name('u1701-paths.csv')
 
 def paths():
     rows = []
-    for file in (PLAN, REGULATOR):
+    for file in (PLAN, REGULATOR, PLAN.with_name('gyro-paths.csv'), PLAN.with_name('buck-paths.csv')):
         with file.open(newline='', encoding='utf-8') as f:
             rows.extend(csv.DictReader(f))
     return rows
 
 
+def placement(source):
+    return finish(place(board_artwork(apply(source))))
+
+
 def build():
     source = PARENT.read_text(encoding='utf-8').rstrip()
-    source = board_artwork(apply(source))
+    source = canonical_rear(placement(source))
     nets = {n[2]: int(n[1]) for n in children(parse(source), 'net')}
     segments = []
+    emitted = set()
     for row in paths():
         layer = row['layer']
         width = float(row['width_mm'])
-        if width not in (0.20, 0.35):
+        if width not in (0.20, 0.30, 0.35):
             raise ValueError(f"Unsupported trace width at {row['from_pad']}")
         if layer not in ('F.Cu', 'B.Cu'):
             raise ValueError('Local control connections must stay on the pad face')
@@ -44,8 +52,13 @@ def build():
             dx, dy = abs(a-x), abs(b-y)
             if (dx == dy == 0) or (dx and dy and abs(dx-dy) > 1e-6):
                 raise ValueError(f"Invalid control segment on {row['net']}")
+            # Two pad-to-pad paths may use a common physical branch at a tee.
+            edge = (row['net'], layer, width, *sorted(((x, y), (a, b))))
+            if edge in emitted:
+                continue
+            emitted.add(edge)
             key = f"the1darkj/routing017/{row['from_pad']}/{row['to_pad']}/{index}"
-            segments.append(f'(segment (start {x:g} {y:g}) (end {a:g} {b:g}) (width {width:g}) '
+            segments.append(f'(segment (start {x:.10g} {y:.10g}) (end {a:.10g} {b:.10g}) (width {width:g}) '
                             f'(layer "{layer}") (net {nets[row["net"]]}) '
                             f'(uuid {uuid.uuid5(uuid.NAMESPACE_URL,key)}))')
     project = json.loads(PARENT.with_suffix('.kicad_pro').read_text(encoding='utf-8'))

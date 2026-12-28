@@ -8,9 +8,11 @@ import shutil
 import subprocess
 import tempfile
 
-from route_controls import BOARD, CAD, PARENT, ROOT, paths
+from route_controls import BOARD, CAD, PARENT, ROOT, paths, placement
+from sexpr_audit import children, one, parse
 from u1701_cluster import POSES, apply
-from legend import board_artwork
+from gyro_cluster import CAPS
+from rear import canonical_rear
 
 
 def markers(entries):
@@ -42,7 +44,7 @@ def main(out):
         old_placement = apply(parent)
         reports = []
         runs = [('parent', work, parent, PARENT), ('original-libraries', work, old_placement, PARENT),
-                ('placed', child, board_artwork(old_placement), BOARD),
+                ('placed', child, canonical_rear(placement(parent)), BOARD),
                 ('controls', child, BOARD.read_text(encoding='utf-8'), BOARD)]
         for name, project_dir, pcb, src in runs:
             top = project_dir / (title + '.kicad_pcb')
@@ -80,17 +82,39 @@ def main(out):
                        for item in v['items'])
     original_refs = mismatched_refs(original)
     child_refs = mismatched_refs(placed)
-    if (original_refs - child_refs != Counter({'Footprint R1701': 1}) or child_refs - original_refs or
-            child_refs != mismatched_refs(before)):
+    # The former X-flipped instances are now expressed in KiCad's native
+    # back-side convention. Some environments lack the global NPTH library.
+    resolved = Counter('Footprint ' + next(p[2] for p in children(fp, 'property') if p[1] == 'Reference')
+                       for fp in children(parse(parent), 'footprint') if one(fp, 'layer')[1] == 'B.Cu')
+    mounts = Counter('Footprint H' + str(i) for i in range(1, 5))
+    if (mismatched_refs(before) not in (resolved, resolved + mounts) or
+            original_refs != mismatched_refs(before) + Counter({'Footprint R1701': 1}) or
+            child_refs or placed['violations']):
         raise ValueError(f'Unexpected footprint library diagnostics: added {child_refs - original_refs}, '
                          f'removed {original_refs - child_refs}')
     print(f'Library mismatches: parent {sum(mismatched_refs(before).values())}, '
           f'original libraries {sum(original_refs.values())}, child {sum(child_refs.values())}. '
-          'R1701 now matches the child library.')
+          'Back-side modules, R1701 and H1–H4 match the child libraries.')
     if local_marks(placed) - local_marks(before):
         raise ValueError('New diagnostic in the AON cluster with the process-specific libraries')
-    if markers(before['schematic_parity']) != markers(placed['schematic_parity']):
-        raise ValueError('Placement changed schematic parity')
+    prior = markers(before['schematic_parity'])
+    current = markers(placed['schematic_parity'])
+    missing = Counter(('missing_footprint', 'warning', f'Missing footprint {ref} ({value})', ())
+                      for ref, value in [('C201', '100nF'), ('C202', '2.2uF X7R'), ('C203', '10nF X7R')])
+    # KiCad 10.0.8 truncates this category at 199. Verify the newly
+    # exposed omissions as well as all other marker identities.
+    exposed = Counter(('missing_footprint', 'warning', f'Missing footprint {ref} ({value})', ())
+                      for ref, value in [('R7123', '100k PMOS gate pullup'), ('R7124', '100k NMOS gate pulldown'),
+                                         ('R7125', '33k BEMF series')])
+    # 12 bare phase pads and two test lands belong in the design
+    # inventory like their symbols. None is a pick-and-place part.
+    test_pads = {f'TP{motor}{phase}0' for motor in range(1, 5) for phase in range(3)} | {'TP1501', 'TP1601'}
+    bom = [v for v in before['schematic_parity'] if v['type'] == 'footprint_symbol_mismatch'
+           and v['description'] == "Footprint attributes don't match symbol: 'Exclude from bill of materials' settings differ"]
+    if Counter(i['description'] for v in bom for i in v['items']) != Counter('Footprint ' + r for r in test_pads):
+        raise ValueError('Unexpected pad inventory differences')
+    if prior - current != missing + markers(bom) or current - prior != exposed:
+        raise ValueError(f'Unexpected change in parity: {prior-current} / {current-prior}')
     if any(v['severity'] == 'error' for r in reports for v in r['violations']):
         raise ValueError('Copper or other design-rule error on reviewed board')
     for section in ('violations', 'schematic_parity'):
@@ -114,9 +138,9 @@ def main(out):
     if other_opens(before) != other_opens(after):
         raise ValueError('Open counts outside the planned control nets changed')
     start, legacy_count, mid, end = [len(r['unconnected_items']) for r in reports]
-    if not start == legacy_count == mid:
+    if start != legacy_count or mid != start + 2 * len(CAPS):
         raise ValueError('Placement unexpectedly changed the open count')
-    if start - end != len(paths()):
+    if mid - end != len(paths()):
         raise ValueError(f'Unexpected open count change {start} to {end}')
     print(f'KiCad {after["kicad_version"]}: {start} -> {end} opens. Other per-net open counts, '
           f'{len(after["violations"])} rule findings and {len(after["schematic_parity"])} '
