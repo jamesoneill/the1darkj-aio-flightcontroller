@@ -54,8 +54,9 @@ class Pilot(unittest.TestCase):
             # The historical pilot, flight-land and grid patches each apply
             # only to the sheets recorded by their exact migration fixture.
             expected = original
-            for change in ('015pilot', '016flight', '003grid', '015sources', '003gyro'):
+            for change in ('015pilot', '016flight', '003grid', '015sources', '003gyro', '063gyro'):
                 expected = _migrate_sheet(name, expected, change)
+            expected = _migrate_sheet(name, expected, '016lands')
             self.assertEqual(expected, (ROOT / path).read_text().encode())
         with self.assertRaises(AssertionError):
             after_power003_pads({'U101': {'45': 'OTHER'}})
@@ -102,6 +103,9 @@ class Pilot(unittest.TestCase):
         expected = _migrate_sheet(Path(path).name, expected.encode(), '016flash').decode()
         expected = _migrate_sheet(Path(path).name, expected.encode(), '003gyro').decode()
         expected = _migrate_sheet(Path(path).name, expected.encode(), '016esc').decode()
+        expected = _migrate_sheet(Path(path).name, expected.encode(), '063gyro').decode()
+        expected = _migrate_sheet(Path(path).name, expected.encode(), '016lands').decode()
+        expected = _migrate_sheet(Path(path).name, expected.encode(), '067gnss').decode()
         self.assertEqual(expected.splitlines(), (ROOT / path).read_text().splitlines())
         with (ROOT / path).open(newline='') as f:
             items = {row['reference']: row for row in csv.DictReader(f)}

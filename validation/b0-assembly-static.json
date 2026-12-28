@@ -114,8 +114,8 @@
     },
     {
       "sheet": "11-gnss.kicad_sch",
-      "symbol_instances": 8,
-      "pins": 67,
+      "symbol_instances": 10,
+      "pins": 71,
       "geometry_conflicts": {},
       "no_connect_conflicts": [],
       "unconnected_pins": 0,
@@ -303,14 +303,14 @@
       "mirrored_skipped": []
     }
   ],
-  "symbol_instances": 544,
-  "unique_references": 544,
-  "on_board": 533,
-  "fitted_bom": 501,
+  "symbol_instances": 546,
+  "unique_references": 546,
+  "on_board": 535,
+  "fitted_bom": 503,
   "footprint_status": {
-    "BUNDLED_GEOMETRY_UNAPPROVED": 430,
-    "DRAFT_LAND_PATTERN": 68,
-    "MISSING_BUNDLED_GEOMETRY": 34,
+    "BUNDLED_GEOMETRY_UNAPPROVED": 449,
+    "DRAFT_LAND_PATTERN": 79,
+    "MISSING_BUNDLED_GEOMETRY": 6,
     "MISSING_FOOTPRINT": 1
   },
   "cross_sheet_global_labels": {

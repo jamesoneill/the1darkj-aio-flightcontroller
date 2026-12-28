@@ -4,7 +4,7 @@
   "plan_sha256": "18b3441021c39418624225bae5e58d5c73b78f9161d13599399429b583963b60",
   "board_sha256": "85aee14f8b24e36ececef77ea29724d2de1e9da8e48bac0a329bf709d6a59f60",
   "placed_electrical_footprints": 162,
-  "all_on_board_symbols": 533,
+  "all_on_board_symbols": 535,
   "named_nets": 162,
   "tracks": 43,
   "vias": 0,

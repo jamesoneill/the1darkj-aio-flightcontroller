@@ -47,7 +47,7 @@
 (symbol (lib_id "B0_UART:U1401") (at 74.93 35.56 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 625e762a-193c-5fe1-ae86-c91a20870c2b)
 (property "Reference" "U1401" (at 74.93 23.56 0) (effects (font (size 1 1))))
 (property "Value" "TXU0202DCUR" (at 74.93 26.56 0) (effects (font (size 1 1))))
-(property "Footprint" "Package_SO:VSSOP-8_2.3x2mm_P0.5mm" (at 74.93 35.56 0) (effects (font (size 1 1)) (hide yes)))
+(property "Footprint" "Nuron_Packages016:TI_DCU0008A_TXU0202_DRAFT" (at 74.93 35.56 0) (effects (font (size 1 1)) (hide yes)))
 (pin "1" (uuid 7a029d45-89a7-5cf8-a1b0-e82a73c76ea1))
 (pin "2" (uuid feb9ad46-9aea-5799-879c-33c9e1fc12aa))
 (pin "3" (uuid 5ab8dcce-8cd2-57c1-96c5-1077a6f6d10f))

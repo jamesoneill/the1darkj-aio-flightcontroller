@@ -19,7 +19,23 @@ The manufacturer coordinates round the along-edge land centres individually. The
 
 The old 0.625 × 0.350 mm generic lands cite an ST sensor. TDK specifies land dimensions equal to the LGA terminals. The new rectangular copper uses the nominal 0.475 × 0.250 mm dimensions, 0.5 mm pitch and the 1.1625 and 0.9125 mm row offsets. The top-view A1 mark sits beside pin 1 at upper left. The four side terminals and three end terminals per edge follow the package drawing. Nominal mask expansion is 0.05 mm per side. The candidate interprets TDK's 90% stencil opening guidance as an area ratio. Its separate paste rectangles preserve the land aspect ratio. Confirm the aperture convention, thickness and release with the assembler. Check alignment to FRONT on P1-001, including pitch and roll responses with propellers removed. [DS-000347 rev 1.8, section 10.2, pp. 55–56](https://invensense.tdk.com/wp-content/uploads/2020/04/ds-000347_icm-42688-p-datasheet.pdf#page=55) · [AN-000393 rev 2.0, figure 2 and section 2.3](https://invensense.tdk.com/wp-content/uploads/documentation/AN-000393_TDK-InvenSense-IMU-PCB-Design-and-MEMS-Assembly-Guidelines.pdf#page=7)
 
-## Native comparison
+## U102 local bypass candidates for issue 63
+
+The B0 generator assigns these parts only to C201–C203. All three are X7R ±10% MLCCs. Their positive supply terminal is pad 1 on the schematic and pad 2 returns to ground. The parts themselves are non-polar. C201 and C202 bypass VDD pin 8. C203 bypasses VDDIO pin 5. Both supplies share the independent flight rail. Keep both local loops short and return them to pin 6. [TDK DS-000347 §§4.1–4.3](https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/ds-000347-icm-42688-p-v1.6.pdf#page=20) · [TDK AN-000393 §2.1](https://invensense.tdk.com/wp-content/uploads/documentation/AN-000393_TDK-InvenSense-IMU-PCB-Design-and-MEMS-Assembly-Guidelines.pdf#page=6)
+
+| Reference | Candidate and supplier reflow table | Nominal value | Copper per pad, mm | Inner gap, mm |
+|---|---|---|---|---|
+| C201 | [Murata GRM155R71C104KA88D, table 2, GRM15](https://www.mouser.com/datasheet/3/76/2/GRM155R71C104KA88_01A.pdf#page=27) | 100 nF, 16 V | 0.40 × 0.50 | 0.40 |
+| C202 | [TDK C1608X7R1A225K080AC](https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1A225K080AC) | 2.2 µF, 10 V | 0.70 × 0.70 | 0.70 |
+| C203 | [TDK C1005X7R1E103K050BB](https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1005X7R1E103K050BB) | 10 nF, 25 V | 0.40 × 0.50 | 0.40 |
+
+The two 0402 parts share the supplier ranges for gap (0.30–0.50 mm), pad length (0.35–0.45 mm) and pad width (0.40–0.60 mm). The 0603 part permits 0.60–0.80 mm for all three dimensions in reflow. Both footprints use the midpoint of each range, nominal body outlines on F.Fab and project courtyards leaving 0.20 mm beyond the longest land and the widest nominal land or body. The default mask and paste openings still require assembler review. Other capacitors keep their existing footprints.
+
+At the [nominal 3.308 V setpoint](../../../docs/ISSUE-003-POWER-ERC.md#flight-gyro-supply), the [C202 typical curve](https://product.tdk.com/system/files/dam/doc/product/capacitor/ceramic/mlcc/charasheet/c1608x7r1a225k080ac.pdf) suggests about 12% capacitance loss, leaving roughly 1.94 µF. [C201](https://www.furutaka-netsel.co.jp/pdf/murata/GRM155R71C104KA88.pdf#page=3) and [C203](https://datasheet.octopart.com/C1005X7R1E103K-TDK-datasheet-27087808.pdf#page=2) also have typical bias curves. Obtain minimum effective values for all three over actual rail tolerance, temperature, ageing and production spread. Verify supply noise and sensor response on P1-001 before considering qualification.
+
+The legacy [flight BOM](../../../rev-a5-source/flight/fc-subsection-bom.csv) retains generic lands and two blank MPNs. The B0 inventory now captures C201's existing part code and two provisional selections. The separate qualification audit still flags those differences and pending manufacturer review. The population, schematic pin connections and nominal voltages are unchanged. Mass, energy per flight and assembled performance remain unmeasured.
+
+## Native comparison of the original U101 and U102 changes
 
 KiCad 10.0.8 checked each study before and after the two assignments, with its matching schematic/project name, the same rules, all severities, all track errors and schematic parity. All 463 native nets and 1,695 endpoints, functions and electrical types matched. Each study went from 57 clearance markers to three. The 44 former U101 markers were at 0.1800 mm. U102 accounted for six at 0.1500 mm and four at 0.1750 mm.
 
