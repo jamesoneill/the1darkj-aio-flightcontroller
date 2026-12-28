@@ -19,7 +19,7 @@ Open **Nuron Studio** and try the pilot takeover exercise. Run `python3 simulato
 This project brings flight control, four ESCs, radio, navigation and a vision companion onto a single board for a custom indoor whoop. The design goal is to keep manual control, failsafe and pilot video available even when the companion loses power.
 
 > [!WARNING]
-> **Do not fabricate, assemble or fly this revision.** The schematic opens in KiCad, but electrical checks fail. The original repository board is a partial placement study with zero tracks. The 40 × 40 mm fit, weight, endurance and power-off isolation remain unproven.
+> **Do not fabricate, assemble or fly this revision.** The schematic opens in KiCad, but electrical checks fail. The original repository board is a partial placement study with zero tracks. A separate 40 × 40 mm trial fits all electrical footprints. Routing, assembly fit, weight, endurance and power-off isolation remain unproven.
 
 ![Top and bottom views generated from the partial Rev B0 placement study](renders/Rev-B0-actual-CAD-partial-placement.png)
 
@@ -35,13 +35,14 @@ This project brings flight control, four ESCs, radio, navigation and a vision co
 
 ## V1 production readiness
 
-**P1-001 is on hold.** The 40 × 40 mm routing study contains 165 of 535 on-board sites, including 164 of 503 fitted inventory entries. The integrated power controls, the remaining placement and the motor, power, RF and signal routes are unfinished.
+**P1-001 is on hold.** The baseline 40 × 40 mm routing study contains 165 of 535 on-board sites, including 164 of 503 fitted inventory entries. The integrated power controls, the remaining placement and the motor, power, RF and signal routes are unfinished.
 
 | Review | Result |
 |---|---|
 | Fabrication process | JLCPCB catalog stack JLCH06081HN1-1078 uses six layers, single-stage HDI and a 0.79 ± 0.10 mm finished thickness. U101 and U1501 have 51 lands below JLCPCB's published general 0.25 mm SMD minimum. Board-specific DFM and stack acceptance are open. [Stack and pad screen](integrated/revb0/hdi016/PROCESS.md) |
 | Schematic | The schematic connects the flight gyro to the always-on FC regulator. U610 and its board feed remain absent. Native ERC reports 10 errors, down from 16. Seven supply findings depend on missing AI control drivers, one concerns the current-limited control reservoir, and two concern the grounded status pins of ideal diodes. The [land-pattern review](integrated/revb0/lands016/) reduced warnings from 41 to 17. Seven fitted sites have no local footprint. The [GNSS reserved pins](integrated/revb0/gnss067/) now have schematic connections. GNSS placement and RF filter clearance remain open. [Power paths and manufacturer guidance](integrated/revb0/rails015/README.md) |
 | U1701 | TI's 1.8 V LP5907 in SOT-23-5 replaces the ST DFN. The minimum pad gap rises from 0.1195 to 0.350 mm. Its supply and shutdown transients, full-frame height and effective capacitance still need qualification. [Regulator and land review](integrated/revb0/aon013/REVIEW016.md) |
+| Miniaturisation | The [two-sided 40 mm trial](hardware/routing017/mini/) accounts for 535 references in 523 electrical footprints. It retains all 24 ESC switches. There are 1,175 opens, four U1004 clearance errors and ten ERC errors. |
 | Board capacity | The [40 mm placement check](hardware/routing017/capacity/) found a minimum shortfall of 93.03 mm² even after omitting bare pads and missing geometries. The current envelope and spacing rules require a design review. |
 | Routing | The gyro, three bypasses and auxiliary buck now have local copper. KiCad 10.0.8 reports 346 unconnected items, zero ordinary rule violations and 203 schematic-parity findings. Both FRONT arrows point to H1. [Current board and native checks](hardware/routing017/) |
 | Parts and firmware | The camera switch has a sourced candidate footprint. The AI power-sequencing model rejects conflicting rail feedback, and the motor-disabled range diagnostic rejects repeated readings. The fitted BOM and board-specific firmware still require qualification. [Component review](manufacturing/qualification016/README.md) |
