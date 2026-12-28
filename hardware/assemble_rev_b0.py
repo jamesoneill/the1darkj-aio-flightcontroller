@@ -110,6 +110,35 @@ for idx,f in enumerate(files):
     raise ValueError('Unexpected flight package assignment at ' + ref)
    updated = instance.replace(Q(old_land), Q(flight_lib+':'+new_land)).replace(Q(fields['Engineering note']), Q(note))
    raw = raw.replace(instance, updated.replace('(property "Manufacturer Part Number"', '(property "MPN"'))
+  # Issue 63: scope the reflow lands to U102's bypasses, leaving other
+  # users of the generic capacitor library and the A-series source intact.
+  bypasses = (
+   ('C201', '100nF', '0402_1005Metric', 'GRM155R71C104KA88D', 'GRM155R71C104KA88D',
+    'https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM155R71C104KA88-01.pdf'),
+   ('C202', '2.2uF X7R', '0603_1608Metric', '', 'C1608X7R1A225K080AC',
+    'https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1A225K080AC'),
+   ('C203', '10nF X7R', '0402_1005Metric', '', 'C1005X7R1E103K050BB',
+    'https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1005X7R1E103K050BB'))
+  for ref, value, package, original, mpn, datasheet in bypasses:
+   instance, = [b for b in blocks(raw) if b.startswith('(symbol (lib_id "Device:C")')
+                and f'(property "Reference" "{ref}"' in b]
+   fields = prop(parse(instance))
+   if ('MPN' in fields or (fields['Value'], fields['Footprint'], fields['Manufacturer Part Number'],
+       fields['Datasheet']) != (value, 'Capacitor_SMD:C_'+package, original, '')):
+    raise ValueError('Review changed gyro bypass source at ' + ref)
+   module = 'IMU_'+package.split('_')[0]+'_DRAFT'
+   if not (I/fp_paths[flight_lib]/(module+'.kicad_mod')).is_file():
+    raise ValueError('Missing gyro bypass geometry at ' + ref)
+   updated = instance
+   for key, target, text in (
+       ('Manufacturer Part Number', 'MPN', mpn), ('Footprint', 'Footprint', flight_lib+':'+module),
+       ('Datasheet', 'Datasheet', datasheet),
+       ('Engineering note', 'Engineering note', 'U102 X7R candidate only. Verify effective capacitance and assembly.')):
+    marker = f'(property {Q(key)} {Q(fields[key])} '
+    if updated.count(marker) != 1:
+     raise ValueError('Ambiguous field ' + key + ' at ' + ref)
+    updated = updated.replace(marker, f'(property {Q(target)} {Q(text)} ')
+   raw = raw.replace(instance, updated)
  if name == '05-camera-tap.kicad_sch':
   # The legacy camera source leaves U302's land blank. Bind the RUT drawing
   # on the B0 instance only, keeping the original A-series source intact.
